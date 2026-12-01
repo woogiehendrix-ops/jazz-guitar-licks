@@ -1258,15 +1258,6 @@
     var svg = [];
     svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" class="neck-svg ed-neck-svg" role="img" aria-label="릭 악보 지판">');
     svg.push('<rect x="' + left + '" y="' + (top - 10) + '" width="' + (right - left) + '" height="' + (bottom - top + 20) + '" rx="6" fill="#12151c"/>');
-    // 클릭 영역 + 프렛
-    for (var f = 0; f <= 15; f++) {
-      var x0 = f === 0 ? left : nutX + (f - 1) * fw;
-      var w = f === 0 ? openW : fw;
-      for (var s = 1; s <= 6; s++) {
-        svg.push('<rect x="' + x0 + '" y="' + (top + (6 - s) * stringGap - stringGap / 2) + '" width="' + w + '" height="' + stringGap
-          + '" fill="transparent" class="ed-cell" data-string="' + s + '" data-fret="' + f + '"/>');
-      }
-    }
     for (var i = 0; i <= 15; i++) {
       var x = nutX + i * fw;
       var isNut = i === 0;
@@ -1318,6 +1309,15 @@
       svg.push('<circle cx="' + dx + '" cy="' + dy + '" r="12" class="neck-dot neck-dot-' + g.role + ' ed-note-dot"/>');
       svg.push('<text x="' + dx + '" y="' + (dy + 3.8) + '" text-anchor="middle" class="ed-note-label">' + esc(label) + '</text>');
     });
+    // 클릭 영역은 가장 마지막에 그려 어떤 장식(코드톤/음표)보다 위에서 클릭을 받는다
+    for (var cf = 0; cf <= 15; cf++) {
+      var cx0 = cf === 0 ? left : nutX + (cf - 1) * fw;
+      var cw = cf === 0 ? openW : fw;
+      for (var cs = 1; cs <= 6; cs++) {
+        svg.push('<rect x="' + cx0 + '" y="' + (top + (6 - cs) * stringGap - stringGap / 2) + '" width="' + cw + '" height="' + stringGap
+          + '" fill="transparent" class="ed-cell" data-string="' + cs + '" data-fret="' + cf + '"/>');
+      }
+    }
     svg.push('</svg>');
     host.innerHTML = svg.join('');
   }
