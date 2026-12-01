@@ -134,9 +134,24 @@
 
   /* --------------------------------------------------------------- 곡 선택 */
 
+  /* 전체 곡 드롭다운을 state.songs 로 채우고 현재 곡을 선택 상태로 맞춘다 */
+  function fillSongSelect() {
+    var sel = $("song-select");
+    if (!sel) return;
+    sel.innerHTML = state.songs.map(function (song, i) {
+      var label = String(i + 1).padStart(2, "0") + ". " + esc(song.title) +
+        (song.artist ? " — " + esc(song.artist) : "");
+      return '<option value="' + esc(song.id) + '">' + label + "</option>";
+    }).join("");
+    if (state.song) sel.value = state.song.id;
+    var count = $("song-count");
+    if (count) count.textContent = state.songs.length ? "전체 " + state.songs.length + "곡" : "";
+  }
+
   function renderSongList() {
     var wrap = $("song-list");
     wrap.innerHTML = "";
+    fillSongSelect();
     state.songs.forEach(function (song, i) {
       var btn = document.createElement("div");
       btn.className = "song-chip" + (state.song && state.song.id === song.id ? " active" : "");
@@ -660,6 +675,12 @@
   /* ---------------------------------------------------------------- 바인딩 */
 
   function bind() {
+    var songSelect = $("song-select");
+    if (songSelect) {
+      songSelect.addEventListener("change", function () {
+        if (this.value && (!state.song || state.song.id !== this.value)) selectSong(this.value);
+      });
+    }
     $("btn-play").addEventListener("click", function () {
       if (state.player.playing) state.player.pause();
       else state.player.play();

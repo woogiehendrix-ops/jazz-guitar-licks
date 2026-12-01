@@ -115,20 +115,54 @@ body::before {
 .btn.tiny { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 .btn:disabled { opacity: .45; cursor: default; }
 
+/* --------------------------------------------------------- song picker */
+.song-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 2px;
+  margin-bottom: 12px;
+  background: linear-gradient(180deg, var(--panel), #111317);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.song-picker-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.picker-label {
+  font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+  color: var(--muted); white-space: nowrap;
+}
+#song-select {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 420px;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid #2a3038;
+  background: #0c0e11;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+#song-select:focus { outline: 2px solid rgba(255, 138, 43, .45); outline-offset: 1px; }
+.picker-count { font-size: 11.5px; color: var(--dim); white-space: nowrap; }
+
 /* -------------------------------------------------------------- songbar */
 .songbar {
   display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding: 4px 2px 14px;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 2px 0 10px;
 }
-.songbar::-webkit-scrollbar { display: none; }
 .song-chip {
   flex: none;
-  display: flex;
+  min-width: 168px;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  column-gap: 10px;
+  row-gap: 3px;
   padding: 10px 14px 10px 10px;
   border-radius: 13px;
   background: linear-gradient(180deg, #171a1f, #121418);
@@ -139,7 +173,6 @@ body::before {
   text-align: left;
   transition: border-color .15s, transform .1s, background .15s;
   position: relative;
-  min-width: 168px;
 }
 .song-chip:hover { border-color: #3a4048; }
 .song-chip.active {
@@ -148,6 +181,8 @@ body::before {
   box-shadow: 0 0 0 1px rgba(255, 138, 43, .15), 0 8px 24px rgba(0,0,0,.35);
 }
 .song-chip .num {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   width: 34px; height: 34px;
   border-radius: 9px;
   display: grid; place-items: center;
@@ -158,8 +193,8 @@ body::before {
   color: var(--amber-2);
   flex: none;
 }
-.song-chip .t { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; }
-.song-chip .s { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+.song-chip .t { grid-column: 2; grid-row: 1; display: block; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-chip .s { grid-column: 2; grid-row: 2; display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .song-chip .del {
   position: absolute; top: 6px; right: 6px;
   width: 18px; height: 18px; border-radius: 50%;
@@ -644,10 +679,28 @@ input[type="range"]::-moz-range-thumb {
   .side .facts { grid-template-columns: repeat(2, 1fr); }
   .form-grid { grid-template-columns: 1fr; }
   .tab-legend .hint { display: none; }
+  /* 곡 선택: 세로로 길어지지 않게 2열 컴팩트 칩 + 전체 드롭다운 */
+  .song-picker { padding: 9px 9px 0; gap: 7px; margin-bottom: 10px; }
+  .song-picker-top { gap: 8px; }
+  .picker-label { font-size: 11px; }
+  #song-select { flex: 1 1 auto; max-width: none; padding: 7px 10px; font-size: 12.5px; }
+  .picker-count { display: none; }
+  .songbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 0 0 9px; }
+  .song-chip {
+    min-width: 0; width: 100%;
+    grid-template-columns: 24px minmax(0, 1fr); column-gap: 7px;
+    padding: 7px 24px 7px 7px; border-radius: 10px;
+  }
+  .song-chip .num { width: 24px; height: 24px; border-radius: 7px; font-size: 10.5px; }
+  .song-chip .t { font-size: 11.5px; }
+  .song-chip .s { display: none; }
+  .song-chip .del { top: 50%; right: 5px; transform: translateY(-50%); opacity: .85; width: 17px; height: 17px; }
 }
 
 @media (max-width: 400px) {
-  .song-chip { min-width: 148px; }
+  .song-chip { min-width: 0; padding: 6px 22px 6px 6px; }
+  .song-chip .num { width: 22px; height: 22px; font-size: 10px; }
+  .song-chip .t { font-size: 11px; }
   .tab-row .cell { font-size: 9.5px; }
   .tab-bar { width: 100%; }
 }

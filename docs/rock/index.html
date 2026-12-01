@@ -36,7 +36,14 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
     </div>
   </header>
 
-  <div class="songbar" id="song-list" role="tablist" aria-label="곡 선택"></div>
+  <section class="song-picker" aria-label="곡 선택">
+    <div class="song-picker-top">
+      <label class="picker-label" for="song-select">곡 전체</label>
+      <select id="song-select" aria-label="전체 곡 목록에서 선택"></select>
+      <span class="picker-count" id="song-count"></span>
+    </div>
+    <div class="songbar" id="song-list" role="tablist" aria-label="곡 선택"></div>
+  </section>
 
   <main class="layout">
     <section class="col-main">
