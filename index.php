@@ -1,0 +1,55 @@
+<?php
+/**
+ * All The Things You Are — 재즈 기타 코드·릭 스터디
+ * XAMPP(Apache + PHP + MySQL) 진입 페이지
+ *
+ * 접속: http://localhost/jazz-guitar-apm/
+ */
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/config/db.php';
+
+$dbHelp = jga_db_help();
+$dbOk = !empty($dbHelp['connected']);
+
+// 초기 데이터(JSON)도 함께 실어 둔다: DB가 비어 있어도 화면이 비지 않도록
+$pack = ['song' => null, 'sections' => [], 'measures' => [], 'licks' => [], 'voicings' => new stdClass()];
+$base = __DIR__ . '/data/';
+if (is_file($base . 'attya.json')) {
+    $seed = json_decode((string) file_get_contents($base . 'attya.json'), true) ?: [];
+    $pack['song'] = $seed['song'] ?? null;
+    $pack['sections'] = $seed['sections'] ?? [];
+    $pack['measures'] = $seed['measures'] ?? [];
+}
+if (is_file($base . 'licks.json')) {
+    $licks = json_decode((string) file_get_contents($base . 'licks.json'), true) ?: [];
+    $pack['licks'] = $licks['licks'] ?? [];
+}
+if (is_file($base . 'voicings.json')) {
+    $voicings = json_decode((string) file_get_contents($base . 'voicings.json'), true) ?: [];
+    $pack['voicings'] = $voicings['voicings'] ?? new stdClass();
+}
+$seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+?><!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All The Things You Are — 재즈 기타 코드·릭 스터디</title>
+<meta name="description" content="All The Things You Are 36마디 화성 분석, 재즈 기타 코드 보이싱(Drop2/Drop3/Shell), 릭 탭과 음별 해설을 한 화면에서. XAMPP(PHP+MySQL) 버전.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
+<script>
+window.JGA_CONFIG = {
+  mode: 'api',
+  apiBase: 'api/',
+  dbConnected: <?= $dbOk ? 'true' : 'false' ?>
+};
+window.JGA_DATA = <?= $seedJson ?>;
+</script>
+</head>
+<body>
+<?php include __DIR__ . '/assets/shell.html'; ?>
+</body>
+</html>
