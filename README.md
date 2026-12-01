@@ -11,6 +11,7 @@
 | --- | --- |
 | GitHub Pages 미리보기 | https://woogiehendrix-ops.github.io/jazz-guitar-licks/ |
 | XAMPP 로컬 실행 | http://localhost/jazz-guitar-apm/ |
+| 락 앱 (한 페이지 전환) | 상단 **🎷 재즈 ↔ 🤘 락 MIDI** 필 — Pages는 `/rock/`, InfinityFree는 `/rock/`, XAMPP는 `../rock-guitar-midi-tab/` |
 
 > 두 버전은 **같은 화면, 같은 화성 엔진**으로 동작합니다.
 > Pages 버전은 내장 데이터 + `localStorage`에 저장하고, XAMPP 버전은 MySQL에 저장합니다.
@@ -42,6 +43,9 @@
 ---
 
 ## 2. 화면은 3개 흐름으로 단순합니다
+
+> 상단 헤더의 **🎷 재즈 / 🤘 락 MIDI** 필로 락 기타 MIDI·TAB 앱(`../rock-guitar-midi-tab/`, 배포 시 `/rock/`)과 바로 오갈 수 있습니다.
+> Pages 배포본에는 락 앱 정적판이 `docs/rock/` 으로 함께 들어갑니다.
 
 ### ① 스탠다드 차트
 - 상단 **곡 선택 드롭다운 + 15곡 칩**으로 한 번에 곡을 바꿉니다.
@@ -232,7 +236,7 @@ python3 tools/build_licks_v2_sql.py
 python3 tools/generate_data.py --check
 python3 tools/generate_data.py
 
-# 정적(GitHub Pages) 버전 다시 빌드
+# 정적(GitHub Pages) 버전 다시 빌드 (docs/rock/ 락 앱 정적판 포함)
 python3 tools/build_docs.py
 
 # PHP ↔ JS 분석 결과 동일성 확인

@@ -6,6 +6,10 @@
     <button data-view="library" role="tab">③ 릭 라이브러리 · 진행 분석</button>
   </nav>
   <div class="topbar-tools">
+    <div class="mode-switch" role="group" aria-label="앱 전환">
+      <span class="mode-pill active" aria-current="page">🎷 재즈</span>
+      <a class="mode-pill" id="mode-rock" href="rock/" title="락 기타 MIDI·TAB 앱으로 전환">🤘 락 MIDI</a>
+    </div>
     <span class="tempo-control">템포 <input id="global-tempo" type="range" min="40" max="240" step="2" value="120">
       <span class="tempo-value" id="tempo-label">120</span></span>
     <button class="btn small" id="btn-metronome" title="메트로놈">🥁</button>
@@ -59,3 +63,11 @@
 <script src="assets/js/fretboard.js?v=9"></script>
 <script src="assets/js/audio.js?v=9"></script>
 <script src="assets/js/app.js?v=9"></script>
+<script>
+/* 앱 전환: 서버가 알려준 락 앱 경로로 링크를 맞춘다 (정적판은 rock/ 그대로) */
+(function () {
+  var cfg = window.JGA_CONFIG || {};
+  var el = document.getElementById('mode-rock');
+  if (el && cfg.rockUrl) el.setAttribute('href', cfg.rockUrl);
+})();
+</script>

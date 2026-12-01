@@ -37,6 +37,11 @@ if (is_file($base . 'voicings.json')) {
     $voicings = json_decode((string) file_get_contents($base . 'voicings.json'), true) ?: [];
     $pack['voicings'] = $voicings['voicings'] ?? new stdClass();
 }
+// 락 앱 경로: XAMPP(형제 폴더) → InfinityFree/Pages(htdocs/rock, docs/rock)
+$rockUrl = 'rock/';
+foreach (['../rock-guitar-midi-tab/', 'rock/'] as $cand) {
+    if (is_dir(__DIR__ . '/' . $cand)) { $rockUrl = $cand; break; }
+}
 $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?><!DOCTYPE html>
 <html lang="ko">
@@ -51,6 +56,7 @@ $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 window.JGA_CONFIG = {
   mode: 'api',
   apiBase: 'api/',
+  rockUrl: <?= json_encode($rockUrl) ?>,
   dbConnected: <?= $dbOk ? 'true' : 'false' ?>
 };
 window.JGA_DATA = <?= $seedJson ?>;

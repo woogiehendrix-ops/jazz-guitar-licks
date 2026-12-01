@@ -1,0 +1,912 @@
+/*!
+ * RGM Player — 앱 UI
+ * 곡 선택 · 트랙 믹서 · 재생/템포/구간반복 · 6줄 TAB · .mid 내보내기/가져오기 · 곡 추가
+ */
+(function () {
+  "use strict";
+
+  var TAB = window.RGMTAB;
+  var SONGS = window.RGMSONGS;
+  var MIDI = window.RGMMIDI;
+  var AUDIO = window.RGMAUDIO;
+  var CONFIG = window.RGM_CONFIG || { mode: "static", apiBase: "api/" };
+
+  var LS_SONGS = "rgm.songs.v1";
+  var LS_PREFS = "rgm.prefs.v1";
+
+  var state = {
+    songs: [],
+    song: null,
+    player: null,
+    grid: null,
+    barEls: [],
+    currentBar: -1,
+    scrubbing: false,
+    pendingMidi: null,
+    prefs: {
+      master: 0.8,
+      tempo: 100,
+      showLead: true,
+      showRhythm: true,
+      autoscroll: true,
+      volumes: {},
+      lastSong: null,
+    },
+  };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function esc(text) {
+    return String(text === undefined || text === null ? "" : text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtTime(seconds) {
+    seconds = Math.max(0, Math.round(seconds));
+    var m = Math.floor(seconds / 60);
+    var s = seconds % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function toast(message) {
+    var el = $("toast");
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () {
+      el.hidden = true;
+    }, 2600);
+  }
+
+  /* ------------------------------------------------------------ prefs/저장 */
+
+  function loadPrefs() {
+    try {
+      var raw = localStorage.getItem(LS_PREFS);
+      if (raw) Object.assign(state.prefs, JSON.parse(raw));
+    } catch (e) {
+      /* noop */
+    }
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(LS_PREFS, JSON.stringify(state.prefs));
+    } catch (e) {
+      /* noop */
+    }
+  }
+
+  function localSongs() {
+    try {
+      var raw = localStorage.getItem(LS_SONGS);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeLocalSongs(list) {
+    try {
+      localStorage.setItem(LS_SONGS, JSON.stringify(list));
+    } catch (e) {
+      toast("저장 공간이 부족합니다. 오래된 곡을 지워 주세요.");
+    }
+  }
+
+  function apiUrl(path, query) {
+    var base = CONFIG.apiBase || "api/";
+    if (base.charAt(base.length - 1) !== "/") base += "/";
+    return base + path + (query ? "?" + query : "");
+  }
+
+  /* --------------------------------------------------------------- 로딩 */
+
+  function embeddedSongs() {
+    var data = CONFIG.data || window.RGM_DATA;
+    if (!data) return [];
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data.songs)) return data.songs;
+    return [];
+  }
+
+  async function loadSongs() {
+    var base = embeddedSongs();
+    if (CONFIG.mode === "php") {
+      try {
+        var res = await fetch(apiUrl("songs.php"), { headers: { Accept: "application/json" } });
+        var json = await res.json();
+        if (json && json.ok && Array.isArray(json.songs) && json.songs.length) {
+          return json.songs;
+        }
+      } catch (e) {
+        console.warn("API를 읽지 못해 내장 데이터로 시작합니다.", e);
+      }
+      return base;
+    }
+    return base.concat(localSongs());
+  }
+
+  /* --------------------------------------------------------------- 곡 선택 */
+
+  function renderSongList() {
+    var wrap = $("song-list");
+    wrap.innerHTML = "";
+    state.songs.forEach(function (song, i) {
+      var btn = document.createElement("div");
+      btn.className = "song-chip" + (state.song && state.song.id === song.id ? " active" : "");
+      btn.dataset.id = song.id;
+      btn.setAttribute("role", "tab");
+      btn.tabIndex = 0;
+      btn.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          selectSong(song.id);
+        }
+      });
+      btn.innerHTML =
+        '<span class="num">' + String(i + 1).padStart(2, "0") + "</span>" +
+        '<span class="t">' + esc(song.title) + "</span>" +
+        '<span class="s">' + esc(song.artist || "") + " · " + esc(song.key || "—") + " · " + esc(song.tempo) + " BPM</span>" +
+        (song.builtin ? "" : '<button class="del" type="button" title="곡 삭제" data-del="' + esc(song.id) + '">×</button>');
+      btn.addEventListener("click", function (ev) {
+        if (ev.target.closest("[data-del]")) return;
+        selectSong(song.id);
+      });
+      var del = btn.querySelector("[data-del]");
+      if (del) {
+        del.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          removeSong(song.id);
+        });
+      }
+      wrap.appendChild(btn);
+    });
+  }
+
+  function selectSong(id) {
+    var song = state.songs.filter(function (s) {
+      return s.id === id;
+    })[0];
+    if (!song) return;
+    state.song = song;
+    state.currentBar = -1;
+    state.prefs.lastSong = id;
+    savePrefs();
+    state.player.setSong(song);
+    state.player.setTempo(state.prefs.tempo / 100);
+    state.player.setMasterVolume(state.prefs.master);
+    applyVolumes(song);
+    renderSongList();
+    renderHeader(song);
+    renderTracks(song);
+    renderTab(song);
+    renderSide(song);
+    resetTransportUi(song);
+    document.title = song.title + " — RGM Player";
+    if (window.location.hash !== "#" + song.id) {
+      try {
+        history.replaceState(null, "", "#" + song.id);
+      } catch (e) {
+        /* file:// 에서는 무시 */
+      }
+    }
+  }
+
+  function applyVolumes(song) {
+    (song.tracks || []).forEach(function (track) {
+      var v = state.prefs.volumes[track.id];
+      state.player.setTrackVolume(track.id, v === undefined ? (track.volume === undefined ? 0.85 : track.volume) : v);
+    });
+  }
+
+  function renderHeader(song) {
+    $("song-title").innerHTML = esc(song.title) + ' <span class="key">' + esc(song.key || "") + "</span>";
+    $("song-sub").textContent = [song.artist, song.album, song.year].filter(Boolean).join(" · ");
+    var chips = [];
+    chips.push('<span class="tag amber"><b>' + esc(song.key || "—") + "</b></span>");
+    chips.push('<span class="tag"><b>' + esc(song.tempo) + "</b> BPM</span>");
+    chips.push('<span class="tag">' + esc(song.tuningLabel || song.tuning || "Standard") + "</span>");
+    if (song.difficulty) chips.push('<span class="tag">' + esc(song.difficulty) + "</span>");
+    if (song.builtin === false) chips.push('<span class="tag">내 곡</span>');
+    $("song-meta").innerHTML = chips.join("");
+    $("tab-tuning").textContent = (song.tuningLabel || song.tuning || "Standard");
+  }
+
+  function renderTracks(song) {
+    var wrap = $("tracks");
+    wrap.innerHTML = "";
+    var colors = { lead: "var(--lead)", rhythm: "var(--rhythm)", bass: "var(--bass)", drums: "var(--drums)" };
+    var icons = { lead: "🎸", rhythm: "🎸", bass: "🎵", drums: "🥁" };
+    (song.tracks || []).forEach(function (track) {
+      var el = document.createElement("div");
+      el.className = "track";
+      el.style.setProperty("--c", colors[track.role] || "var(--steel)");
+      var vol = state.prefs.volumes[track.id];
+      if (vol === undefined) vol = track.volume === undefined ? 0.85 : track.volume;
+      var count = (track.notes || []).length;
+      el.innerHTML =
+        '<i class="bar"></i>' +
+        '<div><div class="tname">' + icons[track.role] + " " + esc(track.name) +
+        '</div><div class="tsub">' + esc(track.role) + " · " + count + " notes</div></div>" +
+        '<div class="ms">' +
+        '<button type="button" data-mute="' + esc(track.id) + '" title="음소거">M</button>' +
+        '<button type="button" data-solo="' + esc(track.id) + '" title="솔로">S</button>' +
+        "</div>" +
+        '<div class="vol"><input type="range" min="0" max="100" value="' + Math.round(vol * 100) +
+        '" data-vol="' + esc(track.id) + '" aria-label="' + esc(track.name) + ' 볼륨"><span>' + Math.round(vol * 100) + "</span></div>";
+      wrap.appendChild(el);
+    });
+    wrap.querySelectorAll("[data-mute]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.dataset.mute;
+        var on = !btn.classList.contains("on-m");
+        btn.classList.toggle("on-m", on);
+        state.player.setMute(id, on);
+        btn.closest(".track").classList.toggle("muted", on);
+      });
+    });
+    wrap.querySelectorAll("[data-solo]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.dataset.solo;
+        var on = !btn.classList.contains("on-s");
+        btn.classList.toggle("on-s", on);
+        state.player.setSolo(id, on);
+      });
+    });
+    wrap.querySelectorAll("[data-vol]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var id = input.dataset.vol;
+        var v = Number(input.value) / 100;
+        state.prefs.volumes[id] = v;
+        state.player.setTrackVolume(id, v);
+        input.nextElementSibling.textContent = input.value;
+        savePrefs();
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------- TAB */
+
+  function activeTabTracks(song) {
+    var ids = [];
+    if (state.prefs.showLead) ids.push("lead");
+    if (state.prefs.showRhythm) ids.push("rhythm");
+    if (!ids.length) ids = ["lead", "rhythm"];
+    var hasNotes = ids.some(function (id) {
+      var t = (song.tracks || []).filter(function (x) { return x.id === id; })[0];
+      return t && t.notes && t.notes.length;
+    });
+    return hasNotes ? ids : ["lead", "rhythm"];
+  }
+
+  function prettyNote(name) {
+    return String(name)
+      .replace(/C#/g, "Db").replace(/D#/g, "Eb").replace(/F#/g, "Gb")
+      .replace(/G#/g, "Ab").replace(/A#/g, "Bb");
+  }
+
+  function renderTab(song) {
+    var container = $("tab");
+    var ids = activeTabTracks(song);
+    var grid;
+    try {
+      grid = TAB.buildTabGrid(song, ids, {});
+    } catch (e) {
+      console.error(e);
+      container.innerHTML = '<div class="tab-empty">TAB을 만들지 못했습니다: ' + esc(e.message) + "</div>";
+      return;
+    }
+    state.grid = grid;
+    state.barEls = [];
+    var hasNotes = grid.bars.some(function (bar) {
+      return bar.rows.some(function (row) { return row.some(Boolean); });
+    });
+    if (!hasNotes) {
+      container.innerHTML = '<div class="tab-empty">이 트랙에는 표시할 음이 없습니다.<br>Lead/Rhythm 선택을 바꾸거나 .mid 파일을 올려 보세요.</div>';
+      return;
+    }
+
+    var wrap = document.createElement("div");
+    wrap.className = "tab-bars";
+    grid.bars.forEach(function (bar) {
+      var el = document.createElement("div");
+      el.className = "tab-bar";
+      el.dataset.bar = bar.index;
+      el.style.setProperty("--cols", bar.cols);
+      var chords = bar.chords
+        .map(function (c) {
+          return '<span style="left:' + ((c.col / bar.cols) * 100).toFixed(2) + '%">' + esc(c.name) + "</span>";
+        })
+        .join("");
+      var rows = bar.rows
+        .map(function (row) {
+          var cells = row
+            .map(function (cell, i) {
+              if (!cell) return "";
+              return (
+                '<span class="cell ' + esc(cell.role) + '" style="grid-column:' + (i + 1) + '">' +
+                esc(cell.text) + "</span>"
+              );
+            })
+            .join("");
+          return '<div class="tab-row">' + cells + "</div>";
+        })
+        .join("");
+      el.innerHTML =
+        '<div class="tab-chords">' + chords + "</div>" +
+        '<div class="tab-body">' +
+        '<div class="tab-gutter"><span>e</span><span>B</span><span>G</span><span>D</span><span>A</span><span>E</span></div>' +
+        '<div class="tab-grid">' + rows + '<i class="playhead"></i></div>' +
+        "</div>" +
+        '<div class="tab-num">' + (bar.index + 1) + "</div>";
+      el.addEventListener("click", function () {
+        state.player.seek(bar.startBeat);
+        syncPlayhead(true);
+      });
+      wrap.appendChild(el);
+      state.barEls[bar.index] = el;
+    });
+    container.innerHTML = "";
+    container.appendChild(wrap);
+    state.currentBar = -1;
+
+    var tuning = TAB.TUNINGS[song.tuning] || TAB.TUNINGS.standard;
+    $("tab-tuning").textContent = tuning.label + (song.tuning === "Eb" ? " · 실음 반음 아래" : "");
+  }
+
+  /* --------------------------------------------------------------- side */
+
+  function renderSide(song) {
+    var el = $("side-info");
+    var total = TAB.totalBeats(song.bars);
+    var seconds = (total * 60) / (song.tempo || 100);
+    var sections = (song.sections || []).map(function (sec) {
+      return (
+        '<button type="button" data-bar="' + sec.startBar + '"><span style="color:inherit">' + esc(sec.name) +
+        "</span><span>" + (sec.startBar + 1) + "–" + sec.endBar + "마디</span></button>"
+      );
+    }).join("");
+    var sources = (song.sources || []).map(function (s) {
+      return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
+    }).join("");
+    var sounding = song.soundingKey && song.soundingKey !== song.key ? "실음 " + song.soundingKey : "";
+    el.innerHTML =
+      "<div><h3>곡 정보</h3>" +
+      '<div class="facts">' +
+      '<div class="fact"><div class="k">Key</div><div class="v">' + esc(song.key || "—") +
+      (sounding ? "<small>" + esc(sounding) + "</small>" : "") + "</div></div>" +
+      '<div class="fact"><div class="k">Tempo</div><div class="v">' + esc(song.tempo) + "<small>BPM · " + (song.meter ? song.meter.join("/") : "4/4") + "</small></div></div>" +
+      '<div class="fact"><div class="k">Tuning</div><div class="v">' + esc(song.tuning || "Standard") +
+      "<small>" + esc((TAB.TUNINGS[song.tuning] || TAB.TUNINGS.standard).strings.map(TAB.midiToName).map(prettyNote).join(" ")) + "</small></div></div>" +
+      '<div class="fact"><div class="k">Length</div><div class="v">' + (song.bars || []).length + "마디<small>" + fmtTime(seconds) + " (100%)</small></div></div>" +
+      "</div></div>" +
+      (sections ? "<div><h3>구간</h3><div class=\"sections\">" + sections + "</div></div>" : "") +
+      (song.description ? '<div><h3>설명</h3><p class="desc">' + esc(song.description) + "</p></div>" : "") +
+      (sources ? '<div><h3>출처</h3><div class="srcs">' + sources + "</div></div>" : "") +
+      '<p class="note">' +
+      (song.builtin === false
+        ? "내가 추가한 곡입니다. 정적 버전은 이 브라우저(localStorage)에, XAMPP 버전은 MySQL에 저장됩니다."
+        : "수록곡의 키·BPM·코드 진행은 실제 자료를 확인해 반영했고, 기타 파트는 연습용으로 정리한 편곡입니다.") +
+      "</p>";
+    el.querySelectorAll("[data-bar]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var bar = Number(btn.dataset.bar);
+        state.player.seek(TAB.barStarts(song.bars)[bar] || 0);
+        syncPlayhead(true);
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------- transport */
+
+  function resetTransportUi(song) {
+    var bars = (song.bars || []).length;
+    $("loop-start").max = bars;
+    $("loop-end").max = bars;
+    $("loop-start").value = 1;
+    $("loop-end").value = bars;
+    $("loop-on").checked = false;
+    state.player.setLoop(false, 0, TAB.totalBeats(song.bars));
+    $("tempo").value = state.prefs.tempo;
+    $("tempo-pct").textContent = state.prefs.tempo + "%";
+    $("tempo-bpm").textContent = Math.round((song.tempo || 100) * (state.prefs.tempo / 100)) + " BPM";
+    $("master").value = Math.round(state.prefs.master * 100);
+    $("show-lead").checked = state.prefs.showLead;
+    $("show-rhythm").checked = state.prefs.showRhythm;
+    $("autoscroll").checked = state.prefs.autoscroll;
+    setPlayIcon(false);
+    $("scrub").value = 0;
+    updateTimeText(0);
+  }
+
+  function setPlayIcon(playing) {
+    var play = $("ico-play");
+    var pause = $("ico-pause");
+    if (playing) {
+      play.setAttribute("hidden", "");
+      pause.removeAttribute("hidden");
+    } else {
+      pause.setAttribute("hidden", "");
+      play.removeAttribute("hidden");
+    }
+    $("btn-play").title = playing ? "일시정지 (Space)" : "재생 (Space)";
+    $("btn-play").classList.toggle("active", playing);
+  }
+
+  function updateTimeText(beat) {
+    if (!state.song) return;
+    var song = state.song;
+    var total = TAB.totalBeats(song.bars);
+    var spb = 60 / ((song.tempo || 100) * (state.prefs.tempo / 100));
+    var pos = TAB.fmtBeat(song.bars, Math.min(beat, total - 0.0001));
+    $("pos-text").textContent = pos.bar + "마디 " + pos.beat + "박";
+    $("time-text").textContent = fmtTime(beat * spb) + " / " + fmtTime(total * spb);
+  }
+
+  function syncPlayhead(force) {
+    if (!state.song) return;
+    var beat = state.player.currentBeat();
+    var total = TAB.totalBeats(state.song.bars);
+    var barIndex = TAB.locateBar(state.song.bars, Math.min(beat, total - 0.0001));
+    if (barIndex !== state.currentBar) {
+      if (state.barEls[state.currentBar]) state.barEls[state.currentBar].classList.remove("current");
+      state.currentBar = barIndex;
+      var barEl = state.barEls[barIndex];
+      if (barEl) {
+        barEl.classList.add("current");
+        if (state.prefs.autoscroll) scrollBarIntoView(barEl);
+      }
+    }
+    var start = TAB.barStarts(state.song.bars)[barIndex] || 0;
+    var cols = (state.song.bars[barIndex] || 4) * 4;
+    var col = Math.max(0, Math.min(cols, (beat - start) * 4));
+    var playhead = state.barEls[barIndex] && state.barEls[barIndex].querySelector(".playhead");
+    if (playhead) playhead.style.left = (col / cols) * 100 + "%";
+    if (!state.scrubbing) {
+      $("scrub").value = Math.round((beat / total) * 1000) || 0;
+    }
+    updateTimeText(beat);
+    if (force) {
+      /* 강제 갱신용 */
+    }
+  }
+
+  function scrollBarIntoView(barEl) {
+    var cont = $("tab");
+    var cr = cont.getBoundingClientRect();
+    var br = barEl.getBoundingClientRect();
+    if (br.top < cr.top + 4) {
+      cont.scrollBy({ top: br.top - cr.top - 10, behavior: "smooth" });
+    } else if (br.bottom > cr.bottom - 4) {
+      cont.scrollBy({ top: br.bottom - cr.bottom + 10, behavior: "smooth" });
+    }
+  }
+
+  function loopBeats() {
+    var song = state.song;
+    var starts = TAB.barStarts(song.bars);
+    var s = Math.max(1, Math.min(song.bars.length, Number($("loop-start").value) || 1));
+    var e = Math.max(s, Math.min(song.bars.length, Number($("loop-end").value) || song.bars.length));
+    return { start: starts[s - 1], end: starts[e - 1] + song.bars[e - 1], s: s, e: e };
+  }
+
+  function applyLoop() {
+    var r = loopBeats();
+    state.player.setLoop($("loop-on").checked, r.start, r.end);
+  }
+
+  /* --------------------------------------------------------------- 미디 내보내기 */
+
+  function exportMidi() {
+    var song = state.song;
+    if (!song) return;
+    try {
+      var bytes = MIDI.encode(song);
+      var blob = new Blob([bytes], { type: "audio/midi" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = (SONGS.slugify(song.title) || "song") + ".mid";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 800);
+      toast("MIDI 파일을 내보냈습니다 · " + a.download);
+    } catch (e) {
+      console.error(e);
+      toast("MIDI 내보내기에 실패했습니다: " + e.message);
+    }
+  }
+
+  /* --------------------------------------------------------------- 곡 추가 */
+
+  function openModal(id) {
+    $(id).hidden = false;
+  }
+
+  function closeModal(id) {
+    $(id).hidden = true;
+  }
+
+  function switchPane(paneId) {
+    document.querySelectorAll(".mtab").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.pane === paneId);
+    });
+    ["pane-midi", "pane-manual"].forEach(function (id) {
+      $(id).hidden = id !== paneId;
+    });
+  }
+
+  async function persistSong(song) {
+    if (CONFIG.mode === "php") {
+      var res = await fetch(apiUrl("songs.php"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ song: song }),
+      });
+      var json = await res.json().catch(function () { return {}; });
+      if (!res.ok || !json.ok) throw new Error(json.error || "서버에 저장하지 못했습니다 (" + res.status + ")");
+      state.songs.push(json.song || song);
+    } else {
+      var list = localSongs();
+      list.push(song);
+      writeLocalSongs(list);
+      state.songs.push(song);
+    }
+    renderSongList();
+    selectSong(song.id);
+    toast("‘" + song.title + "’ 곡을 추가했습니다");
+  }
+
+  async function removeSong(id) {
+    var song = state.songs.filter(function (s) { return s.id === id; })[0];
+    if (!song) return;
+    if (!window.confirm("‘" + song.title + "’ 곡을 삭제할까요? (내가 추가한 곡만 삭제됩니다)")) return;
+    try {
+      if (CONFIG.mode === "php") {
+        var res = await fetch(apiUrl("songs.php", "id=" + encodeURIComponent(id)), { method: "DELETE" });
+        var json = await res.json().catch(function () { return {}; });
+        if (!res.ok || !json.ok) throw new Error(json.error || "삭제하지 못했습니다");
+      } else {
+        writeLocalSongs(localSongs().filter(function (s) { return s.id !== id; }));
+      }
+      state.songs = state.songs.filter(function (s) { return s.id !== id; });
+      toast("곡을 삭제했습니다");
+      if (state.songs.length) selectSong(state.songs[0].id);
+      else renderSongList();
+    } catch (e) {
+      toast("삭제 실패: " + e.message);
+    }
+  }
+
+  function readFileAsArrayBuffer(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () { resolve(reader.result); };
+      reader.onerror = function () { reject(reader.error); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  async function handleMidiFile(file) {
+    if (!file) return;
+    try {
+      var buffer = await readFileAsArrayBuffer(file);
+      var parsed = MIDI.decode(buffer);
+      var song = SONGS.songFromMidi(parsed, {
+        title: file.name.replace(/\.(mid|midi)$/i, ""),
+        tuning: "standard",
+      });
+      state.pendingMidi = song;
+      var trackLines = parsed.tracks
+        .filter(function (t) { return t.notes.length; })
+        .map(function (t) {
+          return (t.isDrum ? "🥁 " : "") + (t.name || "트랙") + " — " + t.notes.length + " notes, ch " + (t.channel + 1);
+        })
+        .join("<br>");
+      $("midi-preview").hidden = false;
+      $("midi-preview").innerHTML =
+        "<b>" + esc(song.title) + "</b><br>" +
+        "템포 " + song.tempo + " BPM · " + (song.meter || [4, 4]).join("/") + " · " + song.bars.length + "마디 · " +
+        song.tracks.filter(function (t) { return t.notes.length; }).length + "개 트랙 사용<br>" +
+        trackLines;
+      $("save-midi").disabled = false;
+    } catch (e) {
+      console.error(e);
+      state.pendingMidi = null;
+      $("save-midi").disabled = true;
+      $("midi-preview").hidden = false;
+      $("midi-preview").innerHTML = "❌ " + esc(e.message || "MIDI 파일을 읽지 못했습니다");
+    }
+  }
+
+  function buildManualSong() {
+    var title = $("f-title").value.trim();
+    var chords = $("f-chords").value.trim();
+    if (!title) {
+      toast("곡 제목을 입력해 주세요");
+      $("f-title").focus();
+      return null;
+    }
+    if (!chords) {
+      toast("코드 진행을 입력해 주세요 (예: Em | G | Am)");
+      $("f-chords").focus();
+      return null;
+    }
+    try {
+      return SONGS.buildFromChords({
+        title: title,
+        artist: $("f-artist").value.trim(),
+        key: $("f-key").value.trim(),
+        tempo: Number($("f-tempo").value) || 100,
+        tuning: $("f-tuning").value,
+        chordText: chords,
+        tabText: $("f-tab").value,
+      });
+    } catch (e) {
+      toast(e.message);
+      return null;
+    }
+  }
+
+  /* ---------------------------------------------------------------- 바인딩 */
+
+  function bind() {
+    $("btn-play").addEventListener("click", function () {
+      if (state.player.playing) state.player.pause();
+      else state.player.play();
+    });
+    $("btn-stop").addEventListener("click", function () {
+      state.player.stop();
+      syncPlayhead(true);
+    });
+    $("btn-metro").addEventListener("click", function () {
+      state.player.metronome = !state.player.metronome;
+      $("btn-metro").classList.toggle("active", state.player.metronome);
+      toast(state.player.metronome ? "메트로놈 켜짐" : "메트로놈 꺼짐");
+    });
+
+    state.player.on("state", function (s) {
+      setPlayIcon(s === "playing");
+      if (s === "ended" || s === "stopped") {
+        $("scrub").value = 0;
+      }
+    });
+
+    $("tempo").addEventListener("input", function () {
+      var pct = Number(this.value);
+      state.prefs.tempo = pct;
+      savePrefs();
+      $("tempo-pct").textContent = pct + "%";
+      if (state.song) $("tempo-bpm").textContent = Math.round((state.song.tempo || 100) * (pct / 100)) + " BPM";
+      state.player.setTempo(pct / 100);
+      updateTimeText(state.player.currentBeat());
+    });
+
+    $("master").addEventListener("input", function () {
+      state.prefs.master = Number(this.value) / 100;
+      savePrefs();
+      state.player.setMasterVolume(state.prefs.master);
+    });
+
+    $("scrub").addEventListener("pointerdown", function () {
+      state.scrubbing = true;
+    });
+    $("scrub").addEventListener("pointerup", function () {
+      state.scrubbing = false;
+    });
+    $("scrub").addEventListener("input", function () {
+      if (!state.song) return;
+      var total = TAB.totalBeats(state.song.bars);
+      var beat = (Number(this.value) / 1000) * total;
+      state.player.seek(beat);
+      syncPlayhead(true);
+    });
+
+    $("loop-on").addEventListener("change", applyLoop);
+    $("loop-start").addEventListener("change", applyLoop);
+    $("loop-end").addEventListener("change", applyLoop);
+    $("btn-loop-all").addEventListener("click", function () {
+      var bars = (state.song.bars || []).length;
+      $("loop-start").value = 1;
+      $("loop-end").value = bars;
+      applyLoop();
+    });
+
+    $("show-lead").addEventListener("change", function () {
+      state.prefs.showLead = this.checked;
+      savePrefs();
+      renderTab(state.song);
+    });
+    $("show-rhythm").addEventListener("change", function () {
+      state.prefs.showRhythm = this.checked;
+      savePrefs();
+      renderTab(state.song);
+    });
+    $("autoscroll").addEventListener("change", function () {
+      state.prefs.autoscroll = this.checked;
+      savePrefs();
+    });
+
+    $("btn-export").addEventListener("click", exportMidi);
+    $("btn-add").addEventListener("click", function () {
+      openModal("modal-add");
+      switchPane("pane-midi");
+    });
+    $("btn-info").addEventListener("click", function () {
+      openModal("modal-info");
+    });
+    $("link-about").addEventListener("click", function (ev) {
+      ev.preventDefault();
+      openModal("modal-info");
+    });
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        closeModal(btn.dataset.close);
+      });
+    });
+    document.querySelectorAll(".modal").forEach(function (modal) {
+      modal.addEventListener("click", function (ev) {
+        if (ev.target === modal) modal.hidden = true;
+      });
+    });
+    document.querySelectorAll(".mtab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchPane(btn.dataset.pane);
+      });
+    });
+
+    $("drop").addEventListener("click", function () {
+      $("file-midi").click();
+    });
+    $("file-midi").addEventListener("change", function () {
+      handleMidiFile(this.files[0]);
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      $("drop").addEventListener(ev, function (e) {
+        e.preventDefault();
+        $("drop").classList.add("over");
+      });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      $("drop").addEventListener(ev, function (e) {
+        e.preventDefault();
+        $("drop").classList.remove("over");
+      });
+    });
+    $("drop").addEventListener("drop", function (e) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleMidiFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    $("save-midi").addEventListener("click", async function () {
+      if (!state.pendingMidi) return;
+      var song = state.pendingMidi;
+      $("save-midi").disabled = true;
+      try {
+        await persistSong(song);
+        state.pendingMidi = null;
+        closeModal("modal-add");
+      } catch (e) {
+        toast(e.message);
+        $("save-midi").disabled = false;
+      }
+    });
+
+    $("save-manual").addEventListener("click", async function () {
+      var song = buildManualSong();
+      if (!song) return;
+      try {
+        await persistSong(song);
+        closeModal("modal-add");
+      } catch (e) {
+        toast(e.message);
+      }
+    });
+
+    document.addEventListener("keydown", function (ev) {
+      var tag = (ev.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (ev.code === "Space") {
+        ev.preventDefault();
+        if (state.player.playing) state.player.pause();
+        else state.player.play();
+      } else if (ev.key === "ArrowLeft") {
+        state.player.seek(state.player.currentBeat() - (state.song.bars[0] || 4));
+        syncPlayhead(true);
+      } else if (ev.key === "ArrowRight") {
+        state.player.seek(state.player.currentBeat() + (state.song.bars[0] || 4));
+        syncPlayhead(true);
+      }
+    });
+
+    window.addEventListener("hashchange", function () {
+      var id = location.hash.replace("#", "");
+      if (id && (!state.song || state.song.id !== id)) selectSong(id);
+    });
+  }
+
+  /* ---------------------------------------------------------------- info */
+
+  function renderInfo() {
+    var body = $("info-body");
+    body.innerHTML =
+      "<h4>이 앱은</h4>" +
+      "<p>락·블루스 기타 곡을 <b>MIDI 반주</b>로 틀어놓고 <b>6줄 TAB</b>을 보며 같이 연주하는 연습용 플레이어입니다. " +
+      "재즈 스탠다드 앱과 별개의 앱이고, 여기에는 화성 분석 없이 <b>미디 음악 + 기타 탭</b>만 담았습니다.</p>" +
+      "<h4>트랙 · 연습 방법</h4>" +
+      "<ul>" +
+      "<li><b>Lead</b>를 M(음소거)하면 리프만 빠지고 리듬·베이스·드럼 반주가 남습니다. 그 위에서 직접 리프를 연주해 보세요.</li>" +
+      "<li><b>S</b>(솔로)는 그 트랙만 듣는 버튼입니다. 베이스만, 드럼만 따로 들으며 맞춰 볼 수 있습니다.</li>" +
+      "<li>템포를 50~120%로 줄여 천천히 익힌 뒤 100%로 올리세요. 구간 반복으로 어려운 마디만 돌릴 수 있습니다.</li>" +
+      "<li>TAB은 재생 위치를 따라 자동 스크롤되고, 마디를 누르면 그 마디로 이동합니다. 숫자는 프렛 번호입니다.</li>" +
+      "</ul>" +
+      "<h4>곡 추가</h4>" +
+      "<ul>" +
+      "<li><b>.mid 파일</b>을 올리면 트랙 이름·악기 번호를 보고 Lead/Rhythm/Bass/Drums로 나눠 바로 재생합니다.</li>" +
+      "<li><b>코드·리프 입력</b>에서는 코드 진행만 넣어도 리듬·베이스·드럼이 자동으로 만들어지고, " +
+      "6줄 탭을 붙여넣으면 Lead 트랙에 그대로 들어갑니다.</li>" +
+      "</ul>" +
+      "<h4>저장 위치</h4>" +
+      "<p>정적 미리보기(GitHub Pages)는 이 브라우저의 <code>localStorage</code>에, " +
+      "XAMPP 버전은 MySQL(<code>rock_guitar_db</code>)에 저장됩니다. 같은 곡을 다른 기기와 나누려면 <b>↓ .mid</b>로 내보내 옮기세요.</p>" +
+      "<h4>수록곡 근거</h4>" +
+      "<ul>" +
+      "<li><b>Little Wing</b> — 4/4(8마디째 2/4), 70~72 BPM, Em–G–Am–Em–Bm/Bb–Am/C–G/F–C–D 10마디 (Wikipedia). 원곡은 Eb 튜닝.</li>" +
+      "<li><b>Sweet Child O' Mine</b> — Eb 튜닝(실음 Db), 125 BPM, 인트로 리프 12·14·15프렛, 벌스 D–C–G, 코러스 A–C–D.</li>" +
+      "<li><b>Hey Joe</b> — E, 82 BPM, C–G | D–A | E | E 4마디 순환.</li>" +
+      "</ul>" +
+      "<p class=note>기타 파트는 원곡을 그대로 전사한 악보가 아니라, 확인한 코드 진행과 대표 리프 운지를 바탕으로 <b>연습용으로 정리한 편곡</b>입니다. " +
+      "곡의 저작권은 원저작자에게 있습니다.</p>";
+  }
+
+  /* ----------------------------------------------------------------- 부팅 */
+
+  async function init() {
+    loadPrefs();
+    state.player = new AUDIO.Player();
+    window.RGM = window.RGM || {};
+    window.RGM.state = state;
+    state.player.setMasterVolume(state.prefs.master);
+    bind();
+    renderInfo();
+
+    try {
+      state.songs = await loadSongs();
+    } catch (e) {
+      console.error(e);
+      state.songs = [];
+    }
+    if (!state.songs.length) {
+      $("song-list").innerHTML = '<div class="tab-empty">곡을 불러오지 못했습니다. 새로고침하거나 곡을 추가해 주세요.</div>';
+      return;
+    }
+    var target = location.hash.replace("#", "") || state.prefs.lastSong;
+    var exists = state.songs.some(function (s) { return s.id === target; });
+    selectSong(exists ? target : state.songs[0].id);
+
+    var last = -1;
+    function frame() {
+      if (state.player.playing) {
+        syncPlayhead();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

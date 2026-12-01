@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
-window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
+window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
 </script>
 <script src="data/attya-data.js"></script>
 </head>
@@ -23,6 +23,10 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
     <button data-view="library" role="tab">③ 릭 라이브러리 · 진행 분석</button>
   </nav>
   <div class="topbar-tools">
+    <div class="mode-switch" role="group" aria-label="앱 전환">
+      <span class="mode-pill active" aria-current="page">🎷 재즈</span>
+      <a class="mode-pill" id="mode-rock" href="rock/" title="락 기타 MIDI·TAB 앱으로 전환">🤘 락 MIDI</a>
+    </div>
     <span class="tempo-control">템포 <input id="global-tempo" type="range" min="40" max="240" step="2" value="120">
       <span class="tempo-value" id="tempo-label">120</span></span>
     <button class="btn small" id="btn-metronome" title="메트로놈">🥁</button>
@@ -76,6 +80,14 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
 <script src="assets/js/fretboard.js?v=9"></script>
 <script src="assets/js/audio.js?v=9"></script>
 <script src="assets/js/app.js?v=9"></script>
+<script>
+/* 앱 전환: 서버가 알려준 락 앱 경로로 링크를 맞춘다 (정적판은 rock/ 그대로) */
+(function () {
+  var cfg = window.JGA_CONFIG || {};
+  var el = document.getElementById('mode-rock');
+  if (el && cfg.rockUrl) el.setAttribute('href', cfg.rockUrl);
+})();
+</script>
 
 </body>
 </html>

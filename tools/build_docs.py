@@ -66,7 +66,7 @@ def main():
 <link rel="stylesheet" href="assets/css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
-window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
+window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
 </script>
 <script src="data/attya-data.js"></script>
 </head>
@@ -79,7 +79,23 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
         f.write(html)
 
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
-    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js (%d곡)" % len(payload["songs"]))
+
+    # 락 앱 정적판을 docs/rock/ 으로 복사 (한 페이지에서 🎷 재즈 ↔ 🤘 락 전환)
+    rock_src = os.path.join(os.path.dirname(BASE), "rock-guitar-midi-tab", "docs")
+    rock_dst = os.path.join(DOCS, "rock")
+    rock_copied = 0
+    if os.path.isdir(rock_src):
+        if os.path.isdir(rock_dst):
+            shutil.rmtree(rock_dst)
+        for root, dirs, files in os.walk(rock_src):
+            rel = os.path.relpath(root, rock_src)
+            target = os.path.join(rock_dst, rel) if rel != "." else rock_dst
+            os.makedirs(target, exist_ok=True)
+            for name in files:
+                shutil.copy2(os.path.join(root, name), os.path.join(target, name))
+                rock_copied += 1
+    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js (%d곡), docs/rock (%d파일)" % (
+        len(payload["songs"]), rock_copied))
 
 
 if __name__ == "__main__":
