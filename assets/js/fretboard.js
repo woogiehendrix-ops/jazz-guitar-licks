@@ -141,12 +141,13 @@
         svg.push('<circle cx="' + x + '" cy="' + (top + (bottom - top) / 2) + '" r="2.4" fill="#2c3342"/>');
       }
     }
-    // 줄
-    [6, 5, 4, 3, 2, 1].forEach(function (stringNo, row) {
-      var y = top + row * stringGap;
+    // 줄 (1번줄 하이 e 가 위, 6번줄 로우 E 가 아래)
+    var stringNames = { 1: 'e', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+    [1, 2, 3, 4, 5, 6].forEach(function (stringNo) {
+      var y = top + (stringNo - 1) * stringGap;
       var width = stringNo >= 5 ? 2.2 : (stringNo === 4 ? 1.7 : 1.2);
       svg.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#3d4657" stroke-width="' + width + '"/>');
-      svg.push('<text x="' + (left - 18) + '" y="' + (y + 4) + '" text-anchor="middle" class="neck-stringname">' + (['e', 'B', 'G', 'D', 'A', 'E'][row]) + '</text>');
+      svg.push('<text x="' + (left - 18) + '" y="' + (y + 4) + '" text-anchor="middle" class="neck-stringname">' + stringNames[stringNo] + '</text>');
     });
     // 포지션 영역 강조
     if (opts.positionRange && opts.positionRange.length === 2) {
@@ -159,7 +160,7 @@
     // 점
     dots.forEach(function (d) {
       var x = left + (d.fret - from) * fretGap + fretGap / 2;
-      var y = top + (6 - d.string) * stringGap;
+      var y = top + (d.string - 1) * stringGap;
       var r = d.r || Math.min(13, stringGap * 0.36, fretGap * 0.42);
       var cls = d.cls || 'tone';
       svg.push('<g class="neck-dot-g" data-key="' + esc(d.key == null ? '' : d.key) + '">');

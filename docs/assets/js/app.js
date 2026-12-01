@@ -1266,15 +1266,16 @@
       if (i > 0) {
         var num = i;
         var isMarker = [3, 5, 7, 9, 12, 15].indexOf(num) !== -1;
-        svg.push('<text x="' + (x + fw / 2) + '" y="' + (bottom + 28) + '" text-anchor="middle" class="neck-fretnum' + (isMarker ? ' is-marker' : '') + '">' + num + '</text>');
+        svg.push('<text x="' + (x - fw / 2) + '" y="' + (bottom + 28) + '" text-anchor="middle" class="neck-fretnum' + (isMarker ? ' is-marker' : '') + '">' + num + '</text>');
       }
     }
-    [6, 5, 4, 3, 2, 1].forEach(function (stringNo) {
-      var y = top + (6 - stringNo) * stringGap;
+    var stringNames = { 1: 'e', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+    [1, 2, 3, 4, 5, 6].forEach(function (stringNo) {
+      var y = top + (stringNo - 1) * stringGap;
       var width = stringNo >= 5 ? 2.2 : (stringNo === 4 ? 1.7 : 1.2);
       svg.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#3d4657" stroke-width="' + width + '"/>');
       svg.push('<text x="' + (left - 16) + '" y="' + (y + 4) + '" text-anchor="middle" class="neck-stringname">'
-        + (['e', 'B', 'G', 'D', 'A', 'E'][6 - stringNo]) + '</text>');
+        + stringNames[stringNo] + '</text>');
     });
     // 오픈현 클릭 영역 표시
     svg.push('<text x="' + (left + openW / 2) + '" y="' + (top - 14) + '" text-anchor="middle" class="ed-open-label">open</text>');
@@ -1287,7 +1288,7 @@
           var tone = toneMap[pc];
           if (!tone) continue;
           var tx = ff === 0 ? left + openW / 2 : nutX + (ff - 1) * fw + fw / 2;
-          var ty = top + (6 - ss) * stringGap;
+          var ty = top + (ss - 1) * stringGap;
           svg.push('<circle cx="' + tx + '" cy="' + ty + '" r="9" class="ed-tone' + (tone.root ? ' root' : '') + '"/>');
           svg.push('<text x="' + tx + '" y="' + (ty + 3.5) + '" text-anchor="middle" class="ed-tone-label">' + esc(tone.interval) + '</text>');
         }
@@ -1304,7 +1305,7 @@
     Object.keys(groups).forEach(function (key) {
       var g = groups[key];
       var dx = g.fret === 0 ? left + openW / 2 : nutX + (g.fret - 1) * fw + fw / 2;
-      var dy = top + (6 - g.string) * stringGap;
+      var dy = top + (g.string - 1) * stringGap;
       var label = g.order.join('·');
       svg.push('<circle cx="' + dx + '" cy="' + dy + '" r="12" class="neck-dot neck-dot-' + g.role + ' ed-note-dot"/>');
       svg.push('<text x="' + dx + '" y="' + (dy + 3.8) + '" text-anchor="middle" class="ed-note-label">' + esc(label) + '</text>');
@@ -1314,7 +1315,7 @@
       var cx0 = cf === 0 ? left : nutX + (cf - 1) * fw;
       var cw = cf === 0 ? openW : fw;
       for (var cs = 1; cs <= 6; cs++) {
-        svg.push('<rect x="' + cx0 + '" y="' + (top + (6 - cs) * stringGap - stringGap / 2) + '" width="' + cw + '" height="' + stringGap
+        svg.push('<rect x="' + cx0 + '" y="' + (top + (cs - 1) * stringGap - stringGap / 2) + '" width="' + cw + '" height="' + stringGap
           + '" fill="transparent" class="ed-cell" data-string="' + cs + '" data-fret="' + cf + '"/>');
       }
     }
