@@ -171,6 +171,79 @@
     };
   }
 
+  /* ---------------------------------------------------------------
+   * 연주 핵심 정보 (차트 마디 카드용)
+   *   추천 스케일 · 가이드톤(3도/7도) · 어울리는 텐션 — 데이터에 없는
+   *   필드(텐션, 도수 라벨)를 화성 엔진에서 채웁니다.
+   *   화면 파생값이라 lib/theory.php 미러는 두지 않습니다(렌더는 JS 단일).
+   * ------------------------------------------------------------- */
+  var SCALE_SHORT = {
+    'Dorian': 'Dorian',
+    'Mixolydian': 'Mixolyd.',
+    'Ionian': 'Ionian',
+    'Lydian': 'Lydian',
+    'Aeolian': 'Aeolian',
+    'Altered': 'Altered',
+    'Locrian': 'Locrian',
+    'Locrian #2': 'Locrian 2',
+    'Whole-Half Diminished': 'Dim(WH)',
+    'Half-Whole Diminished': 'Dim(HW)',
+    'Whole Tone': 'Whole Tone',
+    'Major Bebop': 'Bebop'
+  };
+
+  var TENSION_DEGREES = {
+    '9': [2, 2], 'b9': [1, 2], '#9': [3, 3],
+    '11': [5, 4], '#11': [6, 4],
+    '13': [9, 6], 'b13': [8, 6]
+  };
+
+  var TENSIONS_BY_QUALITY = {
+    m7: ['9', '11'],
+    '7': ['9', '13'],
+    maj7: ['9', '13'],
+    m7b5: ['b9', '11'],
+    dim7: ['9', '11'],
+    '7alt': ['b9', '#9', 'b13'],
+    '7#5': ['b9', '#9', '#11']
+  };
+
+  /** 코드에 어울리는 텐션(도수 + 실제 음이름). roman이 IVmaj7이면 리디안 색(#11)을 씁니다. */
+  function tensions(symbol, roman) {
+    var p = parseChord(symbol);
+    var set = TENSIONS_BY_QUALITY[p.quality] || TENSIONS_BY_QUALITY.maj7;
+    if (p.quality === 'maj7' && /^(IV|bVII)/.test(String(roman || ''))) set = ['9', '#11'];
+    return set.map(function (d) {
+      var def = TENSION_DEGREES[d];
+      return { label: d, note: spell(p.root, def[0], def[1]) };
+    });
+  }
+
+  /**
+   * 마디 카드에 바로 쓰는 연주 정보.
+   * opts: { scale, scale_alt, scale_notes, guide_tones, roman } — 데이터에 있으면 그대로 사용.
+   */
+  function practiceInfo(symbol, opts) {
+    opts = opts || {};
+    var p = parseChord(symbol);
+    var q = QUALITIES[p.quality] || QUALITIES.maj7;
+    var scale = opts.scale || q.scale;
+    var gts = (opts.guide_tones && opts.guide_tones.length === 2) ? opts.guide_tones : guideTones(symbol);
+    return {
+      symbol: symbol,
+      quality: p.quality,
+      scale: scale,
+      scale_short: SCALE_SHORT[scale] || scale,
+      scale_alt: opts.scale_alt || '',
+      scale_notes: (opts.scale_notes && opts.scale_notes.length) ? opts.scale_notes : scaleNotes(p.root, scale),
+      guide_tones: [
+        { label: q.labels[1], note: gts[0] },
+        { label: p.quality === 'dim7' ? 'b7' : q.labels[3], note: gts[1] }
+      ],
+      tensions: tensions(symbol, opts.roman || '')
+    };
+  }
+
   function roman(rootPc, quality, tonicPc) {
     var deg = ((rootPc - tonicPc) % 12 + 12) % 12;
     var r = ROMAN[deg];
@@ -578,6 +651,9 @@
     scaleNotes: scaleNotes,
     guideTones: guideTones,
     chordInfo: chordInfo,
+    tensions: tensions,
+    practiceInfo: practiceInfo,
+    SCALE_SHORT: SCALE_SHORT,
     roman: roman,
     detectKey: detectKey,
     analyze: analyze,

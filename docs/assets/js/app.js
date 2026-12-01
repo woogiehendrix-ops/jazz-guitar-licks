@@ -598,10 +598,10 @@
         cell.dataset.measure = m.number;
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
-        var chordsHtml = m.chords.map(function (c) {
-          return '<div class="m-chord">' + esc(c.symbol) + '</div>' + (c.roman ? '<div class="m-roman">' + esc(c.roman) + '</div>' : '');
-        }).join('');
-        cell.innerHTML = '<div class="m-no">' + m.number + '</div><div class="m-chords">' + chordsHtml + '</div>';
+        var chordsHtml = m.chords.map(function (c) { return measureChordHtml(c, m); }).join('');
+        cell.innerHTML = '<div class="m-top"><span class="m-no">' + m.number + '</span>'
+          + measureTagHtml(m, sec) + '</div>'
+          + '<div class="m-chords">' + chordsHtml + '</div>';
         cell.addEventListener('click', function () { selectMeasure(m.number); });
         cell.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMeasure(m.number); }
@@ -611,6 +611,103 @@
       block.appendChild(grid);
       host.appendChild(block);
     });
+  }
+
+  /* ---------------------------------------------------------------
+   * 마디 카드용 연주 정보 (스케일 · 가이드톤 · 텐션 · 역할 배지)
+   * ------------------------------------------------------------- */
+  var ROLE_WORDS = [
+    ['턴어라운드', '턴어라운드'],
+    ['세컨더리 ii', '세컨더리 ii'],
+    ['세컨더리 도미넌트', '세컨더리 V'],
+    ['패싱', '패싱'],
+    ['토닉 대리', '대리'],
+    ['토닉 마이너', '토닉'],
+    ['새 토닉', '토닉'],
+    ['토닉', '토닉'],
+    ['서브도미넌트 마이너', '서브돔'],
+    ['서브도미넌트', '서브돔'],
+    ['도미넌트', '도미넌트'],
+    ['컬러', '컬러']
+  ];
+  var ROLE_KIND = {
+    '토닉': 'tonic', '대리': 'tonic',
+    '도미넌트': 'dom', '세컨더리 V': 'dom', '세컨더리 ii': 'dom', '턴어라운드': 'dom',
+    '서브돔': 'sub', '패싱': 'pass', '컬러': 'color'
+  };
+
+  function isDominantQuality(q) { return q === '7' || q === '7alt' || q === '7#5'; }
+
+  /** 한 마디에 ii–V(–I)가 통째로 들어있는지 */
+  function progressionTag(chords) {
+    if (chords.length < 2 || chords.length > 3) return '';
+    var r0 = String(chords[0].roman || '');
+    var r1 = String(chords[1].roman || '');
+    if (!/^ii/.test(r0) || !/^V/.test(r1)) return '';
+    var q0 = JGA.parseChord(chords[0].symbol).quality;
+    var q1 = JGA.parseChord(chords[1].symbol).quality;
+    if (q0 !== 'm7' && q0 !== 'm7b5') return '';
+    if (!isDominantQuality(q1)) return '';
+    if (chords.length === 3 && /^I(maj7)?\b|^i/.test(String(chords[2].roman || ''))) return 'ii–V–I';
+    return 'ii–V';
+  }
+
+  function roleWord(chord) {
+    var fn = String(chord.function_label || '');
+    for (var i = 0; i < ROLE_WORDS.length; i++) {
+      if (fn.indexOf(ROLE_WORDS[i][0]) !== -1) return ROLE_WORDS[i][1];
+    }
+    return '';
+  }
+
+  /** 마디 상단 배지: 진행/역할 + 조바꿈 표시 */
+  function measureTagHtml(m, section) {
+    var chords = m.chords || [];
+    if (!chords.length) return '';
+    var tags = [];
+    var prog = progressionTag(chords);
+    if (prog) {
+      tags.push({ text: prog, kind: 'prog' });
+    } else {
+      var role = roleWord(chords[0]) || '컬러';
+      tags.push({ text: role, kind: ROLE_KIND[role] || 'color' });
+    }
+    /* 이 마디 안에서 키가 넘어가는 경우만 전조 배지 (조성 추정 오차로 생기는 소음 방지) */
+    if (m.key_center && String(m.key_center).indexOf('→') !== -1) {
+      tags.push({ text: '전조', kind: 'mod' });
+    }
+    return '<span class="m-tags">' + tags.slice(0, 2).map(function (t) {
+      return '<span class="m-tag ' + t.kind + '">' + esc(t.text) + '</span>';
+    }).join('') + '</span>';
+  }
+
+  function measureChordHtml(c, m) {
+    var pi = null;
+    try {
+      pi = JGA.practiceInfo(c.symbol, {
+        scale: c.scale, scale_alt: c.scale_alt, scale_notes: c.scale_notes,
+        guide_tones: c.guide_tones, roman: c.roman
+      });
+    } catch (e) { pi = null; }
+    if (!pi) {
+      return '<div class="m-chord-block"><div class="m-chord">' + esc(c.symbol) + '</div>'
+        + (c.roman ? '<div class="m-roman">' + esc(c.roman) + '</div>' : '') + '</div>';
+    }
+    var guide = pi.guide_tones.map(function (g) {
+      return '<span class="pi g"><i>' + esc(g.label) + '</i>' + esc(g.note) + '</span>';
+    }).join('');
+    var tens = pi.tensions.map(function (t) {
+      return '<span class="pi t"><i>' + esc(t.label) + '</i>' + esc(t.note) + '</span>';
+    }).join('');
+    return '<div class="m-chord-block">'
+      + '<div class="m-chord">' + esc(c.symbol) + '</div>'
+      + '<div class="m-meta">'
+      + (c.roman ? '<span class="m-roman">' + esc(c.roman) + '</span>' : '')
+      + '<span class="m-scale" title="' + esc(pi.scale_alt || pi.scale) + '">' + esc(pi.scale_short) + '</span>'
+      + '</div>'
+      + '<div class="m-info"><span class="lb">가이드</span>' + guide + '</div>'
+      + '<div class="m-info"><span class="lb">텐션</span>' + tens + '</div>'
+      + '</div>';
   }
 
   function deriveSections() {
@@ -671,15 +768,25 @@
     }
 
     if (chord) {
+      var pInfo = null;
+      try {
+        pInfo = JGA.practiceInfo(chord.symbol, {
+          scale: chord.scale, scale_alt: chord.scale_alt, scale_notes: chord.scale_notes,
+          guide_tones: chord.guide_tones, roman: chord.roman
+        });
+      } catch (e) { pInfo = null; }
       html += '<div class="chord-card active">'
         + '<div class="chord-top"><span class="chord-symbol">' + esc(chord.symbol) + '</span>'
         + (chord.roman ? '<span class="chord-roman">' + esc(chord.roman) + '</span>' : '')
         + (chord.function_label ? '<span class="chord-fn">' + esc(chord.function_label) + '</span></div>' : '</div>')
-        + '<div class="chord-row"><span class="label">스케일</span><b>' + esc(chord.scale || '') + '</b></div>'
+        + '<div class="chord-row"><span class="label">스케일</span><b>' + esc(chord.scale || '') + '</b>'
+        + (chord.scale_alt ? '<span class="chord-alt">' + esc(chord.scale_alt) + '</span>' : '') + '</div>'
         + '<div class="scale-notes">' + (chord.scale_notes || []).map(function (n) { return '<span class="scale-note">' + esc(n) + '</span>'; }).join('') + '</div>'
         + '<div class="chord-row"><span class="label">가이드톤</span>'
         + (chord.guide_tones || []).map(function (n) { return '<span class="guide-note">' + esc(n) + '</span>'; }).join('')
         + '<span class="label" style="margin-left:6px">코드톤</span><span>' + esc(chordChordTones(chord).join(' · ')) + '</span></div>'
+        + (pInfo ? '<div class="chord-row"><span class="label">추천 텐션</span>'
+          + pInfo.tensions.map(function (t) { return '<span class="tension-note"><i>' + esc(t.label) + '</i>' + esc(t.note) + '</span>'; }).join('') + '</div>' : '')
         + '</div>';
 
       var vs = voicingsFor(chord.symbol);
