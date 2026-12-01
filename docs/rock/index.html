@@ -42,7 +42,11 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
       <select id="song-select" aria-label="전체 곡 목록에서 선택"></select>
       <span class="picker-count" id="song-count"></span>
     </div>
-    <div class="songbar" id="song-list" role="tablist" aria-label="곡 선택"></div>
+    <div class="songbar-head">
+      <span class="songbar-label">최근 3곡</span>
+      <span class="songbar-hint">드롭다운에서 고른 곡이 여기로 올라옵니다</span>
+    </div>
+    <div class="songbar" id="song-list" role="tablist" aria-label="최근 선택한 곡"></div>
   </section>
 
   <main class="layout">

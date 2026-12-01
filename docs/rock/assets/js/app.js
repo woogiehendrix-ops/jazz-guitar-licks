@@ -13,9 +13,12 @@
 
   var LS_SONGS = "rgm.songs.v1";
   var LS_PREFS = "rgm.prefs.v1";
+  var LS_RECENT = "rgm_recent_songs_v1";
+  var RECENT_MAX = 3;
 
   var state = {
     songs: [],
+    recents: [],
     song: null,
     player: null,
     grid: null,
@@ -99,6 +102,90 @@
     }
   }
 
+  /* ---------------------------------------------------- 최근 선택한 곡(3개) */
+
+  function loadRecents() {
+    try {
+      var raw = localStorage.getItem(LS_RECENT);
+      var list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) {
+        state.recents = list.filter(function (id) {
+          return typeof id === "string";
+        });
+      }
+    } catch (e) {
+      state.recents = [];
+    }
+  }
+
+  function saveRecents() {
+    try {
+      localStorage.setItem(LS_RECENT, JSON.stringify(state.recents));
+    } catch (e) {
+      /* noop */
+    }
+  }
+
+  function songById(id) {
+    return state.songs.filter(function (s) {
+      return s.id === id;
+    })[0] || null;
+  }
+
+  function songIndex(id) {
+    for (var i = 0; i < state.songs.length; i++) {
+      if (state.songs[i].id === id) return i;
+    }
+    return -1;
+  }
+
+  /* 저장된 id 중 지금 목록에 없는 곡은 빼고, 3개가 안 되면 목록 앞에서 채운다 */
+  function normalizeRecents() {
+    var seen = {};
+    var ids = [];
+    (state.recents || []).forEach(function (id) {
+      if (seen[id] || songIndex(id) < 0) return;
+      seen[id] = true;
+      ids.push(id);
+    });
+    for (var i = 0; i < state.songs.length && ids.length < RECENT_MAX; i++) {
+      var id = state.songs[i].id;
+      if (!seen[id]) {
+        seen[id] = true;
+        ids.push(id);
+      }
+    }
+    state.recents = ids.slice(0, RECENT_MAX);
+  }
+
+  /* 고른 곡을 최근 목록 맨 앞으로 올린다 (드롭다운·칩·새 곡 추가 모두 공통) */
+  function pushRecent(id) {
+    var ids = state.recents.filter(function (x) {
+      return x !== id;
+    });
+    ids.unshift(id);
+    state.recents = ids.slice(0, RECENT_MAX);
+    normalizeRecents();
+    saveRecents();
+  }
+
+  function forgetRecent(id) {
+    state.recents = state.recents.filter(function (x) {
+      return x !== id;
+    });
+    normalizeRecents();
+    saveRecents();
+  }
+
+  function recentSongs() {
+    var out = [];
+    state.recents.forEach(function (id) {
+      var song = songById(id);
+      if (song) out.push(song);
+    });
+    return out;
+  }
+
   function apiUrl(path, query) {
     var base = CONFIG.apiBase || "api/";
     if (base.charAt(base.length - 1) !== "/") base += "/";
@@ -148,15 +235,20 @@
     if (count) count.textContent = state.songs.length ? "전체 " + state.songs.length + "곡" : "";
   }
 
+  /* 아래 칩 줄에는 최근 선택한 곡 최대 3개만 (전체 곡은 드롭다운에서) */
   function renderSongList() {
     var wrap = $("song-list");
+    if (!wrap) return;
     wrap.innerHTML = "";
     fillSongSelect();
-    state.songs.forEach(function (song, i) {
+    recentSongs().forEach(function (song) {
+      var i = songIndex(song.id);
+      var active = state.song && state.song.id === song.id;
       var btn = document.createElement("div");
-      btn.className = "song-chip" + (state.song && state.song.id === song.id ? " active" : "");
+      btn.className = "song-chip" + (active ? " active" : "");
       btn.dataset.id = song.id;
       btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", active ? "true" : "false");
       btn.tabIndex = 0;
       btn.addEventListener("keydown", function (ev) {
         if (ev.key === "Enter" || ev.key === " ") {
@@ -164,6 +256,7 @@
           selectSong(song.id);
         }
       });
+      btn.title = song.title + (song.artist ? " — " + song.artist : "");
       btn.innerHTML =
         '<span class="num">' + String(i + 1).padStart(2, "0") + "</span>" +
         '<span class="t">' + esc(song.title) + "</span>" +
@@ -184,15 +277,15 @@
     });
   }
 
-  function selectSong(id) {
-    var song = state.songs.filter(function (s) {
-      return s.id === id;
-    })[0];
+  function selectSong(id, opts) {
+    var song = songById(id);
     if (!song) return;
     state.song = song;
     state.currentBar = -1;
     state.prefs.lastSong = id;
     savePrefs();
+    /* 앱을 열 때의 자동 선택은 최근 목록을 바꾸지 않는다 (직접 고를 때만 올린다) */
+    if (!opts || opts.remember !== false) pushRecent(id);
     state.player.setSong(song);
     state.player.setTempo(state.prefs.tempo / 100);
     state.player.setMasterVolume(state.prefs.master);
@@ -228,8 +321,20 @@
     chips.push('<span class="tag"><b>' + esc(song.tempo) + "</b> BPM</span>");
     chips.push('<span class="tag">' + esc(song.tuningLabel || song.tuning || "Standard") + "</span>");
     if (song.difficulty) chips.push('<span class="tag">' + esc(song.difficulty) + "</span>");
-    if (song.builtin === false) chips.push('<span class="tag">내 곡</span>');
+    if (song.builtin === false) {
+      chips.push('<span class="tag">내 곡</span>');
+      chips.push(
+        '<button class="tag del-song" type="button" data-del-song="' + esc(song.id) +
+        '" title="내가 추가한 곡 삭제">삭제 ×</button>'
+      );
+    }
     $("song-meta").innerHTML = chips.join("");
+    var delSong = $("song-meta").querySelector("[data-del-song]");
+    if (delSong) {
+      delSong.addEventListener("click", function () {
+        removeSong(song.id);
+      });
+    }
     $("tab-tuning").textContent = (song.tuningLabel || song.tuning || "Standard");
   }
 
@@ -594,6 +699,7 @@
         writeLocalSongs(localSongs().filter(function (s) { return s.id !== id; }));
       }
       state.songs = state.songs.filter(function (s) { return s.id !== id; });
+      forgetRecent(id);
       toast("곡을 삭제했습니다");
       if (state.songs.length) selectSong(state.songs[0].id);
       else renderSongList();
@@ -911,9 +1017,12 @@
       $("song-list").innerHTML = '<div class="tab-empty">곡을 불러오지 못했습니다. 새로고침하거나 곡을 추가해 주세요.</div>';
       return;
     }
+    loadRecents();
+    normalizeRecents();
+    saveRecents();
     var target = location.hash.replace("#", "") || state.prefs.lastSong;
     var exists = state.songs.some(function (s) { return s.id === target; });
-    selectSong(exists ? target : state.songs[0].id);
+    selectSong(exists ? target : state.songs[0].id, { remember: false });
 
     var last = -1;
     function frame() {
