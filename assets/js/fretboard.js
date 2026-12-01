@@ -174,24 +174,44 @@
     host.innerHTML = svg.join('');
   }
 
-  /** 릭 음표를 넥 위 점으로 변환 */
+  /** 릭 음표를 넥 위 점으로 변환
+   *  같은 줄·같은 프렛을 여러 번 밟으면 점을 겹쳐 그리지 않고
+   *  순서 번호를 "3·7" 처럼 하나의 배지로 합쳐 표시한다. */
   function dotsFromNotes(notes, opts) {
     opts = opts || {};
-    return notes.map(function (n) {
+    var groups = {};
+    var order = [];
+    notes.forEach(function (n) {
+      var key = n.string + ':' + n.fret;
+      if (!groups[key]) {
+        groups[key] = {
+          string: n.string, fret: n.fret, indices: [], note: n.note_name || String(n.note).replace(/-?\d+$/, ''),
+          role: n.role, first: n.index
+        };
+        order.push(key);
+      }
+      groups[key].indices.push(n.index);
+      var rank = { root: 5, guide: 4, altered: 3, tension: 2, passing: 1, chromatic: 1, tone: 0 };
+      if ((rank[n.role] || 0) > (rank[groups[key].role] || 0)) groups[key].role = n.role;
+    });
+    return order.map(function (key) {
+      var g = groups[key];
       var cls = 'tone';
-      if (n.role === 'root') cls = 'root';
-      else if (n.role === 'guide') cls = 'guide';
-      else if (n.role === 'tension') cls = 'tension';
-      else if (n.role === 'altered') cls = 'altered';
-      else if (n.role === 'chromatic') cls = 'chromatic';
-      else if (n.role === 'passing') cls = 'passing';
+      if (g.role === 'root') cls = 'root';
+      else if (g.role === 'guide') cls = 'guide';
+      else if (g.role === 'tension') cls = 'tension';
+      else if (g.role === 'altered') cls = 'altered';
+      else if (g.role === 'chromatic') cls = 'chromatic';
+      else if (g.role === 'passing') cls = 'passing';
+      var orders = g.indices.join('·');
       return {
-        string: n.string,
-        fret: n.fret,
-        label: opts.showNote === false ? String(n.index) : (n.note_name || String(n.note).replace(/-?\d+$/, '')),
-        sub: opts.showOrder === false ? '' : String(n.index),
+        string: g.string,
+        fret: g.fret,
+        label: opts.showNote === false ? orders : g.note,
+        sub: opts.showOrder === false ? '' : orders,
         cls: cls,
-        key: n.index
+        key: g.first,
+        keys: g.indices
       };
     });
   }

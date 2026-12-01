@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>All The Things You Are — 재즈 기타 코드·릭 스터디</title>
-<meta name="description" content="All The Things You Are 36마디 화성 분석, 재즈 기타 코드 보이싱(Drop2/Drop3/Shell)과 손가락 번호, 릭 탭과 음별 화성 해설을 브라우저에서 바로. (GitHub Pages 미리보기)">
-<meta property="og:title" content="All The Things You Are — 재즈 기타 코드·릭 스터디">
-<meta property="og:description" content="36마디 화성 분석 · 코드 보이싱 · 릭 탭/음별 해설 · 코드 진행 분석기">
+<title>재즈 기타 스탠다드 10곡 — 코드·릭 스터디</title>
+<meta name="description" content="재즈 스탠다드 10곡의 화성 분석·기타 코드 보이싱·릭 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
+<meta property="og:title" content="재즈 기타 스탠다드 10곡 — 코드·릭 스터디">
+<meta property="og:description" content="10곡 화성 분석 · 코드 보이싱 · 릭 악보 에디터 · 코드 진행 분석">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
@@ -16,17 +16,16 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><span class="emoji">🎸</span> All The Things You Are <small>재즈 기타 코드·릭 스터디</small></div>
+  <div class="brand"><span class="emoji">🎸</span> 재즈 기타 스탠다드 <small>10곡 · 릭 악보</small></div>
   <nav class="tabs" role="tablist">
-    <button data-view="chart" class="active" role="tab">스탠다드 차트</button>
-    <button data-view="analyzer" role="tab">진행 분석기</button>
-    <button data-view="licks" role="tab">릭 라이브러리</button>
-    <button data-view="manage" role="tab">곡·릭 관리</button>
+    <button data-view="chart" class="active" role="tab">① 스탠다드 차트</button>
+    <button data-view="editor" role="tab">② 릭 악보 만들기</button>
+    <button data-view="library" role="tab">③ 릭 라이브러리 · 진행 분석</button>
   </nav>
   <div class="topbar-tools">
     <span class="tempo-control">템포 <input id="global-tempo" type="range" min="40" max="240" step="2" value="120">
       <span class="tempo-value" id="tempo-label">120</span></span>
-    <button class="btn small" id="btn-metronome">🥁 메트로놈</button>
+    <button class="btn small" id="btn-metronome" title="메트로놈">🥁</button>
   </div>
 </header>
 
@@ -34,23 +33,26 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
 
 <main>
   <section id="view-chart" class="view active">
+    <div class="song-picker" id="song-picker"></div>
     <div class="song-head" id="song-head"></div>
+    <div class="tip-line">마디를 누르면 화성·보이싱·릭이 나옵니다 · 코드를 누르면 소리가 납니다.</div>
     <div class="chart-wrap">
       <div id="chart" class="chart"></div>
     </div>
     <aside id="measure-panel" class="panel">
-      <div class="panel-empty"><span class="big">🎸</span>마디를 선택하면<br>화성 분석 · 보이싱 · 릭이 여기에 표시됩니다.</div>
+      <div class="panel-empty"><span class="big">🎸</span>마디를 눌러주세요.</div>
     </aside>
   </section>
 
-  <section id="view-analyzer" class="view">
-    <div id="analyzer-body"></div>
+  <section id="view-editor" class="view">
+    <div id="editor-body"></div>
   </section>
 
-  <section id="view-licks" class="view">
+  <section id="view-library" class="view">
+    <div id="analyzer-strip"></div>
     <div class="library-toolbar">
-      <input type="text" id="lib-search" placeholder="릭 검색 (제목 · 패턴 · 진행 · 키)">
-      <select id="lib-diff" class="btn" style="padding:9px 12px">
+      <input type="text" id="lib-search" placeholder="릭 검색 (제목 · 패턴 · 진행)">
+      <select id="lib-diff">
         <option value="">모든 난이도</option>
         <option value="초급">초급</option>
         <option value="초중급">초중급</option>
@@ -61,18 +63,14 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
     <div id="library-list" class="lick-grid"></div>
     <div id="library-detail" class="card hidden" style="margin-top:18px"></div>
   </section>
-
-  <section id="view-manage" class="view">
-    <div id="manage-body"></div>
-  </section>
 </main>
 
 <footer>
-  All The Things You Are (Jerome Kern / Oscar Hammerstein II, 1939) · 재즈 기타 코드·릭 학습용 앱
-  · 화성 분석 엔진은 lib/theory.php 와 assets/js/theory.js 가 동일한 규칙으로 동작합니다.
+  재즈 스탠다드 10곡 · 재즈 기타 코드·릭 학습용 앱
 </footer>
 
 <div id="toast" class="toast"></div>
+<div id="modal-host"></div>
 
 <script src="assets/js/theory.js"></script>
 <script src="assets/js/fretboard.js"></script>

@@ -1,5 +1,6 @@
 /*!
- * 앱 본체 — 스탠다드 차트 / 마디 분석 패널 / 릭 상세 / 진행 분석기 / 곡·릭 관리
+ * 재즈 기타 스탠다드 — 앱 본체
+ *  ① 스탠다드 차트 (10곡)  ② 릭 악보 만들기  ③ 릭 라이브러리 · 진행 분석
  * XAMPP(api) 모드와 GitHub Pages(정적, localStorage) 모드에서 같은 코드로 동작합니다.
  */
 (function () {
@@ -33,6 +34,7 @@
     t._timer = setTimeout(function () { t.className = 'toast ' + (kind || ''); }, 2600);
   }
   function freqOfMidi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  function romanKey(center) { return String(center || '').replace(/ (Major|Minor)$/, ''); }
 
   var CONFIG = window.JGA_CONFIG || { mode: 'api', apiBase: 'api/' };
 
@@ -75,10 +77,12 @@
           chord_tones: c.chord_tones || []
         };
       }),
-      licks: m.licks || []
+      licks: (m.licks || []).map(function (l) {
+        return { id: l.id, title: l.title, pattern: l.pattern || '', difficulty: l.difficulty || '' };
+      })
     };
     if (!out.chords.length && out.chords_text) {
-      out.chords = out.chords_text.split(/\s+/).filter(Boolean).map(function (sym, i, arr) {
+      out.chords = out.chords_text.split(/[\s/]+/).filter(Boolean).map(function (sym, i, arr) {
         var info = JGA.chordInfo(sym);
         return {
           symbol: sym, beat: i * (4 / arr.length), beats: 4 / arr.length, root: info.root, quality: info.quality,
@@ -129,7 +133,7 @@
       tips: l.tips || '',
       tab: l.tab_text || l.tab || '',
       notes: notes,
-      is_seed: l.is_seed
+      is_seed: (l.is_seed === undefined || l.is_seed === null) ? 1 : l.is_seed
     };
   }
 
@@ -137,35 +141,29 @@
     mode: CONFIG.mode,
     isStatic: CONFIG.mode === 'static',
 
-    _seed: null,
-    seedData: function () {
-      if (this._seed) return this._seed;
-      var d = window.JGA_DATA || { song: null, sections: [], measures: [], licks: [], voicings: {} };
-      var measures = (d.measures || []).map(normalizeMeasure);
-      var byNo = {};
-      measures.forEach(function (m) { byNo[m.number] = m; });
-      (d.licks || []).forEach(function (l) {
-        (l.measures || []).forEach(function (no) {
-          if (byNo[no]) {
-            byNo[no].licks.push({ id: l.id, title: l.title, pattern: l.pattern, difficulty: l.difficulty });
-          }
-        });
+    _pack: null,
+    pack: function () {
+      if (this._pack) return this._pack;
+      var d = window.JGA_DATA || {};
+      var rawPacks = (d.songs && d.songs.length) ? d.songs
+        : (d.song ? [{ song: d.song, sections: d.sections || [], measures: d.measures || [] }] : []);
+      var songs = rawPacks.map(function (p) {
+        return {
+          song: p.song,
+          sections: p.sections || [],
+          measures: (p.measures || []).map(normalizeMeasure)
+        };
       });
-      this._seed = {
-        song: d.song,
-        sections: d.sections || [],
-        measures: measures,
+      this._pack = {
+        songs: songs,
         licks: (d.licks || []).map(normalizeLick),
         voicings: d.voicings || {}
       };
-      return this._seed;
+      return this._pack;
     },
 
-    voicingLib: function () {
-      return this.seedData().voicings;
-    },
+    voicingLib: function () { return this.pack().voicings; },
 
-    /* ---------------- API 모드 ---------------- */
     api: function (path, opts) {
       opts = opts || {};
       var url = (CONFIG.apiBase || 'api/') + path;
@@ -189,11 +187,18 @@
 
     listSongs: function () {
       if (!this.isStatic) return this.api('songs.php').then(function (r) { return r.songs || []; });
-      var seed = this.seedData();
-      var songs = [];
-      if (seed.song) songs.push(Object.assign({}, seed.song, { measure_count: seed.measures.length, section_count: seed.sections.length }));
+      var pack = this.pack();
+      var songs = pack.songs.map(function (p) {
+        return Object.assign({}, p.song, {
+          measure_count: p.measures.length,
+          section_count: p.sections.length
+        });
+      });
       LS.read('jga:user:songs', []).forEach(function (s) {
-        songs.push(Object.assign({}, s, { measure_count: (s.measures || []).length, section_count: (s.sections || []).length }));
+        songs.push(Object.assign({}, s, {
+          measure_count: (s.measures || []).length,
+          section_count: (s.sections || []).length
+        }));
       });
       return Promise.resolve(songs);
     },
@@ -208,13 +213,19 @@
           };
         });
       }
-      var seed = this.seedData();
-      if (seed.song && String(seed.song.id) === String(id)) {
-        return Promise.resolve({ song: seed.song, sections: seed.sections, measures: seed.measures.map(function (m) { return m; }) });
+      var pack = this.pack();
+      for (var i = 0; i < pack.songs.length; i++) {
+        if (String(pack.songs[i].song.id) === String(id)) {
+          return Promise.resolve(pack.songs[i]);
+        }
       }
       var found = LS.read('jga:user:songs', []).filter(function (s) { return String(s.id) === String(id); })[0];
       if (!found) return Promise.reject(new Error('곡을 찾을 수 없습니다.'));
-      return Promise.resolve({ song: found, sections: found.sections || [], measures: (found.measures || []).map(normalizeMeasure) });
+      return Promise.resolve({
+        song: found,
+        sections: found.sections || [],
+        measures: (found.measures || []).map(normalizeMeasure)
+      });
     },
 
     saveSong: function (data, id) {
@@ -232,7 +243,6 @@
         id: songId, is_seed: 0, slug: existing ? existing.slug : ('user-' + songId),
         sections: sections, measures: measures, updated_at: new Date().toISOString()
       });
-      if (!data.chart_text && existing) { song.sections = existing.sections; song.measures = existing.measures; }
       songs = songs.filter(function (s) { return String(s.id) !== String(songId); });
       songs.push(song);
       LS.write('jga:user:songs', songs);
@@ -241,9 +251,6 @@
 
     deleteSong: function (id) {
       if (!this.isStatic) return this.api('songs.php?id=' + id, { method: 'DELETE' });
-      if (String(id) === String((this.seedData().song || {}).id)) {
-        return Promise.reject(new Error('기본 제공 곡은 삭제할 수 없습니다.'));
-      }
       var songs = LS.read('jga:user:songs', []).filter(function (s) { return String(s.id) !== String(id); });
       LS.write('jga:user:songs', songs);
       return Promise.resolve({ ok: true });
@@ -255,9 +262,11 @@
         var qs = [];
         if (filter.q) qs.push('q=' + encodeURIComponent(filter.q));
         if (filter.difficulty) qs.push('difficulty=' + encodeURIComponent(filter.difficulty));
-        return this.api('licks.php' + (qs.length ? '?' + qs.join('&') : '')).then(function (r) { return (r.licks || []).map(normalizeLick); });
+        return this.api('licks.php' + (qs.length ? '?' + qs.join('&') : '')).then(function (r) {
+          return (r.licks || []).map(normalizeLick);
+        });
       }
-      var licks = this.seedData().licks.slice().concat(LS.read('jga:user:licks', []).map(normalizeLick));
+      var licks = this.pack().licks.slice().concat(LS.read('jga:user:licks', []).map(normalizeLick));
       if (filter.q) {
         var q = filter.q.toLowerCase();
         licks = licks.filter(function (l) {
@@ -272,7 +281,7 @@
       if (!this.isStatic) {
         return this.api('licks.php?id=' + encodeURIComponent(id)).then(function (r) { return normalizeLick(r.lick); });
       }
-      var all = this.seedData().licks.concat(LS.read('jga:user:licks', []).map(normalizeLick));
+      var all = this.pack().licks.concat(LS.read('jga:user:licks', []).map(normalizeLick));
       var found = all.filter(function (l) { return String(l.id) === String(id); })[0];
       return found ? Promise.resolve(found) : Promise.reject(new Error('릭을 찾을 수 없습니다.'));
     },
@@ -306,7 +315,7 @@
       var result = JGA.analyze(chords, keyHint || null);
       return this.listLicks({}).then(function (licks) {
         var types = (result.patterns || []).map(function (p) { return p.type; });
-        var tonic = (result.key.center || '').replace(/ (Major|Minor)$/, '');
+        var tonic = romanKey(result.key.center);
         var scored = licks.map(function (l) {
           var score = 0;
           types.forEach(function (t) {
@@ -327,7 +336,7 @@
           return {
             id: x.lick.id, title: x.lick.title, pattern: x.lick.pattern, progression: x.lick.progression,
             key_center: x.lick.key_center, difficulty: x.lick.difficulty, position: x.lick.position,
-            tempo_bpm: x.lick.tempo_bpm, match_score: x.score, reason: x.lick.pattern
+            tempo_bpm: x.lick.tempo_bpm, match_score: x.score
           };
         });
         return result;
@@ -336,7 +345,7 @@
   };
 
   /* ================================================================
-   * 2. 보이싱 계산
+   * 2. 보이싱
    * ============================================================== */
   function voicingsFor(symbol) {
     var info = JGA.parseChord(symbol);
@@ -344,9 +353,8 @@
     var quality = info.quality;
     if (!lib[quality]) {
       if (quality === '7#5' && lib['7alt']) quality = '7alt';
-      else if (quality === 'maj7' && lib['maj7']) quality = 'maj7';
-      else if (quality === 'm7' && lib['m7']) quality = 'm7';
-      else quality = '7';
+      else if (lib['7']) quality = '7';
+      else quality = Object.keys(lib)[0] || 'maj7';
     }
     var shapes = lib[quality] || [];
     var rootPc = JGA.pc(info.root);
@@ -395,53 +403,186 @@
     song: null,
     sections: [],
     measures: [],
-    licks: [],
+    currentSongId: null,
     selectedMeasure: null,
     selectedChord: 0,
     selectedVoicing: 0,
-    currentLick: null,
-    playing: null,
     tempo: 120,
     metronomeOn: false,
-    hiTimer: null,
     view: 'chart',
-    manageSongId: null,
-    editLickId: null
+    editor: {
+      events: [],
+      dur: 0.5,
+      mode: 'note',
+      chords: [],
+      tempo: 100,
+      title: ''
+    }
   };
 
   /* ================================================================
-   * 4. 차트 렌더
+   * 4. 곡 선택 / 새 곡 추가
    * ============================================================== */
+  function currentSongMeta() {
+    var id = state.currentSongId;
+    return state.songs.filter(function (s) { return String(s.id) === String(id); })[0] || state.song || {};
+  }
+
+  function renderSongPicker() {
+    var host = $('#song-picker');
+    if (!host) return;
+    var select = '<select id="song-select" aria-label="곡 선택">' + state.songs.map(function (s) {
+      return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(state.currentSongId) ? ' selected' : '') + '>'
+        + esc(s.title) + (s.original_key ? ' · ' + esc(s.original_key) : '') + '</option>';
+    }).join('') + '</select>';
+    var chips = '<div class="song-chips">' + state.songs.map(function (s, i) {
+      return '<button class="song-chip' + (String(s.id) === String(state.currentSongId) ? ' active' : '') + '" data-song-id="' + esc(s.id) + '" title="' + esc(s.title) + '">'
+        + '<b>' + (i + 1) + '</b>' + esc(shortTitle(s.title)) + '</button>';
+    }).join('') + '</div>';
+    host.innerHTML = '<label class="picker-label">곡</label>' + select + chips
+      + '<button class="btn primary add-song" id="btn-add-song">+ 새 곡 추가</button>';
+    $('#song-select').addEventListener('change', function () { loadSong(this.value); });
+    $$('.song-chip', host).forEach(function (b) {
+      b.addEventListener('click', function () { loadSong(b.dataset.songId); });
+    });
+    $('#btn-add-song').addEventListener('click', openSongModal);
+  }
+
+  function shortTitle(t) {
+    var map = {
+      'All The Things You Are': 'All The Things',
+      'There Will Never Be Another You': 'Another You',
+      'Stella by Starlight': 'Stella',
+      'Fly Me to the Moon': 'Fly Me',
+      'Autumn Leaves': 'Autumn Leaves',
+      'Blue Bossa': 'Blue Bossa',
+      'Misty': 'Misty',
+      'Solar': 'Solar',
+      'Satin Doll': 'Satin Doll',
+      'Confirmation': 'Confirmation'
+    };
+    return map[t] || t;
+  }
+
+  function openSongModal() {
+    var host = $('#modal-host');
+    if (!host) return;
+    host.innerHTML = ''
+      + '<div class="modal-backdrop">'
+      + '<div class="modal-card" role="dialog" aria-modal="true" aria-label="새 곡 추가">'
+      + '<div class="modal-head"><h3>새 곡 추가</h3><button class="modal-x" data-close="1" aria-label="닫기">✕</button></div>'
+      + '<div class="modal-body">'
+      + '<div class="field"><label for="ns-title">제목 *</label><input id="ns-title" type="text" placeholder="예: Softly as in a Morning Sunrise"></div>'
+      + '<div class="form-2col">'
+      + '<div class="field"><label for="ns-key">키</label><input id="ns-key" type="text" placeholder="예: C Minor"></div>'
+      + '<div class="field"><label for="ns-tempo">템포 (BPM)</label><input id="ns-tempo" type="number" value="120" min="40" max="300"></div>'
+      + '</div>'
+      + '<div class="field"><label for="ns-chart">코드 차트 *</label>'
+      + '<textarea id="ns-chart" spellcheck="false" placeholder="[A]\nDm7 | G7 | Cmaj7 | Cmaj7\n[ B ]\nAm7 | D7 | Gmaj7 | Gmaj7"></textarea>'
+      + '<div class="hint">[섹션]으로 구역을 나누고, <b>|</b> 로 마디를 구분합니다. 한 마디에 코드 2개는 <b>Dm7 G7</b> 처럼 띄어 쓰세요.</div></div>'
+      + '<div id="ns-msg" class="form-msg"></div>'
+      + '</div>'
+      + '<div class="modal-actions"><button class="btn" data-close="1">취소</button><button class="btn primary" id="ns-save">곡 추가</button></div>'
+      + '</div></div>';
+    $$('[data-close]', host).forEach(function (b) { b.addEventListener('click', closeModal); });
+    host.querySelector('.modal-backdrop').addEventListener('click', function (e) {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', modalEsc);
+    $('#ns-save').addEventListener('click', saveNewSong);
+    setTimeout(function () { var t = $('#ns-title'); if (t) t.focus(); }, 30);
+  }
+
+  function modalEsc(e) { if (e.key === 'Escape') closeModal(); }
+
+  function closeModal() {
+    var host = $('#modal-host');
+    if (host) host.innerHTML = '';
+    document.removeEventListener('keydown', modalEsc);
+  }
+
+  function saveNewSong() {
+    var title = $('#ns-title').value.trim();
+    var chart = $('#ns-chart').value;
+    var msg = $('#ns-msg');
+    if (!title) { msg.textContent = '곡 제목을 입력하세요.'; return; }
+    if (!chart.trim()) { msg.textContent = '코드 차트를 입력하세요.'; return; }
+    var data = {
+      title: title,
+      original_key: $('#ns-key').value.trim(),
+      tempo_bpm: Number($('#ns-tempo').value) || 120,
+      meter: '4/4',
+      difficulty: '중급',
+      chart_text: chart
+    };
+    var btn = $('#ns-save');
+    btn.disabled = true;
+    msg.textContent = '저장 중…';
+    Store.saveSong(data).then(function (id) {
+      return Store.listSongs().then(function (songs) {
+        state.songs = songs;
+        closeModal();
+        renderSongPicker();
+        loadSong(id);
+        toast('곡을 추가했습니다: ' + title, 'ok');
+      });
+    }).catch(function (e) {
+      msg.textContent = '저장 실패: ' + e.message;
+      btn.disabled = false;
+    });
+  }
+
+  /* ================================================================
+   * 5. 차트
+   * ============================================================== */
+  function loadSong(id) {
+    return Store.getSong(id).then(function (data) {
+      state.currentSongId = id;
+      state.song = data.song;
+      state.sections = data.sections || [];
+      state.measures = (data.measures || []).map(normalizeMeasure);
+      state.tempo = state.song.tempo_bpm || 120;
+      var tempoInput = $('#global-tempo');
+      if (tempoInput) tempoInput.value = state.tempo;
+      var tempoLabel = $('#tempo-label');
+      if (tempoLabel) tempoLabel.textContent = state.tempo;
+      renderSongPicker();
+      renderSongHead();
+      renderChart();
+      state.selectedMeasure = null;
+      renderPanel();
+      if (state.measures.length) selectMeasure(state.measures[0].number);
+      return data;
+    }).catch(function (e) {
+      toast('곡을 불러오지 못했습니다: ' + e.message, 'err');
+      showBanner({ error: e.message, hints: ['sql/schema.sql → sql/seed_attya.sql → sql/seed_standards.sql 순서로 가져왔는지 확인하세요.'] });
+    });
+  }
+
   function renderSongHead() {
     var host = $('#song-head');
+    if (!host) return;
     var s = state.song || {};
     host.innerHTML = ''
-      + '<div><div class="song-title">' + esc(s.title || '재즈 기타 스터디') + '</div>'
-      + '<div class="song-sub">' + esc(s.composer || '') + (s.lyricist ? ' · 작사 ' + esc(s.lyricist) : '') + '</div></div>'
+      + '<div class="song-title-wrap"><div class="song-title">' + esc(s.title || '재즈 스탠다드') + '</div>'
+      + '<div class="song-sub">' + esc(s.composer || '')
+      + (s.song_form ? ' · ' + esc(s.song_form) : '') + '</div></div>'
       + '<div class="chips">'
-      + (s.original_key ? '<span class="chip amber">원곡 키 <b>' + esc(s.original_key) + '</b></span>' : '')
-      + (s.song_form ? '<span class="chip">형식 <b>' + esc(s.song_form) + '</b></span>' : '')
-      + '<span class="chip">템포 <b>' + esc(s.tempo_bpm || 120) + ' BPM</b></span>'
-      + (s.meter ? '<span class="chip">박자 <b>' + esc(s.meter) + '</b></span>' : '')
-      + (s.difficulty ? '<span class="chip blue">난이도 <b>' + esc(s.difficulty) + '</b></span>' : '')
-      + '<span class="chip teal">마디 <b>' + state.measures.length + '</b></span>'
+      + (s.original_key ? '<span class="chip amber">' + esc(s.original_key) + '</span>' : '')
+      + '<span class="chip">' + esc(s.tempo_bpm || 120) + ' BPM</span>'
+      + '<span class="chip">' + state.measures.length + '마디</span>'
       + '</div>';
-    if (s.description) {
-      var d = el('div', 'song-desc');
-      d.style.cssText = 'grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:6px;';
-      d.textContent = s.description;
-      host.appendChild(d);
-    }
   }
 
   function sectionRange(section) {
     var nums = state.measures.filter(function (m) { return m.section === section.code; }).map(function (m) { return m.number; });
     if (!nums.length) return '';
-    return Math.min.apply(null, nums) + '–' + Math.max.apply(null, nums) + '마디';
+    return Math.min.apply(null, nums) + '–' + Math.max.apply(null, nums);
   }
 
   function renderChart() {
     var host = $('#chart');
+    if (!host) return;
     host.innerHTML = '';
     var sections = state.sections && state.sections.length ? state.sections : deriveSections();
     sections.forEach(function (sec) {
@@ -449,7 +590,7 @@
       var head = el('div', 'section-head');
       head.innerHTML = '<span class="section-code">' + esc(sec.code) + '</span>'
         + '<span class="section-key">' + esc(sec.key_center || '') + '</span>'
-        + '<span class="section-note">' + esc(sectionRange(sec)) + (sec.note ? ' · ' + esc(sec.note) : '') + '</span>';
+        + '<span class="section-note">' + esc(sectionRange(sec)) + '마디</span>';
       block.appendChild(head);
       var grid = el('div', 'measures');
       state.measures.filter(function (m) { return m.section === sec.code; }).forEach(function (m) {
@@ -460,12 +601,11 @@
         var chordsHtml = m.chords.map(function (c) {
           return '<div class="m-chord">' + esc(c.symbol) + '</div>' + (c.roman ? '<div class="m-roman">' + esc(c.roman) + '</div>' : '');
         }).join('');
-        cell.innerHTML = '<div class="m-no">' + m.number + '</div>'
-          + '<div class="m-chords">' + chordsHtml + '</div>'
-          + (m.licks && m.licks.length ? '<div class="m-licks">' + m.licks.length + '릭</div>' : '')
-          + (m.alternatives && m.alternatives.length ? '<div class="m-flag">alt</div>' : '');
+        cell.innerHTML = '<div class="m-no">' + m.number + '</div><div class="m-chords">' + chordsHtml + '</div>';
         cell.addEventListener('click', function () { selectMeasure(m.number); });
-        cell.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMeasure(m.number); } });
+        cell.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectMeasure(m.number); }
+        });
         grid.appendChild(cell);
       });
       block.appendChild(grid);
@@ -475,29 +615,27 @@
 
   function deriveSections() {
     var codes = [];
-    state.measures.forEach(function (m) {
-      if (codes.indexOf(m.section) === -1) codes.push(m.section);
-    });
+    state.measures.forEach(function (m) { if (codes.indexOf(m.section) === -1) codes.push(m.section); });
     return codes.map(function (code) {
       var first = state.measures.filter(function (m) { return m.section === code; })[0];
-      return { code: code, label: code, key_center: first ? first.key_center : '', note: '' };
+      return { code: code, key_center: first ? first.key_center : '' };
     });
   }
 
   /* ================================================================
-   * 5. 마디 패널
+   * 6. 마디 패널
    * ============================================================== */
   function selectMeasure(number) {
     state.selectedMeasure = number;
     state.selectedChord = 0;
-    var first = currentMeasure();
-    var firstChord = first && first.chords[0];
-    state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(firstChord.symbol), first.voicing_hint, firstChord.symbol) : 0;
+    var m = currentMeasure();
+    var firstChord = m && m.chords[0];
+    state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(firstChord.symbol), m.voicing_hint, firstChord.symbol) : 0;
     $$('.measure').forEach(function (c) { c.classList.toggle('selected', Number(c.dataset.measure) === Number(number)); });
     renderPanel();
     if (window.innerWidth <= 1180) {
       var panel = $('#measure-panel');
-      if (panel && typeof panel.scrollIntoView === 'function') {
+      if (panel && panel.scrollIntoView) {
         try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
       }
     }
@@ -509,124 +647,92 @@
 
   function renderPanel() {
     var panel = $('#measure-panel');
+    if (!panel) return;
     var m = currentMeasure();
     if (!m) {
-      panel.innerHTML = '<div class="panel-empty"><span class="big">🎸</span>마디를 선택하면<br>화성 분석 · 보이싱 · 릭이 여기에 표시됩니다.</div>';
+      panel.innerHTML = '<div class="panel-empty"><span class="big">🎸</span>마디를 눌러주세요.</div>';
       return;
     }
-    var chords = m.chords.length ? m.chords : [];
+    var chords = m.chords || [];
     var chord = chords[state.selectedChord] || chords[0];
-
     var html = '';
-    html += '<div class="panel-head">'
-      + '<h3>마디 ' + m.number + '</h3>'
+    html += '<div class="panel-head"><h3>마디 ' + m.number + '</h3>'
       + '<span class="chip">' + esc(m.section) + '</span>'
       + (m.key_center ? '<span class="chip amber">' + esc(m.key_center) + '</span>' : '')
-      + (m.id ? '<span class="chip" style="margin-left:auto;font-size:10px">#' + m.id + '</span>' : '')
       + '</div><div class="panel-body">';
 
-    if (m.analysis) {
-      html += '<div class="desc-box" style="margin-top:0;margin-bottom:12px">' + esc(m.analysis) + '</div>';
+    if (m.analysis) html += '<div class="desc-box panel-analysis">' + esc(m.analysis) + '</div>';
+
+    if (chords.length > 1) {
+      html += '<div class="chord-switch">' + chords.map(function (c, i) {
+        return '<button class="' + (i === state.selectedChord ? 'active' : '') + '" data-chord-index="' + i + '">'
+          + esc(c.symbol) + (c.roman ? ' <span>' + esc(c.roman) + '</span>' : '') + '</button>';
+      }).join('') + '</div>';
     }
 
-    // 코드 카드
-    chords.forEach(function (c, i) {
-      var tones = (c.chord_tones && c.chord_tones.length) ? c.chord_tones
-        : JGA.chordTones(c.symbol).map(function (t) { return t.name + '(' + t.interval + ')'; });
-      html += '<div class="chord-card' + (i === state.selectedChord ? ' active' : '') + '" data-chord-index="' + i + '">'
-        + '<div class="chord-top"><span class="chord-symbol">' + esc(c.symbol) + '</span>'
-        + (c.roman ? '<span class="chord-roman">' + esc(c.roman) + '</span>' : '')
-        + (c.function_label ? '<span class="chord-fn">' + esc(c.function_label) + '</span>' : '')
-        + '<span class="chip" style="margin-left:auto">' + esc(c.beats) + '박</span></div>'
-        + '<div class="chord-row"><span class="label">스케일</span><b>' + esc(c.scale || '') + '</b>'
-        + (c.scale_alt ? '<span class="label">· 대안</span>' + esc(c.scale_alt) : '') + '</div>'
-        + '<div class="scale-notes">' + (c.scale_notes || []).map(function (n) { return '<span class="scale-note">' + esc(n) + '</span>'; }).join('') + '</div>'
-        + '<div class="chord-row"><span class="label">가이드톤</span>'
-        + (c.guide_tones || []).map(function (n) { return '<span class="guide-note">' + esc(n) + '</span>'; }).join('')
-        + '<span class="label" style="margin-left:6px">코드톤</span><span>' + esc(tones.join(' · ')) + '</span></div>'
-        + (m.alternatives && m.alternatives.length && i === 0
-          ? '<div class="alt-chord">' + m.alternatives.map(function (a) { return '<b>' + esc(a.symbol) + '</b> ' + esc(a.note); }).join('<br>') + '</div>'
-          : '')
-        + '</div>';
-    });
-
-    // 보이싱
     if (chord) {
+      html += '<div class="chord-card active">'
+        + '<div class="chord-top"><span class="chord-symbol">' + esc(chord.symbol) + '</span>'
+        + (chord.roman ? '<span class="chord-roman">' + esc(chord.roman) + '</span>' : '')
+        + (chord.function_label ? '<span class="chord-fn">' + esc(chord.function_label) + '</span></div>' : '</div>')
+        + '<div class="chord-row"><span class="label">스케일</span><b>' + esc(chord.scale || '') + '</b></div>'
+        + '<div class="scale-notes">' + (chord.scale_notes || []).map(function (n) { return '<span class="scale-note">' + esc(n) + '</span>'; }).join('') + '</div>'
+        + '<div class="chord-row"><span class="label">가이드톤</span>'
+        + (chord.guide_tones || []).map(function (n) { return '<span class="guide-note">' + esc(n) + '</span>'; }).join('')
+        + '<span class="label" style="margin-left:6px">코드톤</span><span>' + esc(chordChordTones(chord).join(' · ')) + '</span></div>'
+        + '</div>';
+
       var vs = voicingsFor(chord.symbol);
       if (state.selectedVoicing >= vs.length) state.selectedVoicing = 0;
       var v = vs[state.selectedVoicing];
-      html += '<div class="block-title">코드 보이싱 <span class="sub">' + esc(chord.symbol) + (m.voicing_hint ? ' · ' + esc(m.voicing_hint) : '') + '</span><span class="line"></span></div>';
+      html += '<div class="block-title">보이싱 <span class="sub">' + esc(chord.symbol) + '</span><span class="line"></span></div>';
       if (vs.length) {
         html += '<div class="voicing-tabs">' + vs.map(function (x, i) {
           return '<button data-voicing="' + i + '" class="' + (i === state.selectedVoicing ? 'active' : '') + '">' + esc(x.label) + '</button>';
-        }).join('') + '</div>';
-        html += '<div class="voicing-stage" id="voicing-stage"></div>';
-        html += '<div class="voicing-notes">' + (v ? v.notes.map(function (n, i) {
-          var cls = i === 0 ? 'style="color:var(--amber)"' : '';
-          return '<span ' + cls + '>' + esc(n) + '</span>';
-        }).join('') : '') + '</div>';
-        html += '<div class="voicing-actions">'
+        }).join('') + '</div>'
+          + '<div class="voicing-stage" id="voicing-stage"></div>'
+          + '<div class="voicing-notes">' + (v ? v.notes.map(function (n) {
+            return '<span>' + esc(n) + '</span>';
+          }).join('') : '') + '</div>'
+          + '<div class="voicing-actions">'
           + '<button class="btn small primary" data-act="strum">▶ 스트럼</button>'
           + '<button class="btn small" data-act="arpeggio">아르페지오</button>'
-          + '<button class="btn small ghost" data-act="loopChord">반복</button>'
           + '</div>';
       } else {
-        html += '<div class="desc-box">이 코드 성질의 기본 보이싱이 없습니다. (지판에서 직접 찾아보세요)</div>';
+        html += '<div class="desc-box">이 코드의 기본 보이싱이 없습니다.</div>';
       }
-
-      // 지판 전체 코드톤
-      html += '<div class="block-title">지판 위 코드톤 <span class="sub">R · 3 · 5 · 7</span><span class="line"></span></div>';
-      html += '<div class="neck-wrap" id="chord-neck"></div>';
     }
 
-    // 릭
-    html += '<div class="block-title">이 마디에 어울리는 릭 <span class="sub">' + (chord ? esc(chord.symbol) : '') + '</span><span class="line"></span></div>';
-    html += '<div id="measure-licks" class="lick-list"><div class="desc-box">불러오는 중…</div></div>';
-    html += '<div id="lick-host" class="lick-detail"></div>';
+    html += '<div class="block-title">어울리는 릭 <span class="line"></span></div>'
+      + '<div id="measure-licks" class="lick-list"></div>'
+      + '<div id="lick-host" class="lick-detail"></div>';
     html += '</div>';
-
     panel.innerHTML = html;
 
-    // 이벤트
-    $$('[data-chord-index]', panel).forEach(function (card) {
-      card.addEventListener('click', function () {
-        state.selectedChord = Number(card.dataset.chordIndex);
+    $$('[data-chord-index]', panel).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.selectedChord = Number(btn.dataset.chordIndex);
         var mc = m.chords[state.selectedChord];
         state.selectedVoicing = mc ? preferredVoicing(voicingsFor(mc.symbol), m.voicing_hint, mc.symbol) : 0;
         renderPanel();
       });
     });
     $$('[data-voicing]', panel).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.selectedVoicing = Number(btn.dataset.voicing);
-        renderPanel();
-      });
+      btn.addEventListener('click', function () { state.selectedVoicing = Number(btn.dataset.voicing); renderPanel(); });
     });
-    if (chord) {
-      renderChordNeck(chord);
+    if (chord && v) {
       var stage = $('#voicing-stage');
-      if (stage && v) {
-        JGA.renderChordDiagram(stage, { voicing: v, chord: chord.symbol });
-      }
+      if (stage) JGA.renderChordDiagram(stage, { voicing: v, chord: chord.symbol });
       $$('[data-act]', panel).forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var act = btn.dataset.act;
           var vv = vs[state.selectedVoicing];
           if (!vv) return;
-          if (act === 'strum') {
+          if (btn.dataset.act === 'strum') {
             A.strum(voicingFreqs(vv), null, { direction: 'down', dur: 1.4 });
             btn.classList.add('is-playing');
             setTimeout(function () { btn.classList.remove('is-playing'); }, 700);
-          } else if (act === 'arpeggio') {
+          } else {
             A.arpeggio(voicingFreqs(vv));
-          } else if (act === 'loopChord') {
-            A.stop();
-            var loop = function () {
-              A.strum(voicingFreqs(vv), null, { direction: 'down', dur: 1.2, velocity: 0.2 });
-              state.chordLoop = setTimeout(loop, (60 / state.tempo) * 4000);
-            };
-            loop();
-            toast('코드를 반복 재생합니다. (정지는 릭 정지 버튼)', 'ok');
           }
         });
       });
@@ -634,47 +740,23 @@
     loadMeasureLicks(m, chord);
   }
 
-  function renderChordNeck(chord) {
-    var host = $('#chord-neck');
-    if (!host) return;
-    var tones = JGA.chordTones(chord.symbol);
-    var dots = [];
-    var scalePcs = {};
-    (chord.scale_notes || []).forEach(function (n) { scalePcs[JGA.pc(n)] = true; });
-    var from = 0, to = 12;
-    for (var s = 1; s <= 6; s++) {
-      for (var f = 0; f <= 15; f++) {
-        var pc = (JGA.OPEN_STRINGS[s] + f) % 12;
-        var tone = null;
-        for (var i = 0; i < tones.length; i++) if (tones[i].pc === pc) tone = tones[i];
-        if (!tone) continue;
-        dots.push({
-          string: s,
-          fret: f,
-          label: tone.interval === 'R' ? 'R' : tone.interval,
-          cls: tone.interval === 'R' ? 'root' : (tone.interval === '3' || tone.interval === 'b7' || tone.interval === '7' ? 'guide' : (tone.interval === '5' || tone.interval === 'b5' || tone.interval === '#5' ? 'tone' : 'tension'))
-        });
-      }
-    }
-    JGA.renderNeck(host, { from: from, to: to, dots: dots });
+  function chordChordTones(chord) {
+    if (chord.chord_tones && chord.chord_tones.length) return chord.chord_tones;
+    return JGA.chordTones(chord.symbol).map(function (t) { return t.name + '(' + t.interval + ')'; });
   }
 
   function loadMeasureLicks(m, chord) {
     var host = $('#measure-licks');
     if (!host) return;
     var existing = (m.licks || []).slice();
-    if (existing.length) {
-      renderLickList(host, existing, m);
-      return;
-    }
-    // 연결된 릭이 없으면 진행 분석으로 추천
+    if (existing.length) { renderLickList(host, existing, m); return; }
     var chords = m.chords.map(function (c) { return c.symbol; });
     Store.analyze(chords, m.key_center).then(function (res) {
       var list = (res.licks || []).map(function (l) {
-        return { id: l.id, title: l.title, pattern: l.pattern, difficulty: l.difficulty, tempo_bpm: l.tempo_bpm, position: l.position };
+        return { id: l.id, title: l.title, pattern: l.pattern, difficulty: l.difficulty };
       });
       if (!list.length) {
-        host.innerHTML = '<div class="desc-box">이 마디에 연결된 릭이 없습니다. [릭 라이브러리]에서 골라 들어보세요.</div>';
+        host.innerHTML = '<div class="desc-box">이 마디에 맞는 릭이 아직 없습니다. [② 릭 악보 만들기]에서 직접 만들어 보세요.</div>';
         return;
       }
       renderLickList(host, list, m);
@@ -687,7 +769,7 @@
     host.innerHTML = licks.map(function (l) {
       return '<div class="lick-item" data-lick="' + esc(l.id) + '">'
         + '<div><div class="li-title">' + esc(l.title) + ' <span class="diff ' + esc(l.difficulty || '') + '">' + esc(l.difficulty || '') + '</span></div>'
-        + '<div class="li-meta">' + esc(l.pattern || '') + (l.position ? ' · ' + esc(l.position) : '') + '</div></div>'
+        + '<div class="li-meta">' + esc(l.pattern || '') + '</div></div>'
         + '<div class="li-play">▶</div></div>';
     }).join('');
     $$('[data-lick]', host).forEach(function (item) {
@@ -708,12 +790,7 @@
 
   function quickPlay(lickId) {
     Store.getLick(lickId).then(function (lick) {
-      A.playLick(lick, {
-        bpm: lick.tempo_bpm,
-        chordVoicings: buildChordVoicings(lick),
-        backing: false,
-        metronome: state.metronomeOn
-      });
+      A.playLick(lick, { bpm: lick.tempo_bpm, chordVoicings: buildChordVoicings(lick), metronome: state.metronomeOn });
       toast('▶ ' + lick.title + ' (' + lick.tempo_bpm + ' BPM)', 'ok');
     }).catch(function (e) { toast(e.message, 'err'); });
   }
@@ -730,13 +807,12 @@
   }
 
   /* ================================================================
-   * 6. 릭 상세
+   * 7. 릭 상세
    * ============================================================== */
   function openLick(lickId, host, opts) {
     if (!host) return;
     host.innerHTML = '<div class="desc-box">릭을 불러오는 중…</div>';
     Store.getLick(lickId).then(function (lick) {
-      state.currentLick = lick;
       renderLickDetail(host, lick, opts || {});
     }).catch(function (e) {
       host.innerHTML = '<div class="desc-box">' + esc(e.message) + '</div>';
@@ -757,22 +833,20 @@
   function renderLickDetail(host, lick, opts) {
     var range = lickRange(lick);
     var html = '';
-    html += '<div class="lick-hero">'
-      + '<h4>' + esc(lick.title) + ' <span class="diff ' + esc(lick.difficulty) + '">' + esc(lick.difficulty) + '</span></h4>'
+    html += '<div class="lick-hero"><h4>' + esc(lick.title) + ' <span class="diff ' + esc(lick.difficulty) + '">' + esc(lick.difficulty) + '</span></h4>'
       + '<div class="meta">'
       + (lick.pattern ? '<span class="chip amber">' + esc(lick.pattern) + '</span>' : '')
       + (lick.key_center ? '<span class="chip">' + esc(lick.key_center) + '</span>' : '')
-      + (lick.position ? '<span class="chip">' + esc(lick.position) + '</span>' : '')
-      + '<span class="chip">' + esc(lick.beats) + '박 · ' + esc(lick.notes.length) + '음</span>'
+      + '<span class="chip">' + lick.notes.length + '음</span>'
       + '</div>'
-      + (lick.progression ? '<div class="lc-prog" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:8px">' + esc(lick.progression) + '</div>' : '')
+      + (lick.progression ? '<div class="lc-prog">' + esc(lick.progression) + '</div>' : '')
       + '</div>';
 
     html += '<div class="transport">'
-      + '<button class="btn primary" data-lick-act="play">▶ 재생</button>'
-      + '<button class="btn" data-lick-act="stop">■ 정지</button>'
+      + '<button class="btn small primary" data-lick-act="play">▶ 재생</button>'
+      + '<button class="btn small" data-lick-act="stop">■</button>'
       + '<label class="check"><input type="checkbox" data-lick-act="loop"> 반복</label>'
-      + '<label class="check"><input type="checkbox" data-lick-act="backing"> 백킹 코드</label>'
+      + '<label class="check"><input type="checkbox" data-lick-act="backing"> 백킹</label>'
       + '<label class="check"><input type="checkbox" data-lick-act="metro"> 메트로놈</label>'
       + '<span class="tempo-control">템포 <input type="range" min="40" max="240" step="2" value="' + lick.tempo_bpm + '" data-lick-act="tempo"><span class="tempo-value" data-tempo-label>' + lick.tempo_bpm + '</span></span>'
       + '</div>';
@@ -785,8 +859,13 @@
     host.innerHTML = html;
 
     var neckHost = host.querySelector('[data-lick-neck]');
-    var dots = JGA.dotsFromNotes(lick.notes, {});
-    JGA.renderNeck(neckHost, { from: range[0], to: range[1], dots: dots, positionRange: [lick.notes.length ? Math.min.apply(null, lick.notes.map(function (n) { return n.fret; })) : 0, lick.notes.length ? Math.max.apply(null, lick.notes.map(function (n) { return n.fret; })) : 0] });
+    JGA.renderNeck(neckHost, {
+      from: range[0], to: range[1],
+      dots: JGA.dotsFromNotes(lick.notes, {}),
+      positionRange: lick.notes.length
+        ? [Math.min.apply(null, lick.notes.map(function (n) { return n.fret; })), Math.max.apply(null, lick.notes.map(function (n) { return n.fret; }))]
+        : null
+    });
 
     var table = host.querySelector('[data-note-table]');
     table.innerHTML = lick.notes.map(function (n) {
@@ -795,7 +874,7 @@
         + '<span class="nn">' + esc(n.note_name) + '</span>'
         + '<span class="sf">' + n.string + '줄 ' + n.fret + '프렛</span>'
         + '<span class="iv"><span class="iv-badge ' + esc(n.role) + '">' + esc(n.interval) + '</span>'
-        + '<span style="color:var(--muted-2);font-size:11px">' + esc(n.chord) + '</span></span>'
+        + '<span class="chord-mini">' + esc(n.chord) + '</span></span>'
         + '<span class="cm">' + esc(n.comment) + '</span>'
         + '</div>';
     }).join('');
@@ -806,42 +885,34 @@
     function highlight(index) {
       $$('.note-row', host).forEach(function (r) { r.classList.toggle('active', Number(r.dataset.note) === Number(index)); });
       $$('.neck-dot-g', host).forEach(function (g) {
-        var on = String(g.dataset.key) === String(index);
-        g.classList.toggle('flash', on);
+        g.classList.toggle('flash', String(g.dataset.key) === String(index));
       });
     }
 
-    function play() {
-      var bpm = Number(tempoInput.value);
-      var loop = host.querySelector('[data-lick-act="loop"]').checked;
-      var backing = host.querySelector('[data-lick-act="backing"]').checked;
-      var metro = host.querySelector('[data-lick-act="metro"]').checked;
-      var playBtn = host.querySelector('[data-lick-act="play"]');
-      playBtn.classList.add('is-playing');
-      playBtn.textContent = '▮ 재생 중';
-      A.playLick(lick, {
-        bpm: bpm, loop: loop, backing: backing, metronome: metro,
-        chordVoicings: buildChordVoicings(lick),
-        onNote: function (n) { highlight(n.index); },
-        onEnd: function () {
-          playBtn.classList.remove('is-playing');
-          playBtn.textContent = '▶ 재생';
-          highlight(-1);
-        }
-      });
-    }
-
-    host.querySelector('[data-lick-act="play"]').addEventListener('click', play);
-    host.querySelector('[data-lick-act="stop"]').addEventListener('click', function () {
+    function stop() {
       A.stop();
       var playBtn = host.querySelector('[data-lick-act="play"]');
       playBtn.classList.remove('is-playing');
       playBtn.textContent = '▶ 재생';
       highlight(-1);
+    }
+
+    host.querySelector('[data-lick-act="play"]').addEventListener('click', function () {
+      var playBtn = host.querySelector('[data-lick-act="play"]');
+      playBtn.classList.add('is-playing');
+      playBtn.textContent = '▮ 재생 중';
+      A.playLick(lick, {
+        bpm: Number(tempoInput.value),
+        loop: host.querySelector('[data-lick-act="loop"]').checked,
+        backing: host.querySelector('[data-lick-act="backing"]').checked,
+        metronome: host.querySelector('[data-lick-act="metro"]').checked,
+        chordVoicings: buildChordVoicings(lick),
+        onNote: function (n) { highlight(n.index); },
+        onEnd: function () { playBtn.classList.remove('is-playing'); playBtn.textContent = '▶ 재생'; highlight(-1); }
+      });
     });
-    tempoInput.addEventListener('input', function () {
-      tempoLabel.textContent = tempoInput.value;
-    });
+    host.querySelector('[data-lick-act="stop"]').addEventListener('click', stop);
+    tempoInput.addEventListener('input', function () { tempoLabel.textContent = tempoInput.value; });
     $$('[data-note]', host).forEach(function (row) {
       row.addEventListener('click', function () {
         var idx = Number(row.dataset.note);
@@ -853,44 +924,35 @@
   }
 
   /* ================================================================
-   * 7. 진행 분석기
+   * 8. 릭 라이브러리 · 진행 분석
    * ============================================================== */
-  function renderAnalyzer() {
-    var host = $('#analyzer-body');
-    if (host.dataset.ready) return;
-    host.dataset.ready = '1';
-    host.innerHTML = ''
-      + '<div class="analyzer-grid">'
-      + '<div class="card">'
-      + '<h3>코드 진행 입력</h3>'
-      + '<div class="field"><label for="prog-input">코드를 공백 또는 | 로 구분해 입력하세요</label>'
-      + '<textarea id="prog-input" placeholder="Dm7 G7 Cmaj7 A7alt">Bbm7 Eb7 Abmaj7 | Dbmaj7 Dbm7 Cm7 Bdim7</textarea>'
-      + '<div class="hint">예: Dm7 G7 Cmaj7 A7alt · Gm7b5 C7alt Fm7 · A7 Abmaj7</div></div>'
+  var analyzerReady = false;
+
+  function renderAnalyzerStrip() {
+    var host = $('#analyzer-strip');
+    if (!host || analyzerReady) return;
+    analyzerReady = true;
+    host.innerHTML = '<div class="analyzer-card card">'
+      + '<div class="analyzer-head"><h3>코드 진행 분석</h3>'
+      + '<span class="hint">코드를 입력하면 조성·기능·어울리는 릭을 찾아줍니다.</span></div>'
+      + '<div class="analyzer-input">'
+      + '<input id="prog-input" type="text" spellcheck="false" placeholder="Dm7 G7 Cmaj7 A7alt" value="Bbm7 Eb7 Abmaj7">'
+      + '<input id="key-hint" type="text" placeholder="키 (선택)">'
+      + '<button class="btn primary" id="btn-analyze">분석</button>'
+      + '</div>'
       + '<div class="examples">'
       + '<button data-ex="Dm7 G7 Cmaj7 A7alt">Dm7 G7 Cmaj7 A7alt</button>'
       + '<button data-ex="Bbm7 Eb7 Abmaj7">Ab ii-V-I</button>'
       + '<button data-ex="Gm7b5 C7alt Fm7">단조 ii-V-i</button>'
-      + '<button data-ex="Dbmaj7 Dbm7 Cm7 Bdim7">크로매틱 라인</button>'
-      + '<button data-ex="F#m7 B7 Emaj7 C7alt Fm7">전조 + 얼터드</button>'
+      + '<button data-ex="F#m7 B7 Emaj7 C7alt">전조 + 얼터드</button>'
       + '</div>'
-      + '<div class="field"><label for="key-hint">키 지정 (선택)</label>'
-      + '<input id="key-hint" type="text" placeholder="예: Ab Major, F Minor">'
-      + '<div class="hint">비워두면 자동으로 조성을 추정합니다.</div></div>'
-      + '<button class="btn primary" id="btn-analyze" style="width:100%">진행 분석하기</button>'
-      + '</div>'
-      + '<div id="analyzer-result" class="card"><div class="panel-empty"><span class="big">🎼</span>코드를 입력하고 분석하면<br>조성 · 기능 · 어울리는 릭을 보여줍니다.</div></div>'
+      + '<div id="analyzer-result"></div>'
       + '</div>';
-
-    $$('[data-ex]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        $('#prog-input').value = b.dataset.ex;
-        runAnalyze();
-      });
+    $$('[data-ex]', host).forEach(function (b) {
+      b.addEventListener('click', function () { $('#prog-input').value = b.dataset.ex; runAnalyze(); });
     });
     $('#btn-analyze').addEventListener('click', runAnalyze);
-    $('#prog-input').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) runAnalyze();
-    });
+    $('#prog-input').addEventListener('keydown', function (e) { if (e.key === 'Enter') runAnalyze(); });
   }
 
   function runAnalyze() {
@@ -922,13 +984,12 @@
     var key = res.key || {};
     var conf = Math.round((key.confidence || 0) * 100);
     var html = '<div class="key-card">'
-      + '<div><div style="font-size:11px;color:var(--muted-2);letter-spacing:.08em">추정 조성</div>'
-      + '<div class="key-big">' + esc(key.center || '-') + '</div></div>'
+      + '<div><div class="key-label">추정 조성</div><div class="key-big">' + esc(key.center || '-') + '</div></div>'
       + '<div class="conf-bar"><i style="width:' + conf + '%"></i></div>'
-      + '<div style="font-family:var(--mono);font-size:12px;color:var(--muted)">' + conf + '% 확신</div>'
+      + '<div class="conf-num">' + conf + '%</div>'
       + '</div>';
     html += '<div class="chord-line">' + (res.chords || []).map(function (c) {
-      return '<div class="chord-pill" data-chord-play="' + esc(c.symbol) + '" title="클릭하면 소리 미리듣기">'
+      return '<div class="chord-pill" data-chord-play="' + esc(c.symbol) + '" title="눌러서 듣기">'
         + '<div class="sym">' + esc(c.symbol) + '</div>'
         + '<div class="rom">' + esc(c.roman || '') + '</div>'
         + '<div class="sc">' + esc(c.scale || '') + '</div>'
@@ -936,14 +997,9 @@
     }).join('') + '</div>';
     if (res.patterns && res.patterns.length) {
       html += '<div class="block-title">발견한 진행<span class="line"></span></div>';
-      html += res.patterns.map(function (p) {
-        return '<div class="pattern-item"><div class="pt"><span class="type-tag">' + esc(p.type) + '</span> ' + esc(p.label) + '</div>'
-          + '<div class="pd">' + esc(p.detail) + '</div></div>';
+      html += res.patterns.slice(0, 4).map(function (p) {
+        return '<div class="pattern-item"><div class="pt"><span class="type-tag">' + esc(p.type) + '</span> ' + esc(p.label) + '</div></div>';
       }).join('');
-    }
-    if (res.suggestions && res.suggestions.length) {
-      html += '<div class="block-title">연주 제안<span class="line"></span></div>';
-      html += res.suggestions.map(function (s) { return '<div class="desc-box" style="margin-top:6px">· ' + esc(s) + '</div>'; }).join('');
     }
     if (res.licks && res.licks.length) {
       html += '<div class="block-title">추천 릭<span class="line"></span></div><div class="lick-list">';
@@ -957,15 +1013,14 @@
     return html;
   }
 
-  /* ================================================================
-   * 8. 릭 라이브러리
-   * ============================================================== */
   function renderLibrary() {
+    renderAnalyzerStrip();
     renderLickCards();
   }
 
   function renderLickCards() {
     var host = $('#library-list');
+    if (!host) return;
     var q = ($('#lib-search') || {}).value || '';
     var diff = ($('#lib-diff') || {}).value || '';
     host.innerHTML = '<div class="desc-box">불러오는 중…</div>';
@@ -976,13 +1031,11 @@
       }
       host.innerHTML = licks.map(function (l) {
         return '<div class="lick-card" data-lib-lick="' + esc(l.id) + '">'
-          + '<h4>' + esc(l.title) + '</h4>'
+          + '<h4>' + esc(l.title) + (l.is_seed ? '' : ' <span class="mine">내 릭</span>') + '</h4>'
           + '<div class="lc-meta"><span class="diff ' + esc(l.difficulty) + '">' + esc(l.difficulty) + '</span>'
           + (l.key_center ? '<span class="chip">' + esc(l.key_center) + '</span>' : '')
-          + (l.position ? '<span class="chip">' + esc(l.position) + '</span>' : '')
           + '<span class="chip">' + esc(l.tempo_bpm) + ' BPM</span></div>'
           + '<div class="lc-prog">' + esc(l.progression || l.pattern) + '</div>'
-          + '<div class="lc-desc">' + esc(l.description || '') + '</div>'
           + '</div>';
       }).join('');
       $$('[data-lib-lick]', host).forEach(function (card) {
@@ -999,241 +1052,391 @@
   }
 
   /* ================================================================
-   * 9. 곡·릭 관리
+   * 9. 릭 악보 에디터
    * ============================================================== */
-  function renderManage() {
-    var host = $('#manage-body');
-    if (host.dataset.ready) return;
-    host.dataset.ready = '1';
-    host.innerHTML = ''
-      + '<div class="manage-grid">'
-      + '<div class="card"><h3>곡 목록</h3><div id="manage-song-list"></div>'
-      + '<button class="btn primary" id="btn-new-song" style="width:100%;margin-top:8px">+ 새 곡 추가</button></div>'
-      + '<div class="card"><h3 id="song-form-title">곡 정보</h3><div id="song-form"></div></div>'
-      + '</div>'
-      + '<div class="manage-grid" style="margin-top:20px">'
-      + '<div class="card"><h3>릭 목록</h3><div id="manage-lick-list" style="max-height:420px;overflow:auto"></div>'
-      + '<button class="btn primary" id="btn-new-lick" style="width:100%;margin-top:8px">+ 새 릭 추가</button></div>'
-      + '<div class="card"><h3 id="lick-form-title">릭 정보</h3><div id="lick-form"></div></div>'
-      + '</div>';
-
-    $('#btn-new-song').addEventListener('click', function () {
-      state.manageSongId = null;
-      renderSongForm(null);
-    });
-    $('#btn-new-lick').addEventListener('click', function () {
-      state.editLickId = null;
-      renderLickForm(null);
-    });
-    refreshManageLists();
-    renderSongForm(null);
-    renderLickForm(null);
+  function editorCursor() {
+    var ev = state.editor.events;
+    if (!ev.length) return 0;
+    var last = ev[ev.length - 1];
+    return last.beat + last.dur;
   }
 
-  function refreshManageLists() {
-    Store.listSongs().then(function (songs) {
-      state.songs = songs;
-      var host = $('#manage-song-list');
-      if (!host) return;
-      host.innerHTML = songs.map(function (s) {
-        return '<div class="list-item' + (String(s.id) === String(state.manageSongId) ? ' active' : '') + '" data-song="' + esc(s.id) + '">'
-          + '<div class="li-main"><div>' + esc(s.title) + '</div><div class="li-sub">' + esc(s.original_key || '') + ' · ' + (s.measure_count || 0) + '마디' + (s.is_seed ? ' · 기본' : '') + '</div></div>'
-          + '</div>';
-      }).join('');
-      $$('[data-song]', host).forEach(function (item) {
-        item.addEventListener('click', function () {
-          state.manageSongId = item.dataset.song;
-          refreshManageLists();
-          Store.getSong(item.dataset.song).then(function (data) { renderSongForm(data.song, data); });
-        });
-      });
-    });
-    Store.listLicks({}).then(function (licks) {
-      var host = $('#manage-lick-list');
-      if (!host) return;
-      host.innerHTML = licks.map(function (l) {
-        return '<div class="list-item" data-lick-row="' + esc(l.id) + '">'
-          + '<div class="li-main"><div>' + esc(l.title) + '</div><div class="li-sub">' + esc(l.pattern || '') + ' · ' + esc(l.difficulty) + '</div></div>'
-          + '</div>';
-      }).join('');
-      $$('[data-lick-row]', host).forEach(function (item) {
-        item.addEventListener('click', function () {
-          $$('[data-lick-row]', host).forEach(function (x) { x.classList.remove('active'); });
-          item.classList.add('active');
-          state.editLickId = item.dataset.lickRow;
-          Store.getLick(item.dataset.lickRow).then(renderLickForm);
-        });
-      });
-    });
+  function editorChords() {
+    var raw = state.editor.chords;
+    return raw && raw.length ? raw : [];
   }
 
-  function renderSongForm(song, full) {
-    var host = $('#song-form');
+  function editorChordAt(beat) {
+    var chords = editorChords();
+    if (!chords.length) return '';
+    var bar = Math.floor(beat / 4);
+    return chords[bar % chords.length];
+  }
+
+  function editorNoteRole(interval) {
+    if (!interval || interval === '-') return 'tone';
+    if (interval === 'R') return 'root';
+    if (['3', 'b7', '7'].indexOf(interval) !== -1) return 'guide';
+    if (['5', 'b3', 'b5', '#5'].indexOf(interval) !== -1) return 'tone';
+    if (['9', '11', '13'].indexOf(interval) !== -1) return 'tension';
+    if (['b9', '#9', '#11', 'b13', '#5', 'b5'].indexOf(interval) !== -1) return 'altered';
+    if (interval === 'chromatic') return 'chromatic';
+    return 'passing';
+  }
+
+  function editorNotes() {
+    var out = [];
+    state.editor.events.forEach(function (ev) {
+      if (ev.type !== 'note') return;
+      var midi = JGA.OPEN_STRINGS[ev.string] + ev.fret;
+      var name = JGA.midiToName(midi);
+      var chord = editorChordAt(ev.beat);
+      var interval = chord ? JGA.intervalOf(name, chord) : '';
+      var role = editorNoteRole(interval);
+      out.push({
+        index: out.length + 1,
+        string: ev.string,
+        fret: ev.fret,
+        note: name,
+        note_name: name.replace(/-?\d+$/, ''),
+        midi: midi,
+        freq: JGA.freqOf(midi),
+        beat: ev.beat,
+        dur: ev.dur,
+        chord: chord,
+        interval: interval || '-',
+        interval_kr: '',
+        role: role,
+        comment: chord ? chord + '의 ' + (interval || '-') : '',
+        finger: 0
+      });
+    });
+    return out;
+  }
+
+  function renderEditor() {
+    var host = $('#editor-body');
     if (!host) return;
-    song = song || {};
-    var isNew = !song.id;
-    $('#song-form-title').textContent = isNew ? '새 곡 추가' : '곡 정보 수정 — ' + (song.title || '');
-    var chartText = '';
-    if (full && full.sections && full.sections.length) {
-      chartText = full.sections.map(function (sec) {
-        var measures = full.measures.filter(function (m) { return m.section === sec.code; });
-        return '[' + sec.code + ']\n' + measures.map(function (m) { return m.chords_text || m.chords.map(function (c) { return c.symbol; }).join(' '); }).join(' | ');
-      }).join('\n');
+    if (host.dataset.ready !== '1') {
+      host.dataset.ready = '1';
+      host.innerHTML = ''
+        + '<div class="editor-card card">'
+        + '<div class="editor-head">'
+        + '<input id="ed-title" class="title-input" type="text" placeholder="릭 제목 (예: Ab ii-V-I 라인)">'
+        + '<button class="btn primary" id="ed-save">내 릭으로 저장</button>'
+        + '</div>'
+        + '<div class="editor-ref">'
+        + '<label for="ed-chords">기준 코드</label>'
+        + '<input id="ed-chords" type="text" spellcheck="false" placeholder="예: Dm7 G7 Cmaj7" value="Dm7 G7 Cmaj7">'
+        + '<span class="hint">한 마디에 코드 하나. 마디를 넘어가면 다음 코드로 자동 전환됩니다.</span>'
+        + '</div>'
+        + '<div class="editor-toolbar">'
+        + '<div class="dur-group" id="ed-durs">'
+        + '<button data-dur="1">♩ 4분</button>'
+        + '<button data-dur="0.5" class="active">♪ 8분</button>'
+        + '<button data-dur="0.334">♪³ 셋잇단</button>'
+        + '<button data-dur="0.25">♬ 16분</button>'
+        + '<button data-dur="rest" class="rest">𝄽 쉼표</button>'
+        + '</div>'
+        + '<button class="btn small" id="ed-undo">↶ 되돌리기</button>'
+        + '<button class="btn small" id="ed-clear">지우기</button>'
+        + '<span class="ed-pos" id="ed-pos">1마디 1박</span>'
+        + '<span class="tempo-control">템포 <input id="ed-tempo" type="range" min="50" max="220" step="2" value="100"><span class="tempo-value" id="ed-tempo-label">100</span></span>'
+        + '<button class="btn small primary" id="ed-play">▶ 미리듣기</button>'
+        + '<button class="btn small" id="ed-stop">■</button>'
+        + '</div>'
+        + '<div class="ed-chord-line" id="ed-chord-line"></div>'
+        + '<div class="neck-wrap editor-neck" id="ed-neck"></div>'
+        + '<div class="tab-box ed-tab"><pre id="ed-tab"></pre></div>'
+        + '<div class="editor-summary" id="ed-summary"></div>'
+        + '<div class="note-table" id="ed-table"></div>'
+        + '<div class="desc-box" id="ed-help">지판을 클릭하면 그 자리의 음이 순서대로 기록됩니다. '
+        + '박자 버튼으로 음 길이를 바꾸고, [쉼표]는 소리 없이 박만 넘깁니다. 기준 코드를 넣으면 각 음의 화성 역할을 자동으로 분석합니다.</div>'
+        + '</div>';
+      bindEditor();
     }
-    host.innerHTML = ''
-      + '<div class="form-grid">'
-      + '<div class="field"><label>제목 *</label><input type="text" id="f-title" value="' + esc(song.title || '') + '" placeholder="예: Autumn Leaves"></div>'
-      + '<div class="field"><label>작곡가</label><input type="text" id="f-composer" value="' + esc(song.composer || '') + '" placeholder="예: Joseph Kosma"></div>'
-      + '<div class="field"><label>원곡 키</label><input type="text" id="f-key" value="' + esc(song.original_key || '') + '" placeholder="예: G Minor"></div>'
-      + '<div class="field"><label>템포 (BPM)</label><input type="number" id="f-tempo" value="' + esc(song.tempo_bpm || 120) + '" min="40" max="300"></div>'
-      + '<div class="field"><label>박자</label><input type="text" id="f-meter" value="' + esc(song.meter || '4/4') + '"></div>'
-      + '<div class="field"><label>형식</label><input type="text" id="f-form" value="' + esc(song.song_form || '') + '" placeholder="예: 32마디 AABA"></div>'
-      + '<div class="field"><label>난이도</label><select id="f-diff">'
-      + ['초급', '초중급', '중급', '고급'].map(function (d) { return '<option value="' + d + '"' + (song.difficulty === d ? ' selected' : '') + '>' + d + '</option>'; }).join('')
-      + '</select></div>'
-      + '<div class="field"><label>태그</label><input type="text" id="f-tags" value="' + esc(song.tags || '') + '" placeholder="jazz standard, bebop"></div>'
-      + '<div class="field full"><label>설명</label><textarea id="f-desc" style="min-height:60px">' + esc(song.description || '') + '</textarea></div>'
-      + '<div class="field full"><label>리드시트 (코드 차트) *</label>'
-      + '<textarea id="f-chart" style="min-height:150px" placeholder="[A]\nDm7 | G7 | Cmaj7 | Cmaj7 | Fm7 | Bb7 | Ebmaj7 | Ebmaj7">' + esc(chartText) + '</textarea>'
-      + '<div class="hint">[섹션] 이름으로 구역을 나누고, | 로 마디를 구분합니다. 한 마디에 코드가 2개면 "Dm7 G7"처럼 띄어 쓰면 자동으로 2·4박에 배치하고 화성을 분석합니다.</div></div>'
-      + '</div>'
-      + '<div class="row-actions">'
-      + '<button class="btn primary" id="btn-save-song">' + (isNew ? '곡 추가' : '저장') + '</button>'
-      + (isNew ? '' : '<button class="btn danger" id="btn-del-song">삭제</button>')
-      + '</div>';
+    refreshEditor();
+  }
 
-    $('#btn-save-song').addEventListener('click', function () {
-      var data = {
-        title: $('#f-title').value.trim(),
-        composer: $('#f-composer').value.trim(),
-        original_key: $('#f-key').value.trim(),
-        tempo_bpm: Number($('#f-tempo').value) || 120,
-        meter: $('#f-meter').value.trim() || '4/4',
-        song_form: $('#f-form').value.trim(),
-        difficulty: $('#f-diff').value,
-        tags: $('#f-tags').value.trim(),
-        description: $('#f-desc').value.trim(),
-        chart_text: $('#f-chart').value
-      };
-      if (!data.title) { toast('곡 제목을 입력하세요.', 'err'); return; }
-      if (!data.chart_text.trim()) { toast('리드시트(코드 차트)를 입력하세요.', 'err'); return; }
-      Store.saveSong(data, song.id).then(function (id) {
-        toast('저장했습니다: ' + data.title, 'ok');
-        state.manageSongId = id;
-        refreshManageLists();
-        if (state.isStatic) { toast('정적 버전이라 이 브라우저에만 저장됩니다.', 'ok'); }
-      }).catch(function (e) { toast('저장 실패: ' + e.message, 'err'); });
+  function bindEditor() {
+    var host = $('#editor-body');
+    $('#ed-title').addEventListener('input', function () { state.editor.title = this.value; });
+    $('#ed-chords').addEventListener('input', function () {
+      state.editor.chords = this.value.replace(/[|,;/]/g, ' ').split(/\s+/).filter(Boolean);
+      refreshEditor();
     });
-    if (!isNew) {
-      $('#btn-del-song').addEventListener('click', function () {
-        if (!confirm('"' + (song.title || '') + '" 곡을 삭제할까요?')) return;
-        Store.deleteSong(song.id).then(function () {
-          toast('삭제했습니다.', 'ok');
-          state.manageSongId = null;
-          refreshManageLists();
-          renderSongForm(null);
-        }).catch(function (e) { toast('삭제 실패: ' + e.message, 'err'); });
+    $$('#ed-durs button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.dataset.dur;
+        state.editor.mode = v === 'rest' ? 'rest' : 'note';
+        if (v !== 'rest') state.editor.dur = Number(v);
+        $$('#ed-durs button').forEach(function (x) { x.classList.toggle('active', x === b); });
+        refreshEditor();
       });
+    });
+    $('#ed-undo').addEventListener('click', function () {
+      state.editor.events.pop();
+      refreshEditor();
+    });
+    $('#ed-clear').addEventListener('click', function () {
+      if (!state.editor.events.length) return;
+      if (!confirm('기록한 음을 모두 지울까요?')) return;
+      state.editor.events = [];
+      refreshEditor();
+    });
+    $('#ed-tempo').addEventListener('input', function () {
+      state.editor.tempo = Number(this.value);
+      $('#ed-tempo-label').textContent = this.value;
+    });
+    $('#ed-play').addEventListener('click', playEditor);
+    $('#ed-stop').addEventListener('click', function () { A.stop(); });
+    $('#ed-save').addEventListener('click', saveEditorLick);
+    host.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-string]') : null;
+      if (!t) return;
+      var string = Number(t.dataset.string);
+      var fret = Number(t.dataset.fret);
+      editorAdd(string, fret);
+    });
+    state.editor.chords = ['Dm7', 'G7', 'Cmaj7'];
+  }
+
+  function editorAdd(string, fret) {
+    var ed = state.editor;
+    if (ed.mode === 'rest') {
+      ed.events.push({ type: 'rest', beat: editorCursor(), dur: ed.dur });
+      refreshEditor();
+      return;
+    }
+    var beat = editorCursor();
+    if (beat + ed.dur > 4 * 64) { toast('마디가 너무 많습니다. (64마디까지)', 'err'); return; }
+    ed.events.push({ type: 'note', string: string, fret: fret, beat: beat, dur: ed.dur });
+    A.pluck(JGA.freqOf(JGA.OPEN_STRINGS[string] + fret), null, 0.55, 0.22);
+    refreshEditor();
+  }
+
+  function refreshEditor() {
+    renderEditorNeck();
+    renderEditorTab();
+    renderEditorTable();
+    renderEditorPos();
+  }
+
+  function renderEditorPos() {
+    var cursor = editorCursor();
+    var bar = Math.floor(cursor / 4) + 1;
+    var beat = (cursor % 4) + 1;
+    var el2 = $('#ed-pos');
+    if (el2) el2.textContent = bar + '마디 ' + (Math.round(beat * 100) / 100) + '박';
+    var line = $('#ed-chord-line');
+    if (line) {
+      var chords = editorChords();
+      line.innerHTML = chords.map(function (c, i) {
+        var isNow = (chords.length && (Math.floor(cursor / 4) % chords.length) === i);
+        return '<span class="ed-chord' + (isNow ? ' active' : '') + '">' + esc(c) + '</span>';
+      }).join('<span class="ed-arrow">→</span>') || '<span class="hint">기준 코드 없음</span>';
     }
   }
 
-  function renderLickForm(lick) {
-    var host = $('#lick-form');
+  function renderEditorNeck() {
+    var host = $('#ed-neck');
     if (!host) return;
-    lick = lick || {};
-    var isNew = !lick.id;
-    $('#lick-form-title').textContent = isNew ? '새 릭 추가' : '릭 수정 — ' + (lick.title || '');
-    host.innerHTML = ''
-      + '<div class="form-grid">'
-      + '<div class="field"><label>제목 *</label><input type="text" id="l-title" value="' + esc(lick.title || '') + '"></div>'
-      + '<div class="field"><label>패턴 (진행 유형)</label><input type="text" id="l-pattern" value="' + esc(lick.pattern || '') + '" placeholder="예: ii-V-I Major in Ab"></div>'
-      + '<div class="field"><label>코드 진행</label><input type="text" id="l-prog" value="' + esc(lick.progression || '') + '" placeholder="예: Bbm7 | Eb7 | Abmaj7"></div>'
-      + '<div class="field"><label>키</label><input type="text" id="l-key" value="' + esc(lick.key_center || '') + '" placeholder="예: Ab Major"></div>'
-      + '<div class="field"><label>난이도</label><select id="l-diff">'
-      + ['초급', '초중급', '중급', '고급'].map(function (d) { return '<option value="' + d + '"' + (lick.difficulty === d ? ' selected' : '') + '>' + d + '</option>'; }).join('')
-      + '</select></div>'
-      + '<div class="field"><label>템포 (BPM)</label><input type="number" id="l-tempo" value="' + esc(lick.tempo_bpm || 120) + '" min="40" max="300"></div>'
-      + '<div class="field"><label>포지션</label><input type="text" id="l-pos" value="' + esc(lick.position || '') + '" placeholder="예: 5–9프렛"></div>'
-      + '<div class="field"><label>박 길이</label><input type="number" id="l-beats" step="0.5" value="' + esc(lick.beats || 8) + '"></div>'
-      + '<div class="field full"><label>탭 (6줄 ASCII) *</label>'
-      + '<textarea id="l-tab" style="min-height:140px" placeholder="e|---------------------------|\nB|------9--11-9--------------|\nG|---10----------10----------|\nD|11----------------11-10----|\nA|---------------------------|\nE|---------------------------|">' + esc(lick.tab || '') + '</textarea>'
-      + '<div class="hint">탭을 붙여넣으면 각 음의 줄/프렛/음이름을 자동 계산합니다. 코드 진행을 함께 적으면 음별 인터벌 해석도 자동으로 붙습니다.</div></div>'
-      + '<div class="field full"><label>설명</label><textarea id="l-desc" style="min-height:60px">' + esc(lick.description || '') + '</textarea></div>'
-      + '<div class="field full"><label>연주 팁</label><textarea id="l-tips" style="min-height:60px">' + esc(lick.tips || '') + '</textarea></div>'
-      + '</div>'
-      + '<div class="row-actions"><button class="btn primary" id="btn-save-lick">' + (isNew ? '릭 추가' : '저장') + '</button>'
-      + (isNew ? '' : '<button class="btn danger" id="btn-del-lick">삭제</button>') + '</div>';
-
-    $('#btn-save-lick').addEventListener('click', function () {
-      var tabText = $('#l-tab').value;
-      var prog = $('#l-prog').value;
-      var notes = notesFromTab(tabText, prog);
-      if (!notes.length) { toast('탭에서 음을 찾지 못했습니다. 6줄 탭을 붙여넣어 주세요.', 'err'); return; }
-      var beats = Number($('#l-beats').value) || 8;
-      var data = {
-        title: $('#l-title').value.trim(),
-        pattern: $('#l-pattern').value.trim(),
-        progression: prog.trim(),
-        key_center: $('#l-key').value.trim(),
-        difficulty: $('#l-diff').value,
-        tempo_bpm: Number($('#l-tempo').value) || 120,
-        position_desc: $('#l-pos').value.trim(),
-        beats: beats,
-        tab_text: tabText,
-        description: $('#l-desc').value.trim(),
-        tips: $('#l-tips').value.trim(),
-        notes: notes
-      };
-      if (!data.title) { toast('릭 제목을 입력하세요.', 'err'); return; }
-      Store.saveLick(data, lick.id).then(function (id) {
-        toast('저장했습니다: ' + data.title, 'ok');
-        state.editLickId = id;
-        refreshManageLists();
-      }).catch(function (e) { toast('저장 실패: ' + e.message, 'err'); });
-    });
-    if (!isNew) {
-      $('#btn-del-lick').addEventListener('click', function () {
-        if (!confirm('"' + (lick.title || '') + '" 릭을 삭제할까요?')) return;
-        Store.deleteLick(lick.id).then(function () {
-          toast('삭제했습니다.', 'ok');
-          state.editLickId = null;
-          refreshManageLists();
-          renderLickForm(null);
-        }).catch(function (e) { toast('삭제 실패: ' + e.message, 'err'); });
+    var W = 900, H = 210;
+    var left = 52, right = W - 16, top = 28, bottom = H - 42;
+    var openW = 34;
+    var nutX = left + openW;
+    var fw = (right - nutX) / 15;
+    var stringGap = (bottom - top) / 5;
+    var cursor = editorCursor();
+    var chord = editorChordAt(cursor);
+    var toneMap = {};
+    if (chord) {
+      JGA.chordTones(chord).forEach(function (t) {
+        toneMap[t.pc] = { interval: t.interval, name: t.name, root: t.interval === 'R' };
       });
     }
-  }
-
-  /** 탭 + 코드 진행 텍스트 -> 음표 배열(음이름/인터벌/해설 포함) */
-  function notesFromTab(tabText, progressionText) {
-    var notes = JGA.parseTab(tabText);
-    if (!notes.length) return [];
-    var chords = String(progressionText || '').replace(/[|,]/g, ' ').split(/\s+/).filter(Boolean);
-    var totalBeats = notes.reduce(function (max, n) { return Math.max(max, n.beat + 0.5); }, 0);
-    var chunk = chords.length ? totalBeats / chords.length : totalBeats;
-    return notes.map(function (n) {
-      var ci = chordishIndex(n.beat, chunk, chords.length);
-      var chord = chords[ci] || '';
-      var interval = chord ? JGA.intervalOf(JGA.midiToName(n.midi), chord) : '';
-      var role = !chord ? 'tone'
-        : (interval === 'R' ? 'root'
-          : (['3', 'b7', '7'].indexOf(interval) !== -1 ? 'guide'
-            : (['9', '11', '13'].indexOf(interval) !== -1 ? 'tension'
-              : (['b9', '#9', '#11', 'b13', '#5', 'b5'].indexOf(interval) !== -1 ? 'altered' : 'passing'))));
-      var name = JGA.midiToName(n.midi);
-      return {
-        index: n.index, string: n.string, fret: n.fret, note: name,
-        note_name: name.replace(/-?\d+$/, ''), midi: n.midi, freq: JGA.freqOf(n.midi),
-        beat: n.beat, dur: 0.5, chord: chord, interval: interval || '-', interval_kr: '',
-        role: role, comment: chord ? chord + '의 ' + interval : '', finger: 0
-      };
+    var svg = [];
+    svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" class="neck-svg ed-neck-svg" role="img" aria-label="릭 악보 지판">');
+    svg.push('<rect x="' + left + '" y="' + (top - 10) + '" width="' + (right - left) + '" height="' + (bottom - top + 20) + '" rx="6" fill="#12151c"/>');
+    // 클릭 영역 + 프렛
+    for (var f = 0; f <= 15; f++) {
+      var x0 = f === 0 ? left : nutX + (f - 1) * fw;
+      var w = f === 0 ? openW : fw;
+      for (var s = 1; s <= 6; s++) {
+        svg.push('<rect x="' + x0 + '" y="' + (top + (6 - s) * stringGap - stringGap / 2) + '" width="' + w + '" height="' + stringGap
+          + '" fill="transparent" class="ed-cell" data-string="' + s + '" data-fret="' + f + '"/>');
+      }
+    }
+    for (var i = 0; i <= 15; i++) {
+      var x = nutX + i * fw;
+      var isNut = i === 0;
+      svg.push('<line x1="' + x + '" y1="' + (top - 8) + '" x2="' + x + '" y2="' + (bottom + 8) + '" stroke="'
+        + (isNut ? '#cbd5e1' : '#2c3342') + '" stroke-width="' + (isNut ? 4 : 1) + '"/>');
+      if (i > 0) {
+        var num = i;
+        var isMarker = [3, 5, 7, 9, 12, 15].indexOf(num) !== -1;
+        svg.push('<text x="' + (x + fw / 2) + '" y="' + (bottom + 28) + '" text-anchor="middle" class="neck-fretnum' + (isMarker ? ' is-marker' : '') + '">' + num + '</text>');
+      }
+    }
+    [6, 5, 4, 3, 2, 1].forEach(function (stringNo) {
+      var y = top + (6 - stringNo) * stringGap;
+      var width = stringNo >= 5 ? 2.2 : (stringNo === 4 ? 1.7 : 1.2);
+      svg.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#3d4657" stroke-width="' + width + '"/>');
+      svg.push('<text x="' + (left - 16) + '" y="' + (y + 4) + '" text-anchor="middle" class="neck-stringname">'
+        + (['e', 'B', 'G', 'D', 'A', 'E'][6 - stringNo]) + '</text>');
     });
+    // 오픈현 클릭 영역 표시
+    svg.push('<text x="' + (left + openW / 2) + '" y="' + (top - 14) + '" text-anchor="middle" class="ed-open-label">open</text>');
+
+    // 기준 코드의 코드톤 (옅게)
+    if (chord) {
+      for (var ss = 1; ss <= 6; ss++) {
+        for (var ff = 0; ff <= 15; ff++) {
+          var pc = (JGA.OPEN_STRINGS[ss] + ff) % 12;
+          var tone = toneMap[pc];
+          if (!tone) continue;
+          var tx = ff === 0 ? left + openW / 2 : nutX + (ff - 1) * fw + fw / 2;
+          var ty = top + (6 - ss) * stringGap;
+          svg.push('<circle cx="' + tx + '" cy="' + ty + '" r="9" class="ed-tone' + (tone.root ? ' root' : '') + '"/>');
+          svg.push('<text x="' + tx + '" y="' + (ty + 3.5) + '" text-anchor="middle" class="ed-tone-label">' + esc(tone.interval) + '</text>');
+        }
+      }
+    }
+
+    // 기록된 음 (같은 줄·같은 프렛은 번호를 합쳐 표시)
+    var groups = {};
+    editorNotes().forEach(function (n) {
+      var key = n.string + ':' + n.fret;
+      if (!groups[key]) groups[key] = { string: n.string, fret: n.fret, order: [], note: n.note_name, role: n.role };
+      groups[key].order.push(n.index);
+    });
+    Object.keys(groups).forEach(function (key) {
+      var g = groups[key];
+      var dx = g.fret === 0 ? left + openW / 2 : nutX + (g.fret - 1) * fw + fw / 2;
+      var dy = top + (6 - g.string) * stringGap;
+      var label = g.order.join('·');
+      svg.push('<circle cx="' + dx + '" cy="' + dy + '" r="12" class="neck-dot neck-dot-' + g.role + ' ed-note-dot"/>');
+      svg.push('<text x="' + dx + '" y="' + (dy + 3.8) + '" text-anchor="middle" class="ed-note-label">' + esc(label) + '</text>');
+    });
+    svg.push('</svg>');
+    host.innerHTML = svg.join('');
   }
 
-  function chordishIndex(beat, chunk, count) {
-    if (!count) return 0;
-    var i = Math.floor(beat / chunk);
-    return Math.max(0, Math.min(count - 1, i));
+  function renderEditorTab() {
+    var pre = $('#ed-tab');
+    if (!pre) return;
+    var notes = editorNotes();
+    var cursor = editorCursor();
+    var cpb = 12;
+    var totalCells = Math.max(48, Math.ceil(cursor * cpb / 48) * 48);
+    var rows = { 6: [], 5: [], 4: [], 3: [], 2: [], 1: [] };
+    for (var s = 1; s <= 6; s++) for (var c = 0; c < totalCells; c++) rows[s].push('--');
+    var used = {};
+    notes.forEach(function (n) {
+      var cell = Math.min(totalCells - 1, Math.round(n.beat * cpb));
+      var slot = n.string + ':' + cell;
+      var guard = 0;
+      while (used[slot] && guard < 8) { cell = Math.min(totalCells - 1, cell + 1); slot = n.string + ':' + cell; guard++; }
+      used[slot] = true;
+      var txt = String(n.fret);
+      rows[n.string][cell] = txt.length === 1 ? ' ' + txt : txt;
+    });
+    var names = { 1: 'e', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+    var lines = [];
+    [1, 2, 3, 4, 5, 6].forEach(function (stringNo) {
+      var line = names[stringNo] + '|';
+      for (var c = 0; c < totalCells; c++) {
+        line += rows[stringNo][c];
+        if ((c + 1) % (cpb * 4) === 0) line += '|';
+      }
+      lines.push(line);
+    });
+    pre.textContent = lines.join('\n');
+  }
+
+  function renderEditorTable() {
+    var host = $('#ed-table');
+    var sum = $('#ed-summary');
+    if (!host) return;
+    var notes = editorNotes();
+    if (!notes.length) {
+      host.innerHTML = '';
+      if (sum) sum.innerHTML = '<span class="hint">아직 기록한 음이 없습니다. 지판을 눌러 시작하세요.</span>';
+      return;
+    }
+    var counts = { root: 0, guide: 0, tension: 0, altered: 0, passing: 0, chromatic: 0, tone: 0 };
+    notes.forEach(function (n) { counts[n.role] = (counts[n.role] || 0) + 1; });
+    if (sum) {
+      sum.innerHTML = '<b>' + notes.length + '음</b> · ' + (Math.ceil(editorCursor() / 4)) + '마디'
+        + ' · 코드톤 ' + (counts.root + counts.guide + counts.tone)
+        + ' · 텐션 ' + (counts.tension + counts.altered)
+        + ' · 어프로치 ' + (counts.passing + counts.chromatic);
+    }
+    host.innerHTML = notes.map(function (n) {
+      return '<div class="note-row">'
+        + '<span class="idx">' + n.index + '</span>'
+        + '<span class="nn">' + esc(n.note_name) + '</span>'
+        + '<span class="sf">' + n.string + '줄 ' + n.fret + '프렛</span>'
+        + '<span class="iv"><span class="iv-badge ' + esc(n.role) + '">' + esc(n.interval) + '</span>'
+        + '<span class="chord-mini">' + esc(n.chord || '-') + '</span></span>'
+        + '<span class="cm">' + esc(n.comment) + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  function playEditor() {
+    var notes = editorNotes();
+    if (!notes.length) { toast('먼저 지판을 눌러 음을 기록하세요.', 'err'); return; }
+    var totalBeats = Math.max(4, editorCursor());
+    var lick = {
+      title: state.editor.title || '내 릭',
+      notes: notes,
+      beats: totalBeats,
+      tempo_bpm: state.editor.tempo,
+      progression: editorChords().join(' ')
+    };
+    A.playLick(lick, {
+      bpm: state.editor.tempo,
+      chordVoicings: buildChordVoicings(lick),
+      metronome: state.metronomeOn
+    });
+    toast('▶ 미리듣기 (' + state.editor.tempo + ' BPM)', 'ok');
+  }
+
+  function saveEditorLick() {
+    var titleInput = $('#ed-title');
+    var title = (titleInput.value || '').trim();
+    var notes = editorNotes();
+    if (!title) { toast('릭 제목을 입력하세요.', 'err'); titleInput.focus(); return; }
+    if (!notes.length) { toast('지판을 눌러 음을 먼저 기록하세요.', 'err'); return; }
+    var chords = editorChords();
+    var keyCenter = '';
+    if (chords.length) {
+      try { keyCenter = JGA.analyze(chords).key.center; } catch (e) { keyCenter = ''; }
+    }
+    var data = {
+      title: title,
+      pattern: chords.length ? '나만의 릭 · ' + chords.join(' ') : '나만의 릭',
+      progression: chords.join(' '),
+      key_center: keyCenter,
+      difficulty: '중급',
+      tempo_bpm: state.editor.tempo,
+      position_desc: '악보 에디터',
+      beats: Math.max(1, Math.ceil(editorCursor())),
+      tab_text: $('#ed-tab').textContent,
+      description: '릭 악보 에디터에서 지판을 눌러 만든 릭.',
+      notes: notes
+    };
+    var btn = $('#ed-save');
+    btn.disabled = true;
+    Store.saveLick(data).then(function (id) {
+      btn.disabled = false;
+      toast('내 릭으로 저장했습니다: ' + title, 'ok');
+      if (!$('#library-detail').dataset.stale) $('#library-detail').dataset.stale = '1';
+    }).catch(function (e) {
+      btn.disabled = false;
+      toast('저장 실패: ' + e.message, 'err');
+    });
   }
 
   /* ================================================================
@@ -1243,33 +1446,9 @@
     state.view = view;
     $$('.tabs button').forEach(function (b) { b.classList.toggle('active', b.dataset.view === view); });
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + view); });
-    if (view === 'analyzer') renderAnalyzer();
-    if (view === 'licks' || view === 'library') renderLibrary();
-    if (view === 'manage') renderManage();
-    try { if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
-  }
-
-  function loadSong(id) {
-    Store.getSong(id).then(function (data) {
-      state.song = data.song;
-      state.sections = data.sections || [];
-      state.measures = (data.measures || []).map(function (m) {
-        var normalized = normalizeMeasure(m);
-        normalized.licks = m.licks || normalized.licks || [];
-        return normalized;
-      });
-      state.tempo = state.song.tempo_bpm || 120;
-      $('#global-tempo').value = state.tempo;
-      $('#tempo-label').textContent = state.tempo;
-      renderSongHead();
-      renderChart();
-      state.selectedMeasure = null;
-      renderPanel();
-      if (state.measures.length) selectMeasure(state.measures[0].number);
-    }).catch(function (e) {
-      toast('곡을 불러오지 못했습니다: ' + e.message, 'err');
-      showBanner({ ok: false, error: e.message, hints: ['sql/schema.sql 과 sql/seed_attya.sql 을 phpMyAdmin에서 가져오기 했는지 확인하세요.'] });
-    });
+    if (view === 'library') renderLibrary();
+    if (view === 'editor') renderEditor();
+    try { if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
 
   function showBanner(info) {
@@ -1283,18 +1462,18 @@
   }
 
   function checkDb() {
+    var banner = $('#db-banner');
     if (Store.isStatic) {
-      var banner = $('#db-banner');
       if (banner) {
         banner.classList.remove('hidden');
         banner.classList.add('note');
         banner.innerHTML = '<h4>GitHub Pages 미리보기 모드</h4>'
-          + '<div style="color:var(--muted);font-size:12.5px">내장된 All The Things You Are 데이터로 바로 연습할 수 있습니다. 추가한 곡·릭은 이 브라우저(localStorage)에만 저장됩니다. 실제 DB 저장은 XAMPP 버전에서 동작합니다.</div>';
+          + '<div style="color:var(--muted);font-size:12.5px">10곡이 내장되어 바로 연습할 수 있습니다. 추가한 곡·릭은 이 브라우저(localStorage)에만 저장됩니다.</div>';
       }
       return;
     }
     Store.api('songs.php').then(function () {
-      $('#db-banner').classList.add('hidden');
+      if (banner) banner.classList.add('hidden');
     }).catch(function (e) {
       if (e.payload && e.payload.db) showBanner(e.payload.db);
       else showBanner({ error: e.message, hints: ['XAMPP의 Apache/MySQL 실행 상태와 config/db.php 를 확인하세요.'] });
@@ -1302,11 +1481,9 @@
   }
 
   function init() {
-    // 탭
     $$('.tabs button').forEach(function (b) {
       b.addEventListener('click', function () { setView(b.dataset.view); });
     });
-    // 템포
     var tempoInput = $('#global-tempo');
     if (tempoInput) {
       tempoInput.addEventListener('input', function () {
@@ -1314,7 +1491,6 @@
         $('#tempo-label').textContent = state.tempo;
       });
     }
-    // 메트로놈
     var metroBtn = $('#btn-metronome');
     if (metroBtn) {
       metroBtn.addEventListener('click', function () {
@@ -1329,7 +1505,6 @@
         }
       });
     }
-    // 라이브러리 필터
     var search = $('#lib-search');
     if (search) {
       var timer = null;
@@ -1343,22 +1518,20 @@
     checkDb();
     Store.listSongs().then(function (songs) {
       state.songs = songs;
+      renderSongPicker();
       var song = songs.filter(function (s) { return s.slug === 'all-the-things-you-are'; })[0] || songs[0];
-      if (song) loadSong(song.id);
-      else {
-        toast('곡이 없습니다. [곡·릭 관리]에서 추가하세요.', 'err');
-        renderSongHead();
+      if (song) {
+        loadSong(song.id);
+      } else {
+        toast('곡이 없습니다. [+ 새 곡 추가]로 시작하세요.', 'err');
       }
     }).catch(function () {
-      // DB 없이도 정적 데이터로 화면을 채운다 (XAMPP 미설정 상태 안내)
       if (!Store.isStatic && window.JGA_DATA) {
-        var seed = Store.seedData();
-        state.song = seed.song;
-        state.sections = seed.sections;
-        state.measures = seed.measures;
-        renderSongHead();
-        renderChart();
-        if (state.measures.length) selectMeasure(1);
+        state.songs = Store.pack().songs.map(function (p) {
+          return Object.assign({}, p.song, { measure_count: p.measures.length, section_count: p.sections.length });
+        });
+        renderSongPicker();
+        if (state.songs.length) loadSong(state.songs[0].id);
       }
     });
   }
@@ -1366,5 +1539,19 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  window.JGAApp = { state: state, Store: Store, setView: setView, loadSong: loadSong };
+  window.JGAApp = {
+    state: state,
+    Store: Store,
+    setView: setView,
+    loadSong: loadSong,
+    renderEditor: renderEditor,
+    editor: {
+      notes: editorNotes,
+      add: editorAdd,
+      cursor: editorCursor,
+      tab: function () { var p = $('#ed-tab'); return p ? p.textContent : ''; },
+      setChords: function (txt) { state.editor.chords = String(txt || '').split(/\s+/).filter(Boolean); refreshEditor(); },
+      setDur: function (d) { state.editor.dur = Number(d); state.editor.mode = 'note'; }
+    }
+  };
 })();

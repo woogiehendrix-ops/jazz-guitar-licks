@@ -36,19 +36,17 @@ def main():
         shutil.copy2(os.path.join(BASE, "assets", "js", name),
                      os.path.join(DOCS, "assets", "js", name))
 
-    attya = read_json("attya.json")
+    standards = read_json("standards.json")
     licks = read_json("licks.json")
     voicings = read_json("voicings.json")
     payload = {
-        "song": attya.get("song"),
-        "sections": attya.get("sections", []),
-        "measures": attya.get("measures", []),
+        "songs": standards.get("songs", []),
         "licks": licks.get("licks", []),
         "voicings": voicings.get("voicings", {}),
     }
     data_js = (
-        "/* 자동 생성: python3 tools/build_docs.py (원본 data/attya.json, data/licks.json) */\n"
-        "window.JGA_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n"
+        "/* 자동 생성: python3 tools/build_docs.py (원본 data/standards.json, data/licks.json) */\n"
+        "window.JGA_DATA = " + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n"
     )
     with open(os.path.join(DOCS, "data", "attya-data.js"), "w", encoding="utf-8") as f:
         f.write(data_js)
@@ -61,10 +59,10 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>All The Things You Are — 재즈 기타 코드·릭 스터디</title>
-<meta name="description" content="All The Things You Are 36마디 화성 분석, 재즈 기타 코드 보이싱(Drop2/Drop3/Shell)과 손가락 번호, 릭 탭과 음별 화성 해설을 브라우저에서 바로. (GitHub Pages 미리보기)">
-<meta property="og:title" content="All The Things You Are — 재즈 기타 코드·릭 스터디">
-<meta property="og:description" content="36마디 화성 분석 · 코드 보이싱 · 릭 탭/음별 해설 · 코드 진행 분석기">
+<title>재즈 기타 스탠다드 10곡 — 코드·릭 스터디</title>
+<meta name="description" content="재즈 스탠다드 10곡의 화성 분석·기타 코드 보이싱·릭 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
+<meta property="og:title" content="재즈 기타 스탠다드 10곡 — 코드·릭 스터디">
+<meta property="og:description" content="10곡 화성 분석 · 코드 보이싱 · 릭 악보 에디터 · 코드 진행 분석">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
@@ -81,7 +79,7 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };
         f.write(html)
 
     open(os.path.join(DOCS, ".nojekyll"), "w").close()
-    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js")
+    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js (%d곡)" % len(payload["songs"]))
 
 
 if __name__ == "__main__":
