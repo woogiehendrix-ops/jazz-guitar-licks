@@ -194,13 +194,13 @@ def guide_tones(symbol):
 # 3. All The Things You Are - 36마디
 # ---------------------------------------------------------------------------
 SECTIONS = [
-    dict(code="A1", label="A1", start=1, end=8, key="Ab Major",
+    dict(code="A1", label="A1", start=1, end=8, key_center="Ab Major",
          note="Ab로 시작해 6마디에서 C 메이저로 전조. 곡의 주제 A."),
-    dict(code="A2", label="A2", start=9, end=16, key="Eb Major",
+    dict(code="A2", label="A2", start=9, end=16, key_center="Eb Major",
          note="Cm7로 시작해 Eb로 확정, 14마디에서 G 메이저로 전조."),
-    dict(code="B", label="B", start=17, end=24, key="G Major → E Major",
+    dict(code="B", label="B", start=17, end=24, key_center="G Major → E Major",
          note="G의 ii-V-I 뒤 F#m7-B7로 E에 도착, 마지막 마디 C7alt가 Fm로 되돌린다."),
-    dict(code="C", label="A'", start=25, end=36, key="Ab Major",
+    dict(code="C", label="A'", start=25, end=36, key_center="Ab Major",
          note="A1의 재현에 4마디가 더해진 12마디. Dbm7-Cm7-Bo7 라인과 턴어라운드가 백미."),
 ]
 
@@ -934,7 +934,7 @@ def build_seed_sql(measures, licks, voicings):
     for i, s in enumerate(SECTIONS):
         rows.append("(1, %s, %s, %d, %d, %s, %s, %d)" % (
             sql_escape(s["code"]), sql_escape(s["label"]), s["start"], s["end"],
-            sql_escape(s["key"]), sql_escape(s["note"]), i + 1))
+            sql_escape(s["key_center"]), sql_escape(s["note"]), i + 1))
     L.append(",\n".join(rows) + ";")
     L.append("")
     L.append("-- ---------------------------------------------------------------------")

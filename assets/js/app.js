@@ -365,6 +365,24 @@
     });
   }
 
+  function preferredVoicing(vs, hint, symbol) {
+    if (!vs || !vs.length || !hint) return 0;
+    var segment = hint;
+    if (symbol && hint.indexOf(symbol) !== -1) {
+      var parts = hint.split(/→|,/);
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].indexOf(symbol) !== -1) { segment = parts[i]; break; }
+      }
+    }
+    var fam = /Drop\s*3/i.test(segment) ? 'drop3' : (/Drop\s*2/i.test(segment) ? 'drop2' : (/Shell/i.test(segment) ? 'shell' : null));
+    var rs = /5\s*번줄/.test(segment) ? 5 : (/6\s*번줄/.test(segment) ? 6 : (/4\s*번줄/.test(segment) ? 4 : null));
+    for (var k = 0; k < vs.length; k++) {
+      if ((!fam || vs[k].family === fam) && (!rs || vs[k].root_string === rs)) return k;
+    }
+    for (var j = 0; j < vs.length; j++) if (fam && vs[j].family === fam) return j;
+    return 0;
+  }
+
   function voicingFreqs(v) {
     return v.strings.map(function (s, i) { return freqOfMidi(JGA.OPEN_STRINGS[s] + v.frets[i]); });
   }
@@ -472,7 +490,9 @@
   function selectMeasure(number) {
     state.selectedMeasure = number;
     state.selectedChord = 0;
-    state.selectedVoicing = 0;
+    var first = currentMeasure();
+    var firstChord = first && first.chords[0];
+    state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(firstChord.symbol), first.voicing_hint, firstChord.symbol) : 0;
     $$('.measure').forEach(function (c) { c.classList.toggle('selected', Number(c.dataset.measure) === Number(number)); });
     renderPanel();
     if (window.innerWidth <= 1180) {
@@ -571,7 +591,8 @@
     $$('[data-chord-index]', panel).forEach(function (card) {
       card.addEventListener('click', function () {
         state.selectedChord = Number(card.dataset.chordIndex);
-        state.selectedVoicing = 0;
+        var mc = m.chords[state.selectedChord];
+        state.selectedVoicing = mc ? preferredVoicing(voicingsFor(mc.symbol), m.voicing_hint, mc.symbol) : 0;
         renderPanel();
       });
     });
@@ -1223,7 +1244,7 @@
     $$('.tabs button').forEach(function (b) { b.classList.toggle('active', b.dataset.view === view); });
     $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + view); });
     if (view === 'analyzer') renderAnalyzer();
-    if (view === 'library') renderLibrary();
+    if (view === 'licks' || view === 'library') renderLibrary();
     if (view === 'manage') renderManage();
     try { if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
