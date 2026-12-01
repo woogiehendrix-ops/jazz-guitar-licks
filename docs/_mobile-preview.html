@@ -10,5 +10,17 @@
 </head>
 <body>
   <iframe id="frame" src="index.html" title="재즈 기타 스탠다드 모바일 미리보기"></iframe>
+<script>
+  /* #y=560 처럼 스크롤 위치를 지정해 모바일 화면을 캡처할 수 있게 하는 확인용 하네스 */
+  (function () {
+    var frame = document.getElementById('frame');
+    var m = /y=(\d+)/.exec(location.hash || '');
+    if (!m) return;
+    var y = parseInt(m[1], 10);
+    frame.addEventListener('load', function () {
+      try { frame.contentWindow.scrollTo(0, y); } catch (e) {}
+    });
+  })();
+</script>
 </body>
 </html>

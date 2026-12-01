@@ -57,7 +57,16 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -.01em; }
 .brand .emoji { font-size: 20px; }
 .brand small { font-weight: 500; color: var(--muted); font-size: 12px; }
 
-.tabs { display: flex; gap: 4px; background: var(--bg-2); padding: 4px; border-radius: 999px; border: 1px solid var(--line-soft); }
+.tabs { display: flex; gap: 4px; background: var(--bg-2); padding: 4px; border-radius: 999px; border: 1px solid var(--line-soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+@media (max-width: 720px) {
+  .topbar { gap: 10px 12px; padding: 10px 12px; }
+  .brand { font-size: 15.5px; }
+  .brand small { font-size: 11px; }
+  .tabs { order: 3; flex: 1 1 100%; }
+  .tabs button { padding: 7px 11px; font-size: 12.5px; }
+  .tempo-control input[type=range] { width: 92px; }
+}
 .tabs button {
   border: 0; background: transparent; color: var(--muted);
   padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; white-space: nowrap;
