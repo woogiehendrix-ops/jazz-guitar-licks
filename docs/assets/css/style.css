@@ -144,7 +144,7 @@ main { padding: 18px clamp(12px, 3vw, 28px) 60px; }
   padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line);
   background: var(--bg-2); color: var(--text); font-size: 13px; max-width: 260px;
 }
-.song-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px; flex: 1; min-width: 180px; }
+.song-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px; flex: 1 1 100%; min-width: 180px; }
 .song-chip {
   border: 1px solid var(--line); background: var(--panel-2); color: var(--muted);
   border-radius: 999px; padding: 6px 10px; font-size: 12px; white-space: nowrap;
@@ -186,6 +186,11 @@ main { padding: 18px clamp(12px, 3vw, 28px) 60px; }
 .song-title { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .song-sub { color: var(--muted); font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.song-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 720px) {
+  .song-actions { width: 100%; }
+  .song-actions .btn { flex: 1; justify-content: center; }
+}
 .chip {
   font-size: 12px; padding: 4px 9px; border-radius: 999px;
   background: var(--panel-2); border: 1px solid var(--line); color: var(--muted);

@@ -5,7 +5,7 @@
 
 이 스크립트가 아래 파일들의 "단일 원본(single source of truth)"이다.
     data/attya.json      : All The Things You Are 36마디 분석 데이터
-    data/licks.json      : 릭 18개 (탭/음표/음별 화성 해설)
+    data/licks.json      : 릭 40개 (탭/음표/음별 화성 해설)
     data/voicings.json   : 코드 보이싱 라이브러리 (Drop2/Drop3/Shell, 운지번호)
     sql/seed_attya.sql   : 위 데이터를 MySQL/MariaDB(phpMyAdmin)에 넣는 SQL
     docs/data/*.js       : GitHub Pages 정적 버전용 window.JGA_DATA
@@ -72,6 +72,11 @@ SCALES = {
     "Locrian": [0, 1, 3, 5, 6, 8, 10],
     "Whole Tone": [0, 2, 4, 6, 8, 10],
     "Major Bebop": [0, 2, 4, 5, 7, 9, 10, 11],
+    "Harmonic Minor": [0, 2, 3, 5, 7, 8, 11],
+    "Melodic Minor": [0, 2, 3, 5, 7, 9, 11],
+    "Lydian Dominant": [0, 2, 4, 6, 7, 9, 10],
+    "Bebop Dominant": [0, 2, 4, 5, 7, 9, 10, 11],
+    "Half-Whole Diminished": [0, 1, 3, 4, 6, 7, 9, 10],
 }
 
 INTERVAL_NAMES = {

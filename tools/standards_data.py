@@ -374,3 +374,220 @@ KEY_PLANS = {
         ("A3", 25, 32, "F Major"),
     ],
 }
+
+# ---------------------------------------------------------------------------
+# v9 추가 5곡 (id 110~114) — 기존 10곡은 그대로 두고 뒤에 붙인다.
+#   · 코드 진행은 Real Book / iReal Pro 계열 리드시트의 통용 버전을 기준으로 했다.
+#   · 한 마디에 코드가 2개 이상이면 띄어 쓴다(박을 균등 배분).
+# ---------------------------------------------------------------------------
+NEW_SONGS += [
+    dict(
+        id=110,
+        slug="oleo",
+        title="Oleo",
+        composer="Sonny Rollins",
+        lyricist="",
+        original_key="Bb Major",
+        tempo_bpm=240,
+        meter="4/4",
+        song_form="32마디 AABA",
+        difficulty="고급",
+        tags="jazz standard, rhythm changes, bebop, Bb major",
+        description="1954년 Sonny Rollins의 리듬 체인지 곡. Gershwin의 《I Got Rhythm》 화성을 빌려 I–VI–ii–V(A)와 5도씩 내려가는 도미넌트 체인(B)으로 이루어진, 재즈 잼의 필수곡.",
+        sections=[
+            ("A1", "A1", "Bb6–G7–Cm7–F7의 I–VI–ii–V 턴어라운드가 두 번, Fm7–Bb7–Eb–Ebm6로 이어진다.", 1, 8),
+            ("A2", "A2", "A1 반복. 마지막 마디가 Bb6로 떨어져 브리지를 준비한다.", 9, 16),
+            ("B", "B", "D7–G7–C7–F7이 2마디씩 5도 하행하는 리듬 체인지 브리지.", 17, 24),
+            ("A3", "A3", "A1을 다시 연주하고 Bb6로 마무리.", 25, 32),
+        ],
+        chart=[
+            ("A1", [
+                ["Bb6", "G7"], ["Cm7", "F7"], ["Bb6", "G7"], ["Cm7", "F7"],
+                ["Fm7"], ["Bb7"], ["Ebmaj7"], ["Ebm6"],
+            ]),
+            ("A2", [
+                ["Bb6", "G7"], ["Cm7", "F7"], ["Bb6", "G7"], ["Cm7", "F7"],
+                ["Fm7"], ["Bb7"], ["Ebmaj7"], ["Bb6"],
+            ]),
+            ("B", [
+                ["D7"], ["D7"], ["G7"], ["G7"],
+                ["C7"], ["C7"], ["F7"], ["F7"],
+            ]),
+            ("A3", [
+                ["Bb6", "G7"], ["Cm7", "F7"], ["Bb6", "G7"], ["Cm7", "F7"],
+                ["Fm7"], ["Bb7"], ["Ebmaj7"], ["Bb6"],
+            ]),
+        ],
+    ),
+    dict(
+        id=111,
+        slug="polka-dots-and-moonbeams",
+        title="Polka Dots and Moonbeams",
+        composer="Jimmy Van Heusen",
+        lyricist="Johnny Burke",
+        original_key="F Major",
+        tempo_bpm=72,
+        meter="4/4",
+        song_form="32마디 AABA",
+        difficulty="중급",
+        tags="jazz standard, ballad, modulation, F major",
+        description="1940년 Jimmy Van Heusen과 Johnny Burke의 발라드. A는 I–vi–ii–V로 부드럽게 돌고, 브리지에서 장3도 위 A장조로 전조했다가 A7–D7–Gm7–C7로 F에 돌아오는 구조가 백미.",
+        sections=[
+            ("A1", "A1", "Fmaj7–Dm7–Gm7–C7의 I–vi–ii–V. 5마디 Dm7–Db7과 6마디 F–Am7–Abm7의 반음 하행이 포인트.", 1, 8),
+            ("A2", "A2", "A1 반복. 마지막 마디 E7이 브리지의 A장조로 넘긴다.", 9, 16),
+            ("B", "B", "Amaj7로 장3도 전조. A#dim7이 지나가고 A7–D7–Gm7–C7로 F에 귀환.", 17, 24),
+            ("A3", "A3", "A1을 다시 연주하고 F6–Gm7–C7로 마무리.", 25, 32),
+        ],
+        chart=[
+            ("A1", [
+                ["Fmaj7", "Dm7"], ["Gm7", "C7"], ["Fmaj7", "Dm7"], ["Gm7", "A7"],
+                ["Dm7", "Db7"], ["Fmaj7", "Am7", "Abm7"], ["Gm7", "C7"], ["Fmaj7"],
+            ]),
+            ("A2", [
+                ["Fmaj7", "Dm7"], ["Gm7", "C7"], ["Fmaj7", "Dm7"], ["Gm7", "A7"],
+                ["Dm7", "Db7"], ["Fmaj7", "Am7", "Abm7"], ["Gm7", "C7"], ["Fmaj7", "E7"],
+            ]),
+            ("B", [
+                ["Amaj7", "A#dim7"], ["Bm7", "E7"], ["Amaj7", "F#m7"], ["Bm7"],
+                ["Amaj7", "A#dim7"], ["Bm7", "E7"], ["A7", "D7"], ["Gm7", "C7"],
+            ]),
+            ("A3", [
+                ["Fmaj7", "Dm7"], ["Gm7", "C7"], ["Fmaj7", "Dm7"], ["Gm7", "A7"],
+                ["Dm7", "Db7"], ["Fmaj7", "Am7", "Abm7"], ["Gm7", "C7"], ["F6", "Gm7", "C7"],
+            ]),
+        ],
+    ),
+    dict(
+        id=112,
+        slug="days-of-wine-and-roses",
+        title="Days of Wine and Roses",
+        composer="Henry Mancini",
+        lyricist="Johnny Mercer",
+        original_key="F Major",
+        tempo_bpm=120,
+        meter="4/4",
+        song_form="32마디 ABAC",
+        difficulty="중급",
+        tags="jazz standard, ABAC, ii-V, F major",
+        description="1962년 동명 영화의 주제가(아카데미 주제가상). 2마디째 Eb7#11로 곧바로 조성을 흔들고, B는 ii–V 연쇄, C는 Am7으로 시작해 Bm7b5–E7b9로 A단조를 거쳐 F로 돌아오는 ABAC 32마디.",
+        sections=[
+            ("A1", "A1", "Fmaj7–Eb7#11–Am7–D7b9로 출발해 Gm7을 거쳐 Eb7로 A를 닫는다.", 1, 8),
+            ("B", "B", "Am7–Dm7–Gm7–Gm7/F–Em7b5–A7b9–Dm7–G7–Gm7–C7의 ii–V 연쇄.", 9, 16),
+            ("A2", "A2", "A1 반복.", 17, 24),
+            ("C", "C", "Am7–Dm7–Bm7b5–E7b9로 A단조를 만들고 Am7–D7–Gm7–C7로 F에 착지.", 25, 32),
+        ],
+        chart=[
+            ("A1", [
+                ["Fmaj7"], ["Eb7#11"], ["Am7"], ["D7b9"],
+                ["Gm7"], ["Gm7"], ["Eb7"], ["Eb7"],
+            ]),
+            ("B", [
+                ["Am7"], ["Dm7"], ["Gm7"], ["Gm7/F"],
+                ["Em7b5", "A7b9"], ["Dm7", "G7"], ["Gm7"], ["C7"],
+            ]),
+            ("A2", [
+                ["Fmaj7"], ["Eb7#11"], ["Am7"], ["D7b9"],
+                ["Gm7"], ["Gm7"], ["Eb7"], ["Eb7"],
+            ]),
+            ("C", [
+                ["Am7"], ["Dm7"], ["Bm7b5"], ["E7b9"],
+                ["Am7", "D7"], ["Gm7", "C7"], ["Fmaj7"], ["Gm7", "C7"],
+            ]),
+        ],
+    ),
+    dict(
+        id=113,
+        slug="i-will-wait-for-you",
+        title="I Will Wait For You",
+        composer="Michel Legrand",
+        lyricist="Norman Gimbel",
+        original_key="D Minor",
+        tempo_bpm=120,
+        meter="4/4",
+        song_form="32마디 AA'",
+        difficulty="중급",
+        tags="jazz standard, minor key, ii-V-i, D minor",
+        description="1964년 영화 《셰르부르의 우산》의 주제곡. D단조에서 D7b9–Gm7, Db7–C7로 이어지는 반음 하행과 Em7b5–A7b9의 단조 ii–V가 반복되는 32마디 AA' 형식.",
+        sections=[
+            ("A1", "A1", "Dm7–D7b9–Gm7–Db7–C7sus–C7으로 내려가 Bbmaj7/F–Fmaj7에서 잠시 F장조, 다시 Em7b5–A7b9로 Dm7.", 1, 16),
+            ("A2", "A2", "A1 반복. 마지막 두 마디를 Dm7로 길게 끌며 마무리.", 17, 32),
+        ],
+        chart=[
+            ("A1", [
+                ["Dm7"], ["D7b9"], ["Gm7"], ["Db7"],
+                ["C7sus"], ["C7", "C7b9"], ["Bbmaj7/F", "Fmaj7"], ["Em7b5", "A7b9"],
+                ["Dm7"], ["D7b9"], ["Gm7", "Gm7/F"], ["Em7b5", "A7b9"],
+                ["Dm7", "Bm7b5"], ["Em7b5", "A7b9"], ["Dm7"], ["Em7b5", "A7b9"],
+            ]),
+            ("A2", [
+                ["Dm7"], ["D7b9"], ["Gm7"], ["Db7"],
+                ["C7sus"], ["C7", "C7b9"], ["Bbmaj7/F", "Fmaj7"], ["Em7b5", "A7b9"],
+                ["Dm7"], ["D7b9"], ["Gm7", "Gm7/F"], ["Em7b5", "A7b9"],
+                ["Dm7", "Bm7b5"], ["Em7b5", "A7b9"], ["Dm7"], ["Dm7"],
+            ]),
+        ],
+    ),
+    dict(
+        id=114,
+        slug="what-are-you-doing-the-rest-of-your-life",
+        title="What Are You Doing the Rest of Your Life?",
+        composer="Michel Legrand",
+        lyricist="Alan & Marilyn Bergman",
+        original_key="A Minor",
+        tempo_bpm=64,
+        meter="4/4",
+        song_form="40마디 AABA",
+        difficulty="고급",
+        tags="jazz standard, ballad, modulation, A minor",
+        description="1969년 영화 《The Happy Ending》의 주제가. A는 Am–Am/G#–Am7/G–F#m7b5로 반음씩 내려가는 라인, B는 A장조에서 Gb장조까지 전조하는 40마디 AABA 발라드.",
+        sections=[
+            ("A1", "A1", "Am–Am/G#–Am7/G–F#m7b5–Fmaj7의 하행 라인 뒤 Dm7–Dm7/C–Bm7–E7b13.", 1, 8),
+            ("A2", "A2", "A1 반복이되 6마디에서 Bm7b5–E7b9로 Amaj7에 해결.", 9, 16),
+            ("B", "B", "Bm7–E7–Amaj7로 A장조, Abm7–Db7–Gbmaj7로 Gb장조까지 전조한 뒤 Gm7–C7–Fmaj7–E7b13.", 17, 24),
+            ("A3", "A3", "A를 다시 연주하고 Fmaj7–F7#1 1–Am7/E–Bm7b5–E7b13로 A단조에 돌아와 마무리.", 25, 40),
+        ],
+        chart=[
+            ("A1", [
+                ["Am", "Am/G#"], ["Am7/G", "F#m7b5"], ["Fmaj7"], ["Fmaj7"],
+                ["Dm7"], ["Dm7/C"], ["Bm7"], ["E7b13"],
+            ]),
+            ("A2", [
+                ["Am", "Am/G#"], ["Am7/G", "F#m7b5"], ["Fmaj7"], ["Fmaj7"],
+                ["Dm7"], ["Bm7b5", "E7b9"], ["Amaj7"], ["Amaj7"],
+            ]),
+            ("B", [
+                ["Bm7", "E7"], ["Amaj7", "F#m7"], ["Bm7", "E7"], ["Amaj7"],
+                ["Abm7", "Db7"], ["Gbmaj7"], ["Gm7", "C7"], ["Fmaj7", "E7b13"],
+            ]),
+            ("A3", [
+                ["Am", "Am/G#"], ["Am7/G", "F#m7b5"], ["Fmaj7"], ["Fmaj7"],
+                ["Dm7"], ["Dm7/C"], ["Bm7"], ["E7b13"],
+                ["Fmaj7"], ["Bm7b5", "E7"], ["Fmaj7"], ["F7#11"],
+                ["Am7/E"], ["Bm7b5", "E7b13"], ["Am"], ["Bm7b5", "E7b9"],
+            ]),
+        ],
+    ),
+]
+
+KEY_PLANS.update({
+    "oleo": [
+        ("A1", 1, 8, "Bb Major"), ("A2", 9, 16, "Bb Major"),
+        ("B", 17, 24, "Bb Major"), ("A3", 25, 32, "Bb Major"),
+    ],
+    "polka-dots-and-moonbeams": [
+        ("A1", 1, 8, "F Major"), ("A2", 9, 16, "F Major"),
+        ("B", 17, 24, "A Major"), ("A3", 25, 32, "F Major"),
+    ],
+    "days-of-wine-and-roses": [
+        ("A1", 1, 8, "F Major"), ("B", 9, 16, "F Major"),
+        ("A2", 17, 24, "F Major"), ("C", 25, 32, "F Major"),
+    ],
+    "i-will-wait-for-you": [
+        ("A1", 1, 16, "D Minor"), ("A2", 17, 32, "D Minor"),
+    ],
+    "what-are-you-doing-the-rest-of-your-life": [
+        ("A1", 1, 8, "A Minor"), ("A2", 9, 16, "A Minor"),
+        ("B", 17, 20, "A Major"), ("B", 21, 22, "Gb Major"), ("B", 23, 24, "F Major"),
+        ("A3", 25, 40, "A Minor"),
+    ],
+})

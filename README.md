@@ -1,7 +1,7 @@
-# 🎸 재즈 기타 스탠다드 10곡 — 코드·릭 스터디
+# 🎸 재즈 기타 스탠다드 15곡 — 코드·릭 스터디
 
-재즈 스탠다드 **10곡**의 코드 진행을 교재로,
-**화성 분석 · 재즈 기타 보이싱 · 릭(lick) 연습 · 지판으로 만드는 릭 악보**를 한 화면에서 하는 웹 애플리케이션입니다.
+재즈 스탠다드 **15곡**의 코드 진행을 교재로,
+**화성 분석 · 재즈 기타 보이싱 · 릭 40종 연습 · 지판으로 만드는 릭 악보**를 한 화면에서 하는 웹 애플리케이션입니다.
 
 - **XAMPP 버전** (PHP 8 + MySQL/MariaDB + Apache): `index.php`, `api/*.php`, `sql/*.sql`
 - **정적 미리보기 버전** (GitHub Pages, 설치 없이 바로): `docs/index.html`
@@ -17,7 +17,7 @@
 
 ---
 
-## 1. 수록 곡 (10곡)
+## 1. 수록 곡 (15곡)
 
 | # | 곡 | 키 | 마디 | 형식 |
 | --- | --- | --- | --- | --- |
@@ -31,15 +31,20 @@
 | 8 | Solar | C Minor | 12 | 12마디 |
 | 9 | Satin Doll | C Major | 32 | AABA |
 | 10 | Confirmation | F Major | 32 | AABA |
+| 11 | Oleo | Bb Major | 32 | AABA (리듬 체인지) |
+| 12 | Polka Dots and Moonbeams | F Major | 32 | AABA |
+| 13 | Days of Wine and Roses | F Major | 32 | ABAC |
+| 14 | I Will Wait For You | D Minor | 32 | AA' |
+| 15 | What Are You Doing the Rest of Your Life? | A Minor | 40 | AABA |
 
-각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다.
+각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다. (15곡 · 456마디)
 
 ---
 
 ## 2. 화면은 3개 흐름으로 단순합니다
 
 ### ① 스탠다드 차트
-- 상단 **곡 선택 드롭다운 + 10곡 칩**으로 한 번에 곡을 바꿉니다.
+- 상단 **곡 선택 드롭다운 + 15곡 칩**으로 한 번에 곡을 바꿉니다.
 - 마디 칸 안에 연주에 바로 쓰는 정보가 같이 나옵니다: **추천 스케일 · 가이드톤(3·7) · 추천 텐션 · 화성 역할 배지**(`ii–V`, `토닉`, `도미넌트`, `세컨더리 V`, `전조` …).
 - 마디를 누르면 오른쪽 패널에 **화성 해설 · 스케일 · 가이드톤 · 코드 보이싱 · 추천 텐션 · 어울리는 릭**이 나옵니다.
 - 코드를 누르면 스트럼/아르페지오로 소리를 들어볼 수 있습니다.
@@ -53,7 +58,7 @@
 - **Web Audio 미리듣기** 후 제목을 넣고 **내 릭으로 저장**(XAMPP: MySQL `api/licks.php`, Pages: `localStorage`).
 
 ### ③ 릭 라이브러리 · 진행 분석
-- 기본 릭 18개 + 내가 만든 릭을 검색·난이도 필터로 찾고, 지판/탭/음별 해설을 봅니다.
+- 기본 릭 **40개**(ii–V–I · 단조 ii–V–i · 7alt/7#11/홀 톤/비밥 도미넌트 · 트라이톤 대리 · 턴어라운드 · 블루스 · Maj7/m7 솔로) + 내가 만든 릭을 검색·난이도 필터로 찾고, 지판/탭/음별 해설을 봅니다.
 - 코드 진행을 입력하면 **조성 추정 · 로마숫자/스케일 · ii-V-I/트라이톤 대리/패싱 디미니시드 검출 · 어울리는 릭 추천**.
 
 ---
@@ -78,11 +83,19 @@ C:\xampp\htdocs\jazz-guitar-apm\          (Windows)
 ### 3-4. 데이터베이스 만들기 (phpMyAdmin)
 1. http://localhost/phpmyadmin 접속 → **가져오기(Import)**
 2. `sql/schema.sql` → 실행 (DB·테이블 생성)
-3. `sql/seed_attya.sql` → 실행 (**All The Things You Are** + 릭 18개)
-4. `sql/seed_standards.sql` → 실행 (**나머지 9곡**)
+3. `sql/seed_attya.sql` → 실행 (**All The Things You Are** + 릭 40개)
+4. `sql/seed_standards.sql` → 실행 (**나머지 14곡**)
 
 > ⚠️ 순서 중요: **schema.sql → seed_attya.sql → seed_standards.sql**
-> `seed_standards.sql` 은 릭을 새로 넣지 않고 `seed_attya.sql` 이 넣은 릭 18개를 참조합니다.
+> `seed_standards.sql` 은 릭을 새로 넣지 않고 `seed_attya.sql` 이 넣은 릭 40개를 참조합니다.
+
+#### 이미 v8(10곡·릭 18개)을 설치해 쓰고 있다면
+`sql/seed_licks_v2.sql` **하나만** 가져오면 됩니다. 기존 곡·마디·내가 만든 릭은 그대로 두고
+릭 19~40과 마디 연결만 더합니다(여러 번 실행해도 안전). 그다음 새 5곡까지 넣으려면 `sql/seed_standards.sql` 을 이어서 가져오세요.
+
+```
+기존 DB: seed_licks_v2.sql  →  seed_standards.sql
+```
 
 ### 3-5. 접속
 브라우저에서 **http://localhost/jazz-guitar-apm/** 를 엽니다.
@@ -100,7 +113,7 @@ host: localhost   user: root   password: ''   db: jazz_guitar_db   charset: utf8
 | 곡이 1개만 보임 | `sql/seed_standards.sql` 을 아직 가져오지 않음 |
 | `Unknown database 'jazz_guitar_db'` | `sql/schema.sql` 을 먼저 가져오기 |
 | `could not find driver` | `php.ini` 에서 `extension=pdo_mysql` 주석 해제 후 Apache 재시작 |
-| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 10곡 연습이 가능합니다. |
+| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 15곡 연습이 가능합니다. |
 
 ---
 
@@ -121,12 +134,13 @@ jazz-guitar-apm/
 │   └── analyze.php         # 코드 진행 분석 + 릭 추천
 ├── sql/
 │   ├── schema.sql          # DB/테이블 생성
-│   ├── seed_attya.sql      # All The Things You Are + 릭 18개
-│   └── seed_standards.sql  # 추가 9곡 (자동 생성)
+│   ├── seed_attya.sql      # All The Things You Are + 릭 40개
+│   ├── seed_licks_v2.sql   # 릭 19~40 + 마디 연결만 추가 (기존 DB 업그레이드용)
+│   └── seed_standards.sql  # 추가 14곡 (자동 생성)
 ├── data/
-│   ├── standards.json      # 10곡 전체 (섹션/마디/코드/분석/릭 매핑)
+│   ├── standards.json      # 15곡 전체 456마디 (섹션/마디/코드/분석/릭 매핑)
 │   ├── attya.json          # 1번 곡 원본
-│   ├── licks.json          # 릭 18개
+│   ├── licks.json          # 릭 40개
 │   └── voicings.json       # 보이싱 라이브러리
 ├── assets/
 │   ├── shell.html          # 화면 골격(XAMPP/정적 공용)
@@ -139,12 +153,14 @@ jazz-guitar-apm/
 ├── docs/                   # GitHub Pages 정적 버전 (빌드 산출물)
 ├── tests/
 │   ├── theory_test.php     # 화성 엔진 점검
-│   ├── standards_test.py   # 10곡 데이터 검증
+│   ├── standards_test.py   # 15곡·40릭 데이터 검증
 │   └── parity_dump.php/.js # PHP ↔ JS 결과 동일성 확인
 └── tools/
-    ├── standards_data.py   # 9곡 원본 차트/섹션/키 계획
+    ├── standards_data.py   # 14곡 원본 차트/섹션/키 계획
     ├── build_standards.py  # data/standards.json + sql/seed_standards.sql 생성
-    ├── licks_data.py       # 릭 원본 데이터
+    ├── licks_data.py       # 릭 1~18 원본 데이터
+    ├── licks_data_more.py  # 릭 19~40 원본 데이터 (v9 확충분)
+    ├── build_licks_v2_sql.py # sql/seed_licks_v2.sql 생성
     ├── generate_data.py    # 1번 곡/릭/보이싱 JSON + seed_attya.sql 생성
     └── build_docs.py       # docs/ 정적 버전 빌드
 ```
@@ -203,11 +219,14 @@ Am7 | D7 | Gmaj7 | Gmaj7
 # 화성 엔진(PHP) 자체 점검
 php tests/theory_test.php
 
-# 10곡 데이터 검증
+# 15곡·40릭 데이터 검증
 python3 tests/standards_test.py
 
-# 9곡 데이터/SQL 재생성  (data/standards.json, sql/seed_standards.sql)
+# 14곡 데이터/SQL 재생성  (data/standards.json, sql/seed_standards.sql)
 python3 tools/build_standards.py
+
+# 기존 DB 업그레이드용 릭 SQL 재생성 (sql/seed_licks_v2.sql)
+python3 tools/build_licks_v2_sql.py
 
 # 1번 곡/릭/보이싱 재생성   (data/attya.json, data/licks.json, sql/seed_attya.sql)
 python3 tools/generate_data.py --check
@@ -220,7 +239,7 @@ python3 tools/build_docs.py
 php tests/parity_dump.php > /tmp/php.json && node tests/parity_dump.js > /tmp/js.json
 ```
 
-> `tools/generate_data.py` 를 다시 돌린 뒤에는 `tools/build_standards.py` → `tools/build_docs.py` 순서로 다시 실행하세요.
+> `tools/generate_data.py` 를 다시 돌린 뒤에는 `tools/build_standards.py` → `tools/build_licks_v2_sql.py` → `tools/build_docs.py` 순서로 다시 실행하세요.
 
 화성 엔진(`lib/theory.php` ↔ `assets/js/theory.js`)은 같은 규칙으로 구현되어
 같은 코드 진행에 대해 동일한 조성·로마 숫자·패턴을 돌려줍니다.
@@ -239,8 +258,14 @@ php tests/parity_dump.php > /tmp/php.json && node tests/parity_dump.js > /tmp/js
 - **Solar** — Miles Davis (1954)
 - **Satin Doll** — Duke Ellington / Billy Strayhorn / Johnny Mercer (1953)
 - **Confirmation** — Charlie Parker (1945)
+- **Oleo** — Sonny Rollins (1954)
+- **Polka Dots and Moonbeams** — Jimmy Van Heusen / Johnny Burke (1940)
+- **Days of Wine and Roses** — Henry Mancini / Johnny Mercer (1962)
+- **I Will Wait For You** — Michel Legrand / Norman Gimbel (1964)
+- **What Are You Doing the Rest of Your Life?** — Michel Legrand / Alan & Marilyn Bergman (1969)
 
-코드 보이싱/릭은 교육용으로 작성한 예시이며, 정답은 연주자마다 다를 수 있습니다.
+코드 보이싱/릭 40종은 교육용으로 작성한 예시이며, 정답은 연주자마다 다를 수 있습니다.
+15곡의 코드 진행은 Real Book / iReal Pro 계열 리드시트의 통용 버전을 기준으로 정리했고, 실제 밴드의 차트와는 세부가 다를 수 있습니다.
 화면·엔진 구현: HTML/CSS/Vanilla JS + PHP 8 (PDO) + MySQL/MariaDB.
 
 ## 라이선스

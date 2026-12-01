@@ -1,6 +1,6 @@
 /*!
  * 재즈 기타 스탠다드 — 앱 본체
- *  ① 스탠다드 차트 (10곡)  ② 릭 악보 만들기  ③ 릭 라이브러리 · 진행 분석
+ *  ① 스탠다드 차트 (15곡)  ② 릭 악보 만들기  ③ 릭 라이브러리 · 진행 분석
  * XAMPP(api) 모드와 GitHub Pages(정적, localStorage) 모드에서 같은 코드로 동작합니다.
  */
 (function () {
@@ -166,41 +166,83 @@
 
     api: function (path, opts) {
       opts = opts || {};
-      var url = (CONFIG.apiBase || 'api/') + path;
-      var init = { method: opts.method || 'GET', headers: { 'Accept': 'application/json' } };
-      if (opts.body !== undefined) {
-        init.headers['Content-Type'] = 'application/json';
-        init.body = JSON.stringify(opts.body);
-      }
-      return fetch(url, init).then(function (res) {
-        return res.json().catch(function () { return { ok: false, error: '서버 응답을 해석할 수 없습니다.' }; })
-          .then(function (json) {
-            if (!res.ok || json.ok === false) {
-              var err = new Error(json.error || ('HTTP ' + res.status));
-              err.payload = json;
-              throw err;
+      var method = String(opts.method || 'GET').toUpperCase();
+
+      function send(verb, override) {
+        var url = (CONFIG.apiBase || 'api/') + path;
+        if (override) url += (url.indexOf('?') === -1 ? '?' : '&') + '_method=' + override;
+        var init = { method: verb, headers: { 'Accept': 'application/json' } };
+        if (opts.body !== undefined || override) {
+          init.headers['Content-Type'] = 'application/json';
+          var payload = {};
+          if (opts.body && typeof opts.body === 'object') {
+            for (var k in opts.body) {
+              if (Object.prototype.hasOwnProperty.call(opts.body, k)) payload[k] = opts.body[k];
             }
-            return json;
-          });
+          }
+          if (override) payload._method = override;
+          init.body = JSON.stringify(payload);
+        }
+        return fetch(url, init).then(function (res) {
+          return res.json().catch(function () { return { ok: false, error: '서버 응답을 해석할 수 없습니다.' }; })
+            .then(function (json) {
+              if (!res.ok || json.ok === false) {
+                var err = new Error(json.error || ('HTTP ' + res.status));
+                err.payload = json;
+                err.status = res.status;
+                throw err;
+              }
+              return json;
+            });
+        }, function (netErr) {
+          var e = new Error('서버에 연결하지 못했습니다.');
+          e.network = true;
+          e.cause = netErr;
+          throw e;
+        });
+      }
+
+      if (method === 'GET' || method === 'POST') return send(method);
+
+      /*
+       * XAMPP(Apache)는 PUT/DELETE 를 그대로 받지만, InfinityFree 같은 무료 호스팅은
+       * 방화벽/mod_security 가 먼저 막아 403·405·501 을 돌려주기도 한다.
+       * 그때는 같은 요청을 POST + `_method` 오버라이드로 한 번 더 보낸다.
+       */
+      return send(method).catch(function (err) {
+        var blocked = err && (err.network || [0, 403, 405, 501, 502].indexOf(Number(err.status)) !== -1);
+        if (!blocked) throw err;
+        return send('POST', method);
       });
     },
 
     listSongs: function () {
       if (!this.isStatic) return this.api('songs.php').then(function (r) { return r.songs || []; });
       var pack = this.pack();
-      var songs = pack.songs.map(function (p) {
-        return Object.assign({}, p.song, {
+      var hidden = LS.read('jga:hidden:songs', []).map(String);
+      var byId = {};
+      var order = [];
+      pack.songs.forEach(function (p) {
+        var row = Object.assign({}, p.song, {
           measure_count: p.measures.length,
           section_count: p.sections.length
         });
+        byId[String(row.id)] = row;
+        order.push(String(row.id));
       });
+      /* 사용자가 고친 곡은 같은 id로 덮어써서 목록에 한 번만 나오게 한다 */
       LS.read('jga:user:songs', []).forEach(function (s) {
-        songs.push(Object.assign({}, s, {
+        var row = Object.assign({}, s, {
           measure_count: (s.measures || []).length,
           section_count: (s.sections || []).length
-        }));
+        });
+        var key = String(row.id);
+        if (!byId[key]) order.push(key);
+        byId[key] = row;
       });
-      return Promise.resolve(songs);
+      return Promise.resolve(order.filter(function (id) {
+        return hidden.indexOf(id) === -1;
+      }).map(function (id) { return byId[id]; }));
     },
 
     getSong: function (id) {
@@ -213,19 +255,25 @@
           };
         });
       }
+      if (LS.read('jga:hidden:songs', []).map(String).indexOf(String(id)) !== -1) {
+        return Promise.reject(new Error('삭제한 곡입니다.'));
+      }
+      /* 고친 곡(사용자 버전)이 기본 데이터보다 우선한다 */
+      var mine = LS.read('jga:user:songs', []).filter(function (s) { return String(s.id) === String(id); })[0];
+      if (mine) {
+        return Promise.resolve({
+          song: mine,
+          sections: mine.sections || [],
+          measures: (mine.measures || []).map(normalizeMeasure)
+        });
+      }
       var pack = this.pack();
       for (var i = 0; i < pack.songs.length; i++) {
         if (String(pack.songs[i].song.id) === String(id)) {
           return Promise.resolve(pack.songs[i]);
         }
       }
-      var found = LS.read('jga:user:songs', []).filter(function (s) { return String(s.id) === String(id); })[0];
-      if (!found) return Promise.reject(new Error('곡을 찾을 수 없습니다.'));
-      return Promise.resolve({
-        song: found,
-        sections: found.sections || [],
-        measures: (found.measures || []).map(normalizeMeasure)
-      });
+      return Promise.reject(new Error('곡을 찾을 수 없습니다.'));
     },
 
     saveSong: function (data, id) {
@@ -239,6 +287,10 @@
       sections.forEach(function (s) { s.measures.forEach(function (m) { measures.push(m); }); });
       var songId = id || ('u' + Date.now());
       var existing = songs.filter(function (s) { return String(s.id) === String(songId); })[0];
+      if (!existing) {
+        existing = this.pack().songs.map(function (p) { return p.song; })
+          .filter(function (s) { return String(s.id) === String(songId); })[0];
+      }
       var song = Object.assign({}, existing || {}, data, {
         id: songId, is_seed: 0, slug: existing ? existing.slug : ('user-' + songId),
         sections: sections, measures: measures, updated_at: new Date().toISOString()
@@ -253,6 +305,10 @@
       if (!this.isStatic) return this.api('songs.php?id=' + id, { method: 'DELETE' });
       var songs = LS.read('jga:user:songs', []).filter(function (s) { return String(s.id) !== String(id); });
       LS.write('jga:user:songs', songs);
+      /* 기본 제공 곡도 목록에서 사라지게: 지운 id를 기억한다 */
+      var hidden = LS.read('jga:hidden:songs', []).map(String);
+      if (hidden.indexOf(String(id)) === -1) hidden.push(String(id));
+      LS.write('jga:hidden:songs', hidden);
       return Promise.resolve({ ok: true });
     },
 
@@ -431,6 +487,13 @@
   function renderSongPicker() {
     var host = $('#song-picker');
     if (!host) return;
+    if (!state.songs.length) {
+      host.innerHTML = '<label class="picker-label">곡</label>'
+        + '<span class="hint">아직 곡이 없습니다.</span>'
+        + '<button class="btn primary add-song" id="btn-add-song">+ 새 곡 추가</button>';
+      $('#btn-add-song').addEventListener('click', function () { openSongModal(); });
+      return;
+    }
     var select = '<select id="song-select" aria-label="곡 선택">' + state.songs.map(function (s) {
       return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(state.currentSongId) ? ' selected' : '') + '>'
         + esc(s.title) + (s.original_key ? ' · ' + esc(s.original_key) : '') + '</option>';
@@ -445,7 +508,7 @@
     $$('.song-chip', host).forEach(function (b) {
       b.addEventListener('click', function () { loadSong(b.dataset.songId); });
     });
-    $('#btn-add-song').addEventListener('click', openSongModal);
+    $('#btn-add-song').addEventListener('click', function () { openSongModal(); });
   }
 
   function shortTitle(t) {
@@ -459,38 +522,76 @@
       'Misty': 'Misty',
       'Solar': 'Solar',
       'Satin Doll': 'Satin Doll',
-      'Confirmation': 'Confirmation'
+      'Confirmation': 'Confirmation',
+      'Oleo': 'Oleo',
+      'Polka Dots and Moonbeams': 'Polka Dots',
+      'Days of Wine and Roses': 'Wine & Roses',
+      'I Will Wait For You': 'I Will Wait',
+      'What Are You Doing the Rest of Your Life?': 'What Are You Doing'
     };
     return map[t] || t;
   }
 
-  function openSongModal() {
+  function openSongModal(opts) {
     var host = $('#modal-host');
     if (!host) return;
+    var editing = !!(opts && opts.mode === 'edit') && state.song && state.song.id != null;
+    var chartText = editing ? chartTextFromState() : '';
+    var s = editing ? (state.song || {}) : {};
+    var heading = editing ? '곡 수정' : '새 곡 추가';
+    var action = editing ? '수정 저장' : '곡 추가';
     host.innerHTML = ''
       + '<div class="modal-backdrop">'
-      + '<div class="modal-card" role="dialog" aria-modal="true" aria-label="새 곡 추가">'
-      + '<div class="modal-head"><h3>새 곡 추가</h3><button class="modal-x" data-close="1" aria-label="닫기">✕</button></div>'
+      + '<div class="modal-card" role="dialog" aria-modal="true" aria-label="' + heading + '">'
+      + '<div class="modal-head"><h3>' + heading + '</h3><button class="modal-x" data-close="1" aria-label="닫기">✕</button></div>'
       + '<div class="modal-body">'
-      + '<div class="field"><label for="ns-title">제목 *</label><input id="ns-title" type="text" placeholder="예: Softly as in a Morning Sunrise"></div>'
+      + '<div class="field"><label for="ns-title">제목 *</label><input id="ns-title" type="text" placeholder="예: Softly as in a Morning Sunrise" value="' + esc(s.title || '') + '"></div>'
       + '<div class="form-2col">'
-      + '<div class="field"><label for="ns-key">키</label><input id="ns-key" type="text" placeholder="예: C Minor"></div>'
-      + '<div class="field"><label for="ns-tempo">템포 (BPM)</label><input id="ns-tempo" type="number" value="120" min="40" max="300"></div>'
+      + '<div class="field"><label for="ns-key">키</label><input id="ns-key" type="text" placeholder="예: C Minor" value="' + esc(s.original_key || '') + '"></div>'
+      + '<div class="field"><label for="ns-tempo">템포 (BPM)</label><input id="ns-tempo" type="number" value="' + esc(s.tempo_bpm || 120) + '" min="40" max="300"></div>'
       + '</div>'
       + '<div class="field"><label for="ns-chart">코드 차트 *</label>'
-      + '<textarea id="ns-chart" spellcheck="false" placeholder="[A]\nDm7 | G7 | Cmaj7 | Cmaj7\n[ B ]\nAm7 | D7 | Gmaj7 | Gmaj7"></textarea>'
+      + '<textarea id="ns-chart" spellcheck="false" placeholder="[A]\nDm7 | G7 | Cmaj7 | Cmaj7\n[ B ]\nAm7 | D7 | Gmaj7 | Gmaj7">' + esc(chartText) + '</textarea>'
       + '<div class="hint">[섹션]으로 구역을 나누고, <b>|</b> 로 마디를 구분합니다. 한 마디에 코드 2개는 <b>Dm7 G7</b> 처럼 띄어 쓰세요.</div></div>'
       + '<div id="ns-msg" class="form-msg"></div>'
+      + (editing ? '<div class="hint">저장하면 차트·마디·코드가 다시 분석되어 바로 반영됩니다.</div>' : '')
       + '</div>'
-      + '<div class="modal-actions"><button class="btn" data-close="1">취소</button><button class="btn primary" id="ns-save">곡 추가</button></div>'
+      + '<div class="modal-actions"><button class="btn" data-close="1">취소</button><button class="btn primary" id="ns-save">' + action + '</button></div>'
       + '</div></div>';
+    state.songModalMode = editing ? 'edit' : 'create';
     $$('[data-close]', host).forEach(function (b) { b.addEventListener('click', closeModal); });
     host.querySelector('.modal-backdrop').addEventListener('click', function (e) {
       if (e.target === e.currentTarget) closeModal();
     });
     document.addEventListener('keydown', modalEsc);
-    $('#ns-save').addEventListener('click', saveNewSong);
+    $('#ns-save').addEventListener('click', saveSongForm);
     setTimeout(function () { var t = $('#ns-title'); if (t) t.focus(); }, 30);
+  }
+
+  /** 현재 화면의 섹션·마디·코드를 다시 리드시트 텍스트로 만든다 (수정 모달 채우기용) */
+  function chartTextFromState() {
+    if (!state.measures.length) return '';
+    var codes = [];
+    (state.sections || []).forEach(function (s) { if (s && s.code && codes.indexOf(s.code) === -1) codes.push(s.code); });
+    state.measures.forEach(function (m) { if (m.section && codes.indexOf(m.section) === -1) codes.push(m.section); });
+    var lines = [];
+    codes.forEach(function (code) {
+      var bars = state.measures.filter(function (m) { return m.section === code; });
+      if (!bars.length) return;
+      lines.push('[' + code + ']');
+      var row = [];
+      bars.forEach(function (m) {
+        var symbols = (m.chords || []).map(function (c) { return c.symbol; });
+        if (!symbols.length) {
+          symbols = String(m.chords_text || '').split(/[\s,]+/).filter(Boolean);
+        }
+        if (!symbols.length) return;
+        row.push(symbols.join(' '));
+        if (row.length === 4) { lines.push(row.join(' | ')); row = []; }
+      });
+      if (row.length) lines.push(row.join(' | '));
+    });
+    return lines.join('\n');
   }
 
   function modalEsc(e) { if (e.key === 'Escape') closeModal(); }
@@ -501,12 +602,13 @@
     document.removeEventListener('keydown', modalEsc);
   }
 
-  function saveNewSong() {
+  function saveSongForm() {
     var title = $('#ns-title').value.trim();
     var chart = $('#ns-chart').value;
     var msg = $('#ns-msg');
     if (!title) { msg.textContent = '곡 제목을 입력하세요.'; return; }
     if (!chart.trim()) { msg.textContent = '코드 차트를 입력하세요.'; return; }
+    var editing = state.songModalMode === 'edit';
     var data = {
       title: title,
       original_key: $('#ns-key').value.trim(),
@@ -518,18 +620,58 @@
     var btn = $('#ns-save');
     btn.disabled = true;
     msg.textContent = '저장 중…';
-    Store.saveSong(data).then(function (id) {
+    Store.saveSong(data, editing ? state.currentSongId : null).then(function (id) {
       return Store.listSongs().then(function (songs) {
         state.songs = songs;
         closeModal();
         renderSongPicker();
-        loadSong(id);
-        toast('곡을 추가했습니다: ' + title, 'ok');
+        return loadSong(id).then(function () {
+          toast((editing ? '곡을 수정했습니다: ' : '곡을 추가했습니다: ') + title, 'ok');
+        });
       });
     }).catch(function (e) {
       msg.textContent = '저장 실패: ' + e.message;
       btn.disabled = false;
     });
+  }
+
+  /** 현재 곡 삭제 → 목록에서 다음 곡(없으면 이전 곡)으로 전환 */
+  function deleteCurrentSong() {
+    var s = currentSongMeta();
+    if (!s || s.id == null) { toast('삭제할 곡이 없습니다.', 'err'); return; }
+    var id = s.id;
+    var title = s.title || '이 곡';
+    var idx = state.songs.map(function (x) { return String(x.id); }).indexOf(String(id));
+    if (!confirm('「' + title + '」 곡을 삭제할까요?\n\n코드 차트·마디·릭 연결이 함께 삭제되며 되돌릴 수 없습니다.')) return;
+    Store.deleteSong(id).then(function () {
+      return Store.listSongs().then(function (songs) {
+        state.songs = songs;
+        renderSongPicker();
+        if (!songs.length) {
+          emptySongView();
+          toast('곡을 삭제했습니다: ' + title, 'ok');
+          return;
+        }
+        var next = songs[Math.min(Math.max(idx, 0), songs.length - 1)];
+        loadSong(next.id).then(function () {
+          toast('곡을 삭제했습니다: ' + title, 'ok');
+        });
+      });
+    }).catch(function (e) {
+      toast('삭제 실패: ' + e.message, 'err');
+    });
+  }
+
+  function emptySongView() {
+    state.currentSongId = null;
+    state.song = null;
+    state.sections = [];
+    state.measures = [];
+    state.selectedMeasure = null;
+    renderSongPicker();
+    renderSongHead();
+    renderChart();
+    renderPanel();
   }
 
   /* ================================================================
@@ -546,12 +688,13 @@
       if (tempoInput) tempoInput.value = state.tempo;
       var tempoLabel = $('#tempo-label');
       if (tempoLabel) tempoLabel.textContent = state.tempo;
+      state.selectedMeasure = null;
       renderSongPicker();
       renderSongHead();
       renderChart();
-      state.selectedMeasure = null;
       renderPanel();
-      if (state.measures.length) selectMeasure(state.measures[0].number);
+      /* 곡을 열거나 바꿀 때는 자동 스크롤하지 않는다 (모바일에서 화면이 아래로 튀던 문제) */
+      if (state.measures.length) selectMeasure(state.measures[0].number, { scroll: false });
       return data;
     }).catch(function (e) {
       toast('곡을 불러오지 못했습니다: ' + e.message, 'err');
@@ -562,16 +705,30 @@
   function renderSongHead() {
     var host = $('#song-head');
     if (!host) return;
-    var s = state.song || {};
+    var s = state.song;
+    if (!s || s.id == null) {
+      host.innerHTML = '<div class="song-title-wrap"><div class="song-title">곡을 추가해 주세요</div>'
+        + '<div class="song-sub">아래 [+ 새 곡 추가]에서 코드 차트를 붙여넣으면 마디·화성이 자동으로 분석됩니다.</div></div>';
+      return;
+    }
+    var title = s.title || '재즈 스탠다드';
     host.innerHTML = ''
-      + '<div class="song-title-wrap"><div class="song-title">' + esc(s.title || '재즈 스탠다드') + '</div>'
+      + '<div class="song-title-wrap"><div class="song-title">' + esc(title) + '</div>'
       + '<div class="song-sub">' + esc(s.composer || '')
       + (s.song_form ? ' · ' + esc(s.song_form) : '') + '</div></div>'
       + '<div class="chips">'
       + (s.original_key ? '<span class="chip amber">' + esc(s.original_key) + '</span>' : '')
       + '<span class="chip">' + esc(s.tempo_bpm || 120) + ' BPM</span>'
       + '<span class="chip">' + state.measures.length + '마디</span>'
+      + '</div>'
+      + '<div class="song-actions">'
+      + '<button class="btn small" id="btn-edit-song" title="이 곡의 제목·키·템포·코드 차트를 고칩니다">✏️ 곡 수정</button>'
+      + '<button class="btn small danger" id="btn-delete-song" title="이 곡을 삭제합니다">🗑 삭제</button>'
       + '</div>';
+    var edit = $('#btn-edit-song');
+    if (edit) edit.addEventListener('click', function () { openSongModal({ mode: 'edit' }); });
+    var del = $('#btn-delete-song');
+    if (del) del.addEventListener('click', deleteCurrentSong);
   }
 
   function sectionRange(section) {
@@ -722,7 +879,8 @@
   /* ================================================================
    * 6. 마디 패널
    * ============================================================== */
-  function selectMeasure(number) {
+  function selectMeasure(number, options) {
+    var opts = options || {};
     state.selectedMeasure = number;
     state.selectedChord = 0;
     var m = currentMeasure();
@@ -730,7 +888,8 @@
     state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(firstChord.symbol), m.voicing_hint, firstChord.symbol) : 0;
     $$('.measure').forEach(function (c) { c.classList.toggle('selected', Number(c.dataset.measure) === Number(number)); });
     renderPanel();
-    if (window.innerWidth <= 1180) {
+    /* 사용자가 마디를 직접 눌렀을 때만 모바일에서 패널로 안내한다 */
+    if (opts.scroll !== false && window.innerWidth <= 1180) {
       var panel = $('#measure-panel');
       if (panel && panel.scrollIntoView) {
         try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
@@ -1654,6 +1813,9 @@
     setView: setView,
     loadSong: loadSong,
     renderEditor: renderEditor,
+    openSongModal: openSongModal,
+    deleteCurrentSong: deleteCurrentSong,
+    chartTextFromState: chartTextFromState,
     editor: {
       notes: editorNotes,
       add: editorAdd,

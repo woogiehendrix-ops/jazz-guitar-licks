@@ -59,11 +59,11 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>재즈 기타 스탠다드 10곡 — 코드·릭 스터디</title>
-<meta name="description" content="재즈 스탠다드 10곡의 화성 분석·기타 코드 보이싱·릭 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
-<meta property="og:title" content="재즈 기타 스탠다드 10곡 — 코드·릭 스터디">
-<meta property="og:description" content="10곡 화성 분석 · 코드 보이싱 · 릭 악보 에디터 · 코드 진행 분석">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<title>재즈 기타 스탠다드 15곡 — 코드·릭 스터디</title>
+<meta name="description" content="재즈 스탠다드 15곡의 화성 분석·기타 코드 보이싱·릭 40종 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
+<meta property="og:title" content="재즈 기타 스탠다드 15곡 — 코드·릭 스터디">
+<meta property="og:description" content="15곡 화성 분석 · 코드 보이싱 · 릭 40종 · 릭 악보 에디터 · 코드 진행 분석">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = { mode: 'static', apiBase: 'api/' };

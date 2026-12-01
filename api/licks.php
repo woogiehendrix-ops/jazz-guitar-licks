@@ -6,6 +6,8 @@
  *   POST                      : 릭 추가 (tab_text 또는 notes 배열)
  *   PUT  ?id=1                : 릭 수정
  *   DELETE ?id=1              : 릭 삭제
+ *
+ * PUT·DELETE 가 막히는 호스팅에서는 POST + `_method` 오버라이드로 같은 동작을 한다.
  */
 
 declare(strict_types=1);

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-data/standards.json 검증 — 10곡이 모두 섹션/마디/코드/화성 분석/릭 매핑을 갖췄는지 확인.
+data/standards.json · data/licks.json 검증
+
+  - 15곡이 모두 섹션/마디/코드/화성 분석/릭 매핑을 갖췄는지
+  - 릭이 40종 이상이고 음마다 줄/프렛/박/역할/해설이 있는지
 
 실행: python3 tests/standards_test.py
 """
@@ -19,8 +22,8 @@ def main():
         data = json.load(f)
     songs = data.get("songs", [])
     problems = []
-    if len(songs) != 10:
-        problems.append("곡 수가 10이 아님: %d" % len(songs))
+    if len(songs) != 15:
+        problems.append("곡 수가 15가 아님: %d" % len(songs))
     titles = []
     for pack in songs:
         song = pack.get("song") or {}
@@ -59,14 +62,42 @@ def main():
                     problems.append("%s %s마디 %s: 가이드톤 없음" % (title, m.get("number"), sym))
                 if not c.get("chord_tones"):
                     problems.append("%s %s마디 %s: 코드톤 없음" % (title, m.get("number"), sym))
+    # ------------------------------------------------------------------
+    # 릭 라이브러리 검증 (40종 이상)
+    # ------------------------------------------------------------------
+    with open(os.path.join(BASE, "data", "licks.json"), encoding="utf-8") as f:
+        licks = json.load(f).get("licks", [])
+    if len(licks) < 40:
+        problems.append("릭이 40종 미만: %d" % len(licks))
+    slugs = set()
+    for lick in licks:
+        slug = lick.get("slug")
+        if not slug or slug in slugs:
+            problems.append("릭 slug 중복/없음: %s" % slug)
+        slugs.add(slug)
+        notes = lick.get("notes") or []
+        if not notes:
+            problems.append("%s: 음표 없음" % slug)
+        if not lick.get("tab"):
+            problems.append("%s: 탭 없음" % slug)
+        for n in notes:
+            if not (1 <= int(n.get("string", 0)) <= 6):
+                problems.append("%s #%s: 줄 번호 이상" % (slug, n.get("index")))
+            if not (0 <= int(n.get("fret", -1)) <= 17):
+                problems.append("%s #%s: 프렛 이상" % (slug, n.get("index")))
+            if n.get("beat") is None or not n.get("role") or not n.get("comment"):
+                problems.append("%s #%s: 박/역할/해설 누락" % (slug, n.get("index")))
+        if lick.get("position_max", 0) - lick.get("position_min", 0) > 5:
+            problems.append("%s: 포지션 폭이 5프렛 초과" % slug)
+
     print("곡 %d개: %s" % (len(songs), " / ".join(titles)))
-    print("총 마디: %d" % sum(len(p.get("measures") or []) for p in songs))
+    print("총 마디: %d, 릭 %d종" % (sum(len(p.get("measures") or []) for p in songs), len(licks)))
     if problems:
         print("\n[문제 %d]" % len(problems))
         for p in problems[:40]:
             print(" -", p)
         sys.exit(1)
-    print("검증 OK: 10곡 모두 섹션·키센터·로마숫자·스케일·가이드톤·코드톤·릭 매핑 보유")
+    print("검증 OK: 15곡 모두 섹션·키센터·로마숫자·스케일·가이드톤·코드톤·릭 매핑 보유, 릭 40종 이상")
 
 
 if __name__ == "__main__":

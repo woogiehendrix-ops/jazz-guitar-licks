@@ -6,6 +6,10 @@
  *   POST                : 곡 추가 (chart_text 로 마디/코드 자동 분석)
  *   PUT  ?id=1          : 곡 수정
  *   DELETE ?id=1        : 곡 삭제
+ *
+ * InfinityFree 등 PUT·DELETE 가 막히는 호스팅에서는 POST + `_method` 오버라이드로 같은 동작을 한다.
+ *   POST ?id=1&_method=PUT      /  POST ?id=1&_method=DELETE
+ *   POST (JSON body: {"id":1,"_method":"DELETE"})
  */
 
 declare(strict_types=1);

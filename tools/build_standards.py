@@ -372,7 +372,8 @@ def lick_chords(lick):
     return [t for t in text.split() if t and t[0] in "ABCDEFG"]
 
 
-def match_licks(measure, licks):
+def match_licks(measure, licks, usage=None):
+    usage = usage if usage is not None else {}
     tags = measure_tags(measure)
     key = measure["_key"]
     kroot = key_root(key["center"])
@@ -421,6 +422,8 @@ def match_licks(measure, licks):
             elif chord_parts(sym)[0] in roots:
                 overlap += 1
         score += min(4, overlap)
+        # 같은 릭이 한 곡에서 지나치게 반복되지 않도록 사용 횟수만큼 감점
+        score -= 1.3 * usage.get(lick["id"], 0)
         if score >= 4:
             scored.append((score, lick))
     scored.sort(key=lambda x: (-x[0], x[1]["id"]))
@@ -434,6 +437,7 @@ def match_licks(measure, licks):
             "id": lick["id"], "title": lick["title"], "pattern": lick["pattern"],
             "difficulty": lick.get("difficulty"), "match_score": score,
         })
+        usage[lick["id"]] = usage.get(lick["id"], 0) + 1
         if len(picked) >= 2:
             break
     if not picked:
@@ -447,8 +451,10 @@ def match_licks(measure, licks):
                 "m7b5": 16, "dim7": 12}.get(quality)
         pool = exact + [l for l in licks if l["id"] == base]
         pool += [l for l in licks if l["id"] != base and kroot and kroot in (l.get("key_center") or "")]
+        pool = sorted(pool, key=lambda l: (usage.get(l["id"], 0), l["id"]))
         if pool:
             lick = pool[0]
+            usage[lick["id"]] = usage.get(lick["id"], 0) + 1
             picked.append({
                 "id": lick["id"], "title": lick["title"], "pattern": lick["pattern"],
                 "difficulty": lick.get("difficulty"), "match_score": 1,
@@ -586,8 +592,9 @@ def build():
     new_packs = []
     for spec in NEW_SONGS:
         pack = build_new_song(spec)
+        usage = {}
         for m in pack["measures"]:
-            m["licks"] = match_licks(m, licks)
+            m["licks"] = match_licks(m, licks, usage)
         new_packs.append(pack)
         packs.append(pack)
 

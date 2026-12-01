@@ -21,13 +21,42 @@ function jga_error(string $message, int $code = 400, array $extra = []): void
 
 function jga_method(): string
 {
+    static $resolved = null;
+    if ($resolved !== null) {
+        return $resolved;
+    }
+
     $m = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
-    if ($m === 'POST' && isset($_POST['_method'])) {
-        $m = strtoupper((string) $_POST['_method']);
+
+    /*
+     * 무료 호스팅(InfinityFree 등)은 Apache/mod_security 단계에서 PUT·DELETE 를 막는 경우가 있다.
+     * 그래서 실제 요청은 POST 로 보내고 처리 방식만 바꾸는 오버라이드를 지원한다.
+     *   ① 쿼리스트링  POST api/songs.php?id=1&_method=PUT
+     *   ② 폼 본문     _method=DELETE
+     *   ③ JSON 본문   {"id":1,"_method":"PUT"}
+     *   ④ 헤더        X-HTTP-Method-Override: DELETE
+     */
+    if ($m === 'POST' || $m === 'HEAD') {
+        $override = '';
+        if (isset($_POST['_method']) && $_POST['_method'] !== '') {
+            $override = (string) $_POST['_method'];
+        } elseif (isset($_GET['_method']) && $_GET['_method'] !== '') {
+            $override = (string) $_GET['_method'];
+        } elseif (!empty($_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'])) {
+            $override = (string) $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'];
+        } else {
+            $input = jga_input();
+            if (isset($input['_method']) && $input['_method'] !== '') {
+                $override = (string) $input['_method'];
+            }
+        }
+        $override = strtoupper(preg_replace('/[^A-Za-z]/', '', $override));
+        if (in_array($override, ['PUT', 'PATCH', 'DELETE', 'GET'], true)) {
+            $m = $override;
+        }
     }
-    if ($m === 'POST' && isset($_GET['_method'])) {
-        $m = strtoupper((string) $_GET['_method']);
-    }
+
+    $resolved = $m;
     return $m;
 }
 

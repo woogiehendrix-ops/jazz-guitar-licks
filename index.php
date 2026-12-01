@@ -1,6 +1,6 @@
 <?php
 /**
- * 재즈 기타 스탠다드 10곡 — 코드·릭 스터디
+ * 재즈 기타 스탠다드 15곡 — 코드·릭 스터디
  * XAMPP(Apache + PHP + MySQL) 진입 페이지
  *
  * 접속: http://localhost/jazz-guitar-apm/
@@ -43,9 +43,9 @@ $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>재즈 기타 스탠다드 10곡 — 코드·릭 스터디</title>
-<meta name="description" content="재즈 스탠다드 10곡(All The Things You Are, Autumn Leaves, Blue Bossa, Misty, Stella by Starlight …)의 화성 분석·기타 보이싱·릭, 지판을 눌러 만드는 릭 악보 에디터. XAMPP(PHP+MySQL) 버전.">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<title>재즈 기타 스탠다드 15곡 — 코드·릭 스터디</title>
+<meta name="description" content="재즈 스탠다드 15곡(All The Things You Are, Autumn Leaves, Blue Bossa, Misty, Oleo, Days of Wine and Roses …)의 화성 분석·기타 보이싱·릭 40종, 지판을 눌러 만드는 릭 악보 에디터. XAMPP(PHP+MySQL) 버전.">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = {

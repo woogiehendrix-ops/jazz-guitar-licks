@@ -84,22 +84,30 @@ function jga_song_save(array $data, ?int $id = null): int
 {
     $pdo = jga_db();
     $fields = ['slug', 'title', 'composer', 'lyricist', 'original_key', 'tempo_bpm', 'meter', 'song_form', 'difficulty', 'tags', 'description'];
-    $data['title'] = trim((string) ($data['title'] ?? '')) ?: '새 재즈 스탠다드';
-    $data['slug'] = ($data['slug'] ?? '') !== '' ? $data['slug'] : jga_slugify($data['title'], 'song');
-    $data['tempo_bpm'] = (int) ($data['tempo_bpm'] ?? 120) ?: 120;
-    $data['meter'] = trim((string) ($data['meter'] ?? '')) ?: '4/4';
-    $data['difficulty'] = trim((string) ($data['difficulty'] ?? '')) ?: '중급';
+
+    /* 수정에서는 보내지 않은 항목(작곡자·곡 형식·설명 등)을 지우지 않고 기존 값을 유지한다 */
+    $existing = $id !== null ? jga_song_get($id) : null;
+    $data['title'] = trim((string) ($data['title'] ?? ($existing['title'] ?? ''))) ?: '새 재즈 스탠다드';
+    $data['slug'] = trim((string) ($data['slug'] ?? '')) ?: ($existing['slug'] ?? jga_slugify($data['title'], 'song'));
+    $data['tempo_bpm'] = (int) ($data['tempo_bpm'] ?? ($existing['tempo_bpm'] ?? 120)) ?: 120;
+    $data['meter'] = trim((string) ($data['meter'] ?? ($existing['meter'] ?? ''))) ?: '4/4';
+    $data['difficulty'] = trim((string) ($data['difficulty'] ?? ($existing['difficulty'] ?? ''))) ?: '중급';
+
+    $row = [];
+    foreach ($fields as $f) {
+        $row[$f] = $data[$f] ?? ($existing[$f] ?? null);
+    }
 
     if ($id === null) {
         $cols = implode(', ', $fields);
         $marks = implode(', ', array_fill(0, count($fields), '?'));
         $st = $pdo->prepare("INSERT INTO songs ($cols, is_seed) VALUES ($marks, 0)");
-        $st->execute(array_map(fn($f) => $data[$f] ?? null, $fields));
+        $st->execute(array_values($row));
         $id = (int) $pdo->lastInsertId();
     } else {
         $sets = implode(', ', array_map(fn($f) => "$f = ?", $fields));
         $st = $pdo->prepare("UPDATE songs SET $sets WHERE id = ?");
-        $st->execute(array_merge(array_map(fn($f) => $data[$f] ?? null, $fields), [$id]));
+        $st->execute(array_merge(array_values($row), [$id]));
     }
 
     if (!empty($data['chart_text'])) {
