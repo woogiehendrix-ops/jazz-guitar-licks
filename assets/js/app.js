@@ -1464,11 +1464,12 @@
   function checkDb() {
     var banner = $('#db-banner');
     if (Store.isStatic) {
-      if (banner) {
-        banner.classList.remove('hidden');
-        banner.classList.add('note');
-        banner.innerHTML = '<h4>GitHub Pages 미리보기 모드</h4>'
-          + '<div style="color:var(--muted);font-size:12.5px">10곡이 내장되어 바로 연습할 수 있습니다. 추가한 곡·릭은 이 브라우저(localStorage)에만 저장됩니다.</div>';
+      // 정적 버전은 화면을 가리지 않도록 배너 대신 footer 한 줄로 안내한다
+      if (banner) banner.classList.add('hidden');
+      var footer = document.querySelector('footer');
+      if (footer && !footer.dataset.note) {
+        footer.dataset.note = '1';
+        footer.insertAdjacentHTML('beforeend', '<div class="footer-note">추가한 곡·릭은 이 브라우저(localStorage)에 저장됩니다.</div>');
       }
       return;
     }

@@ -491,6 +491,9 @@ main { padding: 18px clamp(12px, 3vw, 28px) 60px; }
 .ed-chord.active { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
 .ed-arrow { color: var(--muted-2); font-size: 11px; }
 .editor-neck .ed-cell { cursor: pointer; }
+.editor-neck .ed-tone,
+.editor-neck .ed-note-dot,
+.editor-neck .ed-note-label { pointer-events: none; }
 .editor-neck .ed-cell:hover { fill: rgba(242, 178, 74, .14); }
 .ed-tone { fill: rgba(122, 162, 247, .16); stroke: rgba(122, 162, 247, .35); }
 .ed-tone.root { fill: rgba(242, 178, 74, .2); stroke: rgba(242, 178, 74, .5); }
@@ -516,6 +519,7 @@ main { padding: 18px clamp(12px, 3vw, 28px) 60px; }
 
 footer { padding: 20px clamp(12px, 3vw, 28px) 40px; color: var(--muted-2); font-size: 11.5px; text-align: center; }
 footer a { color: var(--muted); }
+.footer-note { margin-top: 4px; color: var(--muted-2); }
 
 /* 접근성 */
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
