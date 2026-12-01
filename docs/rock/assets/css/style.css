@@ -73,12 +73,14 @@ body::before {
   box-shadow: inset 0 1px 0 rgba(255, 180, 100, 0.18), 0 6px 18px rgba(0,0,0,.45);
   flex: none;
 }
+.brand-text { min-width: 0; }
 .brand-text h1 {
   margin: 0;
   font-size: 20px;
   letter-spacing: 0.14em;
   font-weight: 800;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .brand-text h1 span { color: var(--amber); }
 .brand-text p { margin: 3px 0 0; font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
@@ -669,4 +671,17 @@ input[type="range"]::-moz-range-thumb {
 .mode-pill:not(.active):hover { color: var(--text, #f2f3f5); }
 @media (max-width: 620px) {
   .mode-pill { padding: 5px 8px; font-size: 11.5px; }
+}
+
+/* 모바일: 로고/제목은 첫 줄, 앱 전환·새 곡 추가는 둘째 줄 (390px에서 겹치지 않게) */
+@media (max-width: 620px) {
+  .top { flex-wrap: wrap; row-gap: 10px; align-items: flex-start; }
+  .brand { flex: 1 1 100%; }
+  .top-actions { flex: 1 1 100%; justify-content: space-between; align-items: center; gap: 8px; }
+  .top-actions .mode-switch { flex: 0 1 auto; min-width: 0; }
+  .top-actions .btn.amber { flex: none; margin-left: auto; white-space: nowrap; }
+}</n@media (max-width: 400px) {
+  .brand-text h1 { font-size: 16px; letter-spacing: 0.1em; }
+  .brand-text p { font-size: 10.5px; }
+  .top-actions .btn { padding: 8px 10px; }
 }
