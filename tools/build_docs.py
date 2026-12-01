@@ -54,6 +54,14 @@ def main():
     with open(os.path.join(BASE, "assets", "shell.html"), encoding="utf-8") as f:
         shell = f.read()
 
+    # 에셋 캐시 무효화: 파일이 바뀔 때마다 다른 버전 값을 붙인다
+    ver_files = [
+        "assets/css/style.css", "assets/shell.html", "assets/js/theory.js",
+        "assets/js/fretboard.js", "assets/js/audio.js", "assets/js/app.js",
+    ]
+    asset_ver = str(max(int(os.path.getmtime(os.path.join(BASE, p))) for p in ver_files))
+    shell = shell.replace("__ASSET_VER__", asset_ver)
+
     html = """<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -63,7 +71,7 @@ def main():
 <meta name="description" content="재즈 스탠다드 15곡의 화성 분석·기타 코드 보이싱·릭 40종 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
 <meta property="og:title" content="재즈 기타 스탠다드 15곡 — 코드·릭 스터디">
 <meta property="og:description" content="15곡 화성 분석 · 코드 보이싱 · 릭 40종 · 릭 악보 에디터 · 코드 진행 분석">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=__ASSET_VER__">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
@@ -75,6 +83,7 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
 </body>
 </html>
 """
+    html = html.replace("__ASSET_VER__", asset_ver)
     with open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
 

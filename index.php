@@ -43,6 +43,17 @@ foreach (['../rock-guitar-midi-tab/', 'rock/'] as $cand) {
     if (is_dir(__DIR__ . '/' . $cand)) { $rockUrl = $cand; break; }
 }
 $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+/* 에셋 캐시 무효화: 파일이 바뀔 때마다 다른 버전 값을 붙인다 (브라우저가 옛 app.js/css 를 계속 쓰지 않도록) */
+$assetVer = 0;
+foreach (['assets/css/style.css', 'assets/shell.html', 'assets/js/theory.js', 'assets/js/fretboard.js',
+          'assets/js/audio.js', 'assets/js/app.js'] as $rel) {
+    $mtime = @filemtime(__DIR__ . '/' . $rel);
+    if ($mtime && $mtime > $assetVer) {
+        $assetVer = (int) $mtime;
+    }
+}
+$shell = str_replace('__ASSET_VER__', (string) $assetVer, (string) file_get_contents(__DIR__ . '/assets/shell.html'));
 ?><!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -50,7 +61,7 @@ $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>재즈 기타 스탠다드 15곡 — 코드·릭 스터디</title>
 <meta name="description" content="재즈 스탠다드 15곡(All The Things You Are, Autumn Leaves, Blue Bossa, Misty, Oleo, Days of Wine and Roses …)의 화성 분석·기타 보이싱·릭 40종, 지판을 눌러 만드는 릭 악보 에디터. XAMPP(PHP+MySQL) 버전.">
-<link rel="stylesheet" href="assets/css/style.css?v=9">
+<link rel="stylesheet" href="assets/css/style.css?v=<?= $assetVer ?>">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = {
@@ -63,6 +74,6 @@ window.JGA_DATA = <?= $seedJson ?>;
 </script>
 </head>
 <body>
-<?php include __DIR__ . '/assets/shell.html'; ?>
+<?php echo $shell; ?>
 </body>
 </html>

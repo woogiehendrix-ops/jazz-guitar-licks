@@ -38,6 +38,10 @@
 
   var CONFIG = window.JGA_CONFIG || { mode: 'api', apiBase: 'api/' };
 
+  /* 아래 칩 줄에 보이는 '최근 고른 곡' 개수와 저장 키 (락 앱 rgm_recent_songs_v1 과 같은 방식) */
+  var LS_RECENT_KEY = 'jg_recent_songs_v1';
+  var RECENT_MAX = 3;
+
   /* ================================================================
    * 1. 저장소 (API / 정적 localStorage)
    * ============================================================== */
@@ -456,6 +460,7 @@
    * ============================================================== */
   var state = {
     songs: [],
+    recents: [],
     song: null,
     sections: [],
     measures: [],
@@ -484,26 +489,97 @@
     return state.songs.filter(function (s) { return String(s.id) === String(id); })[0] || state.song || {};
   }
 
+  /* ------------------------------------------------ 최근 고른 곡(최대 3곡) */
+
+  /* 전체 목록에서의 순서(0부터) — 칩 번호를 드롭다운 순서와 맞춘다 */
+  function songOrderIndex(id) {
+    for (var i = 0; i < state.songs.length; i++) {
+      if (String(state.songs[i].id) === String(id)) return i;
+    }
+    return -1;
+  }
+
+  function songById(id) {
+    var i = songOrderIndex(id);
+    return i < 0 ? null : state.songs[i];
+  }
+
+  function loadRecents() {
+    var raw = LS.read(LS_RECENT_KEY, []);
+    state.recents = Array.isArray(raw)
+      ? raw.map(String).filter(function (x) { return x !== ''; })
+      : [];
+  }
+
+  function saveRecents() {
+    LS.write(LS_RECENT_KEY, state.recents);
+  }
+
+  /* 저장된 id 중 지금 목록에 없는 곡(삭제 포함)은 빼고, 3개가 안 되면 목록 앞에서 채운다 */
+  function normalizeRecents() {
+    var seen = {};
+    var ids = [];
+    state.recents.forEach(function (id) {
+      if (seen[id] || songOrderIndex(id) < 0) return;
+      seen[id] = true;
+      ids.push(id);
+    });
+    for (var i = 0; i < state.songs.length && ids.length < RECENT_MAX; i++) {
+      var id = String(state.songs[i].id);
+      if (!seen[id]) {
+        seen[id] = true;
+        ids.push(id);
+      }
+    }
+    state.recents = ids.slice(0, RECENT_MAX);
+  }
+
+  /* 고른 곡을 최근 목록 맨 앞으로 (드롭다운·칩·새 곡 추가 공통) */
+  function pushRecent(id) {
+    var key = String(id);
+    var ids = state.recents.filter(function (x) { return x !== key; });
+    ids.unshift(key);
+    state.recents = ids.slice(0, RECENT_MAX);
+    normalizeRecents();
+    saveRecents();
+  }
+
+  function forgetRecent(id) {
+    var key = String(id);
+    state.recents = state.recents.filter(function (x) { return x !== key; });
+    normalizeRecents();
+    saveRecents();
+  }
+
+  function recentSongs() {
+    return state.recents.map(songById).filter(Boolean);
+  }
+
   function renderSongPicker() {
     var host = $('#song-picker');
     if (!host) return;
     if (!state.songs.length) {
+      state.recents = [];
+      saveRecents();
       host.innerHTML = '<label class="picker-label">곡</label>'
         + '<span class="hint">아직 곡이 없습니다.</span>'
         + '<button class="btn primary add-song" id="btn-add-song">+ 새 곡 추가</button>';
       $('#btn-add-song').addEventListener('click', function () { openSongModal(); });
       return;
     }
+    /* 전체 곡은 드롭다운, 아래 칩은 최근 고른 곡 최대 3개 */
+    normalizeRecents();
+    saveRecents();
     var select = '<select id="song-select" aria-label="곡 선택">' + state.songs.map(function (s) {
       return '<option value="' + esc(s.id) + '"' + (String(s.id) === String(state.currentSongId) ? ' selected' : '') + '>'
         + esc(s.title) + (s.original_key ? ' · ' + esc(s.original_key) : '') + '</option>';
     }).join('') + '</select>';
-    var chips = '<div class="song-chips">' + state.songs.map(function (s, i) {
+    var chips = '<div class="song-chips" id="song-chips">' + recentSongs().map(function (s) {
       return '<button class="song-chip' + (String(s.id) === String(state.currentSongId) ? ' active' : '') + '" data-song-id="' + esc(s.id) + '" title="' + esc(s.title) + '">'
-        + '<b>' + (i + 1) + '</b>' + esc(shortTitle(s.title)) + '</button>';
+        + '<b>' + (songOrderIndex(s.id) + 1) + '</b><span class="t">' + esc(shortTitle(s.title)) + '</span></button>';
     }).join('') + '</div>';
-    host.innerHTML = '<label class="picker-label">곡</label>' + select + chips
-      + '<button class="btn primary add-song" id="btn-add-song">+ 새 곡 추가</button>';
+    host.innerHTML = '<label class="picker-label">곡</label>' + select
+      + '<button class="btn primary add-song" id="btn-add-song">+ 새 곡 추가</button>' + chips;
     $('#song-select').addEventListener('change', function () { loadSong(this.value); });
     $$('.song-chip', host).forEach(function (b) {
       b.addEventListener('click', function () { loadSong(b.dataset.songId); });
@@ -625,7 +701,7 @@
         state.songs = songs;
         closeModal();
         renderSongPicker();
-        return loadSong(id).then(function () {
+        return loadSong(id, { remember: !editing }).then(function () {
           toast((editing ? '곡을 수정했습니다: ' : '곡을 추가했습니다: ') + title, 'ok');
         });
       });
@@ -646,6 +722,7 @@
     Store.deleteSong(id).then(function () {
       return Store.listSongs().then(function (songs) {
         state.songs = songs;
+        forgetRecent(id);
         renderSongPicker();
         if (!songs.length) {
           emptySongView();
@@ -653,7 +730,7 @@
           return;
         }
         var next = songs[Math.min(Math.max(idx, 0), songs.length - 1)];
-        loadSong(next.id).then(function () {
+        loadSong(next.id, { remember: false }).then(function () {
           toast('곡을 삭제했습니다: ' + title, 'ok');
         });
       });
@@ -677,13 +754,15 @@
   /* ================================================================
    * 5. 차트
    * ============================================================== */
-  function loadSong(id) {
+  function loadSong(id, opts) {
     return Store.getSong(id).then(function (data) {
       state.currentSongId = id;
       state.song = data.song;
       state.sections = data.sections || [];
       state.measures = (data.measures || []).map(normalizeMeasure);
       state.tempo = state.song.tempo_bpm || 120;
+      /* 직접 고른 곡만 최근 목록 맨 앞으로 (앱을 열 때의 자동 선택은 순서를 바꾸지 않는다) */
+      if (!opts || opts.remember !== false) pushRecent(id);
       var tempoInput = $('#global-tempo');
       if (tempoInput) tempoInput.value = state.tempo;
       var tempoLabel = $('#tempo-label');
@@ -1784,12 +1863,14 @@
     }
 
     checkDb();
+    loadRecents();
     Store.listSongs().then(function (songs) {
       state.songs = songs;
       renderSongPicker();
       var song = songs.filter(function (s) { return s.slug === 'all-the-things-you-are'; })[0] || songs[0];
       if (song) {
-        loadSong(song.id);
+        /* 앱을 처음 열 때는 최근 목록 순서를 바꾸지 않는다 */
+        loadSong(song.id, { remember: false });
       } else {
         toast('곡이 없습니다. [+ 새 곡 추가]로 시작하세요.', 'err');
       }
@@ -1799,7 +1880,7 @@
           return Object.assign({}, p.song, { measure_count: p.measures.length, section_count: p.sections.length });
         });
         renderSongPicker();
-        if (state.songs.length) loadSong(state.songs[0].id);
+        if (state.songs.length) loadSong(state.songs[0].id, { remember: false });
       }
     });
   }
