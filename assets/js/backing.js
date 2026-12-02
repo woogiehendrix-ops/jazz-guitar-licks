@@ -29,6 +29,61 @@
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
+  /* ---- 시드 기반 결정론적 난수 ----
+   * 같은 곡·같은 마디는 재생할 때마다 똑같은 강약·고스트 노트가 나오도록
+   * Math.random 대신 마디·코드에서 뽑은 시드로 값을 만든다. */
+  function hash32(x) {
+    x = (x | 0) ^ 0x9e3779b9;
+    x = Math.imul(x ^ (x >>> 16), 0x21f0aaad);
+    x = Math.imul(x ^ (x >>> 15), 0x735a2d97);
+    return (x ^ (x >>> 15)) >>> 0;
+  }
+
+  function seeded(seed) {
+    var a = hash32(seed) || 1;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function strHash(s) {
+    var h = 2166136261;
+    s = String(s == null ? "" : s);
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  /** 4마디 프레이즈 안에서의 위치 (0·1·2·3) */
+  function phraseSlot(barIndex) {
+    return ((Math.floor(Number(barIndex) || 0) % 4) + 4) % 4;
+  }
+
+  /** 미세 휴머나이즈(초) — 늦게만 밀어서 박이 겹치거나 음수가 되지 않게 한다 */
+  function humanize(r, amount) { return r() * amount; }
+
+  /** 0.25~1.0 범위로 정리한 벨로시티 (값이 없으면 기본값) */
+  function clampVel(v, fallback) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) n = fallback == null ? 0.85 : fallback;
+    return clamp(n, 0.2, 1);
+  }
+
+  /* ---- 강약에 따라 음색까지 바뀌는 톤 설계 ----
+   * 약한 음은 로우패스가 낮아 부드럽고 먹먹하게, 강한 음은 컷오프가 열려
+   * 단단하고 밝게 들린다. 벨로시티 → 음량/컷오프 값은 순수 함수라 테스트한다. */
+  function bassTimbre(vel) {
+    var v = clampVel(vel, 0.9);
+    return { vel: v, peak: 0.085 + 0.28 * v, cutoff: 380 + v * 780, q: 0.85 + (1 - v) * 1.5 };
+  }
+
+  function compTimbre(vel) {
+    var v = clampVel(vel, 0.85);
+    return { vel: v, peak: 0.028 + 0.055 * v, cutStart: 900 + v * 1800, cutEnd: 700 + v * 420 };
+  }
+
   /* ================================================================
    * 1. 순수 생성 함수 (오디오 없이 테스트 가능)
    * ============================================================== */
@@ -192,11 +247,15 @@
     return best == null ? fifthOf(root, q) : best;
   }
 
-  /** 스윙 워킹 베이스 — 1박 루트 · 2박 5도 · 3박 3/7도 · 마지막 박 다음 근음 접근 */
+  /** 스윙 워킹 베이스 — 1박 루트 · 2박 5도 · 3박 3/7도 · 마지막 박 다음 근음 접근
+   *  각 음에 vel(강약)을 붙인다: 1박은 목직하게, 2박과 어프로치는 가볍게. */
   function walkLine(symbol, beats, opts) {
     var q = qualityFor(symbol).q;
     var root = placeRoot(bassRootName(symbol), opts.prevMidi);
-    var out = [{ beat: 0, midi: root, dur: 0.95 }];
+    var r = seeded(strHash(symbol) ^ Math.imul(Math.floor(opts.barIndex || 0) + 1, 0x27d4eb2d) ^ 0x2545f491);
+    var slot = phraseSlot(opts.barIndex);
+    var lift = slot === 0 ? 0.04 : (slot === 3 ? -0.02 : 0);
+    var out = [{ beat: 0, midi: root, dur: 0.95, vel: 0.875 + lift + humanize(r, 0.04) }];
     if (beats <= 1.05) return out;
 
     if (beats <= 2.05) {
@@ -204,13 +263,13 @@
       var second = opts.final
         ? placeRoot(bassRootName(symbol), root)
         : twoBeatTone(symbol, root, q, opts.nextRoot);
-      out.push({ beat: beats - 1, midi: second, dur: 0.95, approach: !!opts.final });
+      out.push({ beat: beats - 1, midi: second, dur: 0.95, approach: !!opts.final, vel: 0.70 + humanize(r, 0.06) });
       return out;
     }
 
     var rootPc = mod12(root);
     var fifth = fifthOf(root, q);
-    out.push({ beat: 1, midi: fifth, dur: 0.95 });
+    out.push({ beat: 1, midi: fifth, dur: 0.95, vel: 0.69 + humanize(r, 0.06) });
     var usedPcs = [rootPc, mod12(fifth)];
     var prev = fifth;
 
@@ -238,7 +297,7 @@
         if (score < guideScore) { guideScore = score; guide = m; }
       });
       if (guide == null) guide = fifthOf(root, q);
-      out.push({ beat: 2, midi: guide, dur: 0.95 });
+      out.push({ beat: 2, midi: guide, dur: 0.95, vel: 0.80 + humanize(r, 0.05) });
       usedPcs.push(mod12(guide));
       prev = guide;
 
@@ -250,7 +309,7 @@
         fillIdx++;
         var fm = nearestPc(tonePc(rootPc, iv == null ? 7 : iv), prev, BASS_LO, BASS_HI);
         if (fm == null || fm === prev) fm = prev < BASS_HI - 2 ? prev + 2 : prev - 2;
-        out.push({ beat: b, midi: fm, dur: 0.95 });
+        out.push({ beat: b, midi: fm, dur: 0.95, vel: 0.72 + humanize(r, 0.06) });
         prev = fm;
       }
     }
@@ -261,7 +320,7 @@
     if (opts.final) approach = placeRoot(bassRootName(symbol), prev);
     else approach = approachNote(symbol, prev, opts.nextRoot);
     if (approach == null) approach = closeWithTone(symbol, prev, usedPcs, !!opts.final);
-    out.push({ beat: lastBeat, midi: approach, dur: 0.95, approach: true });
+    out.push({ beat: lastBeat, midi: approach, dur: 0.95, approach: true, vel: (opts.final ? 0.84 : 0.77) + humanize(r, 0.07) });
     return out.sort(function (a, b) { return a.beat - b.beat; });
   }
 
@@ -270,23 +329,24 @@
     var q = qualityFor(symbol).q;
     var root = placeRoot(bassRootName(symbol), opts.prevMidi);
     var fifth = fifthOf(root, q);
+    var r = seeded(strHash(symbol) ^ Math.imul(Math.floor(opts.barIndex || 0) + 1, 0x85ebca6b) ^ 0x3c6ef372);
     var out = [];
     if (beats >= 4) {
-      out.push({ beat: 0, midi: root, dur: Math.min(1.45, beats * 0.9) });
-      out.push({ beat: 2.5, midi: fifth, dur: 0.45 });
+      out.push({ beat: 0, midi: root, dur: Math.min(1.45, beats * 0.9), vel: 0.88 + humanize(r, 0.05) });
+      out.push({ beat: 2.5, midi: fifth, dur: 0.45, vel: 0.60 + humanize(r, 0.06) });
       var tail = opts.final
         ? placeRoot(bassRootName(symbol), fifth)
         : approachNote(symbol, fifth, opts.nextRoot);
       if (tail == null) tail = closeWithTone(symbol, fifth, [mod12(root), mod12(fifth)], !!opts.final);
-      out.push({ beat: 3.5, midi: tail, dur: 0.45, approach: true });
+      out.push({ beat: 3.5, midi: tail, dur: 0.45, approach: true, vel: 0.64 + humanize(r, 0.06) });
     } else if (beats >= 2.5) {
-      out.push({ beat: 0, midi: root, dur: Math.min(1.4, beats * 0.9) });
-      out.push({ beat: 1.5, midi: fifth, dur: 0.45 });
+      out.push({ beat: 0, midi: root, dur: Math.min(1.4, beats * 0.9), vel: 0.87 + humanize(r, 0.05) });
+      out.push({ beat: 1.5, midi: fifth, dur: 0.45, vel: 0.60 + humanize(r, 0.06) });
     } else if (beats >= 1.5) {
-      out.push({ beat: 0, midi: root, dur: 0.95 });
-      out.push({ beat: 1, midi: fifth, dur: 0.45 });
+      out.push({ beat: 0, midi: root, dur: 0.95, vel: 0.86 + humanize(r, 0.05) });
+      out.push({ beat: 1, midi: fifth, dur: 0.45, vel: 0.60 + humanize(r, 0.06) });
     } else {
-      out.push({ beat: 0, midi: root, dur: Math.max(0.4, beats * 0.9) });
+      out.push({ beat: 0, midi: root, dur: Math.max(0.4, beats * 0.9), vel: 0.85 + humanize(r, 0.05) });
     }
     /* 곡(구간) 마지막 코드는 근음으로 착지 */
     if (opts.final && out.length > 1) {
@@ -295,16 +355,57 @@
     return out;
   }
 
+  /** 스윙 4마디 프레이즈 중간에 끼우는 스킵/고스트 노트
+   *  우드베이스가 손을 얹었다 떼는 뮤트 소리처럼 짧고 낮·먹먹하게 (dur 0.22, vel 0.32~0.42). */
+  function ghostNote(line, beats, opts) {
+    if (!line.length || opts.groove === "bossa") return null;
+    if (beats < 3.4) return null;                        /* 2박짜리 코드 구간엘 넣지 않는다 */
+    var bar = Math.floor(opts.barIndex || 0);
+    var slot = phraseSlot(bar);
+    /* 4마디 프레이즈의 2마디째는 3박 앞(2+2/3)에 한 번,
+     * 16마디마다 한 번은 4박 앞(3+2/3)에 한 번 더 — 너무 촘촘하지 않게. */
+    var at;
+    if (slot === 1) at = 2 + 2 / 3;
+    else if (slot === 3 && bar % 16 === 3) at = 3 + 2 / 3;
+    else return null;
+    var r = seeded(0x6c078965 ^ Math.imul(bar + 1, 0x27d4eb2d));
+    var prev = null, next = null;
+    line.forEach(function (e) {
+      if (e.beat < at - 1e-9) { if (!prev || e.beat > prev.beat) prev = e; }
+      else if (!next && e.beat > at + 1e-9) next = e;
+    });
+    /* 다음 음 혹은 앞 음의 이웃 반음 — 훼과음처럼 스쳐 가는 뮤트
+     * 단, 코드 근음의 반음 위(b9)는 불협이라 고스트로도 쓰지 않는다. */
+    var rootPc = opts.symbol ? pcOf(bassRootName(opts.symbol)) : null;
+    var base = next ? next.midi : (prev ? prev.midi : line[0].midi);
+    var ref = prev ? prev.midi : base;
+    var pick = null, best = Infinity;
+    [base - 1, base + 1, base - 2, base + 2].forEach(function (m) {
+      if (m < BASS_LO || m > BASS_HI) return;
+      if (rootPc != null && mod12(m) === mod12(rootPc + 1)) return;
+      var score = Math.abs(m - ref) + (mod12(m) === mod12(ref) ? 3 : 0);
+      if (score < best) { best = score; pick = m; }
+    });
+    if (pick == null) return null;
+    var g = r();
+    return { beat: at, midi: pick, dur: 0.22, vel: 0.32 + g * 0.10, ghost: true, hum: 0.002 + g * 0.004 };
+  }
+
   /** 한 코드 구간(마디 안 일부일 수 있음)의 베이스 라인 */
   function bassLine(symbol, beats, opts) {
     opts = opts || {};
     beats = Number(beats) || 4;
-    var line = (opts.groove === "bossa") ? bossaLine(symbol, beats, opts) : walkLine(symbol, beats, opts);
+    var o = Object.assign({}, opts, { symbol: symbol });
+    var line = (o.groove === "bossa") ? bossaLine(symbol, beats, o) : walkLine(symbol, beats, o);
     /* 음역 보정 — 어떤 경우에도 A1(33)~G3(55) 밖으로 나가지 않는다 */
     line.forEach(function (e) {
       while (e.midi < BASS_LO) e.midi += 12;
       while (e.midi > BASS_HI) e.midi -= 12;
+      e.vel = clampVel(e.vel, 0.85);
+      if (e.hum == null) e.hum = 0;
     });
+    var ghost = ghostNote(line, beats, o);
+    if (ghost) line.push(ghost);
     return line.sort(function (a, b) { return a.beat - b.beat; });
   }
 
@@ -325,53 +426,195 @@
     return cand;
   }
 
-  /** 드럼 한 마디 */
+  /** 드럼 한 마디 — 재즈처럼 1·3박은 목직하게, 스킵(2/3)은 가볍게, 프레이즈 끝은 살짝 킥 */
   function drumBar(groove, barIndex, beats) {
     var ev = [];
     var b;
+    var bar = Math.floor(Number(barIndex) || 0);
+    var slot = phraseSlot(bar);
+    var r = seeded(0x2c1b3c6d ^ Math.imul(bar + 1, 0x9e3779b1));
     if (groove === "bossa") {
       for (b = 0; b < beats - 1e-9; b += 0.5) {
-        ev.push({ beat: b, kind: "hat", accent: Math.abs(b % 1) < 1e-6, dur: 0.14 });
+        var on = Math.abs(b % 1) < 1e-6;
+        ev.push({ beat: b, kind: "hat", accent: on, dur: 0.14, vel: (on ? 0.78 : 0.52) + humanize(r, 0.05) });
       }
-      ev.push({ beat: 0, kind: "kick", accent: true });
-      if (beats >= 4) ev.push({ beat: 2, kind: "kick", accent: false });
-      var clave = (barIndex % 2 === 0) ? [0, 1.5, 3] : [1, 2, 3];
-      clave.forEach(function (c) {
-        if (c < beats) ev.push({ beat: c, kind: "rim", accent: c === 0, dur: 0.12 });
+      ev.push({ beat: 0, kind: "kick", accent: true, vel: 0.88 });
+      if (beats >= 4) ev.push({ beat: 2, kind: "kick", accent: false, vel: 0.66 });
+      var clave = (bar % 2 === 0) ? [0, 1.5, 3] : [1, 2, 3];
+      clave.forEach(function (c, i) {
+        if (c < beats) ev.push({ beat: c, kind: "rim", accent: i === 0, dur: 0.12, vel: i === 0 ? 0.9 : (i === 2 ? 0.7 : 0.64) });
       });
       return ev.sort(function (x, y) { return x.beat - y.beat; });
     }
     /* 스윙 */
     for (b = 0; b < beats - 1e-9; b += 1) {
-      ev.push({ beat: b, kind: "ride", accent: b % 4 === 0, dur: 0.5 });
+      var onBeat = (b % 2 === 0);                    /* 1·3박 */
+      ev.push({ beat: b, kind: "ride", accent: onBeat, dur: 0.5, vel: (onBeat ? 0.90 : 0.73) + humanize(r, 0.05) });
       var off = b + 2 / 3;
-      if (off < beats - 1e-9) ev.push({ beat: off, kind: "ride", accent: false, dur: 0.35 });
-      if (b % 4 === 1 || b % 4 === 3) {
-        ev.push({ beat: b, kind: "hat", accent: false, dur: 0.12 });
-        ev.push({ beat: b, kind: "rim", accent: false, dur: 0.1 });
+      if (off < beats - 1e-9) {
+        /* 스킵 노트 — 스틱을 살짝 얹는 느낌 (낮은 vel) */
+        ev.push({ beat: off, kind: "ride", accent: false, dur: 0.35, vel: (onBeat ? 0.45 : 0.33) + humanize(r, 0.05), skip: true, hum: 0.001 + humanize(r, 0.004) });
       }
-      if (b % 4 === 0 || b % 4 === 2) ev.push({ beat: b, kind: "kick", accent: false, dur: 0.16 });
+      if (b % 4 === 1 || b % 4 === 3) {
+        ev.push({ beat: b, kind: "hat", accent: false, dur: 0.12, vel: 0.72 + humanize(r, 0.06) });
+        ev.push({ beat: b, kind: "rim", accent: false, dur: 0.1, vel: 0.50 + humanize(r, 0.05) });
+      }
+      if (b % 4 === 0 || b % 4 === 2) ev.push({ beat: b, kind: "kick", accent: false, dur: 0.16, vel: 0.78 + humanize(r, 0.04) });
+    }
+    /* 4마디 프레이즈 끝 — 가벼운 스네어/킥 컴핑 (과하지 않게) */
+    if (beats >= 4 && slot === 3) {
+      ev.push({ beat: 3 + 2 / 3, kind: "rim", accent: false, dur: 0.1, vel: 0.42 + humanize(r, 0.05), phrase: true });
+      if (bar % 8 === 7) ev.push({ beat: 3 + 1 / 3, kind: "kick", accent: false, dur: 0.16, vel: 0.52 });
     }
     return ev.sort(function (x, y) { return x.beat - y.beat; });
   }
 
-  /** 컴핑(피아노/기타 코드) 한 마디 */
+  /* 스윙 컴핑 리듬 — [박, 길이, 강도]. 프레이즈 안에서 돌려 쓴다.
+   * 0: Charleston · 1: 2박 뒤 push · 2: 3-hit · 3: 앞박 쉬고 2박 · 4: 2+2/3 싱커 · 5: 늦게 catching */
+  var SWING_COMPS = [
+    [[0, 2.2, 1.0], [1.5, 1.1, 0.74]],
+    [[1, 1.1, 0.86], [2.5, 1.3, 0.70]],
+    [[0, 1.15, 1.0], [1.5, 0.5, 0.60], [3, 1.55, 0.80]],
+    [[0.5, 0.55, 0.58], [2, 1.85, 0.94]],
+    [[0, 1.5, 0.98], [2.67, 0.85, 0.64]],
+    [[1.5, 0.55, 0.58], [3.33, 1.2, 0.82]]
+  ];
+  var BOSSA_COMPS = [
+    [[0, 2.2, 1.0], [1.5, 0.9, 0.58], [2.5, 1.2, 0.72]],
+    [[0, 1.6, 0.95], [2, 1.4, 0.70], [3.5, 0.45, 0.54]],
+    [[0.5, 0.8, 0.62], [1.5, 0.7, 0.56], [2.5, 1.3, 0.74]],
+    [[0, 2.0, 0.98], [3, 0.9, 0.66]]
+  ];
+
+  /** 그루브·마디(프레이즈 안 위치)에 따른 컴핑 리듬 선택 */
+  function compPattern(groove, barIndex) {
+    var bar = Math.floor(Number(barIndex) || 0);
+    if (groove === "bossa") {
+      if (bar === 0) return BOSSA_COMPS[0];
+      if (phraseSlot(bar) === 2) return BOSSA_COMPS[1];
+      var rb = seeded(0x51ed270b ^ Math.imul(bar + 1, 0x27d4eb2d));
+      return BOSSA_COMPS[2 + Math.floor(rb() * 2)];
+    }
+    if (bar === 0) return SWING_COMPS[0];          /* 첫 마디 Charleston */
+    if (bar === 1) return SWING_COMPS[1];          /* 2마디는 2박 뒤 push */
+    var pools = [[0, 2, 4], [1, 3], [2, 5, 1], [3, 4]];
+    var r = seeded(0x7f4a7c15 ^ Math.imul(bar + 1, 0x9e3779b1));
+    var pool = pools[phraseSlot(bar)];
+    return SWING_COMPS[pool[Math.floor(r() * pool.length)]];
+  }
+
+  /** 컴핑(피아노/기타 코드) 한 마디 — 리듬 변주 + 타격 별 강약 */
   function compBar(groove, barIndex, beats) {
-    var pat;
-    if (groove === "bossa") pat = [[0, 2.2], [1.5, 0.9], [2.5, 1.2]];
-    else pat = (barIndex % 2 === 0) ? [[0, 2.2], [1.5, 1.1]] : [[1, 1.1], [2.5, 1.3]];
-    return pat.filter(function (x) { return x[0] < beats - 1e-9; }).map(function (x) {
-      return { beat: x[0], dur: Math.min(x[1], beats - x[0]) };
+    var pat = compPattern(groove, barIndex);
+    var r = seeded(0x1b873593 ^ Math.imul(Math.floor(Number(barIndex) || 0) + 1, 0x85ebca6b));
+    var slot = phraseSlot(barIndex);
+    var lift = slot === 0 ? 0.05 : (slot === 3 ? -0.04 : 0);
+    return pat.filter(function (x) { return x[0] < beats - 1e-9; }).map(function (x, i) {
+      var vel = x[2] + lift + (i === 0 ? 0.02 : -0.02) + humanize(r, 0.03);
+      return {
+        beat: x[0],
+        dur: Math.min(x[1], beats - x[0]),
+        vel: clamp(vel, 0.45, 0.98),
+        hum: i === 0 ? 0 : humanize(r, 0.005)
+      };
     });
   }
 
-  /** 코드 심볼 → 컴핑용 4성부 MIDI (C3~B4 근처) */
-  function compMidis(symbol) {
+  /* ---- 보이스 리딩 ---- */
+  var COMP_LO = 48;   /* C3 */
+  var COMP_HI = 71;   /* B4 */
+
+  function numeric(a, b) { return a - b; }
+
+  /** 성부 이동 합(평균) — 두 보이싱의 평균 거리 */
+  function motionCost(a, b) {
+    var x = (a || []).slice().sort(numeric);
+    var y = (b || []).slice().sort(numeric);
+    var n = Math.min(x.length, y.length);
+    if (!n) return Infinity;
+    var sum = 0;
+    for (var i = 0; i < n; i++) sum += Math.abs(x[i] - y[i]);
+    return sum / n;
+  }
+
+  function permutations(n) {
+    if (n <= 1) return [[0]];
+    var out = [];
+    (function walk(prefix, rest) {
+      if (!rest.length) { out.push(prefix.slice()); return; }
+      for (var i = 0; i < rest.length; i++) {
+        var next = rest.slice();
+        var pick = next.splice(i, 1)[0];
+        prefix.push(pick);
+        walk(prefix, next);
+        prefix.pop();
+      }
+    })([], Array.from({ length: n }, function (_, i) { return i; }));
+    return out;
+  }
+
+  /** 직전 보이싱에서 가장 적게 움직이는 옥타브 배치 (C3~B4 안) */
+  function voiceLead(pcs, prev) {
+    var n = pcs.length;
+    if (!n) return null;
+    var prevSorted = (prev || []).slice().sort(numeric);
+    if (!prevSorted.length) return null;
+    var refs;
+    if (prevSorted.length >= n) refs = prevSorted.slice(prevSorted.length - n);
+    else {
+      refs = prevSorted.slice();
+      while (refs.length < n) refs.push(refs[refs.length - 1] + 4);
+    }
+    var opts = pcs.map(function (pc) {
+      var list = [];
+      for (var m = COMP_LO; m <= COMP_HI; m++) if (mod12(m) === mod12(pc)) list.push(m);
+      return list;
+    });
+    if (opts.some(function (l) { return !l.length; })) return null;
+    var perms = permutations(n);
+    var best = null, bestCost = Infinity;
+    perms.forEach(function (perm) {
+      var used = {}, picks = new Array(n), cost = 0;
+      for (var v = 0; v < n; v++) {
+        var list = opts[perm[v]];
+        var ref = refs[v];
+        var pick = null, pd = Infinity;
+        for (var k = 0; k < list.length; k++) {
+          var m = list[k];
+          if (used[m]) continue;
+          var d = Math.abs(m - ref);
+          if (d < pd) { pd = d; pick = m; }
+        }
+        if (pick == null) return;
+        used[pick] = 1; picks[v] = pick; cost += pd;
+        if (pd > 8) cost += (pd - 8) * 3;              /* 큰 도약 감점 */
+      }
+      var sorted = picks.slice().sort(numeric);
+      for (var s = 1; s < sorted.length; s++) if (sorted[s] - sorted[s - 1] > 12) cost += 2;
+      if (cost < bestCost) { bestCost = cost; best = sorted; }
+    });
+    return best;
+  }
+
+  /** 코드 심볼 → 컴핑용 MIDI (C3~B4 근처)
+   *  prevMidis 를 주면 3·7도 중심으로 성부를 최소 이동시킨 보이싱을 돌려준다. */
+  function compMidis(symbol, prevMidis) {
     var p = JGA.parseChord(symbol);
     var q = JGA.QUALITIES[p.quality] || JGA.QUALITIES.maj7;
     var root = rootMidiFor(p.root, 48);
     var midis = q.intervals.map(function (iv) { return root + iv; });
-    return midis.sort(function (a, b) { return a - b; });
+    var base = midis.sort(numeric);
+    if (!prevMidis || !prevMidis.length) return base;
+    var pcs = [];
+    q.intervals.forEach(function (iv) {
+      var pc = mod12(root + iv);
+      if (pcs.indexOf(pc) === -1) pcs.push(pc);
+    });
+    if (pcs.length !== base.length) return base;    /* 중복음이 있는 화음은 기본 보이싱 */
+    var led = voiceLead(pcs, prevMidis);
+    if (!led) return base;
+    /* 리딩이 오히려 더 벌어지면 기본 보이싱 유지 */
+    return motionCost(led, prevMidis) <= motionCost(base, prevMidis) ? led : base;
   }
 
   /**
@@ -387,9 +630,10 @@
     chords = chords.slice().sort(function (a, b) { return (a.beat || 0) - (b.beat || 0); });
     var events = [];
     drumBar(groove, barIndex, beats).forEach(function (e) {
-      events.push({ beat: e.beat, type: "drum", kind: e.kind, accent: !!e.accent, dur: e.dur });
+      events.push({ beat: e.beat, type: "drum", kind: e.kind, accent: !!e.accent, dur: e.dur, vel: e.vel, hum: e.hum || 0 });
     });
     var prevBass = opts.prevMidi == null ? null : opts.prevMidi;
+    var prevComp = opts.prevCompMidis && opts.prevCompMidis.length ? opts.prevCompMidis : null;
     chords.forEach(function (c, i) {
       var start = Number(c.beat) || 0;
       var end = i + 1 < chords.length ? (Number(chords[i + 1].beat) || 0) : beats;
@@ -405,13 +649,18 @@
       });
       if (line.length) prevBass = line[line.length - 1].midi;
       line.forEach(function (e) {
-        events.push({ beat: start + e.beat, type: "bass", midi: e.midi, dur: Math.min(e.dur, span - e.beat) });
+        events.push({
+          beat: start + e.beat, type: "bass", midi: e.midi,
+          dur: Math.min(e.dur, span - e.beat), vel: e.vel, ghost: !!e.ghost, hum: e.hum || 0
+        });
       });
       if (i === 0) {
         compBar(groove, barIndex, beats).forEach(function (e) {
           var at = e.beat;
           var chordAt = chords.filter(function (x) { return (Number(x.beat) || 0) <= at + 1e-9; }).pop() || chords[0];
-          events.push({ beat: at, type: "comp", midis: compMidis(chordAt.symbol), dur: e.dur });
+          var midis = compMidis(chordAt.symbol, prevComp);
+          prevComp = midis;
+          events.push({ beat: at, type: "comp", midis: midis, dur: e.dur, vel: e.vel, hum: e.hum || 0 });
         });
       }
     });
@@ -431,14 +680,18 @@
     var out = [];
     var offset = 0;
     var prevMidi = null;
+    var prevComp = null;
     (bars || []).forEach(function (bar, i) {
       var evs = buildBarEvents(bar, i, groove, {
         nextChord: firstChordSymbol(bars[i + 1]),
         prevMidi: prevMidi,
+        prevCompMidis: prevComp,
         finalBar: i === (bars || []).length - 1
       });
       var bass = evs.filter(function (e) { return e.type === "bass"; });
       if (bass.length) prevMidi = bass[bass.length - 1].midi;
+      var comps = evs.filter(function (e) { return e.type === "comp"; });
+      if (comps.length) prevComp = comps[comps.length - 1].midis;
       evs.forEach(function (e) {
         out.push(Object.assign({}, e, { beat: e.beat + offset }));
       });
@@ -565,51 +818,56 @@
     return g;
   }
 
-  /* ---- 드럼 보이스 ---- */
-  function vRide(when, accent, dur, dest) {
+  /* ---- 드럼 보이스 ----
+   * vel 이 붙으면 음량·필터가 함께 움직인다 (약한 음은 먹먹하게, 강한 음은 밝게). */
+  function vRide(when, accent, dur, dest, vel) {
     var c = ctx();
+    var v = clampVel(vel, accent ? 0.92 : 0.72);
     var src = c.createBufferSource();
     src.buffer = noiseBuffer(c);
     var hp = c.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 5200; hp.Q.value = 0.8;
+    hp.type = "highpass"; hp.frequency.value = 4700 + v * 900; hp.Q.value = 0.8;
     var bp = c.createBiquadFilter();
-    bp.type = "bandpass"; bp.frequency.value = accent ? 7800 : 6600; bp.Q.value = 2.2;
-    var g = envGain(c, when, accent ? 0.12 : 0.075, dur || 0.45);
+    bp.type = "bandpass"; bp.frequency.value = 5800 + v * 2400; bp.Q.value = 1.7 + v * 0.8;
+    var g = envGain(c, when, 0.030 + 0.100 * v, dur || 0.45);
     src.connect(hp); hp.connect(bp); bp.connect(g); g.connect(dest);
     src.start(when); src.stop(when + (dur || 0.45) + 0.05);
     track(src);
   }
 
-  function vHat(when, accent, dur, dest) {
+  function vHat(when, accent, dur, dest, vel) {
     var c = ctx();
+    var v = clampVel(vel, accent ? 0.9 : 0.7);
     var src = c.createBufferSource();
     src.buffer = noiseBuffer(c);
     var hp = c.createBiquadFilter();
-    hp.type = "highpass"; hp.frequency.value = 8200; hp.Q.value = 1.2;
-    var g = envGain(c, when, accent ? 0.09 : 0.055, dur || 0.1);
+    hp.type = "highpass"; hp.frequency.value = 7600 + v * 1200; hp.Q.value = 1.2;
+    var g = envGain(c, when, 0.018 + 0.075 * v, dur || 0.1);
     src.connect(hp); hp.connect(g); g.connect(dest);
     src.start(when); src.stop(when + (dur || 0.1) + 0.03);
     track(src);
   }
 
-  function vKick(when, dest) {
+  function vKick(when, dest, vel) {
     var c = ctx();
+    var v = clampVel(vel, 0.85);
     var osc = c.createOscillator();
     osc.type = "sine";
-    osc.frequency.setValueAtTime(120, when);
-    osc.frequency.exponentialRampToValueAtTime(48, when + 0.11);
-    var g = envGain(c, when, 0.42, 0.2);
+    osc.frequency.setValueAtTime(96 + 32 * v, when);
+    osc.frequency.exponentialRampToValueAtTime(44 + 6 * v, when + 0.11);
+    var g = envGain(c, when, 0.10 + 0.36 * v, 0.2);
     osc.connect(g); g.connect(dest);
     osc.start(when); osc.stop(when + 0.25);
     track(osc);
   }
 
-  function vRim(when, accent, dest) {
+  function vRim(when, accent, dest, vel) {
     var c = ctx();
+    var v = clampVel(vel, accent ? 0.9 : 0.6);
     var osc = c.createOscillator();
     osc.type = "triangle";
-    osc.frequency.setValueAtTime(accent ? 1180 : 940, when);
-    var g = envGain(c, when, accent ? 0.16 : 0.11, 0.09);
+    osc.frequency.setValueAtTime(820 + 400 * v, when);
+    var g = envGain(c, when, 0.028 + 0.135 * v, 0.09);
     osc.connect(g); g.connect(dest);
     osc.start(when); osc.stop(when + 0.12);
     track(osc);
@@ -617,7 +875,7 @@
     src.buffer = noiseBuffer(c);
     var hp = c.createBiquadFilter();
     hp.type = "highpass"; hp.frequency.value = 3000;
-    var g2 = envGain(c, when, 0.05, 0.05);
+    var g2 = envGain(c, when, 0.018 + 0.045 * v, 0.05);
     src.connect(hp); hp.connect(g2); g2.connect(dest);
     src.start(when); src.stop(when + 0.08);
     track(src);
@@ -635,8 +893,9 @@
   }
 
   /* ---- 베이스 ---- */
-  function vBass(midi, when, dur, dest) {
+  function vBass(midi, when, dur, dest, vel) {
     var c = ctx();
+    var tim = bassTimbre(vel);
     var freq = 440 * Math.pow(2, (midi - 69) / 12);
     var osc = c.createOscillator();
     osc.type = "triangle";
@@ -646,12 +905,15 @@
     sub.frequency.value = freq;
     var sg = c.createGain(); sg.gain.value = 0.5;
     var lp = c.createBiquadFilter();
-    lp.type = "lowpass"; lp.frequency.value = 900; lp.Q.value = 1.1;
+    lp.type = "lowpass"; lp.Q.value = tim.q;
+    /* 강하게 칠수록 컷오프가 열려 단단하고, 약하게 칠수록 먹먹하게 */
+    lp.frequency.setValueAtTime(Math.min(12000, tim.cutoff * 1.6), when);
+    lp.frequency.exponentialRampToValueAtTime(tim.cutoff, when + 0.09);
     dur = Math.max(0.15, dur);
     var g = c.createGain();
     g.gain.setValueAtTime(0.0001, when);
-    g.gain.linearRampToValueAtTime(0.34, when + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.2, when + 0.12);
+    g.gain.linearRampToValueAtTime(tim.peak, when + 0.012);
+    g.gain.exponentialRampToValueAtTime(tim.peak * 0.59, when + 0.12);
     g.gain.setTargetAtTime(0.0001, when + dur * 0.7, 0.06);
     osc.connect(lp); sub.connect(sg); sg.connect(lp);
     lp.connect(g); g.connect(dest);
@@ -662,8 +924,9 @@
   }
 
   /* ---- 컴핑(기타/피아노) ---- */
-  function vComp(midis, when, dur, dest) {
+  function vComp(midis, when, dur, dest, vel) {
     var c = ctx();
+    var tim = compTimbre(vel);
     midis.forEach(function (midi, i) {
       var freq = 440 * Math.pow(2, (midi - 69) / 12);
       var t = when + i * 0.012;
@@ -675,9 +938,10 @@
       osc2.frequency.value = freq * 2.002;
       var g2 = c.createGain(); g2.gain.value = 0.18;
       var lp = c.createBiquadFilter();
-      lp.type = "lowpass"; lp.frequency.setValueAtTime(2600, t);
-      lp.frequency.exponentialRampToValueAtTime(900, t + Math.max(0.25, dur));
-      var peak = 0.075;
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(tim.cutStart, t);
+      lp.frequency.exponentialRampToValueAtTime(tim.cutEnd, t + Math.max(0.25, dur));
+      var peak = tim.peak;
       var g = c.createGain();
       g.gain.setValueAtTime(0.0001, t);
       g.gain.linearRampToValueAtTime(peak, t + 0.008);
@@ -697,16 +961,16 @@
     if (ev.type === "drum") {
       if (!state.mix.drums) return;
       var dest = state.gains.drums;
-      if (ev.kind === "ride") vRide(when, ev.accent, ev.dur, dest);
-      else if (ev.kind === "hat") vHat(when, ev.accent, ev.dur, dest);
-      else if (ev.kind === "kick") vKick(when, dest);
-      else if (ev.kind === "rim") vRim(when, ev.accent, dest);
+      if (ev.kind === "ride") vRide(when, ev.accent, ev.dur, dest, ev.vel);
+      else if (ev.kind === "hat") vHat(when, ev.accent, ev.dur, dest, ev.vel);
+      else if (ev.kind === "kick") vKick(when, dest, ev.vel);
+      else if (ev.kind === "rim") vRim(when, ev.accent, dest, ev.vel);
     } else if (ev.type === "bass") {
       if (!state.mix.bass) return;
-      vBass(ev.midi, when, ev.dur, state.gains.bass);
+      vBass(ev.midi, when, ev.dur, state.gains.bass, ev.vel);
     } else if (ev.type === "comp") {
       if (!state.mix.comp) return;
-      vComp(ev.midis, when, ev.dur, state.gains.comp);
+      vComp(ev.midis, when, ev.dur, state.gains.comp, ev.vel);
     }
   }
 
@@ -725,7 +989,9 @@
       while (state.cursor < state.events.length && state.events[state.cursor].beat < chunkEnd - 1e-9) {
         var ev = state.events[state.cursor++];
         if (ev.beat >= state.chunk - 1e-9) {
-          playEvent(ev, state.chunkTime + (ev.beat - state.chunk) * spb);
+          var hum = Number(ev.hum) || 0;
+          if (!(hum > 0)) hum = 0;
+          playEvent(ev, state.chunkTime + (ev.beat - state.chunk) * spb + hum);
         }
       }
       state.chunkTime += (chunkEnd - state.chunk) * spb;
@@ -897,7 +1163,12 @@
     bassLine: bassLine,
     drumBar: drumBar,
     compBar: compBar,
+    compPattern: compPattern,
     compMidis: compMidis,
+    motionCost: motionCost,
+    bassTimbre: bassTimbre,
+    compTimbre: compTimbre,
+    seeded: seeded,
     buildBarEvents: buildBarEvents,
     buildEvents: buildEvents,
     totalBeatsOf: totalBeatsOf,
