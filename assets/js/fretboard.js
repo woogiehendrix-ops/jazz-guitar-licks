@@ -175,6 +175,71 @@
     host.innerHTML = svg.join('');
   }
 
+  /**
+   * 전체 지판 (0~15프렛, 6줄) — 스케일/CAGED 포지션 오버레이
+   * opts: { from, to, notes:[{s(1=하이e), fret, label, cls, midi, sub}], width, height }
+   * 렌더된 점은 data-s / data-fret / data-midi 를 가져 클릭 미리듣기에 쓸 수 있다.
+   */
+  function renderFullNeck(host, opts) {
+    opts = opts || {};
+    var from = opts.from == null ? 0 : opts.from;
+    var to = opts.to == null ? 15 : opts.to;
+    if (to <= from) to = from + 1;
+    var notes = opts.notes || [];
+    var W = opts.width || 1020;
+    var H = opts.height || 210;
+    var left = 58, right = W - 18, top = 34, bottom = H - 42;
+    var span = to - from;
+    var fretGap = (right - left) / span;
+    var stringGap = (bottom - top) / 5;
+    var labelMode = opts.labelMode || 'name';
+    var svg = [];
+    svg.push('<svg viewBox="0 0 ' + W + ' ' + H + '" class="full-neck-svg" role="img" aria-label="' + from + '–' + to + '프렛 스케일 지판">');
+    svg.push('<rect x="' + (left - 6) + '" y="' + (top - 12) + '" width="' + (right - left + 12) + '" height="' + (bottom - top + 24) + '" rx="7" fill="#121620"/>');
+
+    /* 프렛 선 */
+    for (var k = 0; k <= span; k++) {
+      var x = left + k * fretGap;
+      var fretNo = from + k;
+      var isNut = fretNo === 0;
+      svg.push('<line x1="' + x + '" y1="' + (top - 12) + '" x2="' + x + '" y2="' + (bottom + 12) + '" stroke="' + (isNut ? '#cbd5e1' : '#2b3444') + '" stroke-width="' + (isNut ? 5 : 1) + '"/>');
+      if (!isNut) {
+        svg.push('<text x="' + x + '" y="' + (bottom + 27) + '" text-anchor="middle" class="full-neck-fretnum">' + fretNo + '</text>');
+      }
+      var marker = [3, 5, 7, 9, 12, 15].indexOf(fretNo) !== -1;
+      if (marker) {
+        var mx = x - fretGap / 2;
+        svg.push('<circle cx="' + mx + '" cy="' + (top + (bottom - top) / 2) + '" r="3" fill="#2f3a4c"/>');
+      }
+    }
+
+    /* 줄 */
+    var names = { 1: 'e', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+    for (var s = 1; s <= 6; s++) {
+      var y = top + (s - 1) * stringGap;
+      var sw = s >= 5 ? 2.1 : (s === 4 ? 1.6 : 1.1);
+      svg.push('<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="#3d4657" stroke-width="' + sw + '"/>');
+      svg.push('<text x="' + (left - 22) + '" y="' + (y + 4) + '" text-anchor="middle" class="full-neck-stringname">' + names[s] + '</text>');
+    }
+
+    /* 음 점 */
+    notes.forEach(function (n) {
+      var fret = Number(n.fret);
+      if (isNaN(fret) || fret < from || fret > to) return;
+      var cx = fret === 0 ? left - 13 : left + (fret - from - 0.5) * fretGap;
+      var cy = top + (Number(n.s) - 1) * stringGap;
+      var r = Math.max(6, Math.min(13, Math.min(fretGap, stringGap) * 0.42));
+      var label = labelMode === 'degree' ? (n.degree || n.label || '') : (n.label || '');
+      var cls = n.cls || 'tone';
+      svg.push('<g class="full-neck-dot-g ' + cls + '" data-s="' + n.s + '" data-fret="' + fret + '" data-midi="' + (n.midi == null ? '' : n.midi) + '" role="button" tabindex="0" aria-label="' + esc((n.label || '') + ' ' + n.s + '줄 ' + fret + '프렛') + '">');
+      svg.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" class="full-neck-dot ' + cls + '"/>');
+      svg.push('<text x="' + cx + '" y="' + (cy + 3.6) + '" text-anchor="middle" class="full-neck-dot-label">' + esc(label) + '</text>');
+      svg.push('</g>');
+    });
+    svg.push('</svg>');
+    host.innerHTML = svg.join('');
+  }
+
   /** 릭 음표를 넥 위 점으로 변환
    *  같은 줄·같은 프렛을 여러 번 밟으면 점을 겹쳐 그리지 않고
    *  순서 번호를 "3·7" 처럼 하나의 배지로 합쳐 표시한다. */
@@ -220,5 +285,6 @@
   window.JGA = window.JGA || {};
   window.JGA.renderChordDiagram = renderChordDiagram;
   window.JGA.renderNeck = renderNeck;
+  window.JGA.renderFullNeck = renderFullNeck;
   window.JGA.dotsFromNotes = dotsFromNotes;
 })();

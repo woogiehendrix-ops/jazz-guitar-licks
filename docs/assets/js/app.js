@@ -620,6 +620,18 @@
     metronomeOn: false,
     transpose: 0,
     view: 'chart',
+    backing: {
+      groove: 'swing',
+      countIn: true,
+      loop: false,
+      from: 1,
+      to: 1,
+      section: '',
+      playing: false,
+      lastBar: null,
+      mix: { drums: true, bass: true, comp: true, volumes: { drums: 85, bass: 90, comp: 70 } }
+    },
+    caged: { pos: 'all', label: 'name' },
     editor: {
       events: [],
       dur: 0.5,
@@ -912,6 +924,12 @@
       state.tempo = state.song.tempo_bpm || 120;
       /* 곡을 바꾸면 항상 원키(0)로 시작한다 */
       state.transpose = 0;
+      /* 백킹 트랙: 곡을 바꾸면 전체 구간으로, 그루브는 곡에 맞는 기본값 */
+      stopBacking();
+      state.backing.from = 1;
+      state.backing.to = state.measures.length || 1;
+      state.backing.section = '';
+      state.backing.groove = recommendGroove();
       /* 직접 고른 곡만 최근 목록 맨 앞으로 (앱을 열 때의 자동 선택은 순서를 바꾸지 않는다) */
       if (!opts || opts.remember !== false) pushRecent(id);
       var tempoInput = $('#global-tempo');
@@ -922,6 +940,7 @@
       renderSongPicker();
       renderSongHead();
       renderChart();
+      renderBackingBar();
       renderPanel();
       /* 곡을 열거나 바꿀 때는 자동 스크롤하지 않는다 (모바일에서 화면이 아래로 튀던 문제) */
       if (state.measures.length) selectMeasure(state.measures[0].number, { scroll: false });
@@ -1000,10 +1019,16 @@
   function setTranspose(value) {
     var next = Math.max(-6, Math.min(6, Math.round(Number(value) || 0)));
     if (next === semis()) return;
+    var keepBar = null;
+    if (state.backing.playing) {
+      var info = BK ? BK.positionInfo() : null;
+      if (info && info.barNumber) keepBar = info.barNumber;
+    }
     state.transpose = next;
     renderSongHead();
     renderChart();
     renderPanel();
+    if (keepBar) startBacking(keepBar);
     if (!state.measures.length) return;
     $$('.measure').forEach(function (cell) {
       cell.classList.toggle('selected', Number(cell.dataset.measure) === Number(state.selectedMeasure));
@@ -1247,6 +1272,9 @@
       }
     }
 
+    html += '<div class="block-title">스케일 지판 · CAGED <span class="sub">' + esc((chord && chord.scale) || '') + '</span><span class="line"></span></div>'
+      + '<div id="caged-block" class="caged-block"></div>';
+
     html += '<div class="block-title">어울리는 릭 <span class="line"></span></div>'
       + '<div id="measure-licks" class="lick-list"></div>'
       + '<div id="lick-host" class="lick-detail"></div>';
@@ -1282,6 +1310,100 @@
       });
     }
     loadMeasureLicks(m, chord);
+    renderCagedBlock(chord);
+  }
+
+  /* ---------------------------------------------------------------
+   * 스케일 지판 · CAGED 포지션 오버레이 (마디 패널)
+   * ------------------------------------------------------------- */
+  var CAGED_POSITIONS = [
+    { key: 'all', label: '전체 0-15F', from: 0, to: 15 },
+    { key: 'p1', label: '포지션 1 (0-4F)', from: 0, to: 4 },
+    { key: 'p2', label: '포지션 2 (3-7F)', from: 3, to: 7 },
+    { key: 'p3', label: '포지션 3 (5-9F)', from: 5, to: 9 },
+    { key: 'p4', label: '포지션 4 (7-12F)', from: 7, to: 12 },
+    { key: 'p5', label: '포지션 5 (10-15F)', from: 10, to: 15 }
+  ];
+  var DEGREE_LABELS = { 0: 'R', 1: 'b9', 2: '9', 3: 'b3', 4: '3', 5: '11', 6: '#11', 7: '5', 8: 'b13', 9: '13', 10: 'b7', 11: '7' };
+
+  /** 현재 코드의 스케일·가이드톤·코드톤을 6줄 지판 위 점으로 */
+  function scaleDots(chord, from, to) {
+    if (!chord) return [];
+    var pInfo = null;
+    try {
+      pInfo = JGA.practiceInfo(chord.symbol, {
+        scale: chord.scale, scale_alt: chord.scale_alt, scale_notes: chord.scale_notes,
+        guide_tones: chord.guide_tones, roman: chord.roman
+      });
+    } catch (e) { pInfo = null; }
+    if (!pInfo) return [];
+    var rootPc = JGA.pc(pInfo.symbol ? JGA.parseChord(pInfo.symbol).root : 'C');
+    var scalePcs = {};
+    (pInfo.scale_notes || []).forEach(function (n) { scalePcs[JGA.pc(n)] = n; });
+    var guidePcs = {};
+    (pInfo.guide_tones || []).forEach(function (g) { guidePcs[JGA.pc(g.note)] = g.label; });
+    var dots = [];
+    for (var s = 1; s <= 6; s++) {
+      for (var fret = from; fret <= to; fret++) {
+        var midi = JGA.OPEN_STRINGS[s] + fret;
+        var p = ((midi % 12) + 12) % 12;
+        if (scalePcs[p] == null) continue;
+        var rel = ((p - rootPc) % 12 + 12) % 12;
+        var cls = rel === 0 ? 'root' : (guidePcs[p] ? 'guide' : 'scale');
+        dots.push({ s: s, fret: fret, midi: midi, label: scalePcs[p], degree: DEGREE_LABELS[rel] || '', cls: cls });
+      }
+    }
+    return dots;
+  }
+
+  function renderCagedBlock(chord) {
+    var host = $('#caged-block');
+    if (!host) return;
+    if (!chord) { host.innerHTML = ''; return; }
+    var c = state.caged;
+    host.innerHTML = '<div class="caged-bar">' + CAGED_POSITIONS.map(function (p) {
+      return '<button type="button" class="caged-btn' + (c.pos === p.key ? ' active' : '') + '" data-caged="' + p.key + '">' + p.label + '</button>';
+    }).join('') + '</div>'
+      + '<div class="caged-sub"><span class="caged-legend">'
+      + '<span class="lg root">R</span>루트 <span class="lg guide">3·7</span>가이드톤 <span class="lg scale">S</span>스케일음</span>'
+      + '<span class="caged-label">표기</span>'
+      + '<button type="button" class="caged-lbl' + (c.label === 'name' ? ' active' : '') + '" data-caged-label="name">음이름</button>'
+      + '<button type="button" class="caged-lbl' + (c.label === 'degree' ? ' active' : '') + '" data-caged-label="degree">도수</button>'
+      + '</div>'
+      + '<div class="scale-neck-scroll"><div class="scale-neck" id="scale-neck"></div></div>'
+      + '<div class="hint scale-hint">지판의 음을 누르면 소리가 납니다 · 키 이조와 함께 움직입니다</div>';
+    paintScaleNeck(chord);
+    $$('[data-caged]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () { state.caged.pos = btn.dataset.caged; renderCagedBlock(chord); });
+    });
+    $$('[data-caged-label]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () { state.caged.label = btn.dataset.cagedLabel; renderCagedBlock(chord); });
+    });
+    var neck = $('#scale-neck', host);
+    if (neck) {
+      neck.addEventListener('click', function (e) {
+        var g = e.target && e.target.closest ? e.target.closest('[data-midi]') : null;
+        if (!g || !g.dataset.midi) return;
+        var midi = Number(g.dataset.midi);
+        A.pluck(freqOfMidi(midi), null, 0.9, 0.32);
+        $$('.full-neck-dot-g.flash', neck).forEach(function (x) { x.classList.remove('flash'); });
+        g.classList.add('flash');
+        setTimeout(function () { g.classList.remove('flash'); }, 550);
+      });
+    }
+  }
+
+  function paintScaleNeck(chord) {
+    var host = $('#scale-neck');
+    if (!host) return;
+    var pos = CAGED_POSITIONS.filter(function (p) { return p.key === state.caged.pos; })[0] || CAGED_POSITIONS[0];
+    var dots = scaleDots(chord, pos.from, pos.to);
+    host.classList.toggle('is-wide', pos.key === 'all');
+    JGA.renderFullNeck(host, {
+      from: pos.from, to: pos.to, notes: dots,
+      labelMode: state.caged.label,
+      width: pos.key === "all" ? 1020 : 440
+    });
   }
 
   function chordChordTones(chord) {
@@ -1349,6 +1471,267 @@
       if (vs.length) map[sym] = vs[0];
     });
     return map;
+  }
+
+  /* ================================================================
+   * 7-2. 백킹 트랙 (iReal Pro 스타일 자동 반주)
+   *   스윙/보사노바 · 드럼/워킹 베이스/컴핑 · 카운트인 · 구간 반복
+   * ============================================================== */
+  var BK = window.JGABACKING || (JGA && JGA.Backing) || null;
+  var backingRaf = null;
+
+  /** 곡 성격에 맞는 그루브 추천 */
+  function recommendGroove() {
+    var s = state.song || {};
+    var text = [s.title, s.tags, s.description, s.song_form].join(' ');
+    return /bossa|보사/i.test(text) ? 'bossa' : 'swing';
+  }
+
+  /** 화면의 마디 → 백킹용 마디 데이터 (코드는 현재 이조 반영) */
+  function backingBars() {
+    return state.measures.map(function (m) {
+      var beats = Number(m.beats) || 4;
+      return {
+        number: m.number,
+        section: m.section,
+        beats: beats,
+        chords: (m.chords || []).map(function (c) {
+          var t = tChord(c);
+          return { beat: Number(c.beat) || 0, beats: Number(c.beats) || beats, symbol: t.symbol };
+        })
+      };
+    });
+  }
+
+  function barIndexInList(number) {
+    for (var i = 0; i < state.measures.length; i++) {
+      if (Number(state.measures[i].number) === Number(number)) return i;
+    }
+    return -1;
+  }
+
+  /** 재생 구간(0-based 인덱스) — 섹션 선택 시 그 섹션 마디만 */
+  function backingRange() {
+    var b = state.backing;
+    var bars = state.measures;
+    if (!bars.length) return { from: 0, to: 0 };
+    var from = 0;
+    var to = bars.length - 1;
+    if (b.section) {
+      var nums = bars.filter(function (m) { return m.section === b.section; }).map(function (m) { return m.number; });
+      if (nums.length) {
+        from = barIndexInList(Math.min.apply(null, nums));
+        to = barIndexInList(Math.max.apply(null, nums));
+      }
+    } else {
+      var fi = barIndexInList(b.from);
+      var ti = barIndexInList(b.to);
+      if (fi >= 0) from = fi;
+      if (ti >= 0) to = ti;
+    }
+    if (to < from) to = from;
+    return { from: from, to: to };
+  }
+
+  function renderBackingBar() {
+    var host = $('#backing-bar');
+    if (!host) return;
+    var b = state.backing;
+    if (!state.measures.length) { host.innerHTML = ''; return; }
+    var maxBar = state.measures.length;
+    if (!b.to || b.to > maxBar) b.to = maxBar;
+    if (!b.from || b.from < 1) b.from = 1;
+    var secButtons = '<button type="button" class="bb-sec' + (!b.section ? ' active' : '') + '" data-bb-section="">전체</button>'
+      + (state.sections || []).map(function (sec) {
+        return '<button type="button" class="bb-sec' + (b.section === sec.code ? ' active' : '') + '" data-bb-section="' + esc(sec.code) + '" title="' + esc(sec.key_center || '') + '">' + esc(sec.code) + '</button>';
+      }).join('');
+    var mixToggle = function (key, label) {
+      return '<label class="bb-mix' + (b.mix[key] ? ' on' : '') + '"><input type="checkbox" data-mix="' + key + '"' + (b.mix[key] ? ' checked' : '') + '><span>' + label + '</span></label>';
+    };
+    var mixSlider = function (key) {
+      return '<input class="bb-vol" type="range" min="0" max="100" step="5" value="' + b.mix.volumes[key] + '" data-vol="' + key + '" aria-label="' + key + ' 볼륨">';
+    };
+    var range = backingRange();
+    host.innerHTML =
+      '<div class="bb-row bb-row-main">'
+      + '<button class="bb-play' + (b.playing ? ' playing' : '') + '" id="bb-play" type="button">' + (b.playing ? '■ 정지' : '▶ 백킹 재생') + '</button>'
+      + '<span class="bb-beats" data-bb-beats aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span>'
+      + '<span class="bb-status" data-bb-status>' + esc(b.playing ? '재생 중' : 'iReal Pro식 자동 반주 — 코드만 있으면 드럼·베이스·컴핑이 나옵니다') + '</span>'
+      + '<label class="check bb-check"><input type="checkbox" data-bb="countin"' + (b.countIn ? ' checked' : '') + '> 4박 카운트인</label>'
+      + '</div>'
+      + '<div class="bb-row bb-row-groove">'
+      + '<span class="bb-label">그루브</span>'
+      + '<div class="bb-seg">'
+      + '<button type="button" data-groove="swing" class="' + (b.groove === 'swing' ? 'active' : '') + '">스윙</button>'
+      + '<button type="button" data-groove="bossa" class="' + (b.groove === 'bossa' ? 'active' : '') + '">보사노바</button>'
+      + '</div>'
+      + '<span class="bb-rec">추천: ' + (recommendGroove() === 'bossa' ? '보사노바' : '스윙') + '</span>'
+      + '</div>'
+      + '<div class="bb-row bb-row-mix">'
+      + '<span class="bb-label">믹서</span>'
+      + mixToggle('drums', '드럼') + mixSlider('drums')
+      + mixToggle('bass', '워킹 베이스') + mixSlider('bass')
+      + mixToggle('comp', '컴핑') + mixSlider('comp')
+      + '</div>'
+      + '<div class="bb-row bb-row-loop">'
+      + '<label class="check bb-check"><input type="checkbox" data-bb="loop"' + (b.loop ? ' checked' : '') + '> 구간 반복</label>'
+      + '<span class="bb-secs">' + secButtons + '</span>'
+      + '<span class="bb-range"><input type="number" data-bb="from" min="1" max="' + maxBar + '" value="' + (range.from + 1) + '"><span>~</span><input type="number" data-bb="to" min="1" max="' + maxBar + '" value="' + (range.to + 1) + '"><span>마디</span></span>'
+      + '</div>';
+
+    var play = $('#bb-play', host);
+    if (play) play.addEventListener('click', function () { if (state.backing.playing) stopBacking(); else startBacking(); });
+    var countIn = host.querySelector('[data-bb="countin"]');
+    if (countIn) countIn.addEventListener('change', function () { state.backing.countIn = countIn.checked; });
+    $$('[data-groove]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.backing.groove = btn.dataset.groove;
+        if (BK && BK.isPlaying()) BK.setGroove(state.backing.groove);
+        renderBackingBar();
+      });
+    });
+    $$('[data-mix]', host).forEach(function (input) {
+      input.addEventListener('change', function () {
+        state.backing.mix[input.dataset.mix] = input.checked;
+        input.parentNode.classList.toggle('on', input.checked);
+        applyBackingMix();
+      });
+    });
+    $$('[data-vol]', host).forEach(function (input) {
+      input.addEventListener('input', function () {
+        state.backing.mix.volumes[input.dataset.vol] = Number(input.value);
+        applyBackingMix();
+      });
+    });
+    var loop = host.querySelector('[data-bb="loop"]');
+    if (loop) loop.addEventListener('change', function () {
+      state.backing.loop = loop.checked;
+      restartBackingAtCurrent();
+    });
+    $$('[data-bb-section]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.backing.section = btn.dataset.bbSection;
+        var r = backingRange();
+        state.backing.from = r.from + 1;
+        state.backing.to = r.to + 1;
+        renderBackingBar();
+        restartBackingAtCurrent();
+      });
+    });
+    $$('[data-bb="from"], [data-bb="to"]', host).forEach(function (input) {
+      input.addEventListener('change', function () {
+        var v = Math.max(1, Math.min(maxBar, Math.round(Number(input.value) || 1)));
+        input.value = v;
+        state.backing[input.dataset.bb] = v;
+        if (state.backing.from > state.backing.to) {
+          if (input.dataset.bb === 'from') state.backing.to = v;
+          else state.backing.from = v;
+        }
+        state.backing.section = '';
+        renderBackingBar();
+        restartBackingAtCurrent();
+      });
+    });
+    updateBackingUi();
+  }
+
+  function applyBackingMix() {
+    if (!BK) return;
+    var m = state.backing.mix;
+    BK.setMix({
+      drums: m.drums, bass: m.bass, comp: m.comp,
+      volumes: { drums: m.volumes.drums / 100, bass: m.volumes.bass / 100, comp: m.volumes.comp / 100 }
+    });
+  }
+
+  function updateBackingUi() {
+    var btn = $('#bb-play');
+    if (!btn) return;
+    btn.textContent = state.backing.playing ? '■ 정지' : '▶ 백킹 재생';
+    btn.classList.toggle('playing', state.backing.playing);
+    if (!state.backing.playing) {
+      $$('[data-bb-beats] i').forEach(function (d) { d.classList.remove('active'); });
+    }
+  }
+
+  function clearMeasureHighlight() {
+    $$('.measure.playing').forEach(function (cell) { cell.classList.remove('playing'); });
+  }
+
+  /** fromBarNumber(마디 번호)부터 구간 끝까지 재생 */
+  function startBacking(fromBarNumber) {
+    if (!BK || !state.measures.length) { toast('백킹 엔진을 불러오지 못했습니다.', 'err'); return; }
+    if (BK.isPlaying()) BK.stop();
+    var b = state.backing;
+    var bars = backingBars();
+    var range = backingRange();
+    var from = range.from;
+    if (fromBarNumber != null) {
+      var idx = barIndexInList(fromBarNumber);
+      if (idx >= 0 && idx >= range.from && idx <= range.to) from = idx;
+    }
+    BK.setSource(bars);
+    BK.setBpm(state.tempo);
+    BK.setGroove(b.groove);
+    applyBackingMix();
+    var ok = BK.play({
+      bars: bars, fromBar: from, toBar: range.to, loop: b.loop, countIn: b.countIn,
+      onEnd: function () {
+        b.playing = false;
+        b.lastBar = null;
+        clearMeasureHighlight();
+        updateBackingUi();
+      }
+    });
+    if (!ok) { toast('오디오를 시작하지 못했습니다. 화면을 한 번 누른 뒤 다시 시도해 주세요.', 'err'); return; }
+    b.playing = true;
+    b.lastBar = null;
+    updateBackingUi();
+    if (!backingRaf) backingRaf = window.requestAnimationFrame(backingFrame);
+  }
+
+  function stopBacking() {
+    if (BK) BK.stop();
+    state.backing.playing = false;
+    state.backing.lastBar = null;
+    clearMeasureHighlight();
+    updateBackingUi();
+  }
+
+  function restartBackingAtCurrent() {
+    if (!state.backing.playing) return;
+    var info = BK ? BK.positionInfo() : null;
+    startBacking(info && info.barNumber ? info.barNumber : state.backing.from);
+  }
+
+  function backingFrame() {
+    var b = state.backing;
+    if (!b.playing || !BK) { backingRaf = null; return; }
+    paintBackingPosition(BK.positionInfo());
+    backingRaf = window.requestAnimationFrame(backingFrame);
+  }
+
+  function paintBackingPosition(info) {
+    var b = state.backing;
+    var host = $('#backing-bar');
+    if (!host || !info) return;
+    var dots = host.querySelectorAll('[data-bb-beats] i');
+    var status = host.querySelector('[data-bb-status]');
+    if (info.countIn > 0) {
+      Array.prototype.forEach.call(dots, function (d) { d.classList.remove('active'); });
+      if (status) status.textContent = '카운트인 ' + info.countIn + ' · ' + (b.groove === 'bossa' ? '보사노바' : '스윙') + ' ' + state.tempo + ' BPM';
+      return;
+    }
+    Array.prototype.forEach.call(dots, function (d, i) { d.classList.toggle('active', i === info.beatIndex); });
+    if (status) {
+      status.textContent = '마디 ' + info.barNumber + (info.section ? ' · ' + info.section : '') + ' · ' + (info.beatIndex + 1) + '박 · ' + state.tempo + ' BPM';
+    }
+    if (b.lastBar !== info.barNumber) {
+      $$('.measure').forEach(function (cell) {
+        cell.classList.toggle('playing', Number(cell.dataset.measure) === Number(info.barNumber));
+      });
+      b.lastBar = info.barNumber;
+    }
   }
 
   /* ================================================================
@@ -2038,6 +2421,7 @@
       tempoInput.addEventListener('input', function () {
         state.tempo = Number(tempoInput.value);
         $('#tempo-label').textContent = state.tempo;
+        if (BK) BK.setBpm(state.tempo);
       });
     }
     var metroBtn = $('#btn-metronome');
@@ -2062,6 +2446,14 @@
         timer = setTimeout(renderLickCards, 220);
       });
       $('#lib-diff').addEventListener('change', renderLickCards);
+    }
+
+    var tunerBtn = $('#btn-tuner');
+    if (tunerBtn) {
+      tunerBtn.addEventListener('click', function () {
+        if (window.JGATUNER) window.JGATUNER.open({ theme: 'jazz' });
+        else toast('튜너를 불러오지 못했습니다.', 'err');
+      });
     }
 
     checkDb();
@@ -2101,6 +2493,22 @@
     openSongModal: openSongModal,
     deleteCurrentSong: deleteCurrentSong,
     chartTextFromState: chartTextFromState,
+    backing: {
+      state: state.backing,
+      bars: backingBars,
+      range: backingRange,
+      render: renderBackingBar,
+      play: startBacking,
+      stop: stopBacking,
+      engine: function () { return BK; },
+      recommend: recommendGroove
+    },
+    caged: {
+      positions: CAGED_POSITIONS,
+      dots: scaleDots,
+      render: renderCagedBlock,
+      state: state.caged
+    },
     editor: {
       notes: editorNotes,
       add: editorAdd,

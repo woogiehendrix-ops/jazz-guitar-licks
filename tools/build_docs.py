@@ -32,7 +32,7 @@ def main():
 
     shutil.copy2(os.path.join(BASE, "assets", "css", "style.css"),
                  os.path.join(DOCS, "assets", "css", "style.css"))
-    for name in ["theory.js", "fretboard.js", "audio.js", "app.js"]:
+    for name in ["theory.js", "fretboard.js", "audio.js", "backing.js", "tuner.js", "app.js"]:
         shutil.copy2(os.path.join(BASE, "assets", "js", name),
                      os.path.join(DOCS, "assets", "js", name))
 
@@ -57,7 +57,8 @@ def main():
     # 에셋 캐시 무효화: 파일이 바뀔 때마다 다른 버전 값을 붙인다
     ver_files = [
         "assets/css/style.css", "assets/shell.html", "assets/js/theory.js",
-        "assets/js/fretboard.js", "assets/js/audio.js", "assets/js/app.js",
+        "assets/js/fretboard.js", "assets/js/audio.js", "assets/js/backing.js",
+        "assets/js/tuner.js", "assets/js/app.js",
     ]
     asset_ver = str(max(int(os.path.getmtime(os.path.join(BASE, p))) for p in ver_files))
     shell = shell.replace("__ASSET_VER__", asset_ver)

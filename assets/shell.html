@@ -13,6 +13,7 @@
     <span class="tempo-control">템포 <input id="global-tempo" type="range" min="40" max="240" step="2" value="120">
       <span class="tempo-value" id="tempo-label">120</span></span>
     <button class="btn small" id="btn-metronome" title="메트로놈">🥁</button>
+    <button class="btn small" id="btn-tuner" title="마이크 크로매틱 기타 튜너">🎚️ 튜너</button>
   </div>
 </header>
 
@@ -22,6 +23,7 @@
   <section id="view-chart" class="view active">
     <div class="song-picker" id="song-picker"></div>
     <div class="song-head" id="song-head"></div>
+    <div class="backing-bar" id="backing-bar" aria-label="백킹 트랙 플레이어"></div>
     <div class="tip-line">마디를 누르면 화성·보이싱·릭이 나옵니다 · 코드를 누르면 소리가 납니다.</div>
     <div class="chart-wrap">
       <div id="chart" class="chart"></div>
@@ -62,6 +64,8 @@
 <script src="assets/js/theory.js?v=__ASSET_VER__"></script>
 <script src="assets/js/fretboard.js?v=__ASSET_VER__"></script>
 <script src="assets/js/audio.js?v=__ASSET_VER__"></script>
+<script src="assets/js/backing.js?v=__ASSET_VER__"></script>
+<script src="assets/js/tuner.js?v=__ASSET_VER__"></script>
 <script src="assets/js/app.js?v=__ASSET_VER__"></script>
 <script>
 /* 앱 전환: 서버가 알려준 락 앱 경로로 링크를 맞춘다 (정적판은 rock/ 그대로) */

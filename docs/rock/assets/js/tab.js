@@ -458,6 +458,64 @@
     return { notes: notes, bars: bars, tuning: tuningName };
   }
 
+  /* --------------------------------------------------- 실시간 지판용 위치 */
+
+  /**
+   * 트랙 노트를 실시간 지판 표시용 줄/프렛으로 바꾼다.
+   *  · 이조(semis): 음정을 옮기고 같은 줄에서 0~22프렛을 벗어나면 다시 배치
+   *  · s/f 힌트가 없는 노트는 autoFret 로 화음 단위 배치
+   * 반환: [{n, b, d, v, s(0=낮은E), f}] — 원본은 건드리지 않는다
+   */
+  function livePositions(track, tuningName, semis) {
+    semis = Number(semis) || 0;
+    var strings = tuningStrings(tuningName);
+    var notes = ((track && track.notes) || []).map(function (note) {
+      var copy = Object.assign({}, note);
+      if (semis) {
+        copy.n = note.n + semis;
+        if (note.s !== undefined && note.f !== undefined) {
+          var moved = copy.n - strings[note.s];
+          if (moved < 0 || moved > 22) {
+            delete copy.s;
+            delete copy.f;
+          } else {
+            copy.f = moved;
+          }
+        }
+      }
+      return copy;
+    });
+    var missing = notes.filter(function (n) { return n.s === undefined || n.f === undefined; });
+    if (missing.length) {
+      var placed = autoFret(missing, tuningName);
+      var idx = 0;
+      notes.forEach(function (note) {
+        if (note.s === undefined || note.f === undefined) {
+          var p = placed[idx++];
+          note.s = p.s;
+          note.f = p.f;
+        }
+      });
+    }
+    return notes.filter(function (n) { return n.s !== undefined && n.f !== undefined; });
+  }
+
+  /**
+   * 현재 재생 위치(beat)에서 울리는 노트들.
+   *   start - win <= beat <= start + max(dur, minDur) + win
+   */
+  function activeNotesAt(notes, beat, opts) {
+    opts = opts || {};
+    var win = opts.window == null ? 0.075 : opts.window;
+    var minDur = opts.minDur == null ? 0.2 : opts.minDur;
+    var out = [];
+    (notes || []).forEach(function (n) {
+      var dur = n.d == null ? 0.25 : n.d;
+      if (beat >= n.b - win && beat <= n.b + Math.max(dur, minDur) + win) out.push(n);
+    });
+    return out;
+  }
+
   return {
     NOTE_NAMES: NOTE_NAMES,
     TUNINGS: TUNINGS,
@@ -477,5 +535,7 @@
     autoFret: autoFret,
     buildTabGrid: buildTabGrid,
     parseAsciiTab: parseAsciiTab,
+    livePositions: livePositions,
+    activeNotesAt: activeNotesAt,
   };
 });

@@ -7,7 +7,7 @@
 <meta name="description" content="재즈 스탠다드 15곡의 화성 분석·기타 코드 보이싱·릭 40종 탭, 지판을 눌러 만드는 인터랙티브 릭 악보 에디터. 브라우저에서 바로 연습하세요. (GitHub Pages 미리보기)">
 <meta property="og:title" content="재즈 기타 스탠다드 15곡 — 코드·릭 스터디">
 <meta property="og:description" content="15곡 화성 분석 · 코드 보이싱 · 릭 40종 · 릭 악보 에디터 · 코드 진행 분석">
-<link rel="stylesheet" href="assets/css/style.css?v=1796170731">
+<link rel="stylesheet" href="assets/css/style.css?v=1796187364">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
@@ -30,6 +30,7 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
     <span class="tempo-control">템포 <input id="global-tempo" type="range" min="40" max="240" step="2" value="120">
       <span class="tempo-value" id="tempo-label">120</span></span>
     <button class="btn small" id="btn-metronome" title="메트로놈">🥁</button>
+    <button class="btn small" id="btn-tuner" title="마이크 크로매틱 기타 튜너">🎚️ 튜너</button>
   </div>
 </header>
 
@@ -39,6 +40,7 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
   <section id="view-chart" class="view active">
     <div class="song-picker" id="song-picker"></div>
     <div class="song-head" id="song-head"></div>
+    <div class="backing-bar" id="backing-bar" aria-label="백킹 트랙 플레이어"></div>
     <div class="tip-line">마디를 누르면 화성·보이싱·릭이 나옵니다 · 코드를 누르면 소리가 납니다.</div>
     <div class="chart-wrap">
       <div id="chart" class="chart"></div>
@@ -76,10 +78,12 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
 <div id="toast" class="toast"></div>
 <div id="modal-host"></div>
 
-<script src="assets/js/theory.js?v=1796170731"></script>
-<script src="assets/js/fretboard.js?v=1796170731"></script>
-<script src="assets/js/audio.js?v=1796170731"></script>
-<script src="assets/js/app.js?v=1796170731"></script>
+<script src="assets/js/theory.js?v=1796187364"></script>
+<script src="assets/js/fretboard.js?v=1796187364"></script>
+<script src="assets/js/audio.js?v=1796187364"></script>
+<script src="assets/js/backing.js?v=1796187364"></script>
+<script src="assets/js/tuner.js?v=1796187364"></script>
+<script src="assets/js/app.js?v=1796187364"></script>
 <script>
 /* 앱 전환: 서버가 알려준 락 앱 경로로 링크를 맞춘다 (정적판은 rock/ 그대로) */
 (function () {

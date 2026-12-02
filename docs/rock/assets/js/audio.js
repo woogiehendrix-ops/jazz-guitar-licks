@@ -28,6 +28,7 @@
     this.positionBeat = 0;
     this.loop = { enabled: false, start: 0, end: 0 };
     this.metronome = false;
+    this.countIn = false;
     this.masterVolume = 0.8;
     this.transpose = 0;
     this.mutes = {};
@@ -195,10 +196,19 @@
     if (this.positionBeat >= len - 1e-6) this.positionBeat = this.loop.enabled ? this.loop.start : 0;
     this.playing = true;
     var start = this.positionBeat;
+    /* 카운트인: 1마디(4박) 메트로놈 클릭 후 시작 */
+    var delay = 0;
+    if (this.countIn) {
+      var spb0 = 60 / (this.bpm * this.speed);
+      for (var i = 0; i < 4; i++) this._click(ctx.currentTime + 0.1 + i * spb0, i === 0);
+      delay = 4 * spb0;
+      this._emit("countin", { beats: 4, seconds: delay, startAt: ctx.currentTime + 0.1 + delay });
+    }
     this._chunkBeat = start;
-    this._chunkTime = ctx.currentTime + 0.07;
+    this._chunkTime = ctx.currentTime + 0.07 + delay;
     this._anchor = { beat: start, time: this._chunkTime };
     this._applyGains();
+    this._emit("position", start);
     this._emit("state", "playing");
     var self = this;
     this._timer = setInterval(function () {
@@ -269,15 +279,22 @@
   };
 
   Player.prototype.setTempo = function (speed) {
+    this.setSpeedLive(speed);
+  };
+
+  /** 재생을 끊지 않고 재생 속도만 바꾼다 (Speed Trainer·템포 슬라이더) */
+  Player.prototype.setSpeedLive = function (speed) {
     speed = Math.max(0.5, Math.min(1.2, Number(speed) || 1));
-    if (this.playing) {
-      var beat = this.currentBeat();
+    if (!this.playing || !this.ctx) {
       this.speed = speed;
-      this._halt();
-      this.positionBeat = beat;
-      this.play();
-    } else {
-      this.speed = speed;
+      return;
+    }
+    var beat = this.currentBeat();
+    this.speed = speed;
+    var spb = 60 / (this.bpm * this.speed);
+    this._anchor = { beat: beat, time: this.ctx.currentTime };
+    if (this._chunkBeat > beat + 1e-6) {
+      this._chunkTime = this.ctx.currentTime + (this._chunkBeat - beat) * spb;
     }
   };
 
@@ -324,6 +341,14 @@
       if (this._chunkBeat >= boundary - 1e-9) {
         if (this.loop.enabled) {
           this._chunkBeat = this.loop.start;
+          /* 루프가 한 바퀴 돌 때마다 알린다 (Speed Trainer가 템포를 올리는 지점) */
+          this._loopCount = (this._loopCount || 0) + 1;
+          var fireAt = Math.max(0, this._chunkTime - now);
+          var selfLoop = this;
+          var count = this._loopCount;
+          setTimeout(function () {
+            if (selfLoop.playing) selfLoop._emit("loopwrap", count);
+          }, fireAt * 1000);
         } else {
           this._finish();
           return;

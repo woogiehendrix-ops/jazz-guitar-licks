@@ -214,6 +214,7 @@
   window.JGA = window.JGA || {};
   window.JGA.Audio = {
     ensure: ensure,
+    bus: function () { ensure(); return master; },
     pluck: pluck,
     strum: strum,
     arpeggio: arpeggio,

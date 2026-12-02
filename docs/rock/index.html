@@ -9,7 +9,7 @@
 <meta property="og:title" content="RGM Player — 락 기타 MIDI · 6줄 TAB">
 <meta property="og:description" content="November Rain · Sweet Child O' Mine · Crazy Train · Stairway to Heaven · Smoke on the Water · Gravity 등 12곡 — MIDI 반주 + 6줄 TAB 연습 플레이어">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/style.css?v=1796170607">
+<link rel="stylesheet" href="assets/css/style.css?v=1796187364">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
@@ -31,6 +31,7 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
         <a class="mode-pill" id="mode-jazz" href="../" title="재즈 스탠다드 코드·릭 앱으로 전환">🎷 재즈</a>
         <span class="mode-pill active" aria-current="page">🤘 락 MIDI</span>
       </div>
+      <button class="btn ghost" id="btn-tuner" type="button" title="마이크 크로매틱 기타 튜너">🎚️ 튜너</button>
       <button class="btn ghost" id="btn-info" type="button">ⓘ 도움말</button>
       <button class="btn amber" id="btn-add" type="button">＋ 새 곡 추가</button>
     </div>
@@ -102,7 +103,38 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
             <span>마디</span>
             <button class="btn tiny" id="btn-loop-all" type="button">전체</button>
           </div>
+          <label class="switch">
+            <input type="checkbox" id="count-in">
+            <span>카운트인 (1마디)</span>
+          </label>
         </div>
+
+        <div class="speed-row" id="speed-row">
+          <label class="switch st-switch">
+            <input type="checkbox" id="speed-trainer">
+            <span>Speed Trainer <b>+5%</b></span>
+          </label>
+          <span class="st-read" id="st-read">루프 0회 · 시작 100%</span>
+          <label class="st-target">목표 <input type="number" id="st-target" min="50" max="120" step="5" value="100">%</label>
+        </div>
+        <span class="count-in-badge" id="count-in-badge" hidden></span>
+      </div>
+
+      <div class="card live-card" id="live-card">
+        <div class="tab-head">
+          <div class="tab-title">
+            <h3>실시간 지판</h3>
+            <span class="tab-tuning" id="live-note">—</span>
+          </div>
+          <div class="tab-tools">
+            <label class="chip"><input type="radio" name="live-track" value="lead" checked><span>Lead</span></label>
+            <label class="chip"><input type="radio" name="live-track" value="rhythm"><span>Rhythm</span></label>
+          </div>
+        </div>
+        <div class="live-scroll" id="live-scroll" aria-label="실시간 지판">
+          <div class="live-fret" id="live-fret"></div>
+        </div>
+        <div class="tab-legend"><span class="dot lead"></span> 지금 울리는 음 <span class="hint">재생하면 줄·프렛 위치에 불이 들어옵니다 · 키 이조와 함께 움직입니다</span></div>
       </div>
 
       <div class="card tab-card">
@@ -215,10 +247,11 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
 })();
 </script>
 
-<script src="assets/js/tab.js?v=1796170607"></script>
-<script src="assets/js/midi.js?v=1796170607"></script>
-<script src="assets/js/songs.js?v=1796170607"></script>
-<script src="assets/js/audio.js?v=1796170607"></script>
-<script src="assets/js/app.js?v=1796170607"></script>
+<script src="assets/js/tab.js?v=1796187364"></script>
+<script src="assets/js/midi.js?v=1796187364"></script>
+<script src="assets/js/songs.js?v=1796187364"></script>
+<script src="assets/js/audio.js?v=1796187364"></script>
+<script src="assets/js/tuner.js?v=1796187364"></script>
+<script src="assets/js/app.js?v=1796187364"></script>
 </body>
 </html>
