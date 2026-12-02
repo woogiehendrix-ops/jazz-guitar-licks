@@ -1124,6 +1124,14 @@
         }
         if (!$("loop-on").checked) {
           $("loop-on").checked = true;
+          /* 현재 위치부터 4마디를 기본 연습 구간으로 (전체 곡이면 한 바퀴가 너무 길다) */
+          if (state.song) {
+            var total = (state.song.bars || []).length;
+            var at = TAB.locateBar(state.song.bars || [4], state.player ? state.player.currentBeat() : 0) + 1;
+            var fromBar = Math.max(1, Math.min(total, at));
+            $("loop-start").value = fromBar;
+            $("loop-end").value = Math.min(total, fromBar + 3);
+          }
           applyLoop();
         }
         stReset();

@@ -1651,6 +1651,10 @@
     btn.classList.toggle('playing', state.backing.playing);
     if (!state.backing.playing) {
       $$('[data-bb-beats] i').forEach(function (d) { d.classList.remove('active'); });
+      var st = document.querySelector('#backing-bar [data-bb-status]');
+      if (st && (/^카운트인/.test(st.textContent) || /^마디 \d+ ·/.test(st.textContent))) {
+        st.textContent = 'iReal Pro식 자동 반주 — 코드만 있으면 드럼·베이스·컴핑이 나옵니다';
+      }
     }
   }
 
