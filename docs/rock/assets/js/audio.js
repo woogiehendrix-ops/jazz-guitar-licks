@@ -29,6 +29,7 @@
     this.loop = { enabled: false, start: 0, end: 0 };
     this.metronome = false;
     this.masterVolume = 0.8;
+    this.transpose = 0;
     this.mutes = {};
     this.solos = {};
     this.volumes = {};
@@ -125,6 +126,7 @@
     this.song = song;
     this.bpm = song.tempo || 100;
     this.positionBeat = 0;
+    this.transpose = 0;
     this.loop = { enabled: false, start: 0, end: this.length() };
     this.mutes = {};
     this.solos = {};
@@ -251,6 +253,21 @@
     if (wasPlaying) this.play();
   };
 
+  /** 반음 단위 키 이조 (드럼 트랙은 그대로) */
+  Player.prototype.setTranspose = function (semis) {
+    var next = Math.max(-6, Math.min(6, Math.round(Number(semis) || 0)));
+    if (next === this.transpose) return;
+    if (this.playing) {
+      var beat = this.currentBeat();
+      this.transpose = next;
+      this._halt();
+      this.positionBeat = beat;
+      this.play();
+    } else {
+      this.transpose = next;
+    }
+  };
+
   Player.prototype.setTempo = function (speed) {
     speed = Math.max(0.5, Math.min(1.2, Number(speed) || 1));
     if (this.playing) {
@@ -375,11 +392,14 @@
   Player.prototype._voice = function (track, note, when, dur) {
     var dest = this.trackGains[track.id];
     if (!dest) return;
-    if (track.role === "drums" || track.instrument === "drums") this._drum(note.n, when, note.v, dur, dest);
-    else if (track.role === "bass") this._bass(note.n, when, dur, note.v, dest);
-    else if (track.role === "rhythm") this._guitar(note.n, when, dur, note.v, dest, true);
-    else if (track.role === "lead") this._guitar(note.n, when, dur, note.v, dest, false);
-    else this._keys(note.n, when, dur, note.v, dest);
+    var isDrum = track.role === "drums" || track.instrument === "drums";
+    /* 드럼(채널 10)은 이조하지 않는다 */
+    var pitch = isDrum ? note.n : note.n + (this.transpose || 0);
+    if (isDrum) this._drum(note.n, when, note.v, dur, dest);
+    else if (track.role === "bass") this._bass(pitch, when, dur, note.v, dest);
+    else if (track.role === "rhythm") this._guitar(pitch, when, dur, note.v, dest, true);
+    else if (track.role === "lead") this._guitar(pitch, when, dur, note.v, dest, false);
+    else this._keys(pitch, when, dur, note.v, dest);
   };
 
   Player.prototype._guitar = function (midi, when, dur, velocity, dest, soft) {

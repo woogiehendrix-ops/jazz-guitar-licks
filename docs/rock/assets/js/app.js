@@ -26,6 +26,7 @@
     currentBar: -1,
     scrubbing: false,
     pendingMidi: null,
+    transpose: 0,
     prefs: {
       master: 0.8,
       tempo: 100,
@@ -282,6 +283,8 @@
     if (!song) return;
     state.song = song;
     state.currentBar = -1;
+    /* 곡을 바꾸면 항상 원키(0)로 시작 */
+    state.transpose = 0;
     state.prefs.lastSong = id;
     savePrefs();
     /* 앱을 열 때의 자동 선택은 최근 목록을 바꾸지 않는다 (직접 고를 때만 올린다) */
@@ -314,10 +317,11 @@
   }
 
   function renderHeader(song) {
-    $("song-title").innerHTML = esc(song.title) + ' <span class="key">' + esc(song.key || "") + "</span>";
+    var keyNow = TAB.transposeKeyName(song.key || "", state.transpose);
+    $("song-title").innerHTML = esc(song.title) + ' <span class="key">' + esc(keyNow) + "</span>";
     $("song-sub").textContent = [song.artist, song.album, song.year].filter(Boolean).join(" · ");
     var chips = [];
-    chips.push('<span class="tag amber"><b>' + esc(song.key || "—") + "</b></span>");
+    chips.push('<span class="tag amber" title="원키 ' + esc(song.key || "—") + '"><b>' + esc(keyNow || "—") + "</b></span>");
     chips.push('<span class="tag"><b>' + esc(song.tempo) + "</b> BPM</span>");
     chips.push('<span class="tag">' + esc(song.tuningLabel || song.tuning || "Standard") + "</span>");
     if (song.difficulty) chips.push('<span class="tag">' + esc(song.difficulty) + "</span>");
@@ -336,6 +340,59 @@
       });
     }
     $("tab-tuning").textContent = (song.tuningLabel || song.tuning || "Standard");
+    renderTranspose(song);
+  }
+
+  /* ------------------------------------------------ 키 이조 컨트롤 (-6~+6) */
+
+  function transposeLabel(song) {
+    var s = state.transpose;
+    if (!s) return "원키 (0)";
+    var text = (s > 0 ? "+" : "") + s + " 반음";
+    if (song && song.tuning === "Eb" && s === 1) text += " (스탠다드 튜닝 맞춤)";
+    else if (song && (song.tuning === "standard" || !song.tuning) && s === -1) text += " (Eb 튜닝 맞춤)";
+    return text;
+  }
+
+  function renderTranspose(song) {
+    var host = $("transpose-row");
+    if (!host) return;
+    var s = state.transpose;
+    var keyNow = TAB.transposeKeyName(song.key || "", s) || song.key || "—";
+    var hint = s === 0
+      ? "반음 단위로 키·코드·TAB·MIDI를 함께 옮깁니다"
+      : "이조 " + (s > 0 ? "+" : "") + s + "반음 · 코드·TAB·재생·내보내기에 반영";
+    host.innerHTML =
+      '<div class="transpose" role="group" aria-label="키 이조 (반음 단위)">' +
+      '<span class="tp-label">키 조절</span>' +
+      '<button class="tp-step" type="button" data-tp="down" aria-label="반음 내리기" title="반음 내리기"' + (s <= -6 ? " disabled" : "") + '>−</button>' +
+      '<div class="tp-read">' +
+      '<b class="tp-key" data-tp-key>' + esc(keyNow) + '</b>' +
+      '<span class="tp-off">' + esc(transposeLabel(song)) + "</span>" +
+      "</div>" +
+      '<button class="tp-step" type="button" data-tp="up" aria-label="반음 올리기" title="반음 올리기"' + (s >= 6 ? " disabled" : "") + '>+</button>' +
+      '<button class="tp-reset" type="button" data-tp="reset" title="원키로 되돌리기"' + (s === 0 ? " disabled" : "") + '>원키</button>' +
+      '<span class="tp-hint">' + esc(hint) + (s && song.key ? " · 원키 " + esc(song.key) : "") + "</span>" +
+      "</div>";
+    host.querySelectorAll("[data-tp]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        var act = btn.dataset.tp;
+        setTranspose(act === "reset" ? 0 : state.transpose + (act === "up" ? 1 : -1));
+      });
+    });
+  }
+
+  function setTranspose(value) {
+    var next = Math.max(-6, Math.min(6, Math.round(Number(value) || 0)));
+    if (next === state.transpose) return;
+    state.transpose = next;
+    if (state.player) state.player.setTranspose(next);
+    if (state.song) {
+      renderHeader(state.song);
+      renderTab(state.song);
+      renderSide(state.song);
+    }
   }
 
   function renderTracks(song) {
@@ -416,7 +473,7 @@
     var ids = activeTabTracks(song);
     var grid;
     try {
-      grid = TAB.buildTabGrid(song, ids, {});
+      grid = TAB.buildTabGrid(song, ids, { transpose: state.transpose });
     } catch (e) {
       console.error(e);
       container.innerHTML = '<div class="tab-empty">TAB을 만들지 못했습니다: ' + esc(e.message) + "</div>";
@@ -495,11 +552,12 @@
     var sources = (song.sources || []).map(function (s) {
       return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + "</a>";
     }).join("");
-    var sounding = song.soundingKey && song.soundingKey !== song.key ? "실음 " + song.soundingKey : "";
+    var sounding = song.soundingKey && song.soundingKey !== song.key ? "실음 " + TAB.transposeKeyName(song.soundingKey, state.transpose) : "";
+    var keyNow = TAB.transposeKeyName(song.key || "", state.transpose);
     el.innerHTML =
       "<div><h3>곡 정보</h3>" +
       '<div class="facts">' +
-      '<div class="fact"><div class="k">Key</div><div class="v">' + esc(song.key || "—") +
+      '<div class="fact"><div class="k">Key</div><div class="v">' + esc(keyNow || "—") +
       (sounding ? "<small>" + esc(sounding) + "</small>" : "") + "</div></div>" +
       '<div class="fact"><div class="k">Tempo</div><div class="v">' + esc(song.tempo) + "<small>BPM · " + (song.meter ? song.meter.join("/") : "4/4") + "</small></div></div>" +
       '<div class="fact"><div class="k">Tuning</div><div class="v">' + esc(song.tuning || "Standard") +
@@ -627,7 +685,7 @@
     var song = state.song;
     if (!song) return;
     try {
-      var bytes = MIDI.encode(song);
+      var bytes = MIDI.encode(song, { transpose: state.transpose });
       var blob = new Blob([bytes], { type: "audio/midi" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -639,7 +697,7 @@
         URL.revokeObjectURL(url);
         a.remove();
       }, 800);
-      toast("MIDI 파일을 내보냈습니다 · " + a.download);
+      toast("MIDI 파일을 내보냈습니다 · " + a.download + (state.transpose ? " (" + (state.transpose > 0 ? "+" : "") + state.transpose + "반음)" : ""));
     } catch (e) {
       console.error(e);
       toast("MIDI 내보내기에 실패했습니다: " + e.message);
@@ -1003,6 +1061,7 @@
     state.player = new AUDIO.Player();
     window.RGM = window.RGM || {};
     window.RGM.state = state;
+    window.RGM.setTranspose = setTranspose;
     state.player.setMasterVolume(state.prefs.master);
     bind();
     renderInfo();

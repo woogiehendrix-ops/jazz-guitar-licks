@@ -36,6 +36,154 @@
   function freqOfMidi(m) { return 440 * Math.pow(2, (m - 69) / 12); }
   function romanKey(center) { return String(center || '').replace(/ (Major|Minor)$/, ''); }
 
+  /* ================================================================
+   * 0-1. 키 이조(Transpose) 헬퍼
+   *   state.transpose(-6~+6) 만큼 코드·조성·스케일·지판·오디오를
+   *   표시 레이어에서 함께 옮긴다. 원본 데이터는 건드리지 않는다.
+   * ============================================================== */
+  function semis() { return Number(state.transpose) || 0; }
+
+  function transposeBaseKey() {
+    var s = state.song || {};
+    if (s.original_key) return s.original_key;
+    var sec = (state.sections || [])[0];
+    return (sec && sec.key_center) || '';
+  }
+
+  /** 이조 후 코드 표기에 쓸 플랫/샵 방향 (이조된 조성의 조표를 따른다) */
+  function transposeFlat() {
+    return JGA.isFlatKeyName(JGA.transposeKeyCenter(transposeBaseKey(), semis()));
+  }
+
+  /** 이조된 조성의 으뜸음 pitch class */
+  function transposeTonic() {
+    var m = /^([A-G][#b]?)/.exec(JGA.transposeKeyCenter(transposeBaseKey(), semis()));
+    return m ? JGA.pc(m[1]) : 0;
+  }
+
+  function tKey(center) {
+    return semis() ? JGA.transposeKeyCenter(center, semis()) : center;
+  }
+
+  function tText(text) {
+    return semis() ? JGA.transposeText(text, semis(), transposeFlat(), transposeTonic()) : text;
+  }
+
+  function tSymbol(symbol) {
+    var s = semis();
+    if (!s) return symbol;
+    var flat = transposeFlat();
+    if (!flat) {
+      var p = JGA.parseChord(symbol);
+      flat = JGA.preferFlatForPitch((JGA.pc(p.root) + s) % 12, transposeTonic(), false);
+    }
+    return JGA.transposeChordSymbol(symbol, s, flat);
+  }
+
+  /** 마디 코드 하나를 화면용으로 이조 (코드톤·스케일음은 이조된 루트에서 다시 계산) */
+  function tChord(c) {
+    if (!c || !semis()) return c;
+    var sym = tSymbol(c.symbol);
+    var info = JGA.chordInfo(sym);
+    return Object.assign({}, c, {
+      symbol: sym,
+      root: info.root,
+      quality: info.quality,
+      scale_notes: null,
+      guide_tones: null,
+      chord_tones: null
+    });
+  }
+
+  /** 음이름을 조성에 맞는 플랫/샵 표기로 (midiToName 은 항상 샵 표기라서) */
+  function noteNameWith(midi, flat) {
+    return JGA.pcName(((midi % 12) + 12) % 12, !!flat) + (Math.floor(midi / 12) - 1);
+  }
+
+  /** 릭 하나를 이조 — 줄은 유지하고 프렛을 옮기되 지판 0~15프렛으로 옥타브 보정 */
+  function transposeLick(lick, steps) {
+    var s = Number(steps) || 0;
+    if (!lick || !s) return lick;
+    var copy = Object.assign({}, lick);
+    var keyNow = JGA.transposeKeyCenter(transposeBaseKey(), s);
+    var flat = JGA.isFlatKeyName(keyNow);
+    var tonicMatch = /^([A-G][#b]?)/.exec(keyNow);
+    var tonic = tonicMatch ? JGA.pc(tonicMatch[1]) : 0;
+    var txt = function (value) { return JGA.transposeText(value || '', s, flat, tonic); };
+    copy.title = txt(lick.title);
+    copy.key_center = JGA.transposeKeyCenter(lick.key_center || '', s);
+    copy.pattern = txt(lick.pattern);
+    copy.progression = txt(lick.progression);
+    copy.description = txt(lick.description);
+    copy.tips = txt(lick.tips);
+    copy.notes = (lick.notes || []).map(function (n) {
+      var midi = n.midi != null ? n.midi : (JGA.OPEN_STRINGS[n.string] + n.fret);
+      var string = n.string;
+      var fret = (midi + s) - JGA.OPEN_STRINGS[string];
+      var guard = 0;
+      while (fret < 0 && guard++ < 2) fret += 12;
+      guard = 0;
+      while (fret > 15 && guard++ < 2) fret -= 12;
+      if (fret < 0) fret = 0;
+      var finalMidi = JGA.OPEN_STRINGS[string] + fret;
+      var baseChord = JGA.parseChord(n.chord || '');
+      var chordFlat = flat || JGA.preferFlatForPitch((JGA.pc(baseChord.root) + s) % 12, tonic, false);
+      var name = noteNameWith(finalMidi, chordFlat);
+      var chord = n.chord ? JGA.transposeChordSymbol(n.chord, s, chordFlat) : '';
+      var interval = chord ? JGA.intervalOf(name, chord) : (n.interval || '');
+      return Object.assign({}, n, {
+        string: string,
+        fret: fret,
+        note: name,
+        note_name: name.replace(/-?\d+$/, ''),
+        midi: finalMidi,
+        freq: JGA.freqOf(finalMidi),
+        chord: chord,
+        interval: interval,
+        comment: chord ? chord + '의 ' + interval + '.' : n.comment
+      });
+    });
+    copy.tab = tabTextFromNotes(copy.notes, copy.beats);
+    if (copy.notes.length) {
+      var lo = Math.min.apply(null, copy.notes.map(function (n) { return n.fret; }));
+      var hi = Math.max.apply(null, copy.notes.map(function (n) { return n.fret; }));
+      copy.position = lo + '–' + hi + '프렛';
+    }
+    return copy;
+  }
+
+  /** 음표 배열 → 6줄 ASCII TAB (이조된 릭 표시용) */
+  function tabTextFromNotes(notes, beats) {
+    var perBeat = 4;
+    var last = 0;
+    (notes || []).forEach(function (n) { last = Math.max(last, (n.beat || 0) + (n.dur || 0.5)); });
+    var totalBeats = Math.max(1, Math.ceil(Math.max(Number(beats) || 4, last)));
+    var totalCells = totalBeats * perBeat;
+    var rows = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };
+    for (var s = 1; s <= 6; s++) for (var c = 0; c < totalCells; c++) rows[s].push('---');
+    var used = {};
+    (notes || []).forEach(function (n) {
+      var cell = Math.min(totalCells - 1, Math.round((n.beat || 0) * perBeat));
+      var key = n.string + ':' + cell;
+      var guard = 0;
+      while (used[key] && guard++ < 4) { cell = Math.min(totalCells - 1, cell + 1); key = n.string + ':' + cell; }
+      used[key] = true;
+      var txt = String(n.fret);
+      rows[n.string][cell] = '-' + (txt.length < 2 ? '-' + txt : txt);
+    });
+    var names = { 1: 'e', 2: 'B', 3: 'G', 4: 'D', 5: 'A', 6: 'E' };
+    var lines = [];
+    [1, 2, 3, 4, 5, 6].forEach(function (stringNo) {
+      var line = names[stringNo] + '|';
+      for (var c = 0; c < totalCells; c++) {
+        line += rows[stringNo][c];
+        if ((c + 1) % (perBeat * 4) === 0) line += '|';
+      }
+      lines.push(line);
+    });
+    return lines.join('\n');
+  }
+
   var CONFIG = window.JGA_CONFIG || { mode: 'api', apiBase: 'api/' };
 
   /* 아래 칩 줄에 보이는 '최근 고른 곡' 개수와 저장 키 (락 앱 rgm_recent_songs_v1 과 같은 방식) */
@@ -470,6 +618,7 @@
     selectedVoicing: 0,
     tempo: 120,
     metronomeOn: false,
+    transpose: 0,
     view: 'chart',
     editor: {
       events: [],
@@ -761,6 +910,8 @@
       state.sections = data.sections || [];
       state.measures = (data.measures || []).map(normalizeMeasure);
       state.tempo = state.song.tempo_bpm || 120;
+      /* 곡을 바꾸면 항상 원키(0)로 시작한다 */
+      state.transpose = 0;
       /* 직접 고른 곡만 최근 목록 맨 앞으로 (앱을 열 때의 자동 선택은 순서를 바꾸지 않는다) */
       if (!opts || opts.remember !== false) pushRecent(id);
       var tempoInput = $('#global-tempo');
@@ -791,23 +942,72 @@
       return;
     }
     var title = s.title || '재즈 스탠다드';
+    var baseKey = transposeBaseKey();
+    var shownKey = tKey(baseKey);
     host.innerHTML = ''
       + '<div class="song-title-wrap"><div class="song-title">' + esc(title) + '</div>'
       + '<div class="song-sub">' + esc(s.composer || '')
       + (s.song_form ? ' · ' + esc(s.song_form) : '') + '</div></div>'
       + '<div class="chips">'
-      + (s.original_key ? '<span class="chip amber">' + esc(s.original_key) + '</span>' : '')
+      + (shownKey ? '<span class="chip amber" title="원키: ' + esc(baseKey) + '">' + esc(shownKey) + '</span>' : '')
       + '<span class="chip">' + esc(s.tempo_bpm || 120) + ' BPM</span>'
       + '<span class="chip">' + state.measures.length + '마디</span>'
       + '</div>'
+      + transposeControlHtml()
       + '<div class="song-actions">'
       + '<button class="btn small" id="btn-edit-song" title="이 곡의 제목·키·템포·코드 차트를 고칩니다">✏️ 곡 수정</button>'
       + '<button class="btn small danger" id="btn-delete-song" title="이 곡을 삭제합니다">🗑 삭제</button>'
       + '</div>';
+    bindTransposeControl(host);
     var edit = $('#btn-edit-song');
     if (edit) edit.addEventListener('click', function () { openSongModal({ mode: 'edit' }); });
     var del = $('#btn-delete-song');
     if (del) del.addEventListener('click', deleteCurrentSong);
+  }
+
+  /* ---------------------------------------------------------------
+   * 키 이조 컨트롤 (-6 ~ +6 반음)
+   * ------------------------------------------------------------- */
+  function transposeControlHtml() {
+    var s = semis();
+    var keyText = tKey(transposeBaseKey());
+    var offText = s === 0 ? '원키' : (s > 0 ? '+' + s : String(s)) + '반음';
+    return '<div class="transpose" role="group" aria-label="키 이조 (반음 단위)">'
+      + '<button class="tp-step" type="button" data-tp="down" aria-label="반음 내리기" title="반음 내리기"'
+      + (s <= -6 ? ' disabled' : '') + '>−</button>'
+      + '<div class="tp-read">'
+      + '<b class="tp-key" data-tp-key>' + esc(keyText || '원키') + '</b>'
+      + '<span class="tp-off">' + esc(offText) + '</span>'
+      + '</div>'
+      + '<button class="tp-step" type="button" data-tp="up" aria-label="반음 올리기" title="반음 올리기"'
+      + (s >= 6 ? ' disabled' : '') + '>+</button>'
+      + '<button class="tp-reset" type="button" data-tp="reset" title="원키로 되돌리기"'
+      + (s === 0 ? ' disabled' : '') + '>원키</button>'
+      + '</div>';
+  }
+
+  function bindTransposeControl(host) {
+    $$('[data-tp]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.disabled) return;
+        var act = b.dataset.tp;
+        setTranspose(act === 'reset' ? 0 : semis() + (act === 'up' ? 1 : -1));
+      });
+    });
+  }
+
+  /** 반음 수를 바꾸고 화면 전체(헤더·차트·마디 패널)를 다시 그린다 */
+  function setTranspose(value) {
+    var next = Math.max(-6, Math.min(6, Math.round(Number(value) || 0)));
+    if (next === semis()) return;
+    state.transpose = next;
+    renderSongHead();
+    renderChart();
+    renderPanel();
+    if (!state.measures.length) return;
+    $$('.measure').forEach(function (cell) {
+      cell.classList.toggle('selected', Number(cell.dataset.measure) === Number(state.selectedMeasure));
+    });
   }
 
   function sectionRange(section) {
@@ -825,7 +1025,7 @@
       var block = el('div', 'section-block');
       var head = el('div', 'section-head');
       head.innerHTML = '<span class="section-code">' + esc(sec.code) + '</span>'
-        + '<span class="section-key">' + esc(sec.key_center || '') + '</span>'
+        + '<span class="section-key">' + esc(tKey(sec.key_center || '')) + '</span>'
         + '<span class="section-note">' + esc(sectionRange(sec)) + '마디</span>';
       block.appendChild(head);
       var grid = el('div', 'measures');
@@ -834,7 +1034,7 @@
         cell.dataset.measure = m.number;
         cell.setAttribute('role', 'button');
         cell.setAttribute('tabindex', '0');
-        var chordsHtml = m.chords.map(function (c) { return measureChordHtml(c, m); }).join('');
+        var chordsHtml = m.chords.map(function (c) { return measureChordHtml(tChord(c), m); }).join('');
         cell.innerHTML = '<div class="m-top"><span class="m-no">' + m.number + '</span>'
           + measureTagHtml(m, sec) + '</div>'
           + '<div class="m-chords">' + chordsHtml + '</div>';
@@ -964,7 +1164,7 @@
     state.selectedChord = 0;
     var m = currentMeasure();
     var firstChord = m && m.chords[0];
-    state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(firstChord.symbol), m.voicing_hint, firstChord.symbol) : 0;
+    state.selectedVoicing = firstChord ? preferredVoicing(voicingsFor(tSymbol(firstChord.symbol)), tText(m.voicing_hint), tSymbol(firstChord.symbol)) : 0;
     $$('.measure').forEach(function (c) { c.classList.toggle('selected', Number(c.dataset.measure) === Number(number)); });
     renderPanel();
     /* 사용자가 마디를 직접 눌렀을 때만 모바일에서 패널로 안내한다 */
@@ -988,15 +1188,15 @@
       panel.innerHTML = '<div class="panel-empty"><span class="big">🎸</span>마디를 눌러주세요.</div>';
       return;
     }
-    var chords = m.chords || [];
+    var chords = (m.chords || []).map(tChord);
     var chord = chords[state.selectedChord] || chords[0];
     var html = '';
     html += '<div class="panel-head"><h3>마디 ' + m.number + '</h3>'
       + '<span class="chip">' + esc(m.section) + '</span>'
-      + (m.key_center ? '<span class="chip amber">' + esc(m.key_center) + '</span>' : '')
+      + (m.key_center ? '<span class="chip amber">' + esc(tKey(m.key_center)) + '</span>' : '')
       + '</div><div class="panel-body">';
 
-    if (m.analysis) html += '<div class="desc-box panel-analysis">' + esc(m.analysis) + '</div>';
+    if (m.analysis) html += '<div class="desc-box panel-analysis">' + esc(tText(m.analysis)) + '</div>';
 
     if (chords.length > 1) {
       html += '<div class="chord-switch">' + chords.map(function (c, i) {
@@ -1019,9 +1219,9 @@
         + (chord.function_label ? '<span class="chord-fn">' + esc(chord.function_label) + '</span></div>' : '</div>')
         + '<div class="chord-row"><span class="label">스케일</span><b>' + esc(chord.scale || '') + '</b>'
         + (chord.scale_alt ? '<span class="chord-alt">' + esc(chord.scale_alt) + '</span>' : '') + '</div>'
-        + '<div class="scale-notes">' + (chord.scale_notes || []).map(function (n) { return '<span class="scale-note">' + esc(n) + '</span>'; }).join('') + '</div>'
+        + '<div class="scale-notes">' + ((pInfo ? pInfo.scale_notes : chord.scale_notes) || []).map(function (n) { return '<span class="scale-note">' + esc(n) + '</span>'; }).join('') + '</div>'
         + '<div class="chord-row"><span class="label">가이드톤</span>'
-        + (chord.guide_tones || []).map(function (n) { return '<span class="guide-note">' + esc(n) + '</span>'; }).join('')
+        + (pInfo ? pInfo.guide_tones.map(function (g) { return g.note; }) : (chord.guide_tones || [])).map(function (n) { return '<span class="guide-note">' + esc(n) + '</span>'; }).join('')
         + '<span class="label" style="margin-left:6px">코드톤</span><span>' + esc(chordChordTones(chord).join(' · ')) + '</span></div>'
         + (pInfo ? '<div class="chord-row"><span class="label">추천 텐션</span>'
           + pInfo.tensions.map(function (t) { return '<span class="tension-note"><i>' + esc(t.label) + '</i>' + esc(t.note) + '</span>'; }).join('') + '</div>' : '')
@@ -1029,8 +1229,7 @@
 
       var vs = voicingsFor(chord.symbol);
       if (state.selectedVoicing >= vs.length) state.selectedVoicing = 0;
-      var v = vs[state.selectedVoicing];
-      html += '<div class="block-title">보이싱 <span class="sub">' + esc(chord.symbol) + '</span><span class="line"></span></div>';
+      var v = vs[state.selectedVoicing];      html += '<div class="block-title">보이싱 <span class="sub">' + esc(chord.symbol) + '</span><span class="line"></span></div>';
       if (vs.length) {
         html += '<div class="voicing-tabs">' + vs.map(function (x, i) {
           return '<button data-voicing="' + i + '" class="' + (i === state.selectedVoicing ? 'active' : '') + '">' + esc(x.label) + '</button>';
@@ -1057,8 +1256,8 @@
     $$('[data-chord-index]', panel).forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.selectedChord = Number(btn.dataset.chordIndex);
-        var mc = m.chords[state.selectedChord];
-        state.selectedVoicing = mc ? preferredVoicing(voicingsFor(mc.symbol), m.voicing_hint, mc.symbol) : 0;
+        var mc = chords[state.selectedChord];
+        state.selectedVoicing = mc ? preferredVoicing(voicingsFor(mc.symbol), tText(m.voicing_hint), mc.symbol) : 0;
         renderPanel();
       });
     });
@@ -1121,22 +1320,23 @@
       item.addEventListener('click', function () {
         $$('[data-lick]', host).forEach(function (x) { x.classList.remove('active'); });
         item.classList.add('active');
-        openLick(item.dataset.lick, $('#lick-host'), { measure: measure });
+        openLick(item.dataset.lick, $('#lick-host'), { measure: measure, semitones: semis() });
       });
       var play = item.querySelector('.li-play');
       if (play) {
         play.addEventListener('click', function (e) {
           e.stopPropagation();
-          quickPlay(item.dataset.lick);
+          quickPlay(item.dataset.lick, semis());
         });
       }
     });
   }
 
-  function quickPlay(lickId) {
+  function quickPlay(lickId, steps) {
     Store.getLick(lickId).then(function (lick) {
-      A.playLick(lick, { bpm: lick.tempo_bpm, chordVoicings: buildChordVoicings(lick), metronome: state.metronomeOn });
-      toast('▶ ' + lick.title + ' (' + lick.tempo_bpm + ' BPM)', 'ok');
+      var played = transposeLick(lick, steps || 0);
+      A.playLick(played, { bpm: played.tempo_bpm, chordVoicings: buildChordVoicings(played), metronome: state.metronomeOn });
+      toast('▶ ' + played.title + ' (' + played.tempo_bpm + ' BPM)' + (steps ? ' · ' + (steps > 0 ? '+' : '') + steps + '반음' : ''), 'ok');
     }).catch(function (e) { toast(e.message, 'err'); });
   }
 
@@ -1156,9 +1356,11 @@
    * ============================================================== */
   function openLick(lickId, host, opts) {
     if (!host) return;
+    opts = opts || {};
     host.innerHTML = '<div class="desc-box">릭을 불러오는 중…</div>';
     Store.getLick(lickId).then(function (lick) {
-      renderLickDetail(host, lick, opts || {});
+      var shown = transposeLick(lick, opts.semitones || 0);
+      renderLickDetail(host, shown, opts);
     }).catch(function (e) {
       host.innerHTML = '<div class="desc-box">' + esc(e.message) + '</div>';
     });
@@ -1892,6 +2094,8 @@
     state: state,
     Store: Store,
     setView: setView,
+    setTranspose: setTranspose,
+    semitones: semis,
     loadSong: loadSong,
     renderEditor: renderEditor,
     openSongModal: openSongModal,

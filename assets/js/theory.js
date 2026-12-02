@@ -623,6 +623,106 @@
     return Math.round(440 * Math.pow(2, (midi - 69) / 12) * 100) / 100;
   }
 
+  /* ---------------------------------------------------------------
+   * 키 이조(Transpose) — 표시/분석/지판/오디오 레이어 전용
+   *   원본 데이터는 그대로 두고, 반음 수만큼 옮긴 이름을 돌려줍니다.
+   *   플랫/샵 표기는 이조된 조성의 조표를 따라갑니다.
+   * ------------------------------------------------------------- */
+  var KEY_MAJOR = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+  var KEY_MINOR = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+  /* 조표가 플랫인 조성 (F, Bb, Eb, Ab, Db, Gb / Dm, Gm, Cm, Fm, Bbm, Ebm, Abm) */
+  var FLAT_MAJOR_PC = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
+  var FLAT_MINOR_PC = { 0: 1, 2: 1, 3: 1, 5: 1, 7: 1, 8: 1, 10: 1 };
+
+  var CHORD_SUFFIX = /^(maj7|maj9|maj|ma7|M7|m7b5|m7|m9|m6|min7|min|m|dim7|dim|°7|°|ø|7alt|7#5|aug7|aug|7sus4|sus4|sus|7b5|7|6|9|11|13|add9)/;
+
+  /* 샵 계열 조성에서도 플랫으로 적는 편이 자연스러운 반음 관계 (bII, bIII, bVI, bVII) */
+  var FLAT_CHROMATIC_REL = { 1: 1, 3: 1, 8: 1, 10: 1 };
+
+  function preferFlatForPitch(value, tonicPc, keyIsFlat) {
+    if (keyIsFlat) return true;
+    var rel = (((value - tonicPc) % 12) + 12) % 12;
+    return !!FLAT_CHROMATIC_REL[rel];
+  }
+
+  /** 이조된 조성의 이름 (예: Ab Major + 1 → A Major, C Minor - 2 → Bb Minor) */
+  function keyName(value, mode) {
+    var list = mode === 'minor' ? KEY_MINOR : KEY_MAJOR;
+    return list[((value % 12) + 12) % 12];
+  }
+
+  /** 이 조성이 플랫 표기를 쓰는가 (조표 기준) */
+  function isFlatKeyName(name) {
+    var m = /^([A-G][#b]?)/.exec(String(name || '').trim());
+    if (!m) return true;
+    if (m[1].indexOf('b') !== -1) return true;
+    if (m[1].indexOf('#') !== -1) return false;
+    var minor = /minor|마이너/i.test(String(name));
+    return !!(minor ? FLAT_MINOR_PC : FLAT_MAJOR_PC)[pc(m[1])];
+  }
+
+  function transposePcName(name, semis, flat) {
+    return pcName(pc(name) + semis, !!flat);
+  }
+
+  /** 단일 음이름 이조 (예: Ab + 2 → Bb, F - 1 → E) */
+  function transposeNoteName(name, semis, flat) {
+    return transposePcName(name, Number(semis) || 0, flat);
+  }
+
+  /** "Ab Major" / "G Minor" / "G Major → E Major" 같은 조성 표기를 이조 */
+  function transposeKeyCenter(center, semis) {
+    var s = Number(semis) || 0;
+    var text = String(center == null ? '' : center);
+    if (!s || !text) return text;
+    var flat = isFlatKeyName(text);
+    return text.split('→').map(function (part) {
+      var m = /^(\s*)([A-G][#b]?)(\s*)(major|minor|Major|Minor|메이저|마이너)?(\s*)$/.exec(part);
+      if (!m) return transposeText(part, s, flat);
+      var minor = /minor|마이너/i.test(m[4] || '');
+      var name = keyName(pc(m[2]) + s, minor ? 'minor' : 'major');
+      return m[1] + name + (m[4] ? m[3] + m[4] : '') + m[5];
+    }).join('→');
+  }
+
+  /** 코드 심볼 이조 — 슬래시 코드 베이스음까지 (예: Fm7/C - 1 → Em7/B) */
+  function transposeChordSymbol(symbol, semis, flat) {
+    var s = Number(semis) || 0;
+    if (!s) return symbol;
+    var str = String(symbol == null ? '' : symbol).trim();
+    if (!str) return symbol;
+    var bass = null;
+    if (str.indexOf('/') !== -1) {
+      var parts = str.split('/');
+      str = parts[0].trim();
+      bass = parts.slice(1).join('/').trim();
+    }
+    var m = /^([A-G][#b]?)(.*)$/.exec(str);
+    if (!m) return symbol;
+    var out = transposePcName(m[1], s, flat) + m[2];
+    if (bass) {
+      var bm = /^([A-G][#b]?)(.*)$/.exec(bass);
+      out += '/' + (bm ? transposePcName(bm[1], s, flat) + bm[2] : bass);
+    }
+    return out;
+  }
+
+  /** 분석 문장 속 코드명·음이름만 이조 (영어 단어는 건드리지 않는다) */
+  function transposeText(text, semis, flat, tonicPc) {
+    var s = Number(semis) || 0;
+    var str = String(text == null ? '' : text);
+    if (!s || !str) return str;
+    return str.replace(/(^|[^A-Za-z])([A-G])([#b]?)/g, function (all, pre, letter, acc, offset, whole) {
+      var rest = whole.slice(offset + all.length);
+      if (/^[a-z]/.test(rest) && !CHORD_SUFFIX.test(rest)) return all;
+      var value = (pc(letter + acc) + s) % 12;
+      var useFlat = (tonicPc === undefined || tonicPc === null)
+        ? flat
+        : preferFlatForPitch(value, tonicPc, flat !== false ? true : false);
+      return pre + pcName(value, !!useFlat);
+    });
+  }
+
   /** 코드 대비 음의 인터벌 라벨 (릭 음별 해설용) */
   function intervalOf(noteName, chordSymbol) {
     var p = parseChord(chordSymbol);
@@ -659,6 +759,13 @@
     analyze: analyze,
     parseChart: parseChart,
     parseTab: parseTab,
+    keyName: keyName,
+    isFlatKeyName: isFlatKeyName,
+    preferFlatForPitch: preferFlatForPitch,
+    transposeNoteName: transposeNoteName,
+    transposeKeyCenter: transposeKeyCenter,
+    transposeChordSymbol: transposeChordSymbol,
+    transposeText: transposeText,
     midiToName: midiToName,
     freqOf: freqOf,
     intervalOf: intervalOf

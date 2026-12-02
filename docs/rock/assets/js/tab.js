@@ -41,6 +41,70 @@
     return pc + 12 * (parseInt(m[3], 10) + 1);
   }
 
+  /* ------------------------------------------------------------- 이조 */
+  var KEY_MAJOR = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+  var KEY_MINOR = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  var FLAT_MAJOR_PC = { 1: 1, 3: 1, 6: 1, 8: 1, 10: 1 };
+  var FLAT_MINOR_PC = { 0: 1, 2: 1, 3: 1, 5: 1, 7: 1, 8: 1, 10: 1 };
+
+  function nameToPc(name) {
+    var m = /^([A-Ga-g])([#b]{0,2})/.exec(String(name || "").trim());
+    if (!m) return 0;
+    var base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1].toUpperCase()];
+    var acc = m[2] || "";
+    return ((base + (acc.split("#").length - 1) - (acc.split("b").length - 1)) % 12 + 12) % 12;
+  }
+
+  function isMinorKey(key) {
+    var m = /^([A-G][#b]?)(.*)$/.exec(String(key || "").trim());
+    if (!m) return false;
+    return /^m(?!aj)/.test(m[2]) || /minor|마이너/i.test(m[2]);
+  }
+
+  /** 조표가 플랫인가 (이조 후 코드 표기 방향) */
+  function isFlatKey(key) {
+    var m = /^([A-G][#b]?)/.exec(String(key || "").trim());
+    if (!m) return true;
+    if (m[1].indexOf("b") !== -1) return true;
+    if (m[1].indexOf("#") !== -1) return false;
+    var minor = isMinorKey(key);
+    return !!(minor ? FLAT_MINOR_PC : FLAT_MAJOR_PC)[nameToPc(m[1])];
+  }
+
+  /** "Em" / "F#m" / "D" / "Bb" 같은 키 이름을 반음 수만큼 이조 */
+  function transposeKeyName(key, semis) {
+    var s = Number(semis) || 0;
+    if (!s) return key;
+    var m = /^([A-G][#b]?)(.*)$/.exec(String(key || "").trim());
+    if (!m) return key;
+    var list = isMinorKey(key) ? KEY_MINOR : KEY_MAJOR;
+    return list[((nameToPc(m[1]) + s) % 12 + 12) % 12] + m[2];
+  }
+
+  /** "Em" / "D/F#" / "Bbmaj7" 같은 코드명을 반음 수만큼 이조 */
+  function transposeChordName(name, semis, flat) {
+    var s = Number(semis) || 0;
+    if (!s) return name;
+    var str = String(name == null ? "" : name).trim();
+    if (!str) return name;
+    var bass = null;
+    if (str.indexOf("/") !== -1) {
+      var parts = str.split("/");
+      str = parts[0].trim();
+      bass = parts.slice(1).join("/").trim();
+    }
+    var m = /^([A-G][#b]?)(.*)$/.exec(str);
+    if (!m) return name;
+    var list = flat ? ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
+                   : ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    var out = list[((nameToPc(m[1]) + s) % 12 + 12) % 12] + m[2];
+    if (bass) {
+      var bm = /^([A-G][#b]?)(.*)$/.exec(bass);
+      out += "/" + (bm ? list[((nameToPc(bm[1]) + s) % 12 + 12) % 12] + bm[2] : bass);
+    }
+    return out;
+  }
+
   function barStarts(bars) {
     var out = [];
     var b = 0;
@@ -173,6 +237,7 @@
 
   function buildTabGrid(song, trackIds, options) {
     options = options || {};
+    var semis = Number(options.transpose) || 0;
     var tuningName = song.tuning || "standard";
     var strings = tuningStrings(tuningName);
     var bars = song.bars || [4];
@@ -183,7 +248,21 @@
     var notes = [];
     tracks.forEach(function (track) {
       track.notes.forEach(function (note) {
-        notes.push(Object.assign({}, note, { track: track.id, role: track.role }));
+        var copy = Object.assign({}, note, { track: track.id, role: track.role });
+        if (semis && track.role !== "drums" && track.instrument !== "drums") {
+          /* 이조: 음정을 반음 옮기고, 같은 줄에서 0~22프렛을 벗어나면 다시 배치한다 */
+          copy.n = note.n + semis;
+          if (copy.s !== undefined && copy.f !== undefined) {
+            var moved = copy.n - strings[copy.s];
+            if (moved < 0 || moved > 22) {
+              delete copy.s;
+              delete copy.f;
+            } else {
+              copy.f = moved;
+            }
+          }
+        }
+        notes.push(copy);
       });
     });
     // s/f 힌트가 없는 노트는 자동 배치
@@ -213,7 +292,7 @@
         chords: (song.chords || []).filter(function (c) {
           return c.b >= starts[i] - 1e-6 && c.b < starts[i] + beats - 1e-6;
         }).map(function (c) {
-          return { name: c.name, col: Math.round((c.b - starts[i]) * 4) };
+          return { name: semis ? transposeChordName(c.name, semis, isFlatKey(transposeKeyName(song.key || "", semis))) : c.name, col: Math.round((c.b - starts[i]) * 4) };
         }),
       };
     });
@@ -387,6 +466,10 @@
     midiToName: midiToName,
     midiToPitchClass: midiToPitchClass,
     nameToMidi: nameToMidi,
+    nameToPc: nameToPc,
+    isFlatKey: isFlatKey,
+    transposeKeyName: transposeKeyName,
+    transposeChordName: transposeChordName,
     barStarts: barStarts,
     totalBeats: totalBeats,
     locateBar: locateBar,

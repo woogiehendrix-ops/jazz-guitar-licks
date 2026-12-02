@@ -238,8 +238,7 @@ body::before {
 
 /* --------------------------------------------------------------- player */
 .player { padding: 20px 20px 16px; }
-.song-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }
-.song-titles { min-width: 0; }
+.song-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; }.song-titles { min-width: 0; }
 .song-titles h2 {
   margin: 0;
   font-size: clamp(22px, 3.2vw, 30px);
@@ -262,6 +261,45 @@ body::before {
 }
 .tag b { color: var(--text); font-weight: 600; }
 .tag.amber { border-color: rgba(255,138,43,.35); color: var(--amber-2); background: rgba(255,138,43,.06); }
+
+/* ------------------------------------------------------------- 키 이조 */
+.transpose-row { margin-top: 12px; }
+.transpose {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 5px 8px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--bg-2);
+}
+.transpose .tp-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--amber-2); margin-right: 2px;
+}
+.transpose .tp-step {
+  width: 30px; height: 30px; padding: 0; border-radius: 9px;
+  border: 1px solid #2c3138; background: var(--panel-2); color: var(--text);
+  font-size: 17px; font-weight: 700; line-height: 1; display: grid; place-items: center;
+  transition: .15s;
+}
+.transpose .tp-step:hover:not(:disabled) { border-color: var(--amber); color: var(--amber); }
+.transpose .tp-step:disabled { opacity: .35; cursor: default; }
+.transpose .tp-read {
+  display: flex; flex-direction: column; align-items: center;
+  line-height: 1.15; min-width: 108px; padding: 0 4px;
+}
+.transpose .tp-key { font-size: 13px; font-weight: 700; color: var(--amber); white-space: nowrap; }
+.transpose .tp-off { font-size: 10px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+.transpose .tp-reset {
+  border: 1px solid #2c3138; background: transparent; color: var(--muted);
+  font-size: 11px; padding: 6px 9px; border-radius: 8px; white-space: nowrap;
+}
+.transpose .tp-reset:hover:not(:disabled) { color: var(--amber); border-color: var(--amber); }
+.transpose .tp-reset:disabled { opacity: .35; cursor: default; }
+.transpose .tp-hint { font-size: 10.5px; color: var(--dim); margin-left: 2px; }
+@media (max-width: 720px) {
+  .transpose { gap: 5px; }
+  .transpose .tp-read { flex: 1 1 auto; min-width: 0; }
+  .transpose .tp-off { font-size: 9.5px; }
+  .transpose .tp-hint { display: none; }
+}
 
 .scrub { margin: 18px 0 4px; }
 .scrub input[type="range"] { width: 100%; }

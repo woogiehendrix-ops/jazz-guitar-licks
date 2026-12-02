@@ -64,12 +64,13 @@
 
   function encode(song, options) {
     options = options || {};
+    var transpose = Math.max(-6, Math.min(6, Math.round(Number(options.transpose) || 0)));
     var tracks = (song.tracks || []).filter(function (t) {
       return t.notes && t.notes.length;
     });
     var chunks = [header(tracks.length + 1), conductor(song), ];
     tracks.forEach(function (track) {
-      chunks.push(instrumentTrack(song, track));
+      chunks.push(instrumentTrack(song, track, transpose));
     });
     var total = [];
     chunks.forEach(function (c) {
@@ -117,9 +118,11 @@
     return [(us >> 16) & 0xff, (us >> 8) & 0xff, us & 0xff];
   }
 
-  function instrumentTrack(song, track) {
+  function instrumentTrack(song, track, transpose) {
     var channel = track.channel !== undefined ? track.channel : ROLE_CHANNEL[track.role];
     if (channel === undefined) channel = 0;
+    var isDrum = channel === 9 || track.role === "drums" || track.instrument === "drums";
+    var shift = isDrum ? 0 : (Number(transpose) || 0);
     var events = [];
     events.push({ tick: 0, data: meta(0x03, strBytes(track.name || track.id)) });
     if (channel !== 9) {
@@ -128,10 +131,11 @@
     var noteOns = [];
     var noteOffs = [];
     track.notes.forEach(function (note) {
+      var pitch = Math.max(0, Math.min(127, note.n + shift));
       var start = Math.round(note.b * PPQ);
       var end = Math.max(start + 1, start + Math.round(note.d * PPQ));
-      noteOns.push({ tick: start, order: 1, data: [0x90 | channel, note.n & 0x7f, clampVel(note.v)] });
-      noteOffs.push({ tick: end, order: 0, data: [0x80 | channel, note.n & 0x7f, 0] });
+      noteOns.push({ tick: start, order: 1, data: [0x90 | channel, pitch & 0x7f, clampVel(note.v)] });
+      noteOffs.push({ tick: end, order: 0, data: [0x80 | channel, pitch & 0x7f, 0] });
     });
     events = events.concat(noteOffs, noteOns);
     var endTick = 0;
