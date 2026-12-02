@@ -569,6 +569,15 @@ NEW_SONGS += [
     ),
 ]
 
+# ---------------------------------------------------------------------------
+# v13 추가 20곡 (id 115~134, 총 35곡) — 별도 모듈에서 불러온다
+#   · Real Book / iReal Pro 계열 통용 리드시트 기준
+#   · 보사노바 곡은 tags 에 "bossa nova" 포함 → 백킹 그루브 자동 추천
+# ---------------------------------------------------------------------------
+from standards_data_v13 import MORE_SONGS, MORE_KEY_PLANS  # noqa: E402
+
+NEW_SONGS += MORE_SONGS
+
 KEY_PLANS.update({
     "oleo": [
         ("A1", 1, 8, "Bb Major"), ("A2", 9, 16, "Bb Major"),
@@ -591,3 +600,6 @@ KEY_PLANS.update({
         ("A3", 25, 40, "A Minor"),
     ],
 })
+
+# v13 추가 20곡의 마디 구간별 조성
+KEY_PLANS.update(MORE_KEY_PLANS)

@@ -301,6 +301,7 @@ def build_new_song(spec):
         })
         number += 1
 
+    overrides = spec.get("section_keys") or {}
     for sec in sections:
         rows = [m for m in measures if m["section"] == sec["code"]]
         if rows:
@@ -308,6 +309,8 @@ def build_new_song(spec):
             for m in rows:
                 votes[m["key_center"]] = votes.get(m["key_center"], 0) + 1
             sec["key_center"] = max(votes.items(), key=lambda kv: kv[1])[0]
+        if sec["code"] in overrides:
+            sec["key_center"] = overrides[sec["code"]]
 
     song = {
         "id": spec["id"], "slug": spec["slug"], "title": spec["title"],

@@ -1,6 +1,6 @@
 /*!
  * 재즈 기타 스탠다드 — 앱 본체
- *  ① 스탠다드 차트 (15곡)  ② 릭 악보 만들기  ③ 릭 라이브러리 · 진행 분석
+ *  ① 스탠다드 차트 (35곡)  ② 릭 악보 만들기  ③ 릭 라이브러리 · 진행 분석
  * XAMPP(api) 모드와 GitHub Pages(정적, localStorage) 모드에서 같은 코드로 동작합니다.
  */
 (function () {
@@ -764,7 +764,27 @@
       'Polka Dots and Moonbeams': 'Polka Dots',
       'Days of Wine and Roses': 'Wine & Roses',
       'I Will Wait For You': 'I Will Wait',
-      'What Are You Doing the Rest of Your Life?': 'What Are You Doing'
+      'What Are You Doing the Rest of Your Life?': 'What Are You Doing',
+      'Autumn in New York': 'Autumn in NY',
+      'All of Me': 'All of Me',
+      'Blue Monk': 'Blue Monk',
+      "Billie's Bounce": "Billie's Bounce",
+      "Now's the Time": "Now's the Time",
+      'Take the "A" Train': 'A Train',
+      'On Green Dolphin Street': 'Green Dolphin',
+      'Summertime': 'Summertime',
+      'So What': 'So What',
+      'Impressions': 'Impressions',
+      'Giant Steps': 'Giant Steps',
+      'Nardis': 'Nardis',
+      'Black Orpheus': 'Black Orpheus',
+      'The Girl from Ipanema': 'Ipanema',
+      'Wave': 'Wave',
+      'Recorda Me': 'Recorda Me',
+      'Alone Together': 'Alone Together',
+      'Have You Met Miss Jones?': 'Miss Jones',
+      'Just Friends': 'Just Friends',
+      'My Funny Valentine': 'My Funny'
     };
     return map[t] || t;
   }

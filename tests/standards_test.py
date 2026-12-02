@@ -3,7 +3,7 @@
 """
 data/standards.json · data/licks.json 검증
 
-  - 15곡이 모두 섹션/마디/코드/화성 분석/릭 매핑을 갖췄는지
+  - 35곡이 모두 섹션/마디/코드/화성 분석/릭 매핑을 갖췄는지
   - 릭이 40종 이상이고 음마다 줄/프렛/박/역할/해설이 있는지
 
 실행: python3 tests/standards_test.py
@@ -22,8 +22,8 @@ def main():
         data = json.load(f)
     songs = data.get("songs", [])
     problems = []
-    if len(songs) != 15:
-        problems.append("곡 수가 15가 아님: %d" % len(songs))
+    if len(songs) != 35:
+        problems.append("곡 수가 35가 아님: %d" % len(songs))
     titles = []
     for pack in songs:
         song = pack.get("song") or {}
@@ -97,7 +97,7 @@ def main():
         for p in problems[:40]:
             print(" -", p)
         sys.exit(1)
-    print("검증 OK: 15곡 모두 섹션·키센터·로마숫자·스케일·가이드톤·코드톤·릭 매핑 보유, 릭 40종 이상")
+    print("검증 OK: 35곡 모두 섹션·키센터·로마숫자·스케일·가이드톤·코드톤·릭 매핑 보유, 릭 40종 이상")
 
 
 if __name__ == "__main__":

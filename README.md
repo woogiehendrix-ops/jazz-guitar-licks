@@ -1,6 +1,6 @@
-# 🎸 재즈 기타 스탠다드 15곡 — 코드·릭 스터디
+# 🎸 재즈 기타 스탠다드 35곡 — 코드·릭 스터디
 
-재즈 스탠다드 **15곡**의 코드 진행을 교재로,
+재즈 스탠다드 **35곡**의 코드 진행을 교재로,
 **화성 분석 · 재즈 기타 보이싱 · 릭 40종 연습 · 지판으로 만드는 릭 악보**를 한 화면에서 하는 웹 애플리케이션입니다.
 
 - **XAMPP 버전** (PHP 8 + MySQL/MariaDB + Apache): `index.php`, `api/*.php`, `sql/*.sql`
@@ -18,7 +18,7 @@
 
 ---
 
-## 1. 수록 곡 (15곡)
+## 1. 수록 곡 (35곡)
 
 | # | 곡 | 키 | 마디 | 형식 |
 | --- | --- | --- | --- | --- |
@@ -37,8 +37,28 @@
 | 13 | Days of Wine and Roses | F Major | 32 | ABAC |
 | 14 | I Will Wait For You | D Minor | 32 | AA' |
 | 15 | What Are You Doing the Rest of Your Life? | A Minor | 40 | AABA |
+| 16 | Autumn in New York | F Major | 32 | AABA |
+| 17 | All of Me | C Major | 32 | AABA |
+| 18 | Blue Monk | Bb Blues | 12 | 12마디 블루스 |
+| 19 | Billie's Bounce | F Blues | 12 | 12마디 블루스 |
+| 20 | Now's the Time | F Blues | 12 | 12마디 블루스 |
+| 21 | Take the "A" Train | C Major | 32 | AABA |
+| 22 | On Green Dolphin Street | Eb Major | 32 | AABA |
+| 23 | Summertime | A Minor | 16 | AB |
+| 24 | So What | D Minor (Dorian) | 32 | AABA |
+| 25 | Impressions | D Minor (Dorian) | 32 | AABA |
+| 26 | Giant Steps | B / G / Eb | 16 | 16마디 |
+| 27 | Nardis | E Minor | 16 | AB |
+| 28 | Black Orpheus (Manhã de Carnaval) | A Minor | 32 | AABA (보사노바) |
+| 29 | The Girl from Ipanema | F Major | 32 | ABA (보사노바) |
+| 30 | Wave | D Major | 32 | AABA (보사노바) |
+| 31 | Recorda Me | A Minor | 32 | AABA (라틴/보사노바) |
+| 32 | Alone Together | D Minor | 32 | AABA |
+| 33 | Have You Met Miss Jones? | F Major | 32 | AABA |
+| 34 | Just Friends | G Major | 32 | ABAC |
+| 35 | My Funny Valentine | C Minor | 32 | AABA |
 
-각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다. (15곡 · 456마디)
+각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다. (35곡 · 988마디)
 
 ---
 
@@ -48,7 +68,7 @@
 > Pages 배포본에는 락 앱 정적판이 `docs/rock/` 으로 함께 들어갑니다.
 
 ### ① 스탠다드 차트
-- 상단 **곡 선택 드롭다운 + 15곡 칩**으로 한 번에 곡을 바꿉니다.
+- 상단 **곡 선택 드롭다운 + 곡 칩(최근 3곡)**으로 한 번에 곡을 바꿉니다.
 - **🎚️ 튜너** (헤더) — 마이크 크로매틱 튜너. Standard / Eb / Drop D 프리셋, 줄별 기준음 재생, ±5 cent IN TUNE 표시.
 - 곡 헤더 아래 **▶ 백킹 재생 바** — iReal Pro처럼 코드 차트만으로 **드럼 · 워킹 베이스 · 컴핑**을 자동 연주합니다.
   - **스윙 / 보사노바** 그루브(곡에 맞는 그루브를 추천, 수동 전환 가능), **4박 카운트인**
@@ -129,7 +149,7 @@ host: localhost   user: root   password: ''   db: jazz_guitar_db   charset: utf8
 | 곡이 1개만 보임 | `sql/seed_standards.sql` 을 아직 가져오지 않음 |
 | `Unknown database 'jazz_guitar_db'` | `sql/schema.sql` 을 먼저 가져오기 |
 | `could not find driver` | `php.ini` 에서 `extension=pdo_mysql` 주석 해제 후 Apache 재시작 |
-| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 15곡 연습이 가능합니다. |
+| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 35곡 연습이 가능합니다. |
 
 ---
 
@@ -154,7 +174,7 @@ jazz-guitar-apm/
 │   ├── seed_licks_v2.sql   # 릭 19~40 + 마디 연결만 추가 (기존 DB 업그레이드용)
 │   └── seed_standards.sql  # 추가 14곡 (자동 생성)
 ├── data/
-│   ├── standards.json      # 15곡 전체 456마디 (섹션/마디/코드/분석/릭 매핑)
+│   ├── standards.json      # 35곡 전체 988마디 (섹션/마디/코드/분석/릭 매핑)
 │   ├── attya.json          # 1번 곡 원본
 │   ├── licks.json          # 릭 40개
 │   └── voicings.json       # 보이싱 라이브러리
@@ -169,7 +189,7 @@ jazz-guitar-apm/
 ├── docs/                   # GitHub Pages 정적 버전 (빌드 산출물)
 ├── tests/
 │   ├── theory_test.php     # 화성 엔진 점검
-│   ├── standards_test.py   # 15곡·40릭 데이터 검증
+│   ├── standards_test.py   # 35곡·40릭 데이터 검증
 │   ├── transpose_test.js   # 키 이조 일관성 (jsdom)
 │   ├── backing_test.js     # 백킹 트랙·CAGED 지판 (jsdom)
 │   ├── tuner_test.js       # 크로매틱 튜너 피치 검출 (jsdom)
@@ -272,7 +292,7 @@ node tests/transpose_test.js
 node tests/backing_test.js
 node tests/tuner_test.js
 
-# 15곡·40릭 데이터 검증
+# 35곡·40릭 데이터 검증
 python3 tests/standards_test.py
 
 # 14곡 데이터/SQL 재생성  (data/standards.json, sql/seed_standards.sql)
@@ -318,7 +338,7 @@ php tests/parity_dump.php > /tmp/php.json && node tests/parity_dump.js > /tmp/js
 - **What Are You Doing the Rest of Your Life?** — Michel Legrand / Alan & Marilyn Bergman (1969)
 
 코드 보이싱/릭 40종은 교육용으로 작성한 예시이며, 정답은 연주자마다 다를 수 있습니다.
-15곡의 코드 진행은 Real Book / iReal Pro 계열 리드시트의 통용 버전을 기준으로 정리했고, 실제 밴드의 차트와는 세부가 다를 수 있습니다.
+35곡의 코드 진행은 Real Book / iReal Pro 계열 리드시트의 통용 버전을 기준으로 정리했고, 실제 밴드의 차트와는 세부가 다를 수 있습니다.
 화면·엔진 구현: HTML/CSS/Vanilla JS + PHP 8 (PDO) + MySQL/MariaDB.
 
 ## 라이선스
