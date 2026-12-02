@@ -9,6 +9,10 @@ const cases = [
   ['Cm7','Fm7','Bb7','Ebmaj7'],
   ['Emaj7','C7alt','Fm7'],
   ['Am7','D7','Gmaj7','F#m7','B7','Emaj7'],
+  ['Bb6','Eb9','Abmaj7'],          // 6도 화음
+  ['Cm6','F7','Bbm7'],             // m6
+  ['C7sus','Fmaj7','Am7'],         // sus
+  ['Am','Dm','E7','Am'],           // 트라이어드
 ];
 const out = cases.map(c => {
   const r = JGA.analyze(c);

@@ -59,6 +59,31 @@ QUALITIES = {
     "7#5": dict(intervals=[0, 4, 8, 10], degrees=[1, 3, 5, 7], scale="Altered",
                 scale_intervals=[0, 1, 3, 4, 6, 8, 10], family="dominant",
                 labels=["R", "3", "#5", "b7"]),
+    # 6도 화음 · 트라이어드 · sus · b5 — 예전에는 maj7/m7/7 로 잘못 해석됐다
+    "6": dict(intervals=[0, 4, 7, 9], degrees=[1, 3, 5, 6], scale="Ionian",
+              scale_intervals=[0, 2, 4, 5, 7, 9, 11], family="major",
+              labels=["R", "3", "5", "6"]),
+    "m6": dict(intervals=[0, 3, 7, 9], degrees=[1, 3, 5, 6], scale="Dorian",
+               scale_intervals=[0, 2, 3, 5, 7, 9, 10], family="minor",
+               labels=["R", "b3", "5", "6"]),
+    "m": dict(intervals=[0, 3, 7], degrees=[1, 3, 5], scale="Aeolian",
+              scale_intervals=[0, 2, 3, 5, 7, 8, 10], family="minor",
+              labels=["R", "b3", "5"]),
+    "maj": dict(intervals=[0, 4, 7], degrees=[1, 3, 5], scale="Ionian",
+                scale_intervals=[0, 2, 4, 5, 7, 9, 11], family="major",
+                labels=["R", "3", "5"]),
+    "dim": dict(intervals=[0, 3, 6], degrees=[1, 3, 5], scale="Whole-Half Diminished",
+                scale_intervals=[0, 2, 3, 5, 6, 8, 9, 11], family="diminished",
+                labels=["R", "b3", "b5"]),
+    "7sus": dict(intervals=[0, 5, 7, 10], degrees=[1, 4, 5, 7], scale="Mixolydian",
+                 scale_intervals=[0, 2, 4, 5, 7, 9, 10], family="dominant",
+                 labels=["R", "4", "5", "b7"]),
+    "7b5": dict(intervals=[0, 4, 6, 10], degrees=[1, 3, 5, 7], scale="Whole Tone",
+                scale_intervals=[0, 2, 4, 6, 8, 10], family="dominant",
+                labels=["R", "3", "b5", "b7"]),
+    "add9": dict(intervals=[0, 4, 7, 2], degrees=[1, 3, 5, 9], scale="Ionian",
+                 scale_intervals=[0, 2, 4, 5, 7, 9, 11], family="major",
+                 labels=["R", "3", "5", "9"]),
 }
 
 SCALES = {
@@ -146,13 +171,15 @@ def chord_parts(symbol):
     root, rest = m.group(1), m.group(2)
     rest = rest.strip()
     qmap = {
-        "": "maj", "maj": "maj7", "maj7": "maj7", "M7": "maj7", "Δ": "maj7",
-        "m": "m7", "min": "m7", "m7": "m7", "-7": "m7", "-": "m7",
+        "": "maj", "maj": "maj7", "maj7": "maj7", "M7": "maj7", "Δ": "maj7", "maj9": "maj7",
+        "m": "m", "min": "m", "m7": "m7", "-7": "m7", "-": "m", "m9": "m7",
+        "m6": "m6", "min6": "m6",
         "7": "7", "9": "7", "13": "7", "7b9": "7", "7#9": "7", "7#11": "7",
-        "7b13": "7", "7#5": "7#5", "7b5": "7", "7alt": "7alt", "alt": "7alt",
-        "7sus4": "7", "sus4": "7", "6": "maj7", "m6": "m7",
-        "m7b5": "m7b5", "ø": "m7b5", "dim7": "dim7", "o7": "dim7", "°": "dim7",
-        "dim": "dim7",
+        "7b13": "7", "7#5": "7#5", "7b5": "7b5", "7alt": "7alt", "alt": "7alt",
+        "7sus4": "7sus", "7sus": "7sus", "sus4": "7sus", "sus": "7sus",
+        "6": "6", "add9": "add9",
+        "m7b5": "m7b5", "ø": "m7b5", "dim7": "dim7", "o7": "dim7", "°7": "dim7",
+        "dim": "dim", "°": "dim",
     }
     quality = "maj7"
     for key in sorted(qmap.keys(), key=len, reverse=True):
@@ -178,21 +205,28 @@ def chord_tones(symbol):
     return root, quality, tones
 
 
+SCALE_DEGREES = {
+    "Whole-Half Diminished": [1, 2, 3, 4, 5, 6, 6, 7],
+    "Half-Whole Diminished": [1, 2, 3, 3, 4, 5, 6, 7],
+    "Major Bebop": [1, 2, 3, 4, 5, 6, 7, 7],
+    "Bebop Dominant": [1, 2, 3, 4, 5, 6, 7, 7],
+}
+
+
 def scale_notes(root, scale_name):
     ivs = SCALES[scale_name]
-    out = []
-    for i, iv in enumerate(ivs):
-        deg = i + 1 if i < 7 else 8
-        out.append(spell(root, iv, deg))
-    return out
+    degs = SCALE_DEGREES.get(scale_name, [1, 2, 3, 4, 5, 6, 7, 8])
+    return [spell(root, iv, degs[i] if i < len(degs) else i + 1) for i, iv in enumerate(ivs)]
 
 
 def guide_tones(symbol):
+    """가이드톤 = 3도 + 7도 (트라이어드는 3도 + 5도)"""
     root, quality, bass, rest, alt = chord_parts(symbol)
     q = QUALITIES[quality]
-    third = spell(root, q["intervals"][1], 3)
-    seventh = spell(root, q["intervals"][3], 7)
-    return [third, seventh]
+    degs = q.get("degrees", [1, 3, 5, 7])
+    i1 = 1
+    i2 = 3 if len(q["intervals"]) > 3 else 2
+    return [spell(root, q["intervals"][i1], degs[i1]), spell(root, q["intervals"][i2], degs[i2])]
 
 
 # ---------------------------------------------------------------------------

@@ -1468,17 +1468,75 @@
       if (play) {
         play.addEventListener('click', function (e) {
           e.stopPropagation();
-          quickPlay(item.dataset.lick, semis());
+          quickPlay(item.dataset.lick, semis(), measure);
         });
       }
     });
   }
 
-  function quickPlay(lickId, steps) {
+  /**
+   * 마디에 맞춘 릭 이조 계산.
+   *   릭은 자기 조(예: C Major)로 만들어져 있어, 다른 조의 마디에서 그냥 틀면
+   *   반음~트라이톤이 어긋난다. 마디의 첫 코드와 릭의 첫 코드(없으면 조)를 맞춰
+   *   몇 반음 옮겨야 하는지 계산한다. (기본 데이터는 건드리지 않는 표시/재생용)
+   */
+  function keyRootOf(center, pickLast) {
+    var text = String(center || '');
+    if (!text) return '';
+    var parts = text.split('→');
+    var part = pickLast ? parts[parts.length - 1] : parts[0];
+    var m = /([A-G][#b]?)/.exec(part);
+    return m ? m[1] : '';
+  }
+
+  function lickFitOffset(lick, measure) {
+    if (!lick || !measure) return 0;
+    var mChords = (measure.chords || []).map(function (c) { return c.symbol; }).filter(Boolean);
+    var lChords = [];
+    (lick.notes || []).forEach(function (n) {
+      if (n.chord && lChords[lChords.length - 1] !== n.chord) lChords.push(n.chord);
+    });
+    function norm(d) { d = ((d % 12) + 12) % 12; return d > 6 ? d - 12 : d; }
+    if (mChords.length && lChords.length) {
+      var d1 = norm(JGA.pc(mChords[0]) - JGA.pc(lChords[0]));
+      if (mChords.length > 1 && lChords.length > 1) {
+        var d2 = norm(JGA.pc(mChords[1]) - JGA.pc(lChords[1]));
+        if (d1 === d2) return d1;                 // 두 코드가 같은 간격으로 맞으면 신뢰
+      }
+      if (d1 === 0) return 0;
+      // 코드가 하나뿐이거나 두 번째가 어긋나면 조성 기준으로 다시 확인
+      var mk = keyRootOf(measure.key_center || songKeyCenter(), true);
+      var lk = keyRootOf(lick.key_center || '', false);
+      if (mk && lk && norm(JGA.pc(mk) - JGA.pc(lk)) === d1) return d1;
+      return d1;
+    }
+    var mk2 = keyRootOf(measure.key_center || songKeyCenter(), true);
+    var lk2 = keyRootOf(lick.key_center || '', false);
+    if (mk2 && lk2) return norm(JGA.pc(mk2) - JGA.pc(lk2));
+    return 0;
+  }
+
+  function songKeyCenter() {
+    var s = state.song || {};
+    if (s.original_key) return s.original_key;
+    var sec = (state.sections || [])[0];
+    return (sec && sec.key_center) || '';
+  }
+
+  function offsetLabel(fit) {
+    if (!fit) return '';
+    return '마디 키에 맞춰 ' + (fit > 0 ? '+' : '') + fit + '반음';
+  }
+
+  function quickPlay(lickId, steps, measure) {
     Store.getLick(lickId).then(function (lick) {
-      var played = transposeLick(lick, steps || 0);
+      var fit = lickFitOffset(lick, measure);
+      var total = (steps || 0) + fit;
+      var played = transposeLick(lick, total);
       A.playLick(played, { bpm: played.tempo_bpm, chordVoicings: buildChordVoicings(played), metronome: state.metronomeOn });
-      toast('▶ ' + played.title + ' (' + played.tempo_bpm + ' BPM)' + (steps ? ' · ' + (steps > 0 ? '+' : '') + steps + '반음' : ''), 'ok');
+      toast('▶ ' + played.title + ' (' + played.tempo_bpm + ' BPM)'
+        + (total ? ' · ' + (total > 0 ? '+' : '') + total + '반음' : '')
+        + (fit ? ' (' + offsetLabel(fit) + ')' : ''), 'ok');
     }).catch(function (e) { toast(e.message, 'err'); });
   }
 
@@ -1766,7 +1824,9 @@
     opts = opts || {};
     host.innerHTML = '<div class="desc-box">릭을 불러오는 중…</div>';
     Store.getLick(lickId).then(function (lick) {
-      var shown = transposeLick(lick, opts.semitones || 0);
+      var fit = lickFitOffset(lick, opts.measure);
+      opts.fit = fit;
+      var shown = transposeLick(lick, (opts.semitones || 0) + fit);
       renderLickDetail(host, shown, opts);
     }).catch(function (e) {
       host.innerHTML = '<div class="desc-box">' + esc(e.message) + '</div>';
@@ -1792,6 +1852,7 @@
       + (lick.pattern ? '<span class="chip amber">' + esc(lick.pattern) + '</span>' : '')
       + (lick.key_center ? '<span class="chip">' + esc(lick.key_center) + '</span>' : '')
       + '<span class="chip">' + lick.notes.length + '음</span>'
+      + (opts.fit ? '<span class="chip amber">' + esc(offsetLabel(opts.fit)) + '</span>' : '')
       + '</div>'
       + (lick.progression ? '<div class="lc-prog">' + esc(lick.progression) + '</div>' : '')
       + '</div>';
@@ -2512,6 +2573,7 @@
     setView: setView,
     setTranspose: setTranspose,
     semitones: semis,
+    lickFitOffset: lickFitOffset,
     loadSong: loadSong,
     renderEditor: renderEditor,
     openSongModal: openSongModal,

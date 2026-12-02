@@ -744,22 +744,22 @@ INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_cent
 (110, 'A3', 'A3', 25, 32, 'Bb Major', 'A1을 다시 연주하고 Bb6로 마무리.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(11001, 110, 1, 'A1', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11001, 110, 1, 'A1', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11002, 110, 2, 'A1', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(11003, 110, 3, 'A1', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11003, 110, 3, 'A1', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11004, 110, 4, 'A1', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
 (11005, 110, 5, 'A1', 'Bb Major', 'Fm7', 'Bb Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (11006, 110, 6, 'A1', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
 (11007, 110, 7, 'A1', 'Bb Major', 'Ebmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(11008, 110, 8, 'A1', 'Bb Major', 'Ebm6', 'Bb Major의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm6)'),
-(11009, 110, 9, 'A2', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11008, 110, 8, 'A1', 'Bb Major', 'Ebm6', 'Bb Major의 iv6(마이너 6th).', '4번줄 루트 (Ebm6)'),
+(11009, 110, 9, 'A2', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11010, 110, 10, 'A2', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(11011, 110, 11, 'A2', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11011, 110, 11, 'A2', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11012, 110, 12, 'A2', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
 (11013, 110, 13, 'A2', 'Bb Major', 'Fm7', 'Bb Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (11014, 110, 14, 'A2', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
 (11015, 110, 15, 'A2', 'Bb Major', 'Ebmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(11016, 110, 16, 'A2', 'Bb Major', 'Bb6', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11016, 110, 16, 'A2', 'Bb Major', 'Bb6', 'Bb Major의 I6(식스th (6)).', '4번줄 루트 (Bb6)'),
 (11017, 110, 17, 'B', 'Bb Major', 'D7', 'Bb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
 (11018, 110, 18, 'B', 'Bb Major', 'D7', 'Bb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
 (11019, 110, 19, 'B', 'Bb Major', 'G7', 'Bb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
@@ -768,40 +768,40 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11022, 110, 22, 'B', 'Bb Major', 'C7', 'Bb Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
 (11023, 110, 23, 'B', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
 (11024, 110, 24, 'B', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(11025, 110, 25, 'A3', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11025, 110, 25, 'A3', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11026, 110, 26, 'A3', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(11027, 110, 27, 'A3', 'Bb Major', 'Bb6 / G7', 'Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bb6)'),
+(11027, 110, 27, 'A3', 'Bb Major', 'Bb6 / G7', 'Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Bb6)'),
 (11028, 110, 28, 'A3', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
 (11029, 110, 29, 'A3', 'Bb Major', 'Fm7', 'Bb Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (11030, 110, 30, 'A3', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
 (11031, 110, 31, 'A3', 'Bb Major', 'Ebmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(11032, 110, 32, 'A3', 'Bb Major', 'Bb6', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bb6)');
+(11032, 110, 32, 'A3', 'Bb Major', 'Bb6', 'Bb Major의 I6(식스th (6)).', '4번줄 루트 (Bb6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(11001, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11001, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11001, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11002, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11002, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(11003, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11003, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11003, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11004, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11004, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
 (11005, 0.00, 4.00, 'Fm7', 'F', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (11006, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
 (11007, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(11008, 0.00, 4.00, 'Ebm6', 'Eb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(11009, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11008, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'iv6', '서브도미넌트', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(11009, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11009, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11010, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11010, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(11011, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11011, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11011, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11012, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11012, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
 (11013, 0.00, 4.00, 'Fm7', 'F', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (11014, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
 (11015, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(11016, 0.00, 4.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11016, 0.00, 4.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11017, 0.00, 4.00, 'D7', 'D', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
 (11018, 0.00, 4.00, 'D7', 'D', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
 (11019, 0.00, 4.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
@@ -810,18 +810,18 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11022, 0.00, 4.00, 'C7', 'C', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11023, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
 (11024, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(11025, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11025, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11025, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11026, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11026, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(11027, 0.00, 2.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(11027, 0.00, 2.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
 (11027, 2.00, 2.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (11028, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (11028, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
 (11029, 0.00, 4.00, 'Fm7', 'F', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (11030, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
 (11031, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(11032, 0.00, 4.00, 'Bb6', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A');
+(11032, 0.00, 4.00, 'Bb6', 'Bb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A');
 
 -- ---------------------------------------------------------------------
 -- Polka Dots and Moonbeams (polka-dots-and-moonbeams)
@@ -867,7 +867,7 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11129, 111, 29, 'A3', 'F Major', 'Dm7 / Db7', 'F Major의 vi7(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
 (11130, 111, 30, 'A3', 'F Major', 'Fmaj7 / Am7 / Abm7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
 (11131, 111, 31, 'A3', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(11132, 111, 32, 'A3', 'F Major', 'F6 / Gm7 / C7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (F6)');
+(11132, 111, 32, 'A3', 'F Major', 'F6 / Gm7 / C7', 'F Major의 I6(식스th (6)).', '4번줄 루트 (F6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
 (11101, 0.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
@@ -904,14 +904,14 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11116, 0.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
 (11116, 2.00, 2.00, 'E7', 'E', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
 (11117, 0.00, 2.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(11117, 2.00, 2.00, 'A#dim7', 'A#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'C# / G', 'A#, B#, C#, D#, E, F#, G, A'),
+(11117, 2.00, 2.00, 'A#dim7', 'A#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'C# / G', 'A#, B#, C#, D#, E, F#, F##, G##'),
 (11118, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
 (11118, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
 (11119, 0.00, 2.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
 (11119, 2.00, 2.00, 'F#m7', 'F#', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
 (11120, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
 (11121, 0.00, 2.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(11121, 2.00, 2.00, 'A#dim7', 'A#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'C# / G', 'A#, B#, C#, D#, E, F#, G, A'),
+(11121, 2.00, 2.00, 'A#dim7', 'A#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'C# / G', 'A#, B#, C#, D#, E, F#, F##, G##'),
 (11122, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
 (11122, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
 (11123, 0.00, 2.00, 'A7', 'A', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
@@ -933,7 +933,7 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11130, 2.67, 1.33, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
 (11131, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
 (11131, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(11132, 0.00, 1.33, 'F6', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(11132, 0.00, 1.33, 'F6', 'F', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'A / D', 'F, G, A, Bb, C, D, E'),
 (11132, 1.33, 1.33, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
 (11132, 2.67, 1.33, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
 
@@ -1037,7 +1037,7 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11302, 113, 2, 'A1', 'D Minor', 'D7b9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7b9)'),
 (11303, 113, 3, 'A1', 'D Minor', 'Gm7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
 (11304, 113, 4, 'A1', 'D Minor', 'Db7', 'D Minor의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(11305, 113, 5, 'A1', 'D Minor', 'C7sus', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7sus)'),
+(11305, 113, 5, 'A1', 'D Minor', 'C7sus', 'D Minor의 bVII7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
 (11306, 113, 6, 'A1', 'D Minor', 'C7 / C7b9', 'D Minor의 bVII7(컬러 코드) → bVII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
 (11307, 113, 7, 'A1', 'D Minor', 'Bbmaj7/F / Fmaj7', 'D Minor의 bVImaj7(컬러 코드) → bIIImaj7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7/F)'),
 (11308, 113, 8, 'A1', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
@@ -1053,7 +1053,7 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11318, 113, 18, 'A2', 'D Minor', 'D7b9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7b9)'),
 (11319, 113, 19, 'A2', 'D Minor', 'Gm7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
 (11320, 113, 20, 'A2', 'D Minor', 'Db7', 'D Minor의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(11321, 113, 21, 'A2', 'D Minor', 'C7sus', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7sus)'),
+(11321, 113, 21, 'A2', 'D Minor', 'C7sus', 'D Minor의 bVII7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
 (11322, 113, 22, 'A2', 'D Minor', 'C7 / C7b9', 'D Minor의 bVII7(컬러 코드) → bVII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
 (11323, 113, 23, 'A2', 'D Minor', 'Bbmaj7/F / Fmaj7', 'D Minor의 bVImaj7(컬러 코드) → bIIImaj7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7/F)'),
 (11324, 113, 24, 'A2', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
@@ -1071,7 +1071,7 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11302, 0.00, 4.00, 'D7b9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
 (11303, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
 (11304, 0.00, 4.00, 'Db7', 'Db', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(11305, 0.00, 4.00, 'C7sus', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(11305, 0.00, 4.00, 'C7sus', 'C', '7sus', 'bVII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
 (11306, 0.00, 2.00, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11306, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11307, 0.00, 2.00, 'Bbmaj7/F', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
@@ -1095,7 +1095,7 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11318, 0.00, 4.00, 'D7b9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
 (11319, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
 (11320, 0.00, 4.00, 'Db7', 'Db', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(11321, 0.00, 4.00, 'C7sus', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(11321, 0.00, 4.00, 'C7sus', 'C', '7sus', 'bVII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
 (11322, 0.00, 2.00, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11322, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11323, 0.00, 2.00, 'Bbmaj7/F', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
@@ -1128,7 +1128,7 @@ INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_cent
 (114, 'A3', 'A3', 25, 40, 'A Minor', 'A를 다시 연주하고 Fmaj7–F7#1 1–Am7/E–Bm7b5–E7b13로 A단조에 돌아와 마무리.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(11401, 114, 1, 'A1', 'A Minor', 'Am / Am/G#', 'A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am)'),
+(11401, 114, 1, 'A1', 'A Minor', 'Am / Am/G#', 'A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Am)'),
 (11402, 114, 2, 'A1', 'A Minor', 'Am7/G / F#m7b5', 'A Minor의 i7(토닉) → vi7b5(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7/G)'),
 (11403, 114, 3, 'A1', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
 (11404, 114, 4, 'A1', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
@@ -1136,7 +1136,7 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11406, 114, 6, 'A1', 'A Minor', 'Dm7/C', 'A Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
 (11407, 114, 7, 'A1', 'A Minor', 'Bm7', 'A Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
 (11408, 114, 8, 'A1', 'A Minor', 'E7b13', 'A Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7b13)'),
-(11409, 114, 9, 'A2', 'A Minor', 'Am / Am/G#', 'A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am)'),
+(11409, 114, 9, 'A2', 'A Minor', 'Am / Am/G#', 'A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Am)'),
 (11410, 114, 10, 'A2', 'A Minor', 'Am7/G / F#m7b5', 'A Minor의 i7(토닉) → vi7b5(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7/G)'),
 (11411, 114, 11, 'A2', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
 (11412, 114, 12, 'A2', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
@@ -1152,7 +1152,7 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11422, 114, 22, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
 (11423, 114, 23, 'B', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
 (11424, 114, 24, 'B', 'F Major', 'Fmaj7 / E7b13', 'F Major의 Imaj7(토닉) → VII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(11425, 114, 25, 'A3', 'A Minor', 'Am / Am/G#', 'A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am)'),
+(11425, 114, 25, 'A3', 'A Minor', 'Am / Am/G#', 'A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Am)'),
 (11426, 114, 26, 'A3', 'A Minor', 'Am7/G / F#m7b5', 'A Minor의 i7(토닉) → vi7b5(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7/G)'),
 (11427, 114, 27, 'A3', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
 (11428, 114, 28, 'A3', 'A Minor', 'Fmaj7', 'A Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
@@ -1166,12 +1166,12 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (11436, 114, 36, 'A3', 'A Minor', 'F7#11', 'A Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7#11)'),
 (11437, 114, 37, 'A3', 'A Minor', 'Am7/E', 'A Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am7/E)'),
 (11438, 114, 38, 'A3', 'A Minor', 'Bm7b5 / E7b13', 'A Minor의 ii7b5→V7. A를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Bm7b5)'),
-(11439, 114, 39, 'A3', 'A Minor', 'Am', 'A Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am)'),
+(11439, 114, 39, 'A3', 'A Minor', 'Am', 'A Minor의 i(마이너 트라이어드).', '4번줄 루트 (Am)'),
 (11440, 114, 40, 'A3', 'A Minor', 'Bm7b5 / E7b9', 'A Minor의 ii7b5→V7. A를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Bm7b5)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(11401, 0.00, 2.00, 'Am', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(11401, 2.00, 2.00, 'Am/G#', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(11401, 0.00, 2.00, 'Am', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
+(11401, 2.00, 2.00, 'Am/G#', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
 (11402, 0.00, 2.00, 'Am7/G', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
 (11402, 2.00, 2.00, 'F#m7b5', 'F#', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'A / E', 'F#, G, A, B, C, D, E'),
 (11403, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
@@ -1180,8 +1180,8 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11406, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
 (11407, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
 (11408, 0.00, 4.00, 'E7b13', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(11409, 0.00, 2.00, 'Am', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(11409, 2.00, 2.00, 'Am/G#', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(11409, 0.00, 2.00, 'Am', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
+(11409, 2.00, 2.00, 'Am/G#', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
 (11410, 0.00, 2.00, 'Am7/G', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
 (11410, 2.00, 2.00, 'F#m7b5', 'F#', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'A / E', 'F#, G, A, B, C, D, E'),
 (11411, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
@@ -1205,8 +1205,8 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11423, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
 (11424, 0.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
 (11424, 2.00, 2.00, 'E7b13', 'E', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(11425, 0.00, 2.00, 'Am', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(11425, 2.00, 2.00, 'Am/G#', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(11425, 0.00, 2.00, 'Am', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
+(11425, 2.00, 2.00, 'Am/G#', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
 (11426, 0.00, 2.00, 'Am7/G', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
 (11426, 2.00, 2.00, 'F#m7b5', 'F#', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'A / E', 'F#, G, A, B, C, D, E'),
 (11427, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
@@ -1223,7 +1223,7 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (11437, 0.00, 4.00, 'Am7/E', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
 (11438, 0.00, 2.00, 'Bm7b5', 'B', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
 (11438, 2.00, 2.00, 'E7b13', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(11439, 0.00, 4.00, 'Am', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(11439, 0.00, 4.00, 'Am', 'A', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
 (11440, 0.00, 2.00, 'Bm7b5', 'B', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
 (11440, 2.00, 2.00, 'E7b9', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D');
 
@@ -2503,8 +2503,8 @@ INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_cent
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
 (13301, 133, 1, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
 (13302, 133, 2, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13303, 133, 3, 'A1', 'G Major', 'Gm6', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm6)'),
-(13304, 133, 4, 'A1', 'G Major', 'Gm6', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm6)'),
+(13303, 133, 3, 'A1', 'G Major', 'Gm6', 'G Major의 i6(마이너 6th).', '4번줄 루트 (Gm6)'),
+(13304, 133, 4, 'A1', 'G Major', 'Gm6', 'G Major의 i6(마이너 6th).', '4번줄 루트 (Gm6)'),
 (13305, 133, 5, 'A1', 'G Major', 'Dm7', 'G Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
 (13306, 133, 6, 'A1', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
 (13307, 133, 7, 'A1', 'G Major', 'Cmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
@@ -2519,8 +2519,8 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (13316, 133, 16, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
 (13317, 133, 17, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
 (13318, 133, 18, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13319, 133, 19, 'A2', 'G Major', 'Gm6', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm6)'),
-(13320, 133, 20, 'A2', 'G Major', 'Gm6', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm6)'),
+(13319, 133, 19, 'A2', 'G Major', 'Gm6', 'G Major의 i6(마이너 6th).', '4번줄 루트 (Gm6)'),
+(13320, 133, 20, 'A2', 'G Major', 'Gm6', 'G Major의 i6(마이너 6th).', '4번줄 루트 (Gm6)'),
 (13321, 133, 21, 'A2', 'G Major', 'Dm7', 'G Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
 (13322, 133, 22, 'A2', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
 (13323, 133, 23, 'A2', 'G Major', 'Cmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
@@ -2537,8 +2537,8 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
 (13301, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
 (13302, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13303, 0.00, 4.00, 'Gm6', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13304, 0.00, 4.00, 'Gm6', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(13303, 0.00, 4.00, 'Gm6', 'G', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Bb / E', 'G, A, Bb, C, D, E, F'),
+(13304, 0.00, 4.00, 'Gm6', 'G', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Bb / E', 'G, A, Bb, C, D, E, F'),
 (13305, 0.00, 4.00, 'Dm7', 'D', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
 (13306, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (13307, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
@@ -2553,8 +2553,8 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (13316, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
 (13317, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
 (13318, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13319, 0.00, 4.00, 'Gm6', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13320, 0.00, 4.00, 'Gm6', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(13319, 0.00, 4.00, 'Gm6', 'G', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Bb / E', 'G, A, Bb, C, D, E, F'),
+(13320, 0.00, 4.00, 'Gm6', 'G', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Bb / E', 'G, A, Bb, C, D, E, F'),
 (13321, 0.00, 4.00, 'Dm7', 'D', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
 (13322, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
 (13323, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
@@ -2583,16 +2583,16 @@ INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_cent
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
 (13401, 134, 1, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
 (13402, 134, 2, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(13403, 134, 3, 'A1', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
-(13404, 134, 4, 'A1', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
+(13403, 134, 3, 'A1', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
+(13404, 134, 4, 'A1', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
 (13405, 134, 5, 'A1', 'C Minor', 'Abmaj7', 'C Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
 (13406, 134, 6, 'A1', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (13407, 134, 7, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
 (13408, 134, 8, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
 (13409, 134, 9, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
 (13410, 134, 10, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(13411, 134, 11, 'A2', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
-(13412, 134, 12, 'A2', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
+(13411, 134, 11, 'A2', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
+(13412, 134, 12, 'A2', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
 (13413, 134, 13, 'A2', 'C Minor', 'Abmaj7', 'C Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
 (13414, 134, 14, 'A2', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (13415, 134, 15, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
@@ -2607,8 +2607,8 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 (13424, 134, 24, 'B', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
 (13425, 134, 25, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
 (13426, 134, 26, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(13427, 134, 27, 'A3', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
-(13428, 134, 28, 'A3', 'C Minor', 'Cm6', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm6)'),
+(13427, 134, 27, 'A3', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
+(13428, 134, 28, 'A3', 'C Minor', 'Cm6', 'C Minor의 i6(마이너 6th).', '4번줄 루트 (Cm6)'),
 (13429, 134, 29, 'A3', 'C Minor', 'Abmaj7', 'C Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
 (13430, 134, 30, 'A3', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
 (13431, 134, 31, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
@@ -2617,8 +2617,8 @@ INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
 (13401, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (13402, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13403, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13404, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(13403, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
+(13404, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
 (13405, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
 (13406, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (13407, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
@@ -2626,8 +2626,8 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (13408, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (13409, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (13410, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13411, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13412, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(13411, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
+(13412, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
 (13413, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
 (13414, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (13415, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
@@ -2643,8 +2643,8 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 (13424, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (13425, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
 (13426, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13427, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13428, 0.00, 4.00, 'Cm6', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(13427, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
+(13428, 0.00, 4.00, 'Cm6', 'C', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Eb / A', 'C, D, Eb, F, G, A, Bb'),
 (13429, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
 (13430, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
 (13431, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
@@ -3403,11 +3403,11 @@ SELECT 11001, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM 
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11002, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11002, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 11002, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11003, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11003, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 11003, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11004, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
@@ -3427,13 +3427,11 @@ SELECT 11009, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WH
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11009, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11010, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 11010, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11010, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 11011, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11011, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
-INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11012, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 11012, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11013, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
@@ -3449,33 +3447,31 @@ SELECT 11018, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11019, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11020, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 11020, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11021, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11022, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 11022, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11023, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11024, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 11024, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11025, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 11025, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11026, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 11026, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11026, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 11027, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11027, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 11028, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11028, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
-INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11029, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 11029, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11030, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11031, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11032, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 11032, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11101, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
@@ -3569,11 +3565,9 @@ SELECT 11129, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FR
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11130, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11131, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 11131, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11131, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
-INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 11132, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 11132, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 11201, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)

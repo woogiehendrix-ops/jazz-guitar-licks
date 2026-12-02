@@ -58,12 +58,19 @@
     return cand;
   }
 
+  /** 슬래시 코드의 베이스음(예: Am/G# → G#, Fm7/C → C) */
+  function bassRootName(symbol) {
+    var p = JGA.parseChord(symbol);
+    return p.bass || p.root;
+  }
+
   /** 워킹 베이스: 한 코드 구간(마디 안 일부일 수 있음)의 4분음표 라인 */
   function bassLine(symbol, beats, opts) {
     opts = opts || {};
     var p = JGA.parseChord(symbol);
     var q = JGA.QUALITIES[p.quality] || JGA.QUALITIES.maj7;
-    var root = rootMidiFor(p.root, 36);
+    /* 슬래시 코드는 적힌 베이스음을 근음으로 친다 (예전엔 루트를 쳐서 화음과 어긋났다) */
+    var root = rootMidiFor(bassRootName(symbol), 36);
     var out = [];
     var third = fitNear(root + q.intervals[1], root);
     var seventh = fitNear(root + q.intervals[3], root);
@@ -81,7 +88,7 @@
       out.push({ beat: 0, midi: root, dur: Math.max(0.4, beats * 0.9) });
       return out;
     }
-    out.push({ beat: beats - 1, midi: approachMidi(root, opts.nextRoot || p.root), dur: 0.95, approach: true });
+    out.push({ beat: beats - 1, midi: approachMidi(root, opts.nextRoot ? bassRootName(opts.nextRoot) : bassRootName(symbol)), dur: 0.95, approach: true });
     return out.sort(function (a, b) { return a.beat - b.beat; });
   }
 
@@ -621,6 +628,7 @@
     countBeats: function () { return state.countBeats; },
     /* 순수 함수 (테스트/외부 사용) */
     rootMidiFor: rootMidiFor,
+    bassRootName: bassRootName,
     approachMidi: approachMidi,
     bassLine: bassLine,
     drumBar: drumBar,

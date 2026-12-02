@@ -19,13 +19,22 @@
   var PC_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
   var QUALITIES = {
-    m7: { intervals: [0, 3, 7, 10], labels: ['R', 'b3', '5', 'b7'], scale: 'Dorian', family: 'minor', name: '마이너 7th' },
-    '7': { intervals: [0, 4, 7, 10], labels: ['R', '3', '5', 'b7'], scale: 'Mixolydian', family: 'dominant', name: '도미넌트 7th' },
-    maj7: { intervals: [0, 4, 7, 11], labels: ['R', '3', '5', '7'], scale: 'Ionian', family: 'major', name: '메이저 7th' },
-    dim7: { intervals: [0, 3, 6, 9], labels: ['R', 'b3', 'b5', 'bb7'], scale: 'Whole-Half Diminished', family: 'diminished', name: '디미니시드 7th' },
-    m7b5: { intervals: [0, 3, 6, 10], labels: ['R', 'b3', 'b5', 'b7'], scale: 'Locrian', family: 'half-diminished', name: '하프 디미니시드' },
-    '7alt': { intervals: [0, 4, 7, 10], labels: ['R', '3', '5', 'b7'], scale: 'Altered', family: 'dominant', name: '얼터드 도미넌트' },
-    '7#5': { intervals: [0, 4, 8, 10], labels: ['R', '3', '#5', 'b7'], scale: 'Altered', family: 'dominant', name: '어그먼트 도미넌트' }
+    m7: { intervals: [0, 3, 7, 10], labels: ['R', 'b3', '5', 'b7'], guide: [1, 3], scale: 'Dorian', family: 'minor', name: '마이너 7th' },
+    '7': { intervals: [0, 4, 7, 10], labels: ['R', '3', '5', 'b7'], guide: [1, 3], scale: 'Mixolydian', family: 'dominant', name: '도미넌트 7th' },
+    maj7: { intervals: [0, 4, 7, 11], labels: ['R', '3', '5', '7'], guide: [1, 3], scale: 'Ionian', family: 'major', name: '메이저 7th' },
+    dim7: { intervals: [0, 3, 6, 9], labels: ['R', 'b3', 'b5', 'bb7'], guide: [1, 3], scale: 'Whole-Half Diminished', family: 'diminished', name: '디미니시드 7th' },
+    m7b5: { intervals: [0, 3, 6, 10], labels: ['R', 'b3', 'b5', 'b7'], guide: [1, 3], scale: 'Locrian', family: 'half-diminished', name: '하프 디미니시드' },
+    '7alt': { intervals: [0, 4, 7, 10], labels: ['R', '3', '5', 'b7'], guide: [1, 3], scale: 'Altered', family: 'dominant', name: '얼터드 도미넌트' },
+    '7#5': { intervals: [0, 4, 8, 10], labels: ['R', '3', '#5', 'b7'], guide: [1, 3], scale: 'Altered', family: 'dominant', name: '어그먼트 도미넌트' },
+    // ▼ 6도 화음 · 트라이어드 · sus · b5 — 예전에는 maj7/m7/7 로 잘못 해석되던 것들
+    '6': { intervals: [0, 4, 7, 9], labels: ['R', '3', '5', '6'], guide: [1, 3], scale: 'Ionian', family: 'major', name: '식스th (6)' },
+    m6: { intervals: [0, 3, 7, 9], labels: ['R', 'b3', '5', '6'], guide: [1, 3], scale: 'Dorian', family: 'minor', name: '마이너 6th' },
+    m: { intervals: [0, 3, 7], labels: ['R', 'b3', '5'], guide: [1, 2], scale: 'Aeolian', family: 'minor', name: '마이너 트라이어드' },
+    maj: { intervals: [0, 4, 7], labels: ['R', '3', '5'], guide: [1, 2], scale: 'Ionian', family: 'major', name: '메이저 트라이어드' },
+    dim: { intervals: [0, 3, 6], labels: ['R', 'b3', 'b5'], guide: [1, 2], scale: 'Whole-Half Diminished', family: 'diminished', name: '디미니시드 트라이어드' },
+    '7sus': { intervals: [0, 5, 7, 10], labels: ['R', '4', '5', 'b7'], guide: [1, 3], scale: 'Mixolydian', family: 'dominant', name: '서스 도미넌트' },
+    '7b5': { intervals: [0, 4, 6, 10], labels: ['R', '3', 'b5', 'b7'], guide: [1, 3], scale: 'Whole Tone', family: 'dominant', name: 'b5 도미넌트' },
+    add9: { intervals: [0, 4, 7, 2], labels: ['R', '3', '5', '9'], guide: [1, 2], scale: 'Ionian', family: 'major', name: '애드9' }
   };
 
   var SCALES = {
@@ -102,18 +111,25 @@
     var low = rest.toLowerCase();
     var rules = [
       ['m7b5', 'm7b5'], ['ø', 'm7b5'], ['half-dim', 'm7b5'],
-      ['dim7', 'dim7'], ['o7', 'dim7'], ['°7', 'dim7'], ['dim', 'dim7'], ['°', 'dim7'],
+      ['dim7', 'dim7'], ['o7', 'dim7'], ['°7', 'dim7'],
       ['7alt', '7alt'], ['alt', '7alt'],
       ['7#5', '7#5'], ['7+5', '7#5'], ['aug7', '7#5'],
-      ['maj7', 'maj7'], ['ma7', 'maj7'], ['Δ7', 'maj7'], ['Δ', 'maj7'], ['M7', 'maj7'],
-      ['min7', 'm7'], ['m7', 'm7'], ['-7', 'm7'], ['m9', 'm7'], ['m6', 'm7'], ['min', 'm7'], ['m', 'm7'], ['-', 'm7'],
-      ['maj9', 'maj7'], ['maj', 'maj7'], ['add9', 'maj7'], ['6', 'maj7'],
-      ['13', '7'], ['11', '7'], ['9', '7'], ['7sus4', '7'], ['sus4', '7'], ['sus', '7'], ['7b5', '7'], ['7', '7']
+      ['maj9', 'maj7'], ['maj7', 'maj7'], ['ma7', 'maj7'], ['Δ7', 'maj7'], ['Δ', 'maj7'], ['M7', 'maj7'], ['maj', 'maj'],
+      ['min7', 'm7'], ['m7', 'm7'], ['-7', 'm7'], ['m9', 'm7'],
+      ['min6', 'm6'], ['m6', 'm6'],
+      ['add9', 'add9'],
+      ['7sus4', '7sus'], ['7sus', '7sus'], ['sus4', '7sus'], ['sus2', '7sus'], ['sus', '7sus'],
+      ['7b5', '7b5'],
+      ['dim', 'dim'], ['°', 'dim'],
+      ['min', 'm'], ['m', 'm'], ['-', 'm'],
+      ['13', '7'], ['11', '7'], ['9', '7'], ['7', '7'],
+      ['6', '6'],
+      ['', 'maj']
     ];
     var quality = 'maj7';
     for (var i = 0; i < rules.length; i++) {
       var needle = rules[i][0];
-      if (low === needle || (needle !== '' && low.indexOf(needle) === 0)) {
+      if (needle === '' ? low === '' : (low === needle || low.indexOf(needle) === 0)) {
         quality = rules[i][1];
         break;
       }
@@ -131,12 +147,18 @@
     return out;
   }
 
+  /** 도수 라벨('b3','5','6','b7','9','11','13')에서 음이름 계산용 도수(1~13)를 얻는다 */
+  function degreeOf(label) {
+    var m = /(\d+)/.exec(String(label || '1'));
+    return m ? parseInt(m[1], 10) : 1;
+  }
+
   function chordTones(symbol) {
     var p = parseChord(symbol);
     var q = QUALITIES[p.quality] || QUALITIES.maj7;
     return q.intervals.map(function (semis, i) {
       return {
-        name: spell(p.root, semis, [1, 3, 5, 7][i]),
+        name: spell(p.root, semis, degreeOf(q.labels[i])),
         interval: q.labels[i],
         semis: semis,
         pc: (pc(p.root) + semis) % 12
@@ -144,15 +166,29 @@
     });
   }
 
+  /* 8음 스케일은 도수 배치가 따로다 (그냥 1..8 로 두면 Bbb·Cb 같은 엉뚱한 표기가 나온다) */
+  var SCALE_DEGREES = {
+    'Whole-Half Diminished': [1, 2, 3, 4, 5, 6, 6, 7],
+    'Half-Whole Diminished': [1, 2, 3, 3, 4, 5, 6, 7],
+    'Major Bebop': [1, 2, 3, 4, 5, 6, 7, 7]
+  };
+
   function scaleNotes(rootName, scaleName) {
     var ivs = SCALES[scaleName] || SCALES.Ionian;
-    return ivs.map(function (semis, i) { return spell(rootName, semis, i < 7 ? i + 1 : 8); });
+    var degs = SCALE_DEGREES[scaleName] || [1, 2, 3, 4, 5, 6, 7, 8];
+    return ivs.map(function (semis, i) {
+      return spell(rootName, semis, degs[i] || (i + 1));
+    });
   }
 
   function guideTones(symbol) {
     var p = parseChord(symbol);
     var q = QUALITIES[p.quality] || QUALITIES.maj7;
-    return [spell(p.root, q.intervals[1], 3), spell(p.root, q.intervals[3], 7)];
+    var g = q.guide || [1, 3];
+    return [
+      spell(p.root, q.intervals[g[0]], degreeOf(q.labels[g[0]])),
+      spell(p.root, q.intervals[g[1]], degreeOf(q.labels[g[1]]))
+    ];
   }
 
   function chordInfo(symbol) {
@@ -250,11 +286,19 @@
     switch (quality) {
       case 'm7': r = r.toLowerCase() + '7'; break;
       case 'm7b5': r = r.toLowerCase() + '7b5'; break;
+      case 'm': r = r.toLowerCase(); break;
+      case 'm6': r = r.toLowerCase() + '6'; break;
+      case '6': r += '6'; break;
       case 'dim7': r = r.toLowerCase() + '°7'; break;
+      case 'dim': r = r.toLowerCase() + '°'; break;
       case '7': r += '7'; break;
       case '7alt': r += '7alt'; break;
       case '7#5': r += '7#5'; break;
+      case '7b5': r += '7b5'; break;
+      case '7sus': r += '7sus'; break;
       case 'maj7': r += 'maj7'; break;
+      case 'maj': break;
+      case 'add9': r += 'add9'; break;
     }
     return r;
   }
@@ -732,8 +776,9 @@
     if (idx !== -1) return q.labels[idx];
     var tensions = FAMILY_TENSIONS[q.family] || {};
     if (tensions[semis]) return tensions[semis];
-    var map = { 1: 'b9', 2: '9', 3: '#9', 5: '11', 6: '#11', 8: 'b13', 9: '13', 10: 'b7' };
-    return map[semis] || 'chromatic';
+    /* 코드 성질이 인정하는 텐션이 아니면 'chromatic' — 데이터 생성기(tools/generate_data.py)와
+       같은 규칙으로 맞춘다. (예전엔 b9/#11 등을 코드 계열과 무관하게 붙여 저장값과 어긋났다) */
+    return 'chromatic';
   }
 
   return {

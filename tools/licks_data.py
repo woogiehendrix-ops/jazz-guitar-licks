@@ -456,7 +456,7 @@ LICKS = [
         tempo=126,
         position_hint="5–9프렛",
         chords=["Dm7", "G7"],
-        chord_beats=[2, 2],
+        chord_beats=[2, 4],   # 8분음표 12개 = 6박 (Dm7 2박 + G7 4박)
         measures=[6, 18],
         chromatic_ok=[5],
         description="G7의 3도 B를 위(Ab)·아래(F#)에서 감싸는 인클로저(enclosure). 비밥 어휘의 기본기.",

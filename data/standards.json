@@ -1905,8 +1905,8 @@
         "E",
         "F",
         "G",
-        "Ab",
-        "Bb"
+        "G#",
+        "A#"
        ],
        "guide_tones": [
         "D",
@@ -17933,8 +17933,8 @@
      "number": 1,
      "section": "A1",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -17942,11 +17942,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -17958,13 +17958,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -18090,14 +18090,14 @@
        "title": "Bb ii–V–I 조 패스(존) 16분음표 런",
        "pattern": "ii-V-I Zone Run in Bb",
        "difficulty": "고급",
-       "match_score": 9.7
+       "match_score": 6.7
       },
       {
-       "id": 32,
-       "title": "I–vi–ii–V 턴어라운드 (Cmaj7–Am7–Dm7–G7)",
-       "pattern": "Turnaround I-vi-ii-V in C",
-       "difficulty": "초중급",
-       "match_score": 7.0
+       "id": 7,
+       "title": "Cm7 → Fm7 마이너 라인",
+       "pattern": "Minor Line (Dorian) in Cm",
+       "difficulty": "중급",
+       "match_score": 5.0
       }
      ]
     },
@@ -18105,8 +18105,8 @@
      "number": 3,
      "section": "A1",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -18114,11 +18114,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -18130,13 +18130,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -18179,10 +18179,10 @@
        "match_score": 5.4
       },
       {
-       "id": 19,
-       "title": "C ii–V–I 비밥 인클로저",
-       "pattern": "ii-V-I Bebop Enclosure in C",
-       "difficulty": "중급",
+       "id": 32,
+       "title": "I–vi–ii–V 턴어라운드 (Cmaj7–Am7–Dm7–G7)",
+       "pattern": "Turnaround I-vi-ii-V in C",
+       "difficulty": "초중급",
        "match_score": 5.0
       }
      ]
@@ -18262,7 +18262,7 @@
        "title": "Cm7 → Fm7 마이너 라인",
        "pattern": "Minor Line (Dorian) in Cm",
        "difficulty": "중급",
-       "match_score": 6.0
+       "match_score": 4.7
       },
       {
        "id": 20,
@@ -18431,8 +18431,8 @@
      "number": 8,
      "section": "A1",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Ebm6)",
+     "analysis": "Bb Major의 iv6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Ebm6)",
      "chords_text": "Ebm6",
      "chords": [
       {
@@ -18440,11 +18440,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "Eb",
-       "quality": "m7",
-       "roman": "iv7",
+       "quality": "m6",
+       "roman": "iv6",
        "function_label": "서브도미넌트",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "Eb",
         "F",
@@ -18456,13 +18456,13 @@
        ],
        "guide_tones": [
         "Gb",
-        "Db"
+        "C"
        ],
        "chord_tones": [
         "Eb(R)",
         "Gb(b3)",
         "Bb(5)",
-        "Db(b7)"
+        "C(13)"
        ]
       }
      ],
@@ -18480,8 +18480,8 @@
      "number": 9,
      "section": "A2",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -18489,11 +18489,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -18505,13 +18505,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -18633,18 +18633,11 @@
      ],
      "licks": [
       {
-       "id": 4,
-       "title": "C 메이저 ii–V–I (Dm7–G7–Cmaj7)",
-       "pattern": "ii-V-I Major in C",
+       "id": 33,
+       "title": "F 재즈 블루스 4마디 라인",
+       "pattern": "Jazz Blues in F",
        "difficulty": "중급",
-       "match_score": 6.0
-      },
-      {
-       "id": 16,
-       "title": "F단조 ii–V–i (Gm7b5–C7alt–Fm7)",
-       "pattern": "Minor ii-V-i",
-       "difficulty": "고급",
-       "match_score": 6.0
+       "match_score": 4.0
       }
      ]
     },
@@ -18652,8 +18645,8 @@
      "number": 11,
      "section": "A2",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -18661,11 +18654,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -18677,13 +18670,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -18719,11 +18712,11 @@
      ],
      "licks": [
       {
-       "id": 33,
-       "title": "F 재즈 블루스 4마디 라인",
-       "pattern": "Jazz Blues in F",
+       "id": 5,
+       "title": "C 메이저 비밥 스케일 라인",
+       "pattern": "Major Bebop in C",
        "difficulty": "중급",
-       "match_score": 4.0
+       "match_score": 1
       }
      ]
     },
@@ -18798,11 +18791,11 @@
      ],
      "licks": [
       {
-       "id": 7,
-       "title": "Cm7 → Fm7 마이너 라인",
-       "pattern": "Minor Line (Dorian) in Cm",
-       "difficulty": "중급",
-       "match_score": 4.7
+       "id": 15,
+       "title": "Dbmaj7 → Dbm7 → Cm7 → B°7 크로매틱 라인",
+       "pattern": "Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)",
+       "difficulty": "고급",
+       "match_score": 1
       }
      ]
     },
@@ -18957,8 +18950,8 @@
      "number": 16,
      "section": "A2",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(식스th (6)).",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6",
      "chords": [
       {
@@ -18966,11 +18959,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -18982,13 +18975,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       }
      ],
@@ -19190,10 +19183,10 @@
      ],
      "licks": [
       {
-       "id": 11,
-       "title": "C7alt 얼터드 비밥 라인",
-       "pattern": "Dominant 7th Altered",
-       "difficulty": "고급",
+       "id": 19,
+       "title": "C ii–V–I 비밥 인클로저",
+       "pattern": "ii-V-I Bebop Enclosure in C",
+       "difficulty": "중급",
        "match_score": 1
       }
      ]
@@ -19288,10 +19281,10 @@
      ],
      "licks": [
       {
-       "id": 22,
-       "title": "3도→7도 가이드톤 아르페지오 (Gm7–C7–Fmaj7)",
-       "pattern": "ii-V-I Guide Tone Arpeggio in F",
-       "difficulty": "초중급",
+       "id": 11,
+       "title": "C7alt 얼터드 비밥 라인",
+       "pattern": "Dominant 7th Altered",
+       "difficulty": "고급",
        "match_score": 1
       }
      ]
@@ -19386,11 +19379,11 @@
      ],
      "licks": [
       {
-       "id": 13,
-       "title": "턴어라운드 G7alt → Fm7",
-       "pattern": "Turnaround (G7alt)",
-       "difficulty": "고급",
-       "match_score": 4.0
+       "id": 21,
+       "title": "웨스 몽고메리 스타일 옥타브 라인 — F 블루스",
+       "pattern": "Octave Line Blues in F",
+       "difficulty": "중급",
+       "match_score": 1
       }
      ]
     },
@@ -19398,8 +19391,8 @@
      "number": 25,
      "section": "A3",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -19407,11 +19400,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -19423,13 +19416,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -19465,10 +19458,10 @@
      ],
      "licks": [
       {
-       "id": 5,
-       "title": "C 메이저 비밥 스케일 라인",
-       "pattern": "Major Bebop in C",
-       "difficulty": "중급",
+       "id": 36,
+       "title": "Gm7 도리안 솔로 라인",
+       "pattern": "m7 Solo Line (Dorian)",
+       "difficulty": "초중급",
        "match_score": 1
       }
      ]
@@ -19544,18 +19537,11 @@
      ],
      "licks": [
       {
-       "id": 20,
-       "title": "Bb ii–V–I 조 패스(존) 16분음표 런",
-       "pattern": "ii-V-I Zone Run in Bb",
+       "id": 25,
+       "title": "C단조 ii–V–i 멜로딕 마이너(얼터드) 라인",
+       "pattern": "Minor ii-V-i Melodic Minor",
        "difficulty": "고급",
-       "match_score": 5.8
-      },
-      {
-       "id": 32,
-       "title": "I–vi–ii–V 턴어라운드 (Cmaj7–Am7–Dm7–G7)",
-       "pattern": "Turnaround I-vi-ii-V in C",
-       "difficulty": "초중급",
-       "match_score": 5.7
+       "match_score": 1
       }
      ]
     },
@@ -19563,8 +19549,8 @@
      "number": 27,
      "section": "A3",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(토닉) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6 / G7",
      "chords": [
       {
@@ -19572,11 +19558,11 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -19588,13 +19574,13 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       },
       {
@@ -19630,10 +19616,10 @@
      ],
      "licks": [
       {
-       "id": 36,
-       "title": "Gm7 도리안 솔로 라인",
-       "pattern": "m7 Solo Line (Dorian)",
-       "difficulty": "초중급",
+       "id": 5,
+       "title": "C 메이저 비밥 스케일 라인",
+       "pattern": "Major Bebop in C",
+       "difficulty": "중급",
        "match_score": 1
       }
      ]
@@ -19709,9 +19695,9 @@
      ],
      "licks": [
       {
-       "id": 15,
-       "title": "Dbmaj7 → Dbm7 → Cm7 → B°7 크로매틱 라인",
-       "pattern": "Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)",
+       "id": 26,
+       "title": "C단조 ii–V–i 디미니시드 상·하행",
+       "pattern": "Minor ii-V-i Diminished",
        "difficulty": "고급",
        "match_score": 1
       }
@@ -19758,10 +19744,10 @@
      ],
      "licks": [
       {
-       "id": 34,
-       "title": "Cm 블루지 펜타토닉 (b5 포함) 라인",
-       "pattern": "Blues Minor Pentatonic in Cm",
-       "difficulty": "초중급",
+       "id": 13,
+       "title": "턴어라운드 G7alt → Fm7",
+       "pattern": "Turnaround (G7alt)",
+       "difficulty": "고급",
        "match_score": 1
       }
      ]
@@ -19868,8 +19854,8 @@
      "number": 32,
      "section": "A3",
      "key_center": "Bb Major",
-     "analysis": "Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (Bb6)",
+     "analysis": "Bb Major의 I6(식스th (6)).",
+     "voicing_hint": "4번줄 루트 (Bb6)",
      "chords_text": "Bb6",
      "chords": [
       {
@@ -19877,11 +19863,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "Bb",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "Bb",
         "C",
@@ -19893,22 +19879,22 @@
        ],
        "guide_tones": [
         "D",
-        "A"
+        "G"
        ],
        "chord_tones": [
         "Bb(R)",
         "D(3)",
         "F(5)",
-        "A(7)"
+        "G(13)"
        ]
       }
      ],
      "licks": [
       {
-       "id": 5,
-       "title": "C 메이저 비밥 스케일 라인",
-       "pattern": "Major Bebop in C",
-       "difficulty": "중급",
+       "id": 36,
+       "title": "Gm7 도리안 솔로 라인",
+       "pattern": "m7 Solo Line (Dorian)",
+       "difficulty": "초중급",
        "match_score": 1
       }
      ]
@@ -21399,8 +21385,8 @@
         "D#",
         "E",
         "F#",
-        "G",
-        "A"
+        "F##",
+        "G##"
        ],
        "guide_tones": [
         "C#",
@@ -21700,8 +21686,8 @@
         "D#",
         "E",
         "F#",
-        "G",
-        "A"
+        "F##",
+        "G##"
        ],
        "guide_tones": [
         "C#",
@@ -22551,18 +22537,11 @@
      ],
      "licks": [
       {
-       "id": 22,
-       "title": "3도→7도 가이드톤 아르페지오 (Gm7–C7–Fmaj7)",
-       "pattern": "ii-V-I Guide Tone Arpeggio in F",
-       "difficulty": "초중급",
-       "match_score": 4.5
-      },
-      {
-       "id": 16,
-       "title": "F단조 ii–V–i (Gm7b5–C7alt–Fm7)",
-       "pattern": "Minor ii-V-i",
+       "id": 10,
+       "title": "Emaj7 → C7alt 전환 릭",
+       "pattern": "Dominant 7th Altered (Emaj7 → C7alt)",
        "difficulty": "고급",
-       "match_score": 4.4
+       "match_score": 1
       }
      ]
     },
@@ -22570,8 +22549,8 @@
      "number": 32,
      "section": "A3",
      "key_center": "F Major",
-     "analysis": "F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.",
-     "voicing_hint": "6번줄 루트 Drop 3 (F6)",
+     "analysis": "F Major의 I6(식스th (6)).",
+     "voicing_hint": "4번줄 루트 (F6)",
      "chords_text": "F6 / Gm7 / C7",
      "chords": [
       {
@@ -22579,11 +22558,11 @@
        "beat": 0.0,
        "beats": 1.3333333333333333,
        "root": "F",
-       "quality": "maj7",
-       "roman": "Imaj7",
+       "quality": "6",
+       "roman": "I6",
        "function_label": "토닉",
        "scale": "Ionian",
-       "scale_alt": "Lydian",
+       "scale_alt": "Major Pentatonic / 6th",
        "scale_notes": [
         "F",
         "G",
@@ -22595,13 +22574,13 @@
        ],
        "guide_tones": [
         "A",
-        "E"
+        "D"
        ],
        "chord_tones": [
         "F(R)",
         "A(3)",
         "C(5)",
-        "E(7)"
+        "D(13)"
        ]
       },
       {
@@ -22667,9 +22646,9 @@
      ],
      "licks": [
       {
-       "id": 10,
-       "title": "Emaj7 → C7alt 전환 릭",
-       "pattern": "Dominant 7th Altered (Emaj7 → C7alt)",
+       "id": 11,
+       "title": "C7alt 얼터드 비밥 라인",
+       "pattern": "Dominant 7th Altered",
        "difficulty": "고급",
        "match_score": 1
       }
@@ -24767,8 +24746,8 @@
      "number": 5,
      "section": "A1",
      "key_center": "D Minor",
-     "analysis": "D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.",
-     "voicing_hint": "6번줄 루트 Shell (C7sus)",
+     "analysis": "D Minor의 bVII7sus(서스 도미넌트).",
+     "voicing_hint": "4번줄 루트 (C7sus)",
      "chords_text": "C7sus",
      "chords": [
       {
@@ -24776,11 +24755,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "7",
-       "roman": "bVII7",
+       "quality": "7sus",
+       "roman": "bVII7sus",
        "function_label": "컬러 코드",
        "scale": "Mixolydian",
-       "scale_alt": "Lydian Dominant / Bebop Dominant",
+       "scale_alt": "Mixolydian (sus)",
        "scale_notes": [
         "C",
         "D",
@@ -24791,12 +24770,12 @@
         "Bb"
        ],
        "guide_tones": [
-        "E",
+        "F",
         "Bb"
        ],
        "chord_tones": [
         "C(R)",
-        "E(3)",
+        "F(11)",
         "G(5)",
         "Bb(b7)"
        ]
@@ -25805,8 +25784,8 @@
      "number": 21,
      "section": "A2",
      "key_center": "D Minor",
-     "analysis": "D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.",
-     "voicing_hint": "6번줄 루트 Shell (C7sus)",
+     "analysis": "D Minor의 bVII7sus(서스 도미넌트).",
+     "voicing_hint": "4번줄 루트 (C7sus)",
      "chords_text": "C7sus",
      "chords": [
       {
@@ -25814,11 +25793,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "7",
-       "roman": "bVII7",
+       "quality": "7sus",
+       "roman": "bVII7sus",
        "function_label": "컬러 코드",
        "scale": "Mixolydian",
-       "scale_alt": "Lydian Dominant / Bebop Dominant",
+       "scale_alt": "Mixolydian (sus)",
        "scale_notes": [
         "C",
         "D",
@@ -25829,12 +25808,12 @@
         "Bb"
        ],
        "guide_tones": [
-        "E",
+        "F",
         "Bb"
        ],
        "chord_tones": [
         "C(R)",
-        "E(3)",
+        "F(11)",
         "G(5)",
         "Bb(b7)"
        ]
@@ -26656,8 +26635,8 @@
      "number": 1,
      "section": "A1",
      "key_center": "A Minor",
-     "analysis": "A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "5번줄 루트 Shell (Am)",
+     "analysis": "A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Am)",
      "chords_text": "Am / Am/G#",
      "chords": [
       {
@@ -26665,29 +26644,28 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       },
       {
@@ -26695,29 +26673,28 @@
        "beat": 2.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       }
      ],
@@ -27108,8 +27085,8 @@
      "number": 9,
      "section": "A2",
      "key_center": "A Minor",
-     "analysis": "A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "5번줄 루트 Shell (Am)",
+     "analysis": "A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Am)",
      "chords_text": "Am / Am/G#",
      "chords": [
       {
@@ -27117,29 +27094,28 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       },
       {
@@ -27147,29 +27123,28 @@
        "beat": 2.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       }
      ],
@@ -28218,8 +28193,8 @@
      "number": 25,
      "section": "A3",
      "key_center": "A Minor",
-     "analysis": "A Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
-     "voicing_hint": "5번줄 루트 Shell (Am)",
+     "analysis": "A Minor의 i(토닉) → i(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.",
+     "voicing_hint": "4번줄 루트 (Am)",
      "chords_text": "Am / Am/G#",
      "chords": [
       {
@@ -28227,29 +28202,28 @@
        "beat": 0.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       },
       {
@@ -28257,29 +28231,28 @@
        "beat": 2.0,
        "beats": 2.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       }
      ],
@@ -29024,8 +28997,8 @@
      "number": 39,
      "section": "A3",
      "key_center": "A Minor",
-     "analysis": "A Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Am)",
+     "analysis": "A Minor의 i(마이너 트라이어드).",
+     "voicing_hint": "4번줄 루트 (Am)",
      "chords_text": "Am",
      "chords": [
       {
@@ -29033,29 +29006,28 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "A",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m",
+       "roman": "i",
        "function_label": "토닉",
-       "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale": "Aeolian",
+       "scale_alt": "Aeolian / Minor Pentatonic",
        "scale_notes": [
         "A",
         "B",
         "C",
         "D",
         "E",
-        "F#",
+        "F",
         "G"
        ],
        "guide_tones": [
         "C",
-        "G"
+        "E"
        ],
        "chord_tones": [
         "A(R)",
         "C(b3)",
-        "E(5)",
-        "G(b7)"
+        "E(5)"
        ]
       }
      ],
@@ -55617,8 +55589,8 @@
      "number": 3,
      "section": "A1",
      "key_center": "G Major",
-     "analysis": "G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Gm6)",
+     "analysis": "G Major의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Gm6)",
      "chords_text": "Gm6",
      "chords": [
       {
@@ -55626,11 +55598,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "G",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "G",
         "A",
@@ -55642,13 +55614,13 @@
        ],
        "guide_tones": [
         "Bb",
-        "F"
+        "E"
        ],
        "chord_tones": [
         "G(R)",
         "Bb(b3)",
         "D(5)",
-        "F(b7)"
+        "E(13)"
        ]
       }
      ],
@@ -55666,8 +55638,8 @@
      "number": 4,
      "section": "A1",
      "key_center": "G Major",
-     "analysis": "G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Gm6)",
+     "analysis": "G Major의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Gm6)",
      "chords_text": "Gm6",
      "chords": [
       {
@@ -55675,11 +55647,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "G",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "G",
         "A",
@@ -55691,13 +55663,13 @@
        ],
        "guide_tones": [
         "Bb",
-        "F"
+        "E"
        ],
        "chord_tones": [
         "G(R)",
         "Bb(b3)",
         "D(5)",
-        "F(b7)"
+        "E(13)"
        ]
       }
      ],
@@ -56443,8 +56415,8 @@
      "number": 19,
      "section": "A2",
      "key_center": "G Major",
-     "analysis": "G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Gm6)",
+     "analysis": "G Major의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Gm6)",
      "chords_text": "Gm6",
      "chords": [
       {
@@ -56452,11 +56424,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "G",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "G",
         "A",
@@ -56468,13 +56440,13 @@
        ],
        "guide_tones": [
         "Bb",
-        "F"
+        "E"
        ],
        "chord_tones": [
         "G(R)",
         "Bb(b3)",
         "D(5)",
-        "F(b7)"
+        "E(13)"
        ]
       }
      ],
@@ -56492,8 +56464,8 @@
      "number": 20,
      "section": "A2",
      "key_center": "G Major",
-     "analysis": "G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Gm6)",
+     "analysis": "G Major의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Gm6)",
      "chords_text": "Gm6",
      "chords": [
       {
@@ -56501,11 +56473,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "G",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "G",
         "A",
@@ -56517,13 +56489,13 @@
        ],
        "guide_tones": [
         "Bb",
-        "F"
+        "E"
        ],
        "chord_tones": [
         "G(R)",
         "Bb(b3)",
         "D(5)",
-        "F(b7)"
+        "E(13)"
        ]
       }
      ],
@@ -57301,8 +57273,8 @@
      "number": 3,
      "section": "A1",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -57310,11 +57282,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -57326,13 +57298,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],
@@ -57350,8 +57322,8 @@
      "number": 4,
      "section": "A1",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -57359,11 +57331,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -57375,13 +57347,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],
@@ -57737,8 +57709,8 @@
      "number": 11,
      "section": "A2",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -57746,11 +57718,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -57762,13 +57734,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],
@@ -57786,8 +57758,8 @@
      "number": 12,
      "section": "A2",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -57795,11 +57767,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -57811,13 +57783,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],
@@ -58593,8 +58565,8 @@
      "number": 27,
      "section": "A3",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -58602,11 +58574,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -58618,13 +58590,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],
@@ -58642,8 +58614,8 @@
      "number": 28,
      "section": "A3",
      "key_center": "C Minor",
-     "analysis": "C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.",
-     "voicing_hint": "5번줄 루트 Shell (Cm6)",
+     "analysis": "C Minor의 i6(마이너 6th).",
+     "voicing_hint": "4번줄 루트 (Cm6)",
      "chords_text": "Cm6",
      "chords": [
       {
@@ -58651,11 +58623,11 @@
        "beat": 0.0,
        "beats": 4.0,
        "root": "C",
-       "quality": "m7",
-       "roman": "i7",
+       "quality": "m6",
+       "roman": "i6",
        "function_label": "토닉",
        "scale": "Dorian",
-       "scale_alt": "Aeolian / Minor Pentatonic + 9",
+       "scale_alt": "Dorian / Melodic Minor",
        "scale_notes": [
         "C",
         "D",
@@ -58667,13 +58639,13 @@
        ],
        "guide_tones": [
         "Eb",
-        "Bb"
+        "A"
        ],
        "chord_tones": [
         "C(R)",
         "Eb(b3)",
         "G(5)",
-        "Bb(b7)"
+        "A(13)"
        ]
       }
      ],

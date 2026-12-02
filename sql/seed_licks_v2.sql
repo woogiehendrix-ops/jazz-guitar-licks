@@ -24,13 +24,13 @@ B|------10-11-10----------------13----13-11-10----11----------11-----------|
 G|------12-------12-10----10-12-------------10----10----10-------10--------|
 D|12-13-------------12-10-13-------------------13-------------------12-----|
 A|---------------------------------------------------------------------13--|
-E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 0.0, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 1}, {"index": 2, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.25, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션.", "finger": 3}, {"index": 3, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 0.5, "dur": 0.25, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3. 반음 상행.", "finger": 4}, {"index": 4, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.75, "dur": 0.25, "chord": "Cm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 11 텐션.", "finger": 1}, {"index": 5, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 1.0, "dur": 0.25, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 3}, {"index": 6, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 1.25, "dur": 0.25, "chord": "Cm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 13 텐션.", "finger": 1}, {"index": 7, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 1.5, "dur": 0.25, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 b7(Bb). 16분음표 런의 꼭대기.", "finger": 2}, {"index": 8, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.75, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 4}, {"index": 9, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.25, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 2}, {"index": 10, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.25, "dur": 0.25, "chord": "Cm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 13 텐션. 반음 하행.", "finger": 1}, {"index": 11, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 2.5, "dur": 0.25, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 3}, {"index": 12, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 2.75, "dur": 0.25, "chord": "Cm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 11 텐션.", "finger": 1}, {"index": 13, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 3.0, "dur": 0.25, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3.", "finger": 4}, {"index": 14, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.25, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션. 반음 하행.", "finger": 3}, {"index": 15, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 3.5, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 1}, {"index": 16, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.75, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션.", "finger": 3}, {"index": 17, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 4.0, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 18, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.25, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 19, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 4.5, "dur": 0.25, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 3}, {"index": 20, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 4.75, "dur": 0.25, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 1}, {"index": 21, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 5.0, "dur": 0.25, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션. 반음 상행.", "finger": 2}, {"index": 22, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 5.25, "dur": 0.25, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 23, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.25, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션.", "finger": 1}, {"index": 24, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 5.75, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 b7(Eb). 여기서부터 하행으로 전환.", "finger": 2}, {"index": 25, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 6.0, "dur": 0.25, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 1}, {"index": 26, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 6.25, "dur": 0.25, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 27, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 6.5, "dur": 0.25, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 2}, {"index": 28, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.75, "dur": 0.25, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤. 반음 하행.", "finger": 1}, {"index": 29, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 7.0, "dur": 0.25, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 3}, {"index": 30, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.25, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 31, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 7.5, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤.", "finger": 4}, {"index": 32, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.75, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 33, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 8.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 D. 토닉 컬러가 확실해지는 지점.", "finger": 2}, {"index": 34, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 8.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 가이드톤.", "finger": 1}, {"index": 35, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 9.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bbmaj7의 5.", "finger": 1}, {"index": 36, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 9.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 가이드톤.", "finger": 1}, {"index": 37, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 10.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 루트.", "finger": 2}, {"index": 38, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 10.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bbmaj7의 5.", "finger": 1}, {"index": 39, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 11.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 가이드톤.", "finger": 3}, {"index": 40, "string": 5, "fret": 13, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 11.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 루트.", "finger": 4}]', '같은 포지션(존) 안에서 코드 스케일을 16분음표로 촘촘히 오르내리는 ''존 패스'' 스타일 런. Cm7 도리안 → F7 믹솔리디안 → Bbmaj7 아이오니안.', '16분음표라 108 BPM에서도 빠르게 들린다. 손목을 고정하고 프렛 위에서만 손가락이 움직이게(포지션 이동 없이) 연습할 것.', 1),
-(21, 'f-blues-wes-octaves', '웨스 몽고메리 스타일 옥타브 라인 — F 블루스', 'Octave Line Blues in F', 'F7 | Bb7 | F7', 'F Major', '중급', '0–4프렛', 100, 12.0, 'e|---------------------------------------1------------------------------------|
-B|---------------------1-----------3-----------4-----1------------------------|
-G|---------1-----3-----------3-----------------------------2-----0------------|
-D|---3--------------------------0-----3-----1--------------------------3------|
-A|------------1-----3-----1-----------------------3-----0---------------------|
-E|1-----4-----------------------------------------------------3-----1---------|', '[{"index": 1, "string": 6, "fret": 1, "note": "F2", "note_name": "F", "octave": 2, "midi": 41, "freq": 87.31, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 2}, {"index": 2, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 3, "string": 6, "fret": 4, "note": "Ab2", "note_name": "Ab", "octave": 2, "midi": 44, "freq": 103.83, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "블루 노트 Ab. 옥타브로 굵게 울리면 블루스 색이 진해진다.", "finger": 4}, {"index": 4, "string": 3, "fret": 1, "note": "Ab3", "note_name": "Ab", "octave": 3, "midi": 56, "freq": 207.65, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "F7의 #9 얼터드 텐션.", "finger": 2}, {"index": 5, "string": 5, "fret": 1, "note": "Bb2", "note_name": "Bb", "octave": 2, "midi": 46, "freq": 116.54, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 2}, {"index": 6, "string": 3, "fret": 3, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 4}, {"index": 7, "string": 5, "fret": 3, "note": "C3", "note_name": "C", "octave": 3, "midi": 48, "freq": 130.81, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 8, "string": 2, "fret": 1, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 9, "string": 5, "fret": 1, "note": "Bb2", "note_name": "Bb", "octave": 2, "midi": 46, "freq": 116.54, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 2}, {"index": 10, "string": 3, "fret": 3, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 4}, {"index": 11, "string": 4, "fret": 0, "note": "D3", "note_name": "D", "octave": 3, "midi": 50, "freq": 146.83, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 D. 옥타브 라인에서도 3도는 또렷하게.", "finger": 1}, {"index": 12, "string": 2, "fret": 3, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 13, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 14, "string": 1, "fret": 1, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 2}, {"index": 15, "string": 4, "fret": 1, "note": "Eb3", "note_name": "Eb", "octave": 3, "midi": 51, "freq": 155.56, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Bb7의 11 텐션.", "finger": 2}, {"index": 16, "string": 2, "fret": 4, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Bb7의 11 텐션.", "finger": 4}, {"index": 17, "string": 5, "fret": 3, "note": "C3", "note_name": "C", "octave": 3, "midi": 48, "freq": 130.81, "beat": 8.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 18, "string": 2, "fret": 1, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 8.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 19, "string": 5, "fret": 0, "note": "A2", "note_name": "A", "octave": 2, "midi": 45, "freq": 110.0, "beat": 9.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 1}, {"index": 20, "string": 3, "fret": 2, "note": "A3", "note_name": "A", "octave": 3, "midi": 57, "freq": 220.0, "beat": 9.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 3}, {"index": 21, "string": 6, "fret": 3, "note": "G2", "note_name": "G", "octave": 2, "midi": 43, "freq": 98.0, "beat": 10.0, "dur": 0.5, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 4}, {"index": 22, "string": 3, "fret": 0, "note": "G3", "note_name": "G", "octave": 3, "midi": 55, "freq": 196.0, "beat": 10.5, "dur": 0.5, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 1}, {"index": 23, "string": 6, "fret": 1, "note": "F2", "note_name": "F", "octave": 2, "midi": 41, "freq": 87.31, "beat": 11.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트로 돌아와 마무리. 다음 코러스를 준비.", "finger": 2}, {"index": 24, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 11.5, "dur": 1.0, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}]', '웨스 몽고메리가 즐겨 쓰던 옥타브(1·6번줄, 2·4번줄) 라인. 낮은 음과 옥타브 위 음을 번갈아 적었으니, 실제로는 두 음을 동시에(엄지+검지) 잡고 리듬만 굴리면 된다.', '엄지로 6·5번줄을, 검지로 4·3번줄을 잡는 옥타브 운지. 두 음이 동시에 울리도록 오른손을 넓게 훑고, 왼손은 옥타브 모양을 유지한 채 이동한다.', 1),
+E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 0.0, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 1}, {"index": 2, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.25, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션.", "finger": 3}, {"index": 3, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 0.5, "dur": 0.25, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3. 반음 상행.", "finger": 4}, {"index": 4, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.75, "dur": 0.25, "chord": "Cm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 11 텐션.", "finger": 1}, {"index": 5, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 1.0, "dur": 0.25, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 3}, {"index": 6, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 1.25, "dur": 0.25, "chord": "Cm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 13 텐션.", "finger": 1}, {"index": 7, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 1.5, "dur": 0.25, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 b7(Bb). 16분음표 런의 꼭대기.", "finger": 2}, {"index": 8, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.75, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 4}, {"index": 9, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.25, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 2}, {"index": 10, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.25, "dur": 0.25, "chord": "Cm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 13 텐션. 반음 하행.", "finger": 1}, {"index": 11, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 2.5, "dur": 0.25, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 3}, {"index": 12, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 2.75, "dur": 0.25, "chord": "Cm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 11 텐션.", "finger": 1}, {"index": 13, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 3.0, "dur": 0.25, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3.", "finger": 4}, {"index": 14, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.25, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션. 반음 하행.", "finger": 3}, {"index": 15, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 3.5, "dur": 0.25, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 1}, {"index": 16, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.75, "dur": 0.25, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션.", "finger": 3}, {"index": 17, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 4.0, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 18, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.25, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 19, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 4.5, "dur": 0.25, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 3}, {"index": 20, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 4.75, "dur": 0.25, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 1}, {"index": 21, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 5.0, "dur": 0.25, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션. 반음 상행.", "finger": 2}, {"index": 22, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 5.25, "dur": 0.25, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 23, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.25, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션.", "finger": 1}, {"index": 24, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 5.75, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 b7(Eb). 여기서부터 하행으로 전환.", "finger": 2}, {"index": 25, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 6.0, "dur": 0.25, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 1}, {"index": 26, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 6.25, "dur": 0.25, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 27, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 6.5, "dur": 0.25, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 2}, {"index": 28, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.75, "dur": 0.25, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤. 반음 하행.", "finger": 1}, {"index": 29, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 7.0, "dur": 0.25, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 3}, {"index": 30, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.25, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 31, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 7.5, "dur": 0.25, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤.", "finger": 4}, {"index": 32, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.75, "dur": 0.25, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 33, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 8.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 루트.", "finger": 2}, {"index": 34, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 8.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 D. 토닉 컬러가 확실해지는 지점.", "finger": 1}, {"index": 35, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 9.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bbmaj7의 5.", "finger": 1}, {"index": 36, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 9.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 가이드톤.", "finger": 1}, {"index": 37, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 10.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 루트.", "finger": 2}, {"index": 38, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 10.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bbmaj7의 5.", "finger": 1}, {"index": 39, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 11.0, "dur": 0.5, "chord": "Bbmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bbmaj7의 3도 가이드톤.", "finger": 3}, {"index": 40, "string": 5, "fret": 13, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 11.5, "dur": 0.5, "chord": "Bbmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bbmaj7의 루트.", "finger": 4}]', '같은 포지션(존) 안에서 코드 스케일을 16분음표로 촘촘히 오르내리는 ''존 패스'' 스타일 런. Cm7 도리안 → F7 믹솔리디안 → Bbmaj7 아이오니안.', '16분음표라 108 BPM에서도 빠르게 들린다. 손목을 고정하고 프렛 위에서만 손가락이 움직이게(포지션 이동 없이) 연습할 것.', 1),
+(21, 'f-blues-wes-octaves', '웨스 몽고메리 스타일 옥타브 라인 — F 블루스', 'Octave Line Blues in F', 'F7 | Bb7 | F7', 'F Major', '중급', '0–4프렛', 100, 12.0, 'e|---------------------------------------1---------------------------------|
+B|---------------------1-----------3-----------4-----1---------------------|
+G|---------1-----3-----------3-----------------------------2-----0---------|
+D|---3--------------------------0-----3-----1--------------------------3---|
+A|------------1-----3-----1-----------------------3-----0------------------|
+E|1-----4-----------------------------------------------------3-----1------|', '[{"index": 1, "string": 6, "fret": 1, "note": "F2", "note_name": "F", "octave": 2, "midi": 41, "freq": 87.31, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 2}, {"index": 2, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 3, "string": 6, "fret": 4, "note": "Ab2", "note_name": "Ab", "octave": 2, "midi": 44, "freq": 103.83, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "블루 노트 Ab. 옥타브로 굵게 울리면 블루스 색이 진해진다.", "finger": 4}, {"index": 4, "string": 3, "fret": 1, "note": "Ab3", "note_name": "Ab", "octave": 3, "midi": 56, "freq": 207.65, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "F7의 #9 얼터드 텐션.", "finger": 2}, {"index": 5, "string": 5, "fret": 1, "note": "Bb2", "note_name": "Bb", "octave": 2, "midi": 46, "freq": 116.54, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 2}, {"index": 6, "string": 3, "fret": 3, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 4}, {"index": 7, "string": 5, "fret": 3, "note": "C3", "note_name": "C", "octave": 3, "midi": 48, "freq": 130.81, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 8, "string": 2, "fret": 1, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 9, "string": 5, "fret": 1, "note": "Bb2", "note_name": "Bb", "octave": 2, "midi": 46, "freq": 116.54, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 2}, {"index": 10, "string": 3, "fret": 3, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 4}, {"index": 11, "string": 4, "fret": 0, "note": "D3", "note_name": "D", "octave": 3, "midi": 50, "freq": 146.83, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 D. 옥타브 라인에서도 3도는 또렷하게.", "finger": 1}, {"index": 12, "string": 2, "fret": 3, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 13, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 14, "string": 1, "fret": 1, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 2}, {"index": 15, "string": 4, "fret": 1, "note": "Eb3", "note_name": "Eb", "octave": 3, "midi": 51, "freq": 155.56, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Bb7의 11 텐션.", "finger": 2}, {"index": 16, "string": 2, "fret": 4, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Bb7의 11 텐션.", "finger": 4}, {"index": 17, "string": 5, "fret": 3, "note": "C3", "note_name": "C", "octave": 3, "midi": 48, "freq": 130.81, "beat": 8.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 4}, {"index": 18, "string": 2, "fret": 1, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 8.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 19, "string": 5, "fret": 0, "note": "A2", "note_name": "A", "octave": 2, "midi": 45, "freq": 110.0, "beat": 9.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 1}, {"index": 20, "string": 3, "fret": 2, "note": "A3", "note_name": "A", "octave": 3, "midi": 57, "freq": 220.0, "beat": 9.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 3}, {"index": 21, "string": 6, "fret": 3, "note": "G2", "note_name": "G", "octave": 2, "midi": 43, "freq": 98.0, "beat": 10.0, "dur": 0.5, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 4}, {"index": 22, "string": 3, "fret": 0, "note": "G3", "note_name": "G", "octave": 3, "midi": 55, "freq": 196.0, "beat": 10.5, "dur": 0.5, "chord": "F7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 9 텐션.", "finger": 1}, {"index": 23, "string": 6, "fret": 1, "note": "F2", "note_name": "F", "octave": 2, "midi": 41, "freq": 87.31, "beat": 11.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트로 돌아와 마무리. 다음 코러스를 준비.", "finger": 2}, {"index": 24, "string": 4, "fret": 3, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 11.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}]', '웨스 몽고메리가 즐겨 쓰던 옥타브(1·6번줄, 2·4번줄) 라인. 낮은 음과 옥타브 위 음을 번갈아 적었으니, 실제로는 두 음을 동시에(엄지+검지) 잡고 리듬만 굴리면 된다.', '엄지로 6·5번줄을, 검지로 4·3번줄을 잡는 옥타브 운지. 두 음이 동시에 울리도록 오른손을 넓게 훑고, 왼손은 옥타브 모양을 유지한 채 이동한다.', 1),
 (22, 'f-guide-tone-arpeggio', '3도→7도 가이드톤 아르페지오 (Gm7–C7–Fmaj7)', 'ii-V-I Guide Tone Arpeggio in F', 'Gm7 | C7 | Fmaj7', 'F Major', '초중급', '12–15프렛', 108, 12.0, 'e|-------------------------------------------------------------------------|
 B|---------------------------------15-------------------------------13-----|
 G|---------14----------------12-15----15-12-------14-12----------14--------|
@@ -56,11 +56,11 @@ D|------------------------------------------------10-----------------------|
 A|-------------------------------------------------------------------------|
 E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.0, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 2, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 3, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 1.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5(Ab). G7alt의 b9과 같은 음이라 자연스럽게 넘어간다.", "finger": 3}, {"index": 4, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7b5의 7도 가이드톤.", "finger": 2}, {"index": 5, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b13 얼터드 텐션.", "finger": 4}, {"index": 6, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 2.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5 얼터드 텐션.", "finger": 3}, {"index": 7, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 8, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.5, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 9, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 4.0, "dur": 0.5, "chord": "G7alt", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7alt의 b13(Eb). 얼터드 사운드의 정점.", "finger": 4}, {"index": 10, "string": 1, "fret": 9, "note": "Db5", "note_name": "Db", "octave": 5, "midi": 73, "freq": 554.37, "beat": 4.5, "dur": 0.5, "chord": "G7alt", "interval": "#11", "interval_kr": "#11 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "G7alt의 #11 텐션.", "finger": 3}, {"index": 11, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 5.0, "dur": 0.5, "chord": "G7alt", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7alt의 3도 B. Cm7의 루트로 반음 상행하는 축.", "finger": 1}, {"index": 12, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 5.5, "dur": 0.5, "chord": "G7alt", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7alt의 #9 얼터드 텐션. 반음 하행.", "finger": 4}, {"index": 13, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 6.0, "dur": 0.5, "chord": "G7alt", "interval": "b9", "interval_kr": "b9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7alt의 b9 얼터드 텐션.", "finger": 3}, {"index": 14, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 6.5, "dur": 0.5, "chord": "G7alt", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "G7alt의 루트. 반음 하행.", "finger": 2}, {"index": 15, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.0, "dur": 0.5, "chord": "G7alt", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7alt의 7도 가이드톤.", "finger": 4}, {"index": 16, "string": 3, "fret": 8, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 7.5, "dur": 0.5, "chord": "G7alt", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7alt의 b13 얼터드 텐션.", "finger": 2}, {"index": 17, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 8.0, "dur": 0.5, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 4}, {"index": 18, "string": 3, "fret": 8, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 8.5, "dur": 0.5, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3.", "finger": 2}, {"index": 19, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 9.0, "dur": 0.5, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 2}, {"index": 20, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 9.5, "dur": 0.5, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 4}, {"index": 21, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 10.0, "dur": 0.5, "chord": "Cm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Cm7의 9 텐션.", "finger": 4}, {"index": 22, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 10.5, "dur": 1.0, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 2}]', 'G7alt 위에 Ab 멜로딕 마이너(= G 얼터드)를 그대로 흘려보내는 라인. b9(Ab) · #9(Bb) · b5(Db) · b13(Eb)이 모두 들어 있어 현대 재즈의 ''긴장 → 해결''이 압축되어 있다.', '얼터드 스케일은 8음이 아니라 7음(Ab Bb B Db Eb F G)이다. 3도 B를 중심에 두고 나머지가 반음으로 감싸는 구조를 느낄 것.', 1),
 (26, 'cm-minor-ii-v-i-diminished', 'C단조 ii–V–i 디미니시드 상·하행', 'Minor ii-V-i Diminished', 'Dm7b5 | G7b9 | Cm7', 'C Minor', '고급', '12–15프렛', 116, 12.0, 'e|-------------------------------------------------------------------------|
-B|---------13-------------------------------------------------13-----------|
-G|------13----15-13----------------13-12----------------12-15--------------|
+B|---------13-------------------------------------------------13----13-----|
+G|------13----15-13----------------13-12----------------12-15----15--------|
 D|12-15-------------15-12----12-15-------15-12-------13--------------------|
 A|------------------------14-------------------14-15-----------------------|
-E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.0, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 2, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 3, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 1.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5 얼터드 텐션.", "finger": 2}, {"index": 4, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7b5의 7도 가이드톤.", "finger": 2}, {"index": 5, "string": 3, "fret": 15, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b13 얼터드 텐션.", "finger": 4}, {"index": 6, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 2.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5 얼터드 텐션.", "finger": 2}, {"index": 7, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 8, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.5, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 9, "string": 5, "fret": 14, "note": "B3", "note_name": "B", "octave": 3, "midi": 59, "freq": 246.94, "beat": 4.0, "dur": 0.5, "chord": "G7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 3도 B. 디미니시드 상행의 시작.", "finger": 3}, {"index": 10, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 4.5, "dur": 0.5, "chord": "G7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "G7b9의 5.", "finger": 1}, {"index": 11, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.0, "dur": 0.5, "chord": "G7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 7도 가이드톤.", "finger": 4}, {"index": 12, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 5.5, "dur": 0.5, "chord": "G7b9", "interval": "b9", "interval_kr": "b9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7b9의 b9 얼터드 텐션.", "finger": 2}, {"index": 13, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 6.0, "dur": 0.5, "chord": "G7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "G7b9의 b9(Ab). 디미니시드의 대표 텐션.", "finger": 1}, {"index": 14, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 6.5, "dur": 0.5, "chord": "G7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 7도 가이드톤.", "finger": 4}, {"index": 15, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.0, "dur": 0.5, "chord": "G7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "G7b9의 5.", "finger": 1}, {"index": 16, "string": 5, "fret": 14, "note": "B3", "note_name": "B", "octave": 3, "midi": 59, "freq": 246.94, "beat": 7.5, "dur": 0.5, "chord": "G7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 3도 가이드톤.", "finger": 3}, {"index": 17, "string": 5, "fret": 15, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 8.0, "dur": 0.5, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트 C. 단조 해결.", "finger": 4}, {"index": 18, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 8.5, "dur": 0.5, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3.", "finger": 2}, {"index": 19, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 9.0, "dur": 0.5, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 1}, {"index": 20, "string": 3, "fret": 15, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 9.5, "dur": 0.5, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 4}, {"index": 21, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 10.0, "dur": 1.0, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 2}]', 'G7b9 위에 하프-홀 디미니시드(G Ab Bb B Db D E F)를 상행·하행하는 라인. 4개 음 간격이 같은 대칭 구조라 손 모양만 바꿔 어디로든 이동할 수 있다.', '디미니시드 스케일은 8음이 4개씩 두 그룹(3프렛 간격)이다. 같은 운지를 3프렛 위/아래로 옮기면 같은 소리가 나는 것을 확인할 것.', 1),
+E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.0, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 2, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 3, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 1.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5 얼터드 텐션.", "finger": 2}, {"index": 4, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7b5의 7도 가이드톤.", "finger": 2}, {"index": 5, "string": 3, "fret": 15, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b13 얼터드 텐션.", "finger": 4}, {"index": 6, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 2.5, "dur": 0.5, "chord": "Dm7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Dm7b5의 b5 얼터드 텐션.", "finger": 2}, {"index": 7, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.0, "dur": 0.5, "chord": "Dm7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7b5의 b3.", "finger": 4}, {"index": 8, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.5, "dur": 0.5, "chord": "Dm7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7b5의 루트.", "finger": 1}, {"index": 9, "string": 5, "fret": 14, "note": "B3", "note_name": "B", "octave": 3, "midi": 59, "freq": 246.94, "beat": 4.0, "dur": 0.5, "chord": "G7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 3도 B. 디미니시드 상행의 시작.", "finger": 3}, {"index": 10, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 4.5, "dur": 0.5, "chord": "G7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "G7b9의 5.", "finger": 1}, {"index": 11, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.0, "dur": 0.5, "chord": "G7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 7도 가이드톤.", "finger": 4}, {"index": 12, "string": 3, "fret": 13, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 5.5, "dur": 0.5, "chord": "G7b9", "interval": "b9", "interval_kr": "b9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "G7b9의 b9 얼터드 텐션.", "finger": 2}, {"index": 13, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 6.0, "dur": 0.5, "chord": "G7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "G7b9의 b9(Ab). 디미니시드의 대표 텐션.", "finger": 1}, {"index": 14, "string": 4, "fret": 15, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 6.5, "dur": 0.5, "chord": "G7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 7도 가이드톤.", "finger": 4}, {"index": 15, "string": 4, "fret": 12, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.0, "dur": 0.5, "chord": "G7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "G7b9의 5.", "finger": 1}, {"index": 16, "string": 5, "fret": 14, "note": "B3", "note_name": "B", "octave": 3, "midi": 59, "freq": 246.94, "beat": 7.5, "dur": 0.5, "chord": "G7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7b9의 3도 가이드톤.", "finger": 3}, {"index": 17, "string": 5, "fret": 15, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 8.0, "dur": 0.5, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트 C. 단조 해결.", "finger": 4}, {"index": 18, "string": 4, "fret": 13, "note": "Eb4", "note_name": "Eb", "octave": 4, "midi": 63, "freq": 311.13, "beat": 8.5, "dur": 0.5, "chord": "Cm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 b3.", "finger": 2}, {"index": 19, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 9.0, "dur": 0.5, "chord": "Cm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cm7의 5.", "finger": 1}, {"index": 20, "string": 3, "fret": 15, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 9.5, "dur": 0.5, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 4}, {"index": 21, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 10.0, "dur": 0.5, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 2}, {"index": 22, "string": 3, "fret": 15, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 10.5, "dur": 0.5, "chord": "Cm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cm7의 7도 가이드톤.", "finger": 4}, {"index": 23, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 11.0, "dur": 1.0, "chord": "Cm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cm7의 루트.", "finger": 2}]', 'G7b9 위에 하프-홀 디미니시드(G Ab Bb B Db D E F)를 상행·하행하는 라인. 4개 음 간격이 같은 대칭 구조라 손 모양만 바꿔 어디로든 이동할 수 있다.', '디미니시드 스케일은 8음이 4개씩 두 그룹(3프렛 간격)이다. 같은 운지를 3프렛 위/아래로 옮기면 같은 소리가 나는 것을 확인할 것.', 1),
 (27, 'g7alt-b9-sharp9-b5-line', 'G7alt b9·#9·b5 확장 라인', 'Dominant 7th Altered', 'G7alt | Cm7', 'C Minor', '고급', '8–11프렛', 120, 8.0, 'e|------------------------------------8--------8------|
 B|9--8--------------------------8--11----11-8---------|
 G|------10-8-----------------8------------------------|
@@ -102,7 +102,7 @@ B|---10-------------10----11----------11-9-----------10----------------10----11-
 G|10-------------------10-------10----------10-7--10----------------------------------10-9---------|
 D|------------------------------------------------------------------------------------------10-----|
 A|-------------------------------------------------------------------------------------------------|
-E|-------------------------------------------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 2, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 3, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 4, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 b7(Eb). 블루스 도미넌트의 중심음.", "finger": 4}, {"index": 5, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 4}, {"index": 6, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 7, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 8, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 9, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 4}, {"index": 10, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 11, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 12, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 13, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 b7(Ab). F7의 3도 A로 반음 상행하는 블루 노트.", "finger": 4}, {"index": 14, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 7도 가이드톤.", "finger": 3}, {"index": 15, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 16, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 1}, {"index": 17, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 8.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 18, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 8.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 19, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 9.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 20, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 9.5, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션.", "finger": 4}, {"index": 21, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 10.0, "dur": 0.5, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 22, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 10.5, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 4}, {"index": 23, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 11.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 24, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 11.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 25, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 12.0, "dur": 0.5, "chord": "C7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "C7b9의 3도 E. IV- I - V로 이어지는 블루스 흐름.", "finger": 2}, {"index": 26, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 12.5, "dur": 0.5, "chord": "C7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "C7b9의 7도 가이드톤.", "finger": 4}, {"index": 27, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 13.0, "dur": 0.5, "chord": "C7b9", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "C7b9의 b13 얼터드 텐션.", "finger": 3}, {"index": 28, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 13.5, "dur": 0.5, "chord": "C7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "C7b9의 5. 반음 하행.", "finger": 2}, {"index": 29, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 14.0, "dur": 0.5, "chord": "C7b9", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "C7b9의 11 텐션.", "finger": 4}, {"index": 30, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 14.5, "dur": 0.5, "chord": "C7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "C7b9의 3도 가이드톤. 반음 하행.", "finger": 3}, {"index": 31, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 15.0, "dur": 1.0, "chord": "C7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "C7b9의 루트.", "finger": 4}]', 'F 블루스의 1–4마디에 쓸 수 있는 비밥 블루스 라인. IV(Bb7)로 올라갔다가 다시 F7로 내려오고, 마지막 C7b9가 다음 코러스를 준비한다.', '블루스에서는 b3(Ab)을 3도(A)로 반음 올리는 ''블루 노트'' 움직임이 핵심. 4마디째는 반드시 C7(턴어라운드)으로 향한다.', 1),
+E|-------------------------------------------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 2, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 3, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 4, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 b7(Eb). 블루스 도미넌트의 중심음.", "finger": 4}, {"index": 5, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 4}, {"index": 6, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 7, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 8, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 9, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 4}, {"index": 10, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 11, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 12, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 4}, {"index": 13, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 b7(Ab). F7의 3도 A로 반음 상행하는 블루 노트.", "finger": 4}, {"index": 14, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 7도 가이드톤.", "finger": 3}, {"index": 15, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 4}, {"index": 16, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 1}, {"index": 17, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 8.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 4}, {"index": 18, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 8.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 19, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 9.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 20, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 9.5, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션.", "finger": 4}, {"index": 21, "string": 1, "fret": 11, "note": "Eb5", "note_name": "Eb", "octave": 5, "midi": 75, "freq": 622.25, "beat": 10.0, "dur": 0.5, "chord": "F7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 22, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 10.5, "dur": 0.5, "chord": "F7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 13 텐션. 반음 하행.", "finger": 4}, {"index": 23, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 11.0, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 2}, {"index": 24, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 11.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤.", "finger": 4}, {"index": 25, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 12.0, "dur": 0.5, "chord": "C7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "C7b9의 루트.", "finger": 2}, {"index": 26, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 12.5, "dur": 0.5, "chord": "C7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "C7b9의 7도 가이드톤.", "finger": 4}, {"index": 27, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 13.0, "dur": 0.5, "chord": "C7b9", "interval": "b13", "interval_kr": "b13 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "C7b9의 b13 얼터드 텐션.", "finger": 3}, {"index": 28, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 13.5, "dur": 0.5, "chord": "C7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "C7b9의 5. 반음 하행.", "finger": 2}, {"index": 29, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 14.0, "dur": 0.5, "chord": "C7b9", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "C7b9의 11 텐션.", "finger": 4}, {"index": 30, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 14.5, "dur": 0.5, "chord": "C7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "C7b9의 3도 E. IV- I - V로 이어지는 블루스 흐름.", "finger": 3}, {"index": 31, "string": 4, "fret": 10, "note": "C4", "note_name": "C", "octave": 4, "midi": 60, "freq": 261.63, "beat": 15.0, "dur": 1.0, "chord": "C7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "C7b9의 루트.", "finger": 4}]', 'F 블루스의 1–4마디에 쓸 수 있는 비밥 블루스 라인. IV(Bb7)로 올라갔다가 다시 F7로 내려오고, 마지막 C7b9가 다음 코러스를 준비한다.', '블루스에서는 b3(Ab)을 3도(A)로 반음 올리는 ''블루 노트'' 움직임이 핵심. 4마디째는 반드시 C7(턴어라운드)으로 향한다.', 1),
 (34, 'cm-blues-pentatonic-b5', 'Cm 블루지 펜타토닉 (b5 포함) 라인', 'Blues Minor Pentatonic in Cm', 'Cm7 | Fm7', 'C Minor', '초중급', '8–11프렛', 108, 8.0, 'e|------------------8------------------------------|
 B|------------8--11----11-9--8-----------------8---|
 G|---8--10-11-------------------10-8-----8--10-----|
@@ -121,30 +121,30 @@ G|12----------------------12----------------12-----|
 D|-------------------------------------------------|
 A|-------------------------------------------------|
 E|-------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 0.0, "dur": 0.5, "chord": "Gm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Gm7의 루트. 도리안 라인의 출발.", "finger": 3}, {"index": 2, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 0.5, "dur": 0.5, "chord": "Gm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Gm7의 9 텐션.", "finger": 1}, {"index": 3, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 1.0, "dur": 0.5, "chord": "Gm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 b3. 반음 상행.", "finger": 2}, {"index": 4, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "Gm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Gm7의 11 텐션.", "finger": 4}, {"index": 5, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 2.0, "dur": 0.5, "chord": "Gm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 5.", "finger": 1}, {"index": 6, "string": 2, "fret": 13, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 2.5, "dur": 0.5, "chord": "Gm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Gm7의 11 텐션.", "finger": 4}, {"index": 7, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 3.0, "dur": 0.5, "chord": "Gm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 b3.", "finger": 2}, {"index": 8, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.5, "dur": 0.5, "chord": "Gm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Gm7의 9 텐션. 반음 하행.", "finger": 1}, {"index": 9, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 4.0, "dur": 0.5, "chord": "Gm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Gm7의 루트.", "finger": 3}, {"index": 10, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.5, "dur": 0.5, "chord": "Gm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 b3.", "finger": 2}, {"index": 11, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.0, "dur": 0.5, "chord": "Gm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 5.", "finger": 1}, {"index": 12, "string": 1, "fret": 12, "note": "E5", "note_name": "E", "octave": 5, "midi": 76, "freq": 659.26, "beat": 5.5, "dur": 0.5, "chord": "Gm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Gm7의 13도(E). 도리안 사운드의 핵심 컬러.", "finger": 3}, {"index": 13, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 6.0, "dur": 0.5, "chord": "Gm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 5.", "finger": 1}, {"index": 14, "string": 2, "fret": 11, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 6.5, "dur": 0.5, "chord": "Gm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Gm7의 b3.", "finger": 2}, {"index": 15, "string": 3, "fret": 12, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 7.0, "dur": 1.0, "chord": "Gm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "루트 G로 돌아와 마무리.", "finger": 3}]', 'Gm7에서 도리안 특유의 13도(E)를 살린 라인. b3(Bb)과 13도(E)가 함께 울리면 마이너인데도 밝은 색이 난다.', '마이너 코드에서 6도(13도)를 강조하는 것이 도리안의 핵심. 9도(A)도 함께 쓰면 더 열린 소리가 된다.', 1),
-(37, 'dm7-dorian-vamp-line', 'Dm7 도리안 뱀파 라인', 'Dorian Vamp', 'Dm7 | Dm7', 'C Major', '중급', '5–8프렛', 96, 8.0, 'e|------------5--7--8--5--------------8--5------------|
-B|---5--6--8--------------8--6--5-----------6---------|
-G|7--------------------------------7-----------7------|
-D|----------------------------------------------------|
-A|----------------------------------------------------|
-E|----------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.0, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 3}, {"index": 2, "string": 2, "fret": 5, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 0.5, "dur": 0.5, "chord": "Dm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 9 텐션.", "finger": 1}, {"index": 3, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 1.0, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3. 반음 상행.", "finger": 2}, {"index": 4, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 1.5, "dur": 0.5, "chord": "Dm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 11 텐션.", "finger": 4}, {"index": 5, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.0, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 6, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 2.5, "dur": 0.5, "chord": "Dm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 13도(B). 도리안 뱀파의 열린 소리.", "finger": 3}, {"index": 7, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 3.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 8, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 9, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 4.0, "dur": 0.5, "chord": "Dm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 11 텐션.", "finger": 4}, {"index": 10, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.5, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 2}, {"index": 11, "string": 2, "fret": 5, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 5.0, "dur": 0.5, "chord": "Dm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 9 텐션. 반음 하행.", "finger": 1}, {"index": 12, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 5.5, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "두 번째 마디를 준비하는 하행.", "finger": 3}, {"index": 13, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 6.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤.", "finger": 4}, {"index": 14, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 15, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.0, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 2}, {"index": 16, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.5, "dur": 1.0, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "루트 D로 착지. 한 호흡 마무리.", "finger": 3}]', '''So What''처럼 Dm7이 길게 이어지는 뱀파에서 쓸 수 있는 라인. 9도(E)와 13도(B)를 오가며 두 마디를 한 호흡으로 만든다.', '뱀파에서는 같은 동기를 반복·변형하는 것이 효과적. 두 번째 마디에서 한 옥타브 위로 올려보는 것도 좋다.', 1),
+(37, 'dm7-dorian-vamp-line', 'Dm7 도리안 뱀파 라인', 'Dorian Vamp', 'Dm7 | Dm7', 'C Major', '중급', '5–8프렛', 96, 8.0, 'e|------------5--7--8--5--------------8--5---------|
+B|---5--6--8--------------8--6--5------------------|
+G|7--------------------------------7--------7------|
+D|-------------------------------------------------|
+A|-------------------------------------------------|
+E|-------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 0.0, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 3}, {"index": 2, "string": 2, "fret": 5, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 0.5, "dur": 0.5, "chord": "Dm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 9 텐션.", "finger": 1}, {"index": 3, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 1.0, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3. 반음 상행.", "finger": 2}, {"index": 4, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 1.5, "dur": 0.5, "chord": "Dm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 11 텐션.", "finger": 4}, {"index": 5, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.0, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 6, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 2.5, "dur": 0.5, "chord": "Dm7", "interval": "13", "interval_kr": "13도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 13도(B). 도리안 뱀파의 열린 소리.", "finger": 3}, {"index": 7, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 3.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤. 반음 상행.", "finger": 4}, {"index": 8, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 9, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 4.0, "dur": 0.5, "chord": "Dm7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 11 텐션.", "finger": 4}, {"index": 10, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.5, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 2}, {"index": 11, "string": 2, "fret": 5, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 5.0, "dur": 0.5, "chord": "Dm7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "Dm7의 9 텐션. 반음 하행.", "finger": 1}, {"index": 12, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 5.5, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "두 번째 마디를 준비하는 하행.", "finger": 3}, {"index": 13, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 6.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤.", "finger": 4}, {"index": 14, "string": 1, "fret": 5, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 1}, {"index": 15, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 7.0, "dur": 1.0, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 3}]', '''So What''처럼 Dm7이 길게 이어지는 뱀파에서 쓸 수 있는 라인. 9도(E)와 13도(B)를 오가며 두 마디를 한 호흡으로 만든다.', '뱀파에서는 같은 동기를 반복·변형하는 것이 효과적. 두 번째 마디에서 한 옥타브 위로 올려보는 것도 좋다.', 1),
 (38, 'secondary-ii-v-a7b9-dm7', '세컨더리 ii–V (Em7b5–A7b9–Dm7)', 'Secondary ii-V (A7b9)', 'Em7b5 | A7b9 | Dm7', 'C Major', '고급', '6–10프렛', 116, 12.0, 'e|------6--10-6-----------9--6-----------------------------8---------------|
 B|---8-----------8--------------10-8--------------------10----10-----------|
 G|9-----------------9--7--------------9--6--------7--10----------10-7------|
 D|------------------------------------------7--8---------------------------|
 A|-------------------------------------------------------------------------|
 E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 0.0, "dur": 0.5, "chord": "Em7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Em7b5의 루트. 세컨더리 ii-V의 ii.", "finger": 4}, {"index": 2, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 0.5, "dur": 0.5, "chord": "Em7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Em7b5의 b3.", "finger": 3}, {"index": 3, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 1.0, "dur": 0.5, "chord": "Em7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Em7b5의 b5 얼터드 텐션.", "finger": 1}, {"index": 4, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 1.5, "dur": 0.5, "chord": "Em7b5", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Em7b5의 7도 가이드톤.", "finger": 4}, {"index": 5, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "Em7b5", "interval": "b5", "interval_kr": "b5 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Em7b5의 b5 얼터드 텐션.", "finger": 1}, {"index": 6, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 2.5, "dur": 0.5, "chord": "Em7b5", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Em7b5의 b3.", "finger": 3}, {"index": 7, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 3.0, "dur": 0.5, "chord": "Em7b5", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Em7b5의 루트.", "finger": 4}, {"index": 8, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 3.5, "dur": 0.5, "chord": "Em7b5", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Em7b5의 7도 가이드톤.", "finger": 2}, {"index": 9, "string": 1, "fret": 9, "note": "C#5", "note_name": "C#", "octave": 5, "midi": 73, "freq": 554.37, "beat": 4.0, "dur": 0.5, "chord": "A7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7b9의 3도 C#. Dm7의 3도 F로 온음 하행하는 축.", "finger": 4}, {"index": 10, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.5, "dur": 0.5, "chord": "A7b9", "interval": "b9", "interval_kr": "b9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "A7b9의 b9(Bb). A로 반음 하행하는 세컨더리 도미넌트 텐션.", "finger": 1}, {"index": 11, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 5.0, "dur": 0.5, "chord": "A7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "A7b9의 루트. 반음 하행.", "finger": 4}, {"index": 12, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 5.5, "dur": 0.5, "chord": "A7b9", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7b9의 7도 가이드톤.", "finger": 3}, {"index": 13, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 6.0, "dur": 0.5, "chord": "A7b9", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "A7b9의 5.", "finger": 4}, {"index": 14, "string": 3, "fret": 6, "note": "C#4", "note_name": "C#", "octave": 4, "midi": 61, "freq": 277.18, "beat": 6.5, "dur": 0.5, "chord": "A7b9", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7b9의 3도 가이드톤.", "finger": 1}, {"index": 15, "string": 4, "fret": 7, "note": "A3", "note_name": "A", "octave": 3, "midi": 57, "freq": 220.0, "beat": 7.0, "dur": 0.5, "chord": "A7b9", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "A7b9의 루트.", "finger": 2}, {"index": 16, "string": 4, "fret": 8, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 7.5, "dur": 0.5, "chord": "A7b9", "interval": "b9", "interval_kr": "b9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "A7b9의 b9 얼터드 텐션. 반음 상행.", "finger": 3}, {"index": 17, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 8.0, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트로 해결.", "finger": 2}, {"index": 18, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 8.5, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 4}, {"index": 19, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 9.0, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 4}, {"index": 20, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 9.5, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤.", "finger": 3}, {"index": 21, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 10.0, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 4}, {"index": 22, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 10.5, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 4}, {"index": 23, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 11.0, "dur": 1.0, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 2}]', 'Dm7로 가는 세컨더리 ii-V. A7b9의 b9(Bb)과 3도(C#)가 Dm7의 5도(A)·3도(F)로 반음/온음 해결되는 라인.', '세컨더리 ii-V는 ''임시 토닉''으로 가는 진행. 목표 코드(Dm7)를 먼저 그리고 그 3도를 겨냥해 라인을 만들 것.', 1),
-(39, 'ii-v-sequence-em7-a7-dm7-g7', 'ii–V 시퀀스 (Em7–A7 → Dm7–G7 → Cmaj7)', 'ii-V Sequence', 'Em7 A7 | Dm7 G7 | Cmaj7', 'C Major', '고급', '7–10프렛', 126, 12.0, 'e|------7--10-9--7--------------8--10-7-----------------8------------------|
-B|---8--------------10-8-----10----------10-8--------8---------------------|
-G|9-----------------------10-------------------10-9------------------------|
-D|-------------------------------------------------------------------------|
-A|-------------------------------------------------------------------------|
-E|-------------------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 0.0, "dur": 0.5, "chord": "Em7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Em7의 3도 G. 첫 번째 ii-V의 시작.", "finger": 3}, {"index": 2, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 0.5, "dur": 0.5, "chord": "Em7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Em7의 b3.", "finger": 2}, {"index": 3, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 1.0, "dur": 0.5, "chord": "Em7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Em7의 5.", "finger": 1}, {"index": 4, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 1.5, "dur": 0.5, "chord": "Em7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Em7의 7도 가이드톤.", "finger": 4}, {"index": 5, "string": 1, "fret": 9, "note": "C#5", "note_name": "C#", "octave": 5, "midi": 73, "freq": 554.37, "beat": 2.0, "dur": 0.5, "chord": "A7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7의 3도 C#. Dm7의 7도 C로 반음 하행.", "finger": 3}, {"index": 6, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 2.5, "dur": 0.5, "chord": "A7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "A7의 9 텐션.", "finger": 1}, {"index": 7, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.0, "dur": 0.5, "chord": "A7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "A7의 루트.", "finger": 4}, {"index": 8, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 3.5, "dur": 0.5, "chord": "A7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7의 7도 가이드톤.", "finger": 2}, {"index": 9, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.0, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 4}, {"index": 10, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 4.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 4}, {"index": 11, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 5.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤.", "finger": 2}, {"index": 12, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 4}, {"index": 13, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 6.0, "dur": 0.5, "chord": "G7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7의 3도 B. Cmaj7의 7도로 남아 해결.", "finger": 1}, {"index": 14, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.5, "dur": 0.5, "chord": "G7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "G7의 9 텐션.", "finger": 4}, {"index": 15, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 7.0, "dur": 0.5, "chord": "G7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "G7의 루트.", "finger": 2}, {"index": 16, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.5, "dur": 0.5, "chord": "G7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7의 7도 가이드톤.", "finger": 4}, {"index": 17, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 8.0, "dur": 0.5, "chord": "Cmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cmaj7의 3도 E에 착지.", "finger": 3}, {"index": 18, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 8.5, "dur": 0.5, "chord": "Cmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cmaj7의 5.", "finger": 2}, {"index": 19, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 9.0, "dur": 1.0, "chord": "Cmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cmaj7의 루트.", "finger": 2}]', '두 마디 안에 ii-V를 두 번 굴리고 토닉으로 착지하는, 비밥에서 가장 흔한 2-5 시퀀스. 각 ii-V의 3도(E-C#-F-B)가 다음 코드로 이어진다.', '2박씩 빠르게 바뀌므로 3도(B·C#·F·B)만 쫓아가도 충분하다. 마지막 Cmaj7은 3도 E를 길게.', 1),
+(39, 'ii-v-sequence-em7-a7-dm7-g7', 'ii–V 시퀀스 (Em7–A7 → Dm7–G7 → Cmaj7)', 'ii-V Sequence', 'Em7 A7 | Dm7 G7 | Cmaj7', 'C Major', '고급', '7–10프렛', 126, 10.0, 'e|------7--10-9--7--------------8--10-7-----------------8------|
+B|---8--------------10-8-----10----------10-8--------8---------|
+G|9-----------------------10-------------------10-9------------|
+D|-------------------------------------------------------------|
+A|-------------------------------------------------------------|
+E|-------------------------------------------------------------|', '[{"index": 1, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 0.0, "dur": 0.5, "chord": "Em7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Em7의 루트.", "finger": 3}, {"index": 2, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 0.5, "dur": 0.5, "chord": "Em7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Em7의 3도 G. 첫 번째 ii-V의 시작.", "finger": 2}, {"index": 3, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 1.0, "dur": 0.5, "chord": "Em7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Em7의 5.", "finger": 1}, {"index": 4, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 1.5, "dur": 0.5, "chord": "Em7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Em7의 7도 가이드톤.", "finger": 4}, {"index": 5, "string": 1, "fret": 9, "note": "C#5", "note_name": "C#", "octave": 5, "midi": 73, "freq": 554.37, "beat": 2.0, "dur": 0.5, "chord": "A7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7의 3도 C#. Dm7의 7도 C로 반음 하행.", "finger": 3}, {"index": 6, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 2.5, "dur": 0.5, "chord": "A7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "A7의 9 텐션.", "finger": 1}, {"index": 7, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 3.0, "dur": 0.5, "chord": "A7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "A7의 루트.", "finger": 4}, {"index": 8, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 3.5, "dur": 0.5, "chord": "A7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "A7의 7도 가이드톤.", "finger": 2}, {"index": 9, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 4.0, "dur": 0.5, "chord": "Dm7", "interval": "b3", "interval_kr": "단3도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 b3.", "finger": 4}, {"index": 10, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 4.5, "dur": 0.5, "chord": "Dm7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Dm7의 5.", "finger": 4}, {"index": 11, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 5.0, "dur": 0.5, "chord": "Dm7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Dm7의 7도 가이드톤.", "finger": 2}, {"index": 12, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.5, "dur": 0.5, "chord": "Dm7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Dm7의 루트.", "finger": 4}, {"index": 13, "string": 1, "fret": 7, "note": "B4", "note_name": "B", "octave": 4, "midi": 71, "freq": 493.88, "beat": 6.0, "dur": 0.5, "chord": "G7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7의 3도 B. Cmaj7의 7도로 남아 해결.", "finger": 1}, {"index": 14, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 6.5, "dur": 0.5, "chord": "G7", "interval": "9", "interval_kr": "9도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "G7의 9 텐션.", "finger": 4}, {"index": 15, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 7.0, "dur": 0.5, "chord": "G7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "G7의 루트.", "finger": 2}, {"index": 16, "string": 3, "fret": 10, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 7.5, "dur": 0.5, "chord": "G7", "interval": "b7", "interval_kr": "단7도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "G7의 7도 가이드톤.", "finger": 4}, {"index": 17, "string": 3, "fret": 9, "note": "E4", "note_name": "E", "octave": 4, "midi": 64, "freq": 329.63, "beat": 8.0, "dur": 0.5, "chord": "Cmaj7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Cmaj7의 3도 E에 착지.", "finger": 3}, {"index": 18, "string": 2, "fret": 8, "note": "G4", "note_name": "G", "octave": 4, "midi": 67, "freq": 392.0, "beat": 8.5, "dur": 0.5, "chord": "Cmaj7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Cmaj7의 5.", "finger": 2}, {"index": 19, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 9.0, "dur": 1.0, "chord": "Cmaj7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Cmaj7의 루트.", "finger": 2}]', '두 마디 안에 ii-V를 두 번 굴리고 토닉으로 착지하는, 비밥에서 가장 흔한 2-5 시퀀스. 각 ii-V의 3도(E-C#-F-B)가 다음 코드로 이어진다.', '2박씩 빠르게 바뀌므로 3도(B·C#·F·B)만 쫓아가도 충분하다. 마지막 Cmaj7은 3도 E를 길게.', 1),
 (40, 'f-blues-scale-b3-to-3', 'F 블루스 스케일 b3→3 크로매틱 라인', 'Blues Scale b3 to 3', 'F7 | Bb7', 'F Major', '초중급', '6–10프렛', 112, 8.0, 'e|---------8--6-----------6--9--10-----------------|
 B|6--9--10-------10-9--6-----------6---------------|
 G|------------------------------------7--6---------|
 D|------------------------------------------8------|
 A|---------------------------------------------8---|
-E|-------------------------------------------------|', '[{"index": 1, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 2, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "블루스 스케일의 b3(Ab). 3도 A로 반음 상행하는 블루 노트.", "finger": 4}, {"index": 3, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 A. b3에서 반음 올라와 착지.", "finger": 4}, {"index": 4, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 3}, {"index": 5, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 1}, {"index": 6, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤. 반음 하행.", "finger": 4}, {"index": 7, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "F7의 #9 얼터드 텐션. 반음 하행.", "finger": 4}, {"index": 8, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 9, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 1}, {"index": 10, "string": 1, "fret": 9, "note": "Db5", "note_name": "Db", "octave": 5, "midi": 73, "freq": 554.37, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Bb7의 b3(Db). D로 반음 상행하는 같은 어법.", "finger": 4}, {"index": 11, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤. 반음 상행.", "finger": 4}, {"index": 12, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 1}, {"index": 13, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 2}, {"index": 14, "string": 3, "fret": 6, "note": "Db4", "note_name": "Db", "octave": 4, "midi": 61, "freq": 277.18, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Bb7의 3도 D. 다음 F7로 돌아가는 준비.", "finger": 1}, {"index": 15, "string": 4, "fret": 8, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 3}, {"index": 16, "string": 5, "fret": 8, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 3}]', 'F 블루스 스케일(F Ab A Bb C)의 b3(Ab)→3(A) 반음 움직임을 앞세운 라인. Bb7에서는 Db→D로 같은 어법을 옮긴다.', 'b3→3은 블루스의 ''웃는 소리''. 두 음을 붙여 빠르게 지나가되 3도(A)에 착지해 코드감을 유지할 것.', 1)
+E|-------------------------------------------------|', '[{"index": 1, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 0.0, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 2, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 0.5, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "블루스 스케일의 b3(Ab). 3도 A로 반음 상행하는 블루 노트.", "finger": 4}, {"index": 3, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 1.0, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 A. b3에서 반음 올라와 착지.", "finger": 4}, {"index": 4, "string": 1, "fret": 8, "note": "C5", "note_name": "C", "octave": 5, "midi": 72, "freq": 523.25, "beat": 1.5, "dur": 0.5, "chord": "F7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "F7의 5.", "finger": 3}, {"index": 5, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 2.0, "dur": 0.5, "chord": "F7", "interval": "11", "interval_kr": "11도 (텐션)", "role": "tension", "intentional_chromatic": false, "comment": "F7의 11 텐션.", "finger": 1}, {"index": 6, "string": 2, "fret": 10, "note": "A4", "note_name": "A", "octave": 4, "midi": 69, "freq": 440.0, "beat": 2.5, "dur": 0.5, "chord": "F7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "F7의 3도 가이드톤. 반음 하행.", "finger": 4}, {"index": 7, "string": 2, "fret": 9, "note": "Ab4", "note_name": "Ab", "octave": 4, "midi": 68, "freq": 415.3, "beat": 3.0, "dur": 0.5, "chord": "F7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "F7의 #9 얼터드 텐션. 반음 하행.", "finger": 4}, {"index": 8, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 3.5, "dur": 0.5, "chord": "F7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "F7의 루트.", "finger": 1}, {"index": 9, "string": 1, "fret": 6, "note": "Bb4", "note_name": "Bb", "octave": 4, "midi": 70, "freq": 466.16, "beat": 4.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 1}, {"index": 10, "string": 1, "fret": 9, "note": "Db5", "note_name": "Db", "octave": 5, "midi": 73, "freq": 554.37, "beat": 4.5, "dur": 0.5, "chord": "Bb7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Bb7의 b3(Db). D로 반음 상행하는 같은 어법.", "finger": 4}, {"index": 11, "string": 1, "fret": 10, "note": "D5", "note_name": "D", "octave": 5, "midi": 74, "freq": 587.33, "beat": 5.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 D. 다음 F7로 돌아가는 준비.", "finger": 4}, {"index": 12, "string": 2, "fret": 6, "note": "F4", "note_name": "F", "octave": 4, "midi": 65, "freq": 349.23, "beat": 5.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 1}, {"index": 13, "string": 3, "fret": 7, "note": "D4", "note_name": "D", "octave": 4, "midi": 62, "freq": 293.66, "beat": 6.0, "dur": 0.5, "chord": "Bb7", "interval": "3", "interval_kr": "장3도 (가이드톤)", "role": "guide", "intentional_chromatic": false, "comment": "Bb7의 3도 가이드톤.", "finger": 2}, {"index": 14, "string": 3, "fret": 6, "note": "Db4", "note_name": "Db", "octave": 4, "midi": 61, "freq": 277.18, "beat": 6.5, "dur": 0.5, "chord": "Bb7", "interval": "#9", "interval_kr": "#9 (얼터드)", "role": "altered", "intentional_chromatic": false, "comment": "Bb7의 #9 얼터드 텐션. 반음 하행.", "finger": 1}, {"index": 15, "string": 4, "fret": 8, "note": "Bb3", "note_name": "Bb", "octave": 3, "midi": 58, "freq": 233.08, "beat": 7.0, "dur": 0.5, "chord": "Bb7", "interval": "R", "interval_kr": "루트", "role": "root", "intentional_chromatic": false, "comment": "Bb7의 루트.", "finger": 3}, {"index": 16, "string": 5, "fret": 8, "note": "F3", "note_name": "F", "octave": 3, "midi": 53, "freq": 174.61, "beat": 7.5, "dur": 0.5, "chord": "Bb7", "interval": "5", "interval_kr": "완전5도", "role": "chord", "intentional_chromatic": false, "comment": "Bb7의 5.", "finger": 3}]', 'F 블루스 스케일(F Ab A Bb C)의 b3(Ab)→3(A) 반음 움직임을 앞세운 라인. Bb7에서는 Db→D로 같은 어법을 옮긴다.', 'b3→3은 블루스의 ''웃는 소리''. 두 음을 붙여 빠르게 지나가되 3도(A)에 착지해 코드감을 유지할 것.', 1)
 ON DUPLICATE KEY UPDATE
   slug = VALUES(slug), title = VALUES(title), pattern = VALUES(pattern),
   progression = VALUES(progression), key_center = VALUES(key_center),
@@ -874,13 +874,10 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11002, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11002);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11002, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11002);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11003, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11003);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11003, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+SELECT 11003, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11003);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11004, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
@@ -901,35 +898,44 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11009, 39, 'ii-V Sequence' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11009);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11011, 33, 'Jazz Blues in F' FROM DUAL
+SELECT 11010, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11010);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11011, 36, 'm7 Solo Line (Dorian)' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11011);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11016, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11016);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11018, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11018);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11020, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11020);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11021, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11021);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11022, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11022);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11023, 40, 'Blues Scale b3 to 3' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11023);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11026, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11026);
+SELECT 11024, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11024);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11026, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+SELECT 11025, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11025);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11026, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11026);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11027, 36, 'm7 Solo Line (Dorian)' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11027);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11029, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11029);
+SELECT 11028, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11028);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11031, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11031);
+SELECT 11032, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11032);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11101, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11101);
@@ -1017,9 +1023,6 @@ WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11127);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11128, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11128);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11131, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11131);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11201, 35, 'Maj7 Solo Line in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11201);
@@ -1197,5 +1200,1178 @@ WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11427);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11436, 30, 'Mixolydian Bebop Dominant' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11436);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11501, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11501);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11501, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11501);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11502, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11502);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11503, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11503);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11503, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11503);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11504, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11504);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11504, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11504);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11505, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11505);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11505, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11505);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11506, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11506);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11506, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11506);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11507, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11507);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11507, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11507);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11508, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11508);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11508, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11508);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11509, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11509);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11509, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11509);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11510, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11510);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11511, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11511);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11512, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11512);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11513, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11513);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11513, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11513);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11514, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11514);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11516, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11516);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11516, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11516);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11518, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11518);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11519, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11519);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11522, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11522);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11523, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11523);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11524, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11524);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11524, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11524);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11525, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11525);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11530, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11530);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11532, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11532);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11601, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11601);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11602, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11602);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11603, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11603);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11604, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11604);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11604, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11604);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11605, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11605);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11606, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11606);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11606, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11606);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11607, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11607);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11608, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11608);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11608, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11608);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11610, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11610);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11612, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11612);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11614, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11614);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11615, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11615);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11616, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11616);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11617, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11617);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11619, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11619);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11620, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11620);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11620, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11620);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11621, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11621);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11622, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11622);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11623, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11623);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11624, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11624);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11625, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11625);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11626, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11626);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11628, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11628);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11630, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11630);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11630, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11630);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11631, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11631);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11632, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11632);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11701, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11701);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11701, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11701);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11706, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11706);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11707, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11707);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11708, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11708);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11708, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11708);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11709, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11709);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11711, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11711);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11801, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11801);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11801, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11801);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11802, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11802);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11802, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11802);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11803, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11803);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11803, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11803);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11804, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11804);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11804, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11804);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11805, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11805);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11806, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11806);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11806, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11806);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11807, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11807);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11807, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11807);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11808, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11808);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11808, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11808);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11810, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11810);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11811, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11811);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11901, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11901);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11901, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11901);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11902, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11902);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11902, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11902);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11903, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11903);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11903, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11903);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11904, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11904);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11904, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11904);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11905, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11905);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11906, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11906);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11906, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11906);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11907, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11907);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11907, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11907);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11908, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11908);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11908, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11908);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11910, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11910);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11911, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11911);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12001, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12001);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12002, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12002);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12003, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12003);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12004, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12004);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12004, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12004);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12005, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12005);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12006, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12006);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12007, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12007);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12008, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12008);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12009, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12009);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12010, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12010);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12010, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12010);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12012, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12012);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12012, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12012);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12013, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12013);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12014, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12014);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12015, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12015);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12016, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12016);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12016, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12016);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12017, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12017);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12018, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12018);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12019, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12019);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12020, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12020);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12022, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12022);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12023, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12023);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12024, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12024);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12025, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12025);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12026, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12026);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12027, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12027);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12029, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12029);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12029, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12029);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12031, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12031);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12032, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12032);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12101, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12101);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12102, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12102);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12102, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12102);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12104, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12104);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12104, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12104);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12105, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12105);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12106, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12106);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12113, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12113);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12116, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12116);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12117, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12117);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12123, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12123);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12124, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12124);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12125, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12125);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12129, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12129);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12130, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12130);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12202, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12202);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12203, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12203);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12206, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12206);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12214, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12214);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12216, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12216);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12304, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12304);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12305, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12305);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12306, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12306);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12307, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12307);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12308, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12308);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12312, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12312);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12313, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12313);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12314, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12314);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12315, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12315);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12316, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12316);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12318, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12318);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12319, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12319);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12321, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12321);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12322, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12322);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12327, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12327);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12328, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12328);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12329, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12329);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12330, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12330);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12331, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12331);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12404, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12404);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12405, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12405);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12406, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12406);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12407, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12407);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12408, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12408);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12412, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12412);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12413, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12413);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12414, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12414);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12415, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12415);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12416, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12416);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12418, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12418);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12419, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12419);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12421, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12421);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12422, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12422);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12427, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12427);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12428, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12428);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12429, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12429);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12430, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12430);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12431, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12431);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12502, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12502);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12503, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12503);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12504, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12504);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12505, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12505);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12506, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12506);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12507, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12507);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12508, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12508);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12509, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12509);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12512, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12512);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12513, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12513);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12513, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12513);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12514, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12514);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12515, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12515);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12606, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12606);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12607, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12607);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12608, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12608);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12610, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12610);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12614, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12614);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12703, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12703);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12707, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12707);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12707, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12707);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12714, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12714);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12719, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12719);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12720, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12720);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12730, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12730);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12801, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12801);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12801, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12801);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12802, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12802);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12802, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12802);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12803, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12803);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12803, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12803);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12804, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12804);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12804, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12804);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12808, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12808);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12808, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12808);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12809, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12809);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12809, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12809);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12810, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12810);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12810, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12810);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12813, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12813);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12821, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12821);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12822, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12822);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12823, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12823);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12824, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12824);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12826, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12826);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12829, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12829);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12830, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12830);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12831, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12831);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12902, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12902);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12903, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12903);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12903, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12903);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12904, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12904);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12904, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12904);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12905, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12905);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12906, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12906);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12907, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12907);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12907, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12907);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12908, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12908);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12911, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12911);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12912, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12912);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12913, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12913);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12914, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12914);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12915, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12915);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12916, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12916);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12917, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12917);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12918, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12918);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12918, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12918);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12920, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12920);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12921, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12921);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12922, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12922);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12927, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12927);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12927, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12927);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12929, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12929);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12930, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12930);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 12931, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 12931);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13012, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13012);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13014, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13014);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13015, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13015);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13016, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13016);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13017, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13017);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13021, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13021);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13022, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13022);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13029, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13029);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13105, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13105);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13106, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13106);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13106, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13106);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13107, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13107);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13107, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13107);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13108, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13108);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13109, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13109);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13110, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13110);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13112, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13112);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13117, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13117);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13117, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13117);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13118, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13118);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13118, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13118);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13119, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13119);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13119, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13119);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13120, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13120);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13120, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13120);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13122, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13122);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13126, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13126);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13128, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13128);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13129, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13129);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13130, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13130);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13132, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13132);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13201, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13201);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13201, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13201);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13202, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13202);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13202, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13202);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13203, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13203);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13204, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13204);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13204, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13204);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13205, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13205);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13205, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13205);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13206, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13206);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13206, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13206);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13207, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13207);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13207, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13207);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13208, 35, 'Maj7 Solo Line in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13208);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13210, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13210);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13210, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13210);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13212, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13212);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13212, 40, 'Blues Scale b3 to 3' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13212);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13214, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13214);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13214, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13214);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13215, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13215);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13216, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13216);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13217, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13217);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13218, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13218);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13219, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13219);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13220, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13220);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13226, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13226);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13227, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13227);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13228, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13228);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13231, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13231);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13231, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13231);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13232, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13232);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13301, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13301);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13302, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13302);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13303, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13303);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13304, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13304);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13305, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13305);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13306, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13306);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13307, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13307);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13308, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13308);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13309, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13309);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13310, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13310);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13310, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13310);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13311, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13311);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13313, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13313);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13315, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13315);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13318, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13318);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13319, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13319);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13320, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13320);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13321, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13321);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13323, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13323);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13325, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13325);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13325, 33, 'Jazz Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13325);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13326, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13326);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13327, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13327);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13328, 36, 'm7 Solo Line (Dorian)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13328);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13332, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13332);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13401, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13401);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13401, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13401);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13402, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13402);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13402, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13402);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13405, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13405);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13406, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13406);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13406, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13406);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13407, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13407);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13407, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13407);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13408, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13408);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13412, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13412);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13414, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13414);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13414, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13414);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13415, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13415);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13415, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13415);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13416, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13416);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13417, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13417);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13418, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13418);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13419, 28, 'Lydian Dominant 7#11' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13419);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13419, 30, 'Mixolydian Bebop Dominant' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13419);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13421, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13421);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13421, 26, 'Minor ii-V-i Diminished' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13421);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13422, 27, 'Dominant 7th Altered' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13422);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13423, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13423);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13424, 29, 'Whole Tone Dominant 7#5' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13424);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13425, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13425);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13426, 37, 'Dorian Vamp' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13426);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13427, 38, 'Secondary ii-V (A7b9)' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13427);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13428, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13428);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13431, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13431);
 
 SELECT CONCAT('릭 ', COUNT(*), '종 준비 완료') AS message FROM licks WHERE is_seed = 1;

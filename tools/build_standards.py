@@ -31,6 +31,14 @@ from standards_data import KEY_PLANS, NEW_SONGS  # noqa: E402
 ROMAN = ["I", "bII", "II", "bIII", "III", "IV", "#IV", "V", "bVI", "VI", "bVII", "VII"]
 PC_FLAT = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"]
 SCALE_ALT = {
+    "6": "Major Pentatonic / 6th",
+    "m6": "Dorian / Melodic Minor",
+    "m": "Aeolian / Minor Pentatonic",
+    "maj": "Major Pentatonic",
+    "dim": "Whole-Half Diminished",
+    "7sus": "Mixolydian (sus)",
+    "7b5": "Whole Tone / Lydian Dominant",
+    "add9": "Major Pentatonic",
     "m7": "Aeolian / Minor Pentatonic + 9",
     "7": "Lydian Dominant / Bebop Dominant",
     "maj7": "Lydian",
@@ -40,6 +48,9 @@ SCALE_ALT = {
     "7#5": "Whole Tone",
 }
 QUALITY_KR = {
+    "6": "식스th (6)", "m6": "마이너 6th", "m": "마이너 트라이어드",
+    "maj": "메이저 트라이어드", "dim": "디미니시드 트라이어드",
+    "7sus": "서스 도미넌트", "7b5": "b5 도미넌트", "add9": "애드9",
     "m7": "마이너 7th", "7": "도미넌트 7th", "maj7": "메이저 7th",
     "dim7": "디미니시드 7th", "m7b5": "하프 디미니시드",
     "7alt": "얼터드 도미넌트", "7#5": "어그먼트 도미넌트",
@@ -69,6 +80,22 @@ def roman_numeral(root, quality, tonic_pc):
         r += "7alt"
     elif quality == "7#5":
         r += "7#5"
+    elif quality == "7b5":
+        r += "7b5"
+    elif quality == "7sus":
+        r += "7sus"
+    elif quality == "6":
+        r += "6"
+    elif quality == "m6":
+        r = r.lower() + "6"
+    elif quality == "m":
+        r = r.lower()
+    elif quality == "dim":
+        r = r.lower() + "°"
+    elif quality == "add9":
+        r += "add9"
+    elif quality == "maj":
+        pass
     else:
         r += "maj7"
     return r
@@ -451,7 +478,8 @@ def match_licks(measure, licks, usage=None):
         if kroot:
             exact.sort(key=lambda l: 0 if kroot in (l.get("key_center") or "") else 1)
         base = {"m7": 7, "maj7": 5, "7": 11, "7alt": 11, "7#5": 11,
-                "m7b5": 16, "dim7": 12}.get(quality)
+                "m7b5": 16, "dim7": 12, "6": 5, "m6": 7, "m": 7,
+                "maj": 5, "dim": 12, "7sus": 11, "7b5": 11, "add9": 5}.get(quality)
         pool = exact + [l for l in licks if l["id"] == base]
         pool += [l for l in licks if l["id"] != base and kroot and kroot in (l.get("key_center") or "")]
         pool = sorted(pool, key=lambda l: (usage.get(l["id"], 0), l["id"]))

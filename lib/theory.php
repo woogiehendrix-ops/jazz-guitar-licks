@@ -16,13 +16,21 @@ const JGA_PC_FLAT = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb',
 const JGA_PC_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
 const JGA_QUALITIES = [
-    'm7' => ['intervals' => [0, 3, 7, 10], 'labels' => ['R', 'b3', '5', 'b7'], 'scale' => 'Dorian', 'family' => 'minor', 'name' => '마이너 7th'],
-    '7' => ['intervals' => [0, 4, 7, 10], 'labels' => ['R', '3', '5', 'b7'], 'scale' => 'Mixolydian', 'family' => 'dominant', 'name' => '도미넌트 7th'],
-    'maj7' => ['intervals' => [0, 4, 7, 11], 'labels' => ['R', '3', '5', '7'], 'scale' => 'Ionian', 'family' => 'major', 'name' => '메이저 7th'],
-    'dim7' => ['intervals' => [0, 3, 6, 9], 'labels' => ['R', 'b3', 'b5', 'bb7'], 'scale' => 'Whole-Half Diminished', 'family' => 'diminished', 'name' => '디미니시드 7th'],
-    'm7b5' => ['intervals' => [0, 3, 6, 10], 'labels' => ['R', 'b3', 'b5', 'b7'], 'scale' => 'Locrian', 'family' => 'half-diminished', 'name' => '하프 디미니시드'],
-    '7alt' => ['intervals' => [0, 4, 7, 10], 'labels' => ['R', '3', '5', 'b7'], 'scale' => 'Altered', 'family' => 'dominant', 'name' => '얼터드 도미넌트'],
-    '7#5' => ['intervals' => [0, 4, 8, 10], 'labels' => ['R', '3', '#5', 'b7'], 'scale' => 'Altered', 'family' => 'dominant', 'name' => '어그먼트 도미넌트'],
+    'm7' => ['intervals' => [0, 3, 7, 10], 'labels' => ['R', 'b3', '5', 'b7'], 'guide' => [1, 3], 'scale' => 'Dorian', 'family' => 'minor', 'name' => '마이너 7th'],
+    '7' => ['intervals' => [0, 4, 7, 10], 'labels' => ['R', '3', '5', 'b7'], 'guide' => [1, 3], 'scale' => 'Mixolydian', 'family' => 'dominant', 'name' => '도미넌트 7th'],
+    'maj7' => ['intervals' => [0, 4, 7, 11], 'labels' => ['R', '3', '5', '7'], 'guide' => [1, 3], 'scale' => 'Ionian', 'family' => 'major', 'name' => '메이저 7th'],
+    'dim7' => ['intervals' => [0, 3, 6, 9], 'labels' => ['R', 'b3', 'b5', 'bb7'], 'guide' => [1, 3], 'scale' => 'Whole-Half Diminished', 'family' => 'diminished', 'name' => '디미니시드 7th'],
+    'm7b5' => ['intervals' => [0, 3, 6, 10], 'labels' => ['R', 'b3', 'b5', 'b7'], 'guide' => [1, 3], 'scale' => 'Locrian', 'family' => 'half-diminished', 'name' => '하프 디미니시드'],
+    '7alt' => ['intervals' => [0, 4, 7, 10], 'labels' => ['R', '3', '5', 'b7'], 'guide' => [1, 3], 'scale' => 'Altered', 'family' => 'dominant', 'name' => '얼터드 도미넌트'],
+    '7#5' => ['intervals' => [0, 4, 8, 10], 'labels' => ['R', '3', '#5', 'b7'], 'guide' => [1, 3], 'scale' => 'Altered', 'family' => 'dominant', 'name' => '어그먼트 도미넌트'],
+    '6' => ['intervals' => [0, 4, 7, 9], 'labels' => ['R', '3', '5', '6'], 'guide' => [1, 3], 'scale' => 'Ionian', 'family' => 'major', 'name' => '식스th (6)'],
+    'm6' => ['intervals' => [0, 3, 7, 9], 'labels' => ['R', 'b3', '5', '6'], 'guide' => [1, 3], 'scale' => 'Dorian', 'family' => 'minor', 'name' => '마이너 6th'],
+    'm' => ['intervals' => [0, 3, 7], 'labels' => ['R', 'b3', '5'], 'guide' => [1, 2], 'scale' => 'Aeolian', 'family' => 'minor', 'name' => '마이너 트라이어드'],
+    'maj' => ['intervals' => [0, 4, 7], 'labels' => ['R', '3', '5'], 'guide' => [1, 2], 'scale' => 'Ionian', 'family' => 'major', 'name' => '메이저 트라이어드'],
+    'dim' => ['intervals' => [0, 3, 6], 'labels' => ['R', 'b3', 'b5'], 'guide' => [1, 2], 'scale' => 'Whole-Half Diminished', 'family' => 'diminished', 'name' => '디미니시드 트라이어드'],
+    '7sus' => ['intervals' => [0, 5, 7, 10], 'labels' => ['R', '4', '5', 'b7'], 'guide' => [1, 3], 'scale' => 'Mixolydian', 'family' => 'dominant', 'name' => '서스 도미넌트'],
+    '7b5' => ['intervals' => [0, 4, 6, 10], 'labels' => ['R', '3', 'b5', 'b7'], 'guide' => [1, 3], 'scale' => 'Whole Tone', 'family' => 'dominant', 'name' => 'b5 도미넌트'],
+    'add9' => ['intervals' => [0, 4, 7, 2], 'labels' => ['R', '3', '5', '9'], 'guide' => [1, 2], 'scale' => 'Ionian', 'family' => 'major', 'name' => '애드9'],
 ];
 
 const JGA_SCALES = [
@@ -120,19 +128,28 @@ function jga_parse_chord(string $symbol): array
     $quality = 'maj7';
     $rules = [
         ['m7b5', 'm7b5'], ['ø', 'm7b5'], ['half-dim', 'm7b5'],
-        ['dim7', 'dim7'], ['o7', 'dim7'], ['°7', 'dim7'], ['dim', 'dim7'], ['°', 'dim7'],
+        ['dim7', 'dim7'], ['o7', 'dim7'], ['°7', 'dim7'],
         ['7alt', '7alt'], ['alt', '7alt'],
         ['7#5', '7#5'], ['7+5', '7#5'], ['aug7', '7#5'],
-        ['maj7', 'maj7'], ['ma7', 'maj7'], ['Δ7', 'maj7'], ['Δ', 'maj7'], ['M7', 'maj7'],
-        ['min7', 'm7'], ['m7', 'm7'], ['-7', 'm7'], ['m9', 'm7'], ['m6', 'm7'], ['min', 'm7'], ['m', 'm7'], ['-', 'm7'],
-        ['maj9', 'maj7'], ['maj', 'maj7'], ['add9', 'maj7'], ['6', 'maj7'],
-        ['13', '7'], ['11', '7'], ['9', '7'], ['7sus4', '7'], ['sus4', '7'], ['sus', '7'], ['7b5', '7'], ['7', '7'],
+        ['maj9', 'maj7'], ['maj7', 'maj7'], ['ma7', 'maj7'], ['Δ7', 'maj7'], ['Δ', 'maj7'], ['M7', 'maj7'], ['maj', 'maj'],
+        ['min7', 'm7'], ['m7', 'm7'], ['-7', 'm7'], ['m9', 'm7'],
+        ['min6', 'm6'], ['m6', 'm6'],
+        ['add9', 'add9'],
+        ['7sus4', '7sus'], ['7sus', '7sus'], ['sus4', '7sus'], ['sus2', '7sus'], ['sus', '7sus'],
+        ['7b5', '7b5'],
+        ['dim', 'dim'], ['°', 'dim'],
+        ['min', 'm'], ['m', 'm'], ['-', 'm'],
+        ['13', '7'], ['11', '7'], ['9', '7'], ['7', '7'],
+        ['6', '6'],
     ];
     foreach ($rules as [$needle, $q]) {
         if ($restLower === $needle || ($needle !== '' && str_starts_with($restLower, $needle))) {
             $quality = $q;
             break;
         }
+    }
+    if ($quality === 'maj7' && $restLower === '') {
+        $quality = 'maj';   // 아무 표기 없는 기본 트라이어드
     }
     $alt = [];
     foreach (['alt', 'b9', '#9', '#11', 'b13', '#5', 'b5', '13', '9', '6'] as $t) {
@@ -154,6 +171,12 @@ function jga_parse_chord(string $symbol): array
     ];
 }
 
+/** 도수 라벨('b3','5','6','b7','9','11','13')에서 음이름 계산용 도수를 얻는다 */
+function jga_degree_of(string $label): int
+{
+    return preg_match('/(\d+)/', $label, $m) ? (int) $m[1] : 1;
+}
+
 function jga_chord_tones(string $symbol): array
 {
     $p = jga_parse_chord($symbol);
@@ -161,7 +184,7 @@ function jga_chord_tones(string $symbol): array
     $tones = [];
     foreach ($q['intervals'] as $i => $semis) {
         $tones[] = [
-            'name' => jga_spell($p['root'], $semis, [1, 3, 5, 7][$i]),
+            'name' => jga_spell($p['root'], $semis, jga_degree_of($q['labels'][$i])),
             'interval' => $q['labels'][$i],
             'semis' => $semis,
             'pc' => (jga_pc($p['root']) + $semis) % 12,
@@ -170,12 +193,19 @@ function jga_chord_tones(string $symbol): array
     return $tones;
 }
 
+const JGA_SCALE_DEGREES = [
+    'Whole-Half Diminished' => [1, 2, 3, 4, 5, 6, 6, 7],
+    'Half-Whole Diminished' => [1, 2, 3, 3, 4, 5, 6, 7],
+    'Major Bebop' => [1, 2, 3, 4, 5, 6, 7, 7],
+];
+
 function jga_scale_notes(string $root, string $scale): array
 {
     $ivs = JGA_SCALES[$scale] ?? JGA_SCALES['Ionian'];
+    $degs = JGA_SCALE_DEGREES[$scale] ?? [1, 2, 3, 4, 5, 6, 7, 8];
     $out = [];
     foreach ($ivs as $i => $semis) {
-        $out[] = jga_spell($root, $semis, $i < 7 ? $i + 1 : 8);
+        $out[] = jga_spell($root, $semis, $degs[$i] ?? ($i + 1));
     }
     return $out;
 }
@@ -184,9 +214,10 @@ function jga_guide_tones(string $symbol): array
 {
     $p = jga_parse_chord($symbol);
     $q = JGA_QUALITIES[$p['quality']];
+    $g = $q['guide'] ?? [1, 3];
     return [
-        jga_spell($p['root'], $q['intervals'][1], 3),
-        jga_spell($p['root'], $q['intervals'][3], 7),
+        jga_spell($p['root'], $q['intervals'][$g[0]], jga_degree_of($q['labels'][$g[0]])),
+        jga_spell($p['root'], $q['intervals'][$g[1]], jga_degree_of($q['labels'][$g[1]])),
     ];
 }
 
@@ -219,16 +250,37 @@ function jga_roman(int $rootPc, string $quality, int $tonicPc): string
         case 'm7b5':
             $roman = strtolower($roman) . ($quality === 'm7b5' ? '7b5' : '7');
             break;
+        case 'm':
+            $roman = strtolower($roman);
+            break;
+        case 'm6':
+            $roman = strtolower($roman) . '6';
+            break;
+        case '6':
+            $roman .= '6';
+            break;
         case 'dim7':
             $roman = strtolower($roman) . '°7';
+            break;
+        case 'dim':
+            $roman = strtolower($roman) . '°';
             break;
         case '7':
         case '7alt':
         case '7#5':
-            $roman .= $quality === '7alt' ? '7alt' : ($quality === '7#5' ? '7#5' : '7');
+        case '7b5':
+            $roman .= $quality === '7alt' ? '7alt' : ($quality === '7#5' ? '7#5' : ($quality === '7b5' ? '7b5' : '7'));
+            break;
+        case '7sus':
+            $roman .= '7sus';
             break;
         case 'maj7':
             $roman .= 'maj7';
+            break;
+        case 'maj':
+            break;
+        case 'add9':
+            $roman .= 'add9';
             break;
     }
     return $roman;
