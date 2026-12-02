@@ -1116,6 +1116,12 @@
       state.prefs.speedTrainer = this.checked;
       savePrefs();
       if (this.checked) {
+        /* 현재 템포가 이미 목표 이상이면 목표를 +10%(최대 120%)로 올려 둔다 */
+        if (tempoPct() >= stTarget()) {
+          state.prefs.stTarget = Math.min(120, tempoPct() + 10);
+          if ($("st-target")) $("st-target").value = String(state.prefs.stTarget);
+          savePrefs();
+        }
         if (!$("loop-on").checked) {
           $("loop-on").checked = true;
           applyLoop();
