@@ -48,15 +48,50 @@
     return midi;
   }
 
-  /** 다음 코드 루트로 반음 접근하는 베이스 음 */
-  function approachMidi(rootMidi, nextRootName) {
-    var target = rootMidiFor(nextRootName || "C", 36);
-    var cand = target > rootMidi ? target - 1 : target + 1;
-    cand = fitNear(cand, rootMidi);
-    var guard = 0;
-    while ((cand < 33 || cand > 58) && guard++ < 3) cand += cand < 33 ? 12 : -12;
-    return cand;
+  /* ================================================================
+   * 베이스 라인 — 워킹(스윙) / 투필(보사노바)
+   * ----------------------------------------------------------------
+   * 실제 콘트라베이스처럼 33(A1)~55(G3) 안에서 순차로 움직이고,
+   * 마디의 마지막 박은 **다음 마디 코드**의 근음으로 접근한다.
+   * 다음 코드가 없거나 같은 근음이면 반음 위(root+1) 대신 화성음(5도·b7·3도).
+   * ============================================================== */
+
+  var BASS_LO = 33;          /* A1 */
+  var BASS_HI = 55;          /* G3 */
+  var ROOT_LO = 33;          /* A1 */
+  var ROOT_HI = 55;          /* G3 */
+  var FIFTH_CEIL = 52;       /* 5도는 E3 위로 올리지 않는다 (라인이 너무 높아지지 않게) */
+  var FIRST_ROOT_REF = 41;   /* 곡 첫 근음의 기준 (F2) */
+
+  function mod12(n) { return ((Number(n) % 12) + 12) % 12; }
+  function pcOf(name) { return mod12(JGA.pc(name)); }
+
+  /** lo~hi 사이에서 pc 음이름을 갖는 모든 MIDI */
+  function pcMidis(pc, lo, hi) {
+    var out = [];
+    var target = mod12(pc);
+    for (var m = lo; m <= hi; m++) if (mod12(m) === target) out.push(m);
+    return out;
   }
+
+  /** lo~hi 안에서 ref 에 가장 가까운 pc 음 */
+  function nearestPc(pc, ref, lo, hi) {
+    var list = pcMidis(pc, lo == null ? BASS_LO : lo, hi == null ? BASS_HI : hi);
+    if (!list.length) return null;
+    var best = list[0], bestD = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var d = Math.abs(list[i] - ref);
+      if (d < bestD) { bestD = d; best = list[i]; }
+    }
+    return best;
+  }
+
+  function qualityFor(symbol) {
+    var p = JGA.parseChord(symbol);
+    return { p: p, q: JGA.QUALITIES[p.quality] || JGA.QUALITIES.maj7 };
+  }
+
+  function tonePc(rootPc, iv) { return mod12(rootPc + iv); }
 
   /** 슬래시 코드의 베이스음(예: Am/G# → G#, Fm7/C → C) */
   function bassRootName(symbol) {
@@ -64,32 +99,230 @@
     return p.bass || p.root;
   }
 
-  /** 워킹 베이스: 한 코드 구간(마디 안 일부일 수 있음)의 4분음표 라인 */
-  function bassLine(symbol, beats, opts) {
-    opts = opts || {};
-    var p = JGA.parseChord(symbol);
-    var q = JGA.QUALITIES[p.quality] || JGA.QUALITIES.maj7;
-    /* 슬래시 코드는 적힌 베이스음을 근음으로 친다 (예전엔 루트를 쳐서 화음과 어긋났다) */
-    var root = rootMidiFor(bassRootName(symbol), 36);
-    var out = [];
-    var third = fitNear(root + q.intervals[1], root);
-    var seventh = fitNear(root + q.intervals[3], root);
-    var mid = ((opts.barIndex || 0) % 2 === 0) ? third : seventh;
-    if (beats >= 4) {
-      out.push({ beat: 0, midi: root, dur: 0.95 });
-      out.push({ beat: 1, midi: fitNear(root + q.intervals[2], root), dur: 0.95 });
-      out.push({ beat: 2, midi: mid, dur: 0.95 });
-    } else if (beats >= 3) {
-      out.push({ beat: 0, midi: root, dur: 0.95 });
-      out.push({ beat: 1, midi: fitNear(root + q.intervals[2], root), dur: 0.95 });
-    } else if (beats >= 2) {
-      out.push({ beat: 0, midi: root, dur: 0.95 });
-    } else {
-      out.push({ beat: 0, midi: root, dur: Math.max(0.4, beats * 0.9) });
+  /** 근음 자리 — 이전 베이스 음에서 가까운 옥타브 (없으면 곡 기준음 근처) */
+  function placeRoot(rootName, prevMidi) {
+    var ref = prevMidi == null ? FIRST_ROOT_REF : prevMidi;
+    var m = nearestPc(pcOf(rootName), ref, ROOT_LO, ROOT_HI);
+    if (m == null) m = rootMidiFor(rootName, 36);
+    return m;
+  }
+
+  /** 5도 — 위로, 너무 높아지면 아래로 */
+  function fifthOf(root, q) {
+    var iv = q.intervals[2] == null ? 7 : q.intervals[2];
+    var up = root + iv;
+    if (up <= FIFTH_CEIL) return up;
+    var down = root - (12 - iv);
+    return down >= BASS_LO ? down : up - 12;
+  }
+
+  /** 다음 코드 근음으로의 접근음 (반음·온음). 다음 코드가 없거나 같은 근음이면 null */
+  function approachNote(symbol, prevMidi, nextSymbol) {
+    if (!nextSymbol) return null;
+    var curPc = pcOf(bassRootName(symbol));
+    var nextPc = pcOf(bassRootName(nextSymbol));
+    if (nextPc === curPc) return null;                 /* 같은 근음 반복 → 화성음으로 */
+    var target = nearestPc(nextPc, prevMidi, ROOT_LO, ROOT_HI);
+    if (target == null) return null;
+    var cands = [target - 1, target + 1, target - 2, target + 2].filter(function (m) {
+      return m >= BASS_LO && m <= BASS_HI;
+    });
+    if (!cands.length) return null;
+    var best = null, bestScore = Infinity;
+    cands.forEach(function (m) {
+      var d = Math.abs(m - prevMidi);
+      var score = Math.abs(m - target) === 1 ? 0 : 1.2;   /* 반음 접근이 가장 자연스럽다 */
+      score += d * 0.15;                                  /* 가까운 음 우선 */
+      if (m === prevMidi) score += 2;                      /* 같은 음 반복 회피 */
+      if (d > 6) score += (d - 6) * 1.2;                   /* 큰 도약 감점 */
+      if (score < bestScore) { bestScore = score; best = m; }
+    });
+    return best;
+  }
+
+  /** 다음 코드가 없거나 같은 근음일 때: 5도·b7·3도·옥타브 근음 중 자연스러운 화성음 */
+  function closeWithTone(symbol, prevMidi, usedPcs, preferRoot) {
+    var info = qualityFor(symbol);
+    var rootPc = pcOf(bassRootName(symbol));
+    var order = [2, 3, 1, 0];
+    if (preferRoot) order = [0, 2, 3, 1];
+    var best = null, bestScore = Infinity;
+    order.forEach(function (idx, rank) {
+      var iv = info.q.intervals[idx];
+      if (iv == null) return;
+      var pc = tonePc(rootPc, iv);
+      var m = nearestPc(pc, prevMidi, BASS_LO, BASS_HI);
+      if (m == null) return;
+      var d = Math.abs(m - prevMidi);
+      var score = d + rank * 0.8;
+      if (preferRoot && pc === rootPc) score -= 1.4;
+      if (usedPcs && usedPcs.indexOf(pc) !== -1) score += 4;
+      if (d === 0) score += 6;
+      if (d > 7) score += (d - 7) * 2;
+      if (score < bestScore) { bestScore = score; best = m; }
+    });
+    return best == null ? prevMidi : best;
+  }
+
+  /** 2박짜리 코드의 2박: 5도 또는 3도 — 다음 코드 근음과 반음·온음으로 이어지는 쪽 */
+  function twoBeatTone(symbol, root, q, nextSymbol) {
+    var rootPc = mod12(root);
+    var nextPc = nextSymbol ? pcOf(bassRootName(nextSymbol)) : null;
+    var target = nextPc == null ? null : nearestPc(nextPc, root, ROOT_LO, ROOT_HI);
+    var best = null, bestScore = Infinity;
+    [2, 1].forEach(function (idx, rank) {
+      var iv = q.intervals[idx];
+      if (iv == null) return;
+      var pc = tonePc(rootPc, iv);
+      if (pc === rootPc) return;
+      var m = nearestPc(pc, root, BASS_LO, BASS_HI);
+      if (m == null) return;
+      var score = rank * 1.1;                       /* 5도 먼저, 3도 다음 */
+      if (target != null) {
+        var step = Math.abs(m - target);
+        if (step <= 2) score -= 1.5;                /* 다음 근음과 반음·온음 */
+        else if (step <= 4) score -= 0.4;
+        else score += (step - 4) * 0.6;
+      }
+      var d = Math.abs(m - root);
+      if (d === 0) score += 6;
+      if (d > 7) score += (d - 7) * 2;
+      if (score < bestScore) { bestScore = score; best = m; }
+    });
+    return best == null ? fifthOf(root, q) : best;
+  }
+
+  /** 스윙 워킹 베이스 — 1박 루트 · 2박 5도 · 3박 3/7도 · 마지막 박 다음 근음 접근 */
+  function walkLine(symbol, beats, opts) {
+    var q = qualityFor(symbol).q;
+    var root = placeRoot(bassRootName(symbol), opts.prevMidi);
+    var out = [{ beat: 0, midi: root, dur: 0.95 }];
+    if (beats <= 1.05) return out;
+
+    if (beats <= 2.05) {
+      /* 2박 코드: 1박 루트 → 2박 코드톤 (반음 충돌 어프로치 금지) */
+      var second = opts.final
+        ? placeRoot(bassRootName(symbol), root)
+        : twoBeatTone(symbol, root, q, opts.nextRoot);
+      out.push({ beat: beats - 1, midi: second, dur: 0.95, approach: !!opts.final });
       return out;
     }
-    out.push({ beat: beats - 1, midi: approachMidi(root, opts.nextRoot ? bassRootName(opts.nextRoot) : bassRootName(symbol)), dur: 0.95, approach: true });
+
+    var rootPc = mod12(root);
+    var fifth = fifthOf(root, q);
+    out.push({ beat: 1, midi: fifth, dur: 0.95 });
+    var usedPcs = [rootPc, mod12(fifth)];
+    var prev = fifth;
+
+    if (beats >= 4) {
+      /* 3박: 3도 또는 7도(가이드톤)를 앞 음에서 가까운 쪽으로 */
+      var thirdIv = q.intervals[1];
+      var seventhIv = q.intervals[3];
+      var thirdPc = thirdIv == null ? null : tonePc(rootPc, thirdIv);
+      var seventhPc = seventhIv == null ? null : tonePc(rootPc, seventhIv);
+      var evenBar = (Math.floor(opts.barIndex || 0) % 2 === 0);
+      var wantPc = evenBar ? thirdPc : seventhPc;
+      var altPc = evenBar ? seventhPc : thirdPc;
+      if (wantPc == null) wantPc = altPc;
+      if (altPc == null) altPc = wantPc;
+      var guide = null, guideScore = Infinity;
+      [[wantPc, 0], [altPc, 0.9]].forEach(function (pair) {
+        var pc = pair[0];
+        if (pc == null || pc === rootPc || pc === mod12(fifth)) return;
+        var m = nearestPc(pc, prev, BASS_LO, BASS_HI);
+        if (m == null) return;
+        var d = Math.abs(m - prev);
+        var score = d + pair[1];
+        if (d === 0) score += 6;
+        if (d > 7) score += (d - 7) * 2;
+        if (score < guideScore) { guideScore = score; guide = m; }
+      });
+      if (guide == null) guide = fifthOf(root, q);
+      out.push({ beat: 2, midi: guide, dur: 0.95 });
+      usedPcs.push(mod12(guide));
+      prev = guide;
+
+      /* 마디가 5박 이상이면 남는 박은 화성음으로 채운다 */
+      var fillIdx = 1;
+      for (var b = 3; b <= beats - 2 + 1e-9; b++) {
+        var ivs = q.intervals;
+        var iv = ivs[(fillIdx % (ivs.length - 1)) + 1];
+        fillIdx++;
+        var fm = nearestPc(tonePc(rootPc, iv == null ? 7 : iv), prev, BASS_LO, BASS_HI);
+        if (fm == null || fm === prev) fm = prev < BASS_HI - 2 ? prev + 2 : prev - 2;
+        out.push({ beat: b, midi: fm, dur: 0.95 });
+        prev = fm;
+      }
+    }
+
+    /* 마지막 박 = 다음 마디 코드로의 접근음 (곡 끝이면 근음으로 착지) */
+    var lastBeat = beats - 1;
+    var approach;
+    if (opts.final) approach = placeRoot(bassRootName(symbol), prev);
+    else approach = approachNote(symbol, prev, opts.nextRoot);
+    if (approach == null) approach = closeWithTone(symbol, prev, usedPcs, !!opts.final);
+    out.push({ beat: lastBeat, midi: approach, dur: 0.95, approach: true });
     return out.sort(function (a, b) { return a.beat - b.beat; });
+  }
+
+  /** 보사노바 베이스 — 1박 루트(점4분) + 5도 8분음표의 투필 패턴 */
+  function bossaLine(symbol, beats, opts) {
+    var q = qualityFor(symbol).q;
+    var root = placeRoot(bassRootName(symbol), opts.prevMidi);
+    var fifth = fifthOf(root, q);
+    var out = [];
+    if (beats >= 4) {
+      out.push({ beat: 0, midi: root, dur: Math.min(1.45, beats * 0.9) });
+      out.push({ beat: 2.5, midi: fifth, dur: 0.45 });
+      var tail = opts.final
+        ? placeRoot(bassRootName(symbol), fifth)
+        : approachNote(symbol, fifth, opts.nextRoot);
+      if (tail == null) tail = closeWithTone(symbol, fifth, [mod12(root), mod12(fifth)], !!opts.final);
+      out.push({ beat: 3.5, midi: tail, dur: 0.45, approach: true });
+    } else if (beats >= 2.5) {
+      out.push({ beat: 0, midi: root, dur: Math.min(1.4, beats * 0.9) });
+      out.push({ beat: 1.5, midi: fifth, dur: 0.45 });
+    } else if (beats >= 1.5) {
+      out.push({ beat: 0, midi: root, dur: 0.95 });
+      out.push({ beat: 1, midi: fifth, dur: 0.45 });
+    } else {
+      out.push({ beat: 0, midi: root, dur: Math.max(0.4, beats * 0.9) });
+    }
+    /* 곡(구간) 마지막 코드는 근음으로 착지 */
+    if (opts.final && out.length > 1) {
+      out[out.length - 1].midi = placeRoot(bassRootName(symbol), out[out.length - 2].midi);
+    }
+    return out;
+  }
+
+  /** 한 코드 구간(마디 안 일부일 수 있음)의 베이스 라인 */
+  function bassLine(symbol, beats, opts) {
+    opts = opts || {};
+    beats = Number(beats) || 4;
+    var line = (opts.groove === "bossa") ? bossaLine(symbol, beats, opts) : walkLine(symbol, beats, opts);
+    /* 음역 보정 — 어떤 경우에도 A1(33)~G3(55) 밖으로 나가지 않는다 */
+    line.forEach(function (e) {
+      while (e.midi < BASS_LO) e.midi += 12;
+      while (e.midi > BASS_HI) e.midi -= 12;
+    });
+    return line.sort(function (a, b) { return a.beat - b.beat; });
+  }
+
+  /** 다음 코드 루트로 반음 접근하는 베이스 음 (외부 호환용) */
+  function approachMidi(rootMidi, nextRootName) {
+    var nextPc = pcOf(nextRootName || "C");
+    if (nextPc === mod12(rootMidi)) {
+      /* 같은 근음이면 반음 위(root+1) 대신 5도로 */
+      var f = rootMidi + 7;
+      return f <= BASS_HI ? f : rootMidi - 5;
+    }
+    var target = nearestPc(nextPc, rootMidi, ROOT_LO, ROOT_HI);
+    if (target == null) return fitNear(rootMidi + 7, rootMidi);
+    var cand = target > rootMidi ? target - 1 : target + 1;
+    cand = fitNear(cand, rootMidi);
+    var guard = 0;
+    while ((cand < BASS_LO || cand > BASS_HI) && guard++ < 3) cand += cand < BASS_LO ? 12 : -12;
+    return cand;
   }
 
   /** 드럼 한 마디 */
@@ -141,8 +374,13 @@
     return midis.sort(function (a, b) { return a - b; });
   }
 
-  /** 한 마디(코드 1~3개)의 전체 이벤트 — beat 는 마디 안 기준 */
-  function buildBarEvents(bar, barIndex, groove) {
+  /**
+   * 한 마디(코드 1~3개)의 전체 이벤트 — beat 는 마디 안 기준
+   * opts.nextChord: 다음 마디 첫 코드 심볼 (마디 마지막 코드의 어프로치 대상)
+   * opts.prevMidi : 앞 마디에서 이어진 베이스 음 (순차 진행용)
+   */
+  function buildBarEvents(bar, barIndex, groove, opts) {
+    opts = opts || {};
     var beats = Number(bar.beats) || 4;
     var chords = (bar.chords || []).filter(function (c) { return c && c.symbol; });
     if (!chords.length) return [];
@@ -151,12 +389,22 @@
     drumBar(groove, barIndex, beats).forEach(function (e) {
       events.push({ beat: e.beat, type: "drum", kind: e.kind, accent: !!e.accent, dur: e.dur });
     });
+    var prevBass = opts.prevMidi == null ? null : opts.prevMidi;
     chords.forEach(function (c, i) {
       var start = Number(c.beat) || 0;
       var end = i + 1 < chords.length ? (Number(chords[i + 1].beat) || 0) : beats;
       var span = Math.max(0.5, end - start);
-      var nextRoot = i + 1 < chords.length ? chords[i + 1].symbol : chords[0].symbol;
-      bassLine(c.symbol, span, { barIndex: barIndex + i, nextRoot: nextRoot }).forEach(function (e) {
+      /* 마디 마지막 코드는 '다음 마디의 첫 코드'로 접근한다 (자기 자신으로 돌아오지 않음) */
+      var nextRoot = i + 1 < chords.length ? chords[i + 1].symbol : (opts.nextChord || null);
+      var line = bassLine(c.symbol, span, {
+        barIndex: barIndex + i,
+        nextRoot: nextRoot,
+        groove: groove,
+        prevMidi: prevBass,
+        final: !!(opts.finalBar && !nextRoot)
+      });
+      if (line.length) prevBass = line[line.length - 1].midi;
+      line.forEach(function (e) {
         events.push({ beat: start + e.beat, type: "bass", midi: e.midi, dur: Math.min(e.dur, span - e.beat) });
       });
       if (i === 0) {
@@ -170,12 +418,28 @@
     return events.sort(function (a, b) { return a.beat - b.beat; });
   }
 
+  /** 마디의 첫 코드 심볼 */
+  function firstChordSymbol(bar) {
+    if (!bar) return null;
+    var cs = (bar.chords || []).filter(function (c) { return c && c.symbol; })
+      .slice().sort(function (a, b) { return (a.beat || 0) - (b.beat || 0); });
+    return cs.length ? cs[0].symbol : null;
+  }
+
   /** 플레이리스트(마디 배열) 전체 이벤트 — beat 는 플레이리스트 시작 기준 */
   function buildEvents(bars, groove) {
     var out = [];
     var offset = 0;
+    var prevMidi = null;
     (bars || []).forEach(function (bar, i) {
-      buildBarEvents(bar, i, groove).forEach(function (e) {
+      var evs = buildBarEvents(bar, i, groove, {
+        nextChord: firstChordSymbol(bars[i + 1]),
+        prevMidi: prevMidi,
+        finalBar: i === (bars || []).length - 1
+      });
+      var bass = evs.filter(function (e) { return e.type === "bass"; });
+      if (bass.length) prevMidi = bass[bass.length - 1].midi;
+      evs.forEach(function (e) {
         out.push(Object.assign({}, e, { beat: e.beat + offset }));
       });
       offset += Number(bar.beats) || 4;
