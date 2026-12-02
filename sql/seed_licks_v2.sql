@@ -901,12 +901,6 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11010, 33, 'Jazz Blues in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11010);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11011, 36, 'm7 Solo Line (Dorian)' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11011);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11016, 36, 'm7 Solo Line (Dorian)' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11016);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11018, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11018);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
@@ -922,19 +916,19 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11024, 21, 'Octave Line Blues in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11024);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11025, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+SELECT 11025, 36, 'm7 Solo Line (Dorian)' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11025);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11026, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11026);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11027, 36, 'm7 Solo Line (Dorian)' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11027);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11028, 26, 'Minor ii-V-i Diminished' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11028);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 11032, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
+SELECT 11031, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11031);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 11032, 36, 'm7 Solo Line (Dorian)' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 11032);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 11101, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL
@@ -2215,9 +2209,6 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13302, 31, 'Tritone Substitution ii-V-I' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13302);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13303, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13303);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13304, 37, 'Dorian Vamp' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13304);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
@@ -2230,16 +2221,19 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13307, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13307);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13308, 39, 'ii-V Sequence' FROM DUAL
+SELECT 13308, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13308);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13309, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13309);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13309, 21, 'Octave Line Blues in F' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13309);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13310, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13310);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13310, 21, 'Octave Line Blues in F' FROM DUAL
+SELECT 13310, 33, 'Jazz Blues in F' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13310);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13311, 36, 'm7 Solo Line (Dorian)' FROM DUAL
@@ -2254,22 +2248,16 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13318, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13318);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13319, 31, 'Tritone Substitution ii-V-I' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13319);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13320, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13320);
-INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13321, 39, 'ii-V Sequence' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13321);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13323, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13323);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13325, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
-WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13325);
+SELECT 13324, 39, 'ii-V Sequence' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13324);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13325, 33, 'Jazz Blues in F' FROM DUAL
+SELECT 13325, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13325);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13326, 20, 'ii-V-I Zone Run in Bb' FROM DUAL
@@ -2281,7 +2269,10 @@ INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13328, 36, 'm7 Solo Line (Dorian)' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13328);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
-SELECT 13332, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+SELECT 13329, 31, 'Tritone Substitution ii-V-I' FROM DUAL
+WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13329);
+INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
+SELECT 13332, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL
 WHERE EXISTS (SELECT 1 FROM measures WHERE id = 13332);
 INSERT IGNORE INTO measure_licks (measure_id, lick_id, note)
 SELECT 13401, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL

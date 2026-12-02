@@ -200,8 +200,9 @@ def chord_tones(symbol):
     root, quality, bass, rest, alt = chord_parts(symbol)
     q = QUALITIES[quality]
     tones = []
-    for iv, deg in zip(q["intervals"], q["degrees"]):
-        tones.append(dict(name=spell(root, iv, deg), interval=INTERVAL_NAMES[iv], degree=deg))
+    for iv, deg, label in zip(q["intervals"], q["degrees"], q["labels"]):
+        # 라벨은 코드 성질표를 그대로 쓴다 (6도 화음의 6, sus의 4 등)
+        tones.append(dict(name=spell(root, iv, deg), interval=label, degree=deg))
     return root, quality, tones
 
 
