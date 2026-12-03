@@ -26,6 +26,8 @@
   var LOOKAHEAD = 0.18;
   var TICK_MS = 25;
   var A = (typeof window !== "undefined" && window.JGA) ? window.JGA.Audio : null;
+  var M = null;
+  try { M = (JGA && JGA.Melody) || (typeof require === "function" ? require("./melody.js") : null); } catch (e) { M = null; }
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -711,7 +713,8 @@
   }
 
   /** 플레이리스트(마디 배열) 전체 이벤트 — beat 는 플레이리스트 시작 기준 */
-  function buildEvents(bars, groove) {
+  function buildEvents(bars, groove, opts) {
+    opts = opts || {};
     var out = [];
     var offset = 0;
     var prevMidi = null;
@@ -732,7 +735,22 @@
       });
       offset += Number(bar.beats) || 4;
     });
-    return out;
+    /* 멜로디 — 반주 이벤트를 먼저 만든 뒤, 반음 충돌을 피해 얹는다 */
+    if (opts.melody !== false && M && bars && bars.length) {
+      var mel = buildMelody(bars, groove, opts);
+      mel = M.avoidClashes(mel, out, bars, opts.transpose || 0);
+      mel.forEach(function (n) {
+        out.push({ beat: n.b, type: "melody", midi: n.n, dur: n.d, vel: n.v, hum: 0 });
+      });
+    }
+    return out.sort(function (a, b) { return a.beat - b.beat; });
+  }
+
+  /** 코드 차트 → 테마 멜로디 (순수) */
+  function buildMelody(bars, groove, opts) {
+    if (!M) return [];
+    opts = opts || {};
+    return M.build(bars, { groove: groove, seed: opts.seed || "jazz", tempo: opts.tempo, transpose: opts.transpose || 0 });
   }
 
   function totalBeatsOf(bars) {
@@ -766,7 +784,10 @@
     bars: [],
     bpm: 120,
     groove: "swing",
-    mix: { drums: true, bass: true, comp: true, volumes: { drums: 0.85, bass: 0.9, comp: 0.7 } },
+    seed: "jazz",
+    songTempo: 120,
+    transpose: 0,
+    mix: { drums: true, bass: true, comp: true, melody: true, volumes: { drums: 0.85, bass: 0.9, comp: 0.7, melody: 0.78 } },
     playing: false,
     loop: false,
     countIn: false,
@@ -811,7 +832,8 @@
     state.gains = {
       drums: mk((state.mix.drums ? 1 : 0) * (v.drums == null ? 0.85 : v.drums)),
       bass: mk((state.mix.bass ? 1 : 0) * (v.bass == null ? 0.9 : v.bass)),
-      comp: mk((state.mix.comp ? 1 : 0) * (v.comp == null ? 0.7 : v.comp))
+      comp: mk((state.mix.comp ? 1 : 0) * (v.comp == null ? 0.7 : v.comp)),
+      melody: mk((state.mix.melody ? 1 : 0) * (v.melody == null ? 0.78 : v.melody))
     };
   }
 
@@ -829,6 +851,7 @@
     set("drums", state.mix.drums, v.drums == null ? 0.85 : v.drums);
     set("bass", state.mix.bass, v.bass == null ? 0.9 : v.bass);
     set("comp", state.mix.comp, v.comp == null ? 0.7 : v.comp);
+    set("melody", state.mix.melody, v.melody == null ? 0.78 : v.melody);
   }
 
   function noiseBuffer(c) {
@@ -992,6 +1015,51 @@
     });
   }
 
+  /* ---- 멜로디 (따뜻한 재즈 기타/혼 리드) ----
+   * 컴핑보다 한 옥타브 위에서 노래하도록 벨로시티·로우패스·비브라토를 잡는다.
+   * 기음과 2배음은 정확한 정수 배율 — 맥놀이(음정 흔들림) 없음. */
+  function vMelody(midi, when, dur, dest, vel) {
+    var c = ctx();
+    var v = clampVel(vel, 0.7);
+    var freq = 440 * Math.pow(2, (midi - 69) / 12);
+    var osc = c.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.value = freq;
+    var osc2 = c.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.value = freq * 2;
+    var g2 = c.createGain(); g2.gain.value = 0.12;
+    var lp = c.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(1600 + 2200 * v, when);
+    lp.frequency.exponentialRampToValueAtTime(1200 + 900 * v, when + Math.max(0.25, dur));
+    lp.Q.value = 0.7;
+    /* 비브라토 — 0.18초 뒤부터 5.2Hz, 약 6센트 */
+    var lfo = c.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.value = 5.2;
+    var lg = c.createGain();
+    lg.gain.setValueAtTime(0, when);
+    lg.gain.linearRampToValueAtTime(freq * 0.0035, when + 0.18);
+    lfo.connect(lg);
+    lg.connect(osc.frequency);
+    lg.connect(osc2.frequency);
+    var peak = 0.045 + 0.055 * v;
+    var t = Math.max(0.16, dur);
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(peak, when + 0.022);
+    g.gain.exponentialRampToValueAtTime(peak * 0.78, when + 0.16);
+    g.gain.setValueAtTime(peak * 0.78, when + Math.max(0.16, t * 0.8));
+    g.gain.exponentialRampToValueAtTime(0.0001, when + t + 0.12);
+    osc.connect(lp); osc2.connect(g2); g2.connect(lp);
+    lp.connect(g); g.connect(dest);
+    var stop = when + t + 0.2;
+    osc.start(when); osc2.start(when); lfo.start(when);
+    osc.stop(stop); osc2.stop(stop); lfo.stop(stop);
+    track(osc); track(osc2); track(lfo);
+  }
+
   function playEvent(ev, when) {
     if (!state.gains) return;
     if (ev.type === "drum") {
@@ -1007,6 +1075,9 @@
     } else if (ev.type === "comp") {
       if (!state.mix.comp) return;
       vComp(ev.midis, when, ev.dur, state.gains.comp, ev.vel);
+    } else if (ev.type === "melody") {
+      if (!state.mix.melody) return;
+      vMelody(ev.midi, when, ev.dur, state.gains.melody, ev.vel);
     }
   }
 
@@ -1079,7 +1150,7 @@
     state.playBars = state.bars.slice(from, to + 1);
     state.total = totalBeatsOf(state.playBars);
     state.events = state.events || [];
-    state.events = buildEvents(state.playBars, state.groove);
+    state.events = buildEvents(state.playBars, state.groove, { seed: state.seed, tempo: state.songTempo, transpose: state.transpose });
     state.loop = !!opts.loop;
     state.countIn = !!opts.countIn;
     state.onEnd = opts.onEnd || null;
@@ -1161,7 +1232,7 @@
     if (next === state.groove) return;
     state.groove = next;
     if (state.playBars && state.playBars.length) {
-      state.events = buildEvents(state.playBars, state.groove);
+      state.events = buildEvents(state.playBars, state.groove, { seed: state.seed, tempo: state.songTempo, transpose: state.transpose });
     }
     if (state.playing) {
       var wasLoop = state.loop;
@@ -1188,8 +1259,14 @@
     setBpm: setBpm,
     setGroove: setGroove,
     setMix: setMix,
+    setSeed: function (seed) { state.seed = seed == null ? "jazz" : String(seed); },
+    setSongTempo: function (bpm) { state.songTempo = Math.max(30, Math.min(300, Number(bpm) || 120)); },
+    setTranspose: function (semis) { state.transpose = Math.max(-6, Math.min(6, Math.round(Number(semis) || 0))); },
+    getSeed: function () { return state.seed; },
     setSource: function (bars) { state.bars = bars || []; },
     getGroove: function () { return state.groove; },
+    getGains: function () { return state.gains; },
+    getMix: function () { return state.mix; },
     getBpm: function () { return state.bpm; },
     countBeats: function () { return state.countBeats; },
     /* 순수 함수 (테스트/외부 사용) */
@@ -1207,6 +1284,7 @@
     seeded: seeded,
     buildBarEvents: buildBarEvents,
     buildEvents: buildEvents,
+    buildMelody: buildMelody,
     totalBeatsOf: totalBeatsOf,
     locate: locate
   };

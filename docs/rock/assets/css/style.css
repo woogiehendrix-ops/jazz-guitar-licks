@@ -386,6 +386,14 @@ input[type="range"]::-moz-range-thumb {
 .master-block { display: flex; flex-direction: column; gap: 4px; flex: 0 0 110px; }
 .mini-label { font-size: 11px; color: var(--muted); }
 .master-block input { width: 100%; }
+.melody-block { display: flex; flex-direction: column; gap: 4px; flex: 0 0 auto; }
+.melody-block select {
+  background: var(--panel-2); color: var(--text); border: 1px solid rgba(255, 138, 43, .55);
+  border-radius: 9px; padding: 7px 10px; font-size: 13px; font-weight: 650; font-family: inherit;
+  min-width: 82px;
+}
+.melody-block select:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 720px) { .melody-block { flex: 0 0 auto; } .melody-block select { min-width: 74px; padding: 6px 8px; } }
 
 .loop-row {
   display: flex;

@@ -9,6 +9,7 @@
   var SONGS = window.RGMSONGS;
   var MIDI = window.RGMMIDI;
   var AUDIO = window.RGMAUDIO;
+  var MELODY = window.RGMMELODY;
   var CONFIG = window.RGM_CONFIG || { mode: "static", apiBase: "api/" };
 
   var LS_SONGS = "rgm.songs.v1";
@@ -39,6 +40,7 @@
       speedTrainer: false,
       stTarget: 100,
       liveTrack: "lead",
+      melodyOn: true,
     },
     st: { count: 0, start: 100 },
     live: { notes: [], activeKey: "", els: [], dots: {} },
@@ -288,6 +290,7 @@
   function selectSong(id, opts) {
     var song = songById(id);
     if (!song) return;
+    if (MELODY) MELODY.attach(song);      /* 내장곡·코드 차트 곡에 리드 멜로디 생성 */
     state.song = song;
     state.currentBar = -1;
     /* 곡을 바꾸면 항상 원키(0)로 시작 */
@@ -324,6 +327,8 @@
       var v = state.prefs.volumes[track.id];
       state.player.setTrackVolume(track.id, v === undefined ? (track.volume === undefined ? 0.85 : track.volume) : v);
     });
+    /* 멜로디 콤보상자 상태를 믹서에 반영 */
+    state.player.setMute("melody", !state.prefs.melodyOn);
   }
 
   function renderHeader(song) {
@@ -409,8 +414,8 @@
   function renderTracks(song) {
     var wrap = $("tracks");
     wrap.innerHTML = "";
-    var colors = { lead: "var(--lead)", rhythm: "var(--rhythm)", bass: "var(--bass)", drums: "var(--drums)" };
-    var icons = { lead: "🎸", rhythm: "🎸", bass: "🎵", drums: "🥁" };
+    var colors = { lead: "var(--lead)", rhythm: "var(--rhythm)", melody: "var(--amber, #ffd166)", bass: "var(--bass)", drums: "var(--drums)" };
+    var icons = { lead: "🎸", rhythm: "🎸", melody: "🎶", bass: "🎵", drums: "🥁" };
     (song.tracks || []).forEach(function (track) {
       var el = document.createElement("div");
       el.className = "track";
@@ -437,6 +442,11 @@
         btn.classList.toggle("on-m", on);
         state.player.setMute(id, on);
         btn.closest(".track").classList.toggle("muted", on);
+        if (id === "melody") {
+          state.prefs.melodyOn = !on;
+          if ($("melody-toggle")) $("melody-toggle").value = on ? "off" : "on";
+          savePrefs();
+        }
       });
     });
     wrap.querySelectorAll("[data-solo]").forEach(function (btn) {
@@ -759,6 +769,7 @@
     $("tempo-pct").textContent = state.prefs.tempo + "%";
     $("tempo-bpm").textContent = Math.round((song.tempo || 100) * (state.prefs.tempo / 100)) + " BPM";
     $("master").value = Math.round(state.prefs.master * 100);
+    if ($("melody-toggle")) $("melody-toggle").value = state.prefs.melodyOn ? "on" : "off";
     $("show-lead").checked = state.prefs.showLead;
     $("show-rhythm").checked = state.prefs.showRhythm;
     $("autoscroll").checked = state.prefs.autoscroll;
@@ -1078,6 +1089,22 @@
       savePrefs();
       state.player.setMasterVolume(state.prefs.master);
     });
+
+    /* 멜로디 켜기/끄기 콤보상자 — 재생 중에도 즉시 반영 */
+    if ($("melody-toggle")) {
+      $("melody-toggle").addEventListener("change", function () {
+        state.prefs.melodyOn = this.value === "on";
+        state.player.setMute("melody", !state.prefs.melodyOn);
+        var melBtn = document.querySelector('[data-mute="melody"]');
+        if (melBtn) {
+          melBtn.classList.toggle("on-m", !state.prefs.melodyOn);
+          var row = melBtn.closest(".track");
+          if (row) row.classList.toggle("muted", !state.prefs.melodyOn);
+        }
+        savePrefs();
+        toast(state.prefs.melodyOn ? "멜로디 켜짐" : "멜로디 꺼짐 — 반주만 재생");
+      });
+    }
 
     $("scrub").addEventListener("pointerdown", function () {
       state.scrubbing = true;

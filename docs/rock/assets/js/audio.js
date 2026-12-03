@@ -96,7 +96,7 @@
 
     this.trackGains = {};
     var self = this;
-    ["lead", "rhythm", "bass", "drums"].forEach(function (id) {
+    ["lead", "rhythm", "melody", "bass", "drums"].forEach(function (id) {
       var g = ctx.createGain();
       g.gain.value = 0;
       g.connect(master);
@@ -424,6 +424,7 @@
     else if (track.role === "bass") this._bass(pitch, when, dur, note.v, dest);
     else if (track.role === "rhythm") this._guitar(pitch, when, dur, note.v, dest, true);
     else if (track.role === "lead") this._guitar(pitch, when, dur, note.v, dest, false);
+    else if (track.role === "melody") this._melody(pitch, when, dur, note.v, dest);
     else this._keys(pitch, when, dur, note.v, dest);
   };
 
@@ -476,6 +477,67 @@
     osc2.stop(stopAt);
     this._track({ osc: osc1, gain: amp });
     this._track({ osc: osc2, gain: amp });
+  };
+
+  /* 리드 멜로디 — 서스테인과 비브라토가 있는 노래하는 기타 톤.
+   * 리프(_guitar)보다 부드러운 톤으로 한 옥타브 위에서 또렷하게 들리게 한다. */
+  Player.prototype._melody = function (midi, when, dur, velocity, dest) {
+    var ctx = this.ctx;
+    var freq = midiToFreq(midi);
+    var vel = (velocity || 96) / 127;
+    var amp = ctx.createGain();
+    var filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2600 + 2200 * vel, when);
+    filter.frequency.exponentialRampToValueAtTime(1800 + 800 * vel, when + Math.max(0.3, dur));
+    filter.Q.value = 0.85;
+
+    var osc1 = ctx.createOscillator();
+    osc1.type = "sawtooth";
+    osc1.frequency.value = freq;
+    var osc2 = ctx.createOscillator();
+    osc2.type = "triangle";
+    osc2.frequency.value = freq;          /* 정확히 같은 음 — 맥놀이 없음 */
+    var g1 = ctx.createGain(); g1.gain.value = 0.32;
+    var g2 = ctx.createGain(); g2.gain.value = 0.30;
+
+    /* 비브라토: 0.16초 뒤부터 5.4Hz, 약 12센트 (사람이 짚은 듯) */
+    var lfo = ctx.createOscillator();
+    lfo.type = "sine";
+    lfo.frequency.value = 5.4;
+    var lg = ctx.createGain();
+    lg.gain.setValueAtTime(0, when);
+    lg.gain.linearRampToValueAtTime(freq * 0.007, when + 0.16);
+    lfo.connect(lg);
+    lg.connect(osc1.frequency);
+    lg.connect(osc2.frequency);
+
+    var shaper = ctx.createWaveShaper();
+    shaper.curve = this._clipCurve(1.4);
+    shaper.oversample = "2x";
+
+    osc1.connect(g1).connect(filter);
+    osc2.connect(g2).connect(filter);
+    filter.connect(shaper).connect(amp).connect(dest);
+    if (this.reverb) {
+      var send = ctx.createGain();
+      send.gain.value = 0.12;
+      shaper.connect(send).connect(this.reverb);
+    }
+
+    var peak = (0.17 + 0.09 * vel);
+    var t = Math.max(0.18, Math.min(dur, 4));
+    amp.gain.setValueAtTime(0.0001, when);
+    amp.gain.linearRampToValueAtTime(peak, when + 0.02);
+    amp.gain.exponentialRampToValueAtTime(peak * 0.82, when + 0.18);
+    amp.gain.setValueAtTime(peak * 0.82, when + Math.max(0.18, t * 0.82));
+    amp.gain.exponentialRampToValueAtTime(0.0001, when + t + 0.14);
+    osc1.start(when); osc2.start(when); lfo.start(when);
+    var stopAt = when + t + 0.22;
+    osc1.stop(stopAt); osc2.stop(stopAt); lfo.stop(stopAt);
+    this._track({ osc: osc1, gain: amp });
+    this._track({ osc: osc2, gain: amp });
+    this._track({ osc: lfo, gain: amp });
   };
 
   Player.prototype._bass = function (midi, when, dur, velocity, dest) {

@@ -58,7 +58,7 @@
     return strBytes(id).concat(u32(data.length), data);
   }
 
-  var ROLE_CHANNEL = { lead: 0, rhythm: 1, bass: 2, drums: 9 };
+  var ROLE_CHANNEL = { lead: 0, rhythm: 1, melody: 3, bass: 2, drums: 9 };
 
   /* ------------------------------------------------------------- encoding */
 

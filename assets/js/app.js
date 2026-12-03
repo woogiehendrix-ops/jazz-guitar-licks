@@ -629,7 +629,7 @@
       section: '',
       playing: false,
       lastBar: null,
-      mix: { drums: true, bass: true, comp: true, volumes: { drums: 85, bass: 90, comp: 70 } }
+      mix: { drums: true, bass: true, comp: true, melody: true, volumes: { drums: 85, bass: 90, comp: 70, melody: 78 } }
     },
     caged: { pos: 'all', label: 'name' },
     editor: {
@@ -1575,7 +1575,7 @@
         beats: beats,
         chords: (m.chords || []).map(function (c) {
           var t = tChord(c);
-          return { beat: Number(c.beat) || 0, beats: Number(c.beats) || beats, symbol: t.symbol };
+          return { beat: Number(c.beat) || 0, beats: Number(c.beats) || beats, symbol: t.symbol, orig: c.symbol };
         })
       };
     });
@@ -1629,6 +1629,14 @@
     var mixSlider = function (key) {
       return '<input class="bb-vol" type="range" min="0" max="100" step="5" value="' + b.mix.volumes[key] + '" data-vol="' + key + '" aria-label="' + key + ' 볼륨">';
     };
+    /* 멜로디는 토글 대신 콤보상자(켜기/끄기) — 필요할 때만 선율을 듣는다 */
+    var melodySelect = function () {
+      return '<label class="bb-melody"><span class="bb-label">멜로디</span>'
+        + '<select data-melody aria-label="멜로디 켜기/끄기">'
+        + '<option value="on"' + (b.mix.melody ? ' selected' : '') + '>켜기</option>'
+        + '<option value="off"' + (!b.mix.melody ? ' selected' : '') + '>끄기</option>'
+        + '</select></label>';
+    };
     var range = backingRange();
     host.innerHTML =
       '<div class="bb-row bb-row-main">'
@@ -1650,6 +1658,7 @@
       + mixToggle('drums', '드럼') + mixSlider('drums')
       + mixToggle('bass', '워킹 베이스') + mixSlider('bass')
       + mixToggle('comp', '컴핑') + mixSlider('comp')
+      + '<span class="bb-mel-group">' + melodySelect() + mixSlider('melody') + '</span>'
       + '</div>'
       + '<div class="bb-row bb-row-loop">'
       + '<label class="check bb-check"><input type="checkbox" data-bb="loop"' + (b.loop ? ' checked' : '') + '> 구간 반복</label>'
@@ -1674,6 +1683,11 @@
         input.parentNode.classList.toggle('on', input.checked);
         applyBackingMix();
       });
+    });
+    var mel = host.querySelector('[data-melody]');
+    if (mel) mel.addEventListener('change', function () {
+      state.backing.mix.melody = mel.value === 'on';
+      applyBackingMix();
     });
     $$('[data-vol]', host).forEach(function (input) {
       input.addEventListener('input', function () {
@@ -1717,8 +1731,11 @@
     if (!BK) return;
     var m = state.backing.mix;
     BK.setMix({
-      drums: m.drums, bass: m.bass, comp: m.comp,
-      volumes: { drums: m.volumes.drums / 100, bass: m.volumes.bass / 100, comp: m.volumes.comp / 100 }
+      drums: m.drums, bass: m.bass, comp: m.comp, melody: m.melody,
+      volumes: {
+        drums: m.volumes.drums / 100, bass: m.volumes.bass / 100,
+        comp: m.volumes.comp / 100, melody: m.volumes.melody / 100
+      }
     });
   }
 
@@ -1753,6 +1770,9 @@
       if (idx >= 0 && idx >= range.from && idx <= range.to) from = idx;
     }
     BK.setSource(bars);
+    if (BK.setSeed) BK.setSeed(currentSongMeta().slug || state.currentSongId || 'jazz');
+    if (BK.setSongTempo) BK.setSongTempo(currentSongMeta().tempo_bpm || state.tempo);
+    if (BK.setTranspose) BK.setTranspose(state.transpose);
     BK.setBpm(state.tempo);
     BK.setGroove(b.groove);
     applyBackingMix();

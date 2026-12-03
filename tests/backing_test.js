@@ -468,7 +468,9 @@ test("이조해도 그루브·고스트 위치는 그대로 (반음 이동만)",
     assert.ok(doc.querySelector('#backing-bar [data-bb="countin"]'), "카운트인 토글");
     assert.strictEqual(doc.querySelectorAll("#backing-bar [data-groove]").length, 2);
     assert.strictEqual(doc.querySelectorAll("#backing-bar [data-mix]").length, 3);
-    assert.ok(doc.querySelectorAll("#backing-bar [data-vol]").length === 3);
+    assert.ok(doc.querySelectorAll("#backing-bar [data-vol]").length >= 3);
+    assert.ok(doc.querySelector('#backing-bar [data-melody]'), "멜로디 켜기/끄기 콤보상자");
+    assert.strictEqual(doc.querySelector('#backing-bar [data-melody]').value, "on", "멜로디 기본 켜기");
     assert.ok(doc.querySelector('#backing-bar [data-bb="loop"]'));
     assert.ok(doc.querySelectorAll("#backing-bar [data-bb-section]").length >= 4, "전체 + 섹션 버튼");
   });
