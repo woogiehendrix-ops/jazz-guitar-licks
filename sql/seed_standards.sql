@@ -2655,2425 +2655,2425 @@ INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, funct
 -- Four (four)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(135, 'four', 'Four', 'Miles Davis', '', 'Eb Major', 200, '4/4', '32마디 A–B–A–C', '중급', 'jazz standard, bebop, ii-V, Eb major', '1954년 Miles Davis가 자신의 콰르텟 앨범에 처음 담은 업템포 스윙. Ebmaj7이 두 마디 간 뒤 Ebm7–Ab7(Ab 키의 ii–V)로 잠깐 그늘지고 Abm7–Db7(백도어 ii–V)로 Eb에 돌아오는 8마디가 A입니다. 브리지의 F#m7–B7은 반음 위 E 키를 스치듯 다녀오는 색채 변화입니다.', 1);
+(201, 'four', 'Four', 'Miles Davis', '', 'Eb Major', 200, '4/4', '32마디 A–B–A–C', '중급', 'jazz standard, bebop, ii-V, Eb major', '1954년 Miles Davis가 자신의 콰르텟 앨범에 처음 담은 업템포 스윙. Ebmaj7이 두 마디 간 뒤 Ebm7–Ab7(Ab 키의 ii–V)로 잠깐 그늘지고 Abm7–Db7(백도어 ii–V)로 Eb에 돌아오는 8마디가 A입니다. 브리지의 F#m7–B7은 반음 위 E 키를 스치듯 다녀오는 색채 변화입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(135, 'A1', 'A1', 1, 8, 'Eb Major', '', 1),
-(135, 'B', 'B', 9, 16, 'Eb Major', 'Ebmaj7/G–F#m7–B7–Fm7–Bb7을 두 번. F#m7–B7이 반음 위 E 키의 ii–V로 반짝 지나갑니다.', 2),
-(135, 'A2', 'A2', 17, 24, 'Eb Major', '', 3),
-(135, 'C', 'C', 25, 32, 'Eb Major', '브리지를 다시 가되 마지막 두 마디에 Gm7–Gbm7–Fm7–Bb7 반음 하행으로 Eb에 착지.', 4);
+(201, 'A1', 'A1', 1, 8, 'Eb Major', '', 1),
+(201, 'B', 'B', 9, 16, 'Eb Major', 'Ebmaj7/G–F#m7–B7–Fm7–Bb7을 두 번. F#m7–B7이 반음 위 E 키의 ii–V로 반짝 지나갑니다.', 2),
+(201, 'A2', 'A2', 17, 24, 'Eb Major', '', 3),
+(201, 'C', 'C', 25, 32, 'Eb Major', '브리지를 다시 가되 마지막 두 마디에 Gm7–Gbm7–Fm7–Bb7 반음 하행으로 Eb에 착지.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(13501, 135, 1, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13502, 135, 2, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13503, 135, 3, 'A1', 'Eb Major', 'Ebm7', 'Eb Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
-(13504, 135, 4, 'A1', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(13505, 135, 5, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13506, 135, 6, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13507, 135, 7, 'A1', 'F Minor', 'Abm7', 'F Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(13508, 135, 8, 'A1', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(13509, 135, 9, 'B', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
-(13510, 135, 10, 'B', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
-(13511, 135, 11, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(13512, 135, 12, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13513, 135, 13, 'B', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
-(13514, 135, 14, 'B', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
-(13515, 135, 15, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(13516, 135, 16, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13517, 135, 17, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13518, 135, 18, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13519, 135, 19, 'A2', 'Eb Major', 'Ebm7', 'Eb Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
-(13520, 135, 20, 'A2', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(13521, 135, 21, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13522, 135, 22, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13523, 135, 23, 'A2', 'F Minor', 'Abm7', 'F Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(13524, 135, 24, 'A2', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(13525, 135, 25, 'C', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
-(13526, 135, 26, 'C', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
-(13527, 135, 27, 'C', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(13528, 135, 28, 'C', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13529, 135, 29, 'C', 'Eb Major', 'Gm7 / Gbm7', 'Eb Major의 iii7(토닉 대리) → biii7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Gm7)'),
-(13530, 135, 30, 'C', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(13531, 135, 31, 'C', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13532, 135, 32, 'C', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)');
+(20101, 201, 1, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20102, 201, 2, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20103, 201, 3, 'A1', 'Eb Major', 'Ebm7', 'Eb Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
+(20104, 201, 4, 'A1', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(20105, 201, 5, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20106, 201, 6, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20107, 201, 7, 'A1', 'F Minor', 'Abm7', 'F Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(20108, 201, 8, 'A1', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(20109, 201, 9, 'B', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
+(20110, 201, 10, 'B', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
+(20111, 201, 11, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(20112, 201, 12, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20113, 201, 13, 'B', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
+(20114, 201, 14, 'B', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
+(20115, 201, 15, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(20116, 201, 16, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20117, 201, 17, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20118, 201, 18, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20119, 201, 19, 'A2', 'Eb Major', 'Ebm7', 'Eb Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
+(20120, 201, 20, 'A2', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(20121, 201, 21, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20122, 201, 22, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20123, 201, 23, 'A2', 'F Minor', 'Abm7', 'F Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(20124, 201, 24, 'A2', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(20125, 201, 25, 'C', 'Eb Major', 'Ebmaj7/G', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7/G)'),
+(20126, 201, 26, 'C', 'Eb Major', 'F#m7 / B7', 'Eb Major의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
+(20127, 201, 27, 'C', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(20128, 201, 28, 'C', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20129, 201, 29, 'C', 'Eb Major', 'Gm7 / Gbm7', 'Eb Major의 iii7(토닉 대리) → biii7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Gm7)'),
+(20130, 201, 30, 'C', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(20131, 201, 31, 'C', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20132, 201, 32, 'C', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(13501, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13502, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13503, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(13504, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13505, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13506, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13507, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(13508, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(13509, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13510, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(13510, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(13511, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13512, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13513, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13514, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(13514, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(13515, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13516, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13517, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13518, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13519, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(13520, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13521, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13522, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13523, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(13524, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(13525, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13526, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(13526, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(13527, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13528, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13529, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13529, 2.00, 2.00, 'Gbm7', 'Gb', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bbb / Fb', 'Gb, Ab, Bbb, Cb, Db, Eb, Fb'),
-(13530, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13530, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13531, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13532, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D');
+(20101, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20102, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20103, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(20104, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20105, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20106, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20107, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20108, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20109, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20110, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(20110, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(20111, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20112, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20113, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20114, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(20114, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(20115, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20116, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20117, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20118, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20119, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(20120, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20121, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20122, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20123, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20124, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20125, 0.00, 4.00, 'Ebmaj7/G', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20126, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(20126, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(20127, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20128, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20129, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20129, 2.00, 2.00, 'Gbm7', 'Gb', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bbb / Fb', 'Gb, Ab, Bbb, Cb, Db, Eb, Fb'),
+(20130, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20130, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20131, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20132, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D');
 
 -- ---------------------------------------------------------------------
 -- Donna Lee (donna-lee)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(136, 'donna-lee', 'Donna Lee', 'Charlie Parker', '', 'Ab Major', 220, '4/4', '32마디 A–B', '고급', 'jazz standard, bebop, Indiana changes, Ab major', '1947년 Charlie Parker와 Miles Davis가 함께 만든 비밥의 교과서. 인디애나(Back Home Again in Indiana)의 코드를 바탕으로 하며 Ab의 I–VI7–II7 진행과 Bbm7–Eb7으로 미끄러지는 8마디가 계속 반복됩니다. 브리지는 Fm 위에서 C7b9가 세 번 맴도는 단조 구간입니다.', 1);
+(202, 'donna-lee', 'Donna Lee', 'Charlie Parker', '', 'Ab Major', 220, '4/4', '32마디 A–B', '고급', 'jazz standard, bebop, Indiana changes, Ab major', '1947년 Charlie Parker와 Miles Davis가 함께 만든 비밥의 교과서. 인디애나(Back Home Again in Indiana)의 코드를 바탕으로 하며 Ab의 I–VI7–II7 진행과 Bbm7–Eb7으로 미끄러지는 8마디가 계속 반복됩니다. 브리지는 Fm 위에서 C7b9가 세 번 맴도는 단조 구간입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(136, 'A1', 'A1', 1, 16, 'Ab Major', '', 1),
-(136, 'B', 'B', 17, 32, 'F Minor', 'Fm–C7b9가 세 번 반복되고 Bdim7–Cm7–F7로 이어지는 단조 브리지. 반음 해결을 귀로 익히세요.', 2);
+(202, 'A1', 'A1', 1, 16, 'Ab Major', '', 1),
+(202, 'B', 'B', 17, 32, 'F Minor', 'Fm–C7b9가 세 번 반복되고 Bdim7–Cm7–F7로 이어지는 단조 브리지. 반음 해결을 귀로 익히세요.', 2);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(13601, 136, 1, 'A1', 'Eb Major', 'Abmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
-(13602, 136, 2, 'A1', 'Eb Major', 'F7', 'Eb Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(13603, 136, 3, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13604, 136, 4, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13605, 136, 5, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(13606, 136, 6, 'A1', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
-(13607, 136, 7, 'A1', 'Ab Major', 'Abmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
-(13608, 136, 8, 'A1', 'Ab Major', 'Ebm7 / Ab7', 'Ab Major의 v7→I7, ii–V(2-5) 진행. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(13609, 136, 9, 'A1', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(13610, 136, 10, 'A1', 'Db Major', 'Gb7', 'Db Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
-(13611, 136, 11, 'A1', 'Db Major', 'Abmaj7', 'Db Major의 Vmaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
-(13612, 136, 12, 'A1', 'Db Major', 'F7', 'Db Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(13613, 136, 13, 'A1', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13614, 136, 14, 'A1', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13615, 136, 15, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(13616, 136, 16, 'A1', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
-(13617, 136, 17, 'B', 'Eb Major', 'Abmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
-(13618, 136, 18, 'B', 'Eb Major', 'F7', 'Eb Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(13619, 136, 19, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13620, 136, 20, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(13621, 136, 21, 'B', 'F Minor', 'Gm7b5', 'F Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Gm7b5)'),
-(13622, 136, 22, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
-(13623, 136, 23, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
-(13624, 136, 24, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
-(13625, 136, 25, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
-(13626, 136, 26, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
-(13627, 136, 27, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
-(13628, 136, 28, 'B', 'F Minor', 'Bdim7', 'F Minor의 #iv°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
-(13629, 136, 29, 'B', 'Ab Major', 'Cm7 / F7', 'Ab Major의 iii7→VI7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13630, 136, 30, 'B', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. 다음 Ab 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
-(13631, 136, 31, 'B', 'Ab Major', 'Abmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
-(13632, 136, 32, 'B', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)');
+(20201, 202, 1, 'A1', 'Eb Major', 'Abmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
+(20202, 202, 2, 'A1', 'Eb Major', 'F7', 'Eb Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20203, 202, 3, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20204, 202, 4, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20205, 202, 5, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20206, 202, 6, 'A1', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
+(20207, 202, 7, 'A1', 'Ab Major', 'Abmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
+(20208, 202, 8, 'A1', 'Ab Major', 'Ebm7 / Ab7', 'Ab Major의 v7→I7, ii–V(2-5) 진행. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(20209, 202, 9, 'A1', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(20210, 202, 10, 'A1', 'Db Major', 'Gb7', 'Db Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
+(20211, 202, 11, 'A1', 'Db Major', 'Abmaj7', 'Db Major의 Vmaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
+(20212, 202, 12, 'A1', 'Db Major', 'F7', 'Db Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20213, 202, 13, 'A1', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20214, 202, 14, 'A1', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20215, 202, 15, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20216, 202, 16, 'A1', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
+(20217, 202, 17, 'B', 'Eb Major', 'Abmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
+(20218, 202, 18, 'B', 'Eb Major', 'F7', 'Eb Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20219, 202, 19, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20220, 202, 20, 'B', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20221, 202, 21, 'B', 'F Minor', 'Gm7b5', 'F Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Gm7b5)'),
+(20222, 202, 22, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
+(20223, 202, 23, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
+(20224, 202, 24, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
+(20225, 202, 25, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
+(20226, 202, 26, 'B', 'F Minor', 'C7b9', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
+(20227, 202, 27, 'B', 'F Minor', 'Fm', 'F Minor의 i(마이너 트라이어드).', '4번줄 루트 (Fm)'),
+(20228, 202, 28, 'B', 'F Minor', 'Bdim7', 'F Minor의 #iv°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
+(20229, 202, 29, 'B', 'Ab Major', 'Cm7 / F7', 'Ab Major의 iii7→VI7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20230, 202, 30, 'B', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. 다음 Ab 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
+(20231, 202, 31, 'B', 'Ab Major', 'Abmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Abmaj7)'),
+(20232, 202, 32, 'B', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(13601, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
-(13602, 0.00, 4.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13603, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13604, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13605, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(13606, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13607, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
-(13608, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(13608, 2.00, 2.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13609, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(13610, 0.00, 4.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(13611, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Vmaj7', '도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
-(13612, 0.00, 4.00, 'F7', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13613, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13614, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13615, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(13616, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13617, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
-(13618, 0.00, 4.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13619, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13620, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13621, 0.00, 4.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
-(13622, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13623, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
-(13624, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13625, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
-(13626, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13627, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
-(13628, 0.00, 4.00, 'Bdim7', 'B', 'dim7', '#iv°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
-(13629, 0.00, 2.00, 'Cm7', 'C', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13629, 2.00, 2.00, 'F7', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13630, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(13630, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13631, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
-(13632, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(13632, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
+(20201, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
+(20202, 0.00, 4.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20203, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20204, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20205, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20206, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20207, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
+(20208, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(20208, 2.00, 2.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20209, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(20210, 0.00, 4.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(20211, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Vmaj7', '도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
+(20212, 0.00, 4.00, 'F7', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20213, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20214, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20215, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20216, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20217, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
+(20218, 0.00, 4.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20219, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20220, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20221, 0.00, 4.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
+(20222, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20223, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
+(20224, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20225, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
+(20226, 0.00, 4.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20227, 0.00, 4.00, 'Fm', 'F', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Ab / C', 'F, G, Ab, Bb, C, Db, Eb'),
+(20228, 0.00, 4.00, 'Bdim7', 'B', 'dim7', '#iv°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
+(20229, 0.00, 2.00, 'Cm7', 'C', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20229, 2.00, 2.00, 'F7', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20230, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20230, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20231, 0.00, 4.00, 'Abmaj7', 'Ab', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C / G', 'Ab, Bb, C, Db, Eb, F, G'),
+(20232, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20232, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
 
 -- ---------------------------------------------------------------------
 -- Ornithology (ornithology)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(137, 'ornithology', 'Ornithology', 'Charlie Parker', '', 'G Major', 196, '4/4', '32마디 A–B–A–C', '고급', 'jazz standard, bebop, How High the Moon, G major', '1946년 Charlie Parker가 How High the Moon의 코드 위에 새 멜로디를 얹은 비밥 표준곡. Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7로 4도씩 내려가는 8마디와 Eb7–Am7b5–D7b9–Gm7의 단조 ii–V가 번갈아 나옵니다.', 1);
+(203, 'ornithology', 'Ornithology', 'Charlie Parker', '', 'G Major', 196, '4/4', '32마디 A–B–A–C', '고급', 'jazz standard, bebop, How High the Moon, G major', '1946년 Charlie Parker가 How High the Moon의 코드 위에 새 멜로디를 얹은 비밥 표준곡. Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7로 4도씩 내려가는 8마디와 Eb7–Am7b5–D7b9–Gm7의 단조 ii–V가 번갈아 나옵니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(137, 'A1', 'A1', 1, 8, 'G Major', '', 1),
-(137, 'B', 'B', 9, 16, 'G Minor', 'Eb7–Am7b5–D7b9–Gm7–Am7b5–D7b9–Bm7–Em7–Am7–D7. G로 향하는 단조 ii–V가 두 번 겹칩니다.', 2),
-(137, 'A2', 'A2', 17, 24, 'G Major', '', 3),
-(137, 'C', 'C', 25, 32, 'G Major', 'Eb7–Am7b5–D7b9로 시작해 Gmaj7에 착지하고 Am7–D7로 마무리하는 엔딩.', 4);
+(203, 'A1', 'A1', 1, 8, 'G Major', '', 1),
+(203, 'B', 'B', 9, 16, 'G Minor', 'Eb7–Am7b5–D7b9–Gm7–Am7b5–D7b9–Bm7–Em7–Am7–D7. G로 향하는 단조 ii–V가 두 번 겹칩니다.', 2),
+(203, 'A2', 'A2', 17, 24, 'G Major', '', 3),
+(203, 'C', 'C', 25, 32, 'G Major', 'Eb7–Am7b5–D7b9로 시작해 Gmaj7에 착지하고 Am7–D7로 마무리하는 엔딩.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(13701, 137, 1, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13702, 137, 2, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13703, 137, 3, 'A1', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13704, 137, 4, 'A1', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(13705, 137, 5, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13706, 137, 6, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13707, 137, 7, 'A1', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13708, 137, 8, 'A1', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13709, 137, 9, 'B', 'G Minor', 'Eb7', 'G Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(13710, 137, 10, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13711, 137, 11, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13712, 137, 12, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13713, 137, 13, 'B', 'G Major', 'Bm7', 'G Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
-(13714, 137, 14, 'B', 'G Major', 'Em7', 'G Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
-(13715, 137, 15, 'B', 'G Major', 'Am7', 'G Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Am7)'),
-(13716, 137, 16, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(13717, 137, 17, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13718, 137, 18, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13719, 137, 19, 'A2', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13720, 137, 20, 'A2', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(13721, 137, 21, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13722, 137, 22, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13723, 137, 23, 'A2', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13724, 137, 24, 'A2', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13725, 137, 25, 'C', 'G Major', 'Eb7', 'G Major의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(13726, 137, 26, 'C', 'G Major', 'Am7b5 / D7b9', 'G Major의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13727, 137, 27, 'C', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13728, 137, 28, 'C', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13729, 137, 29, 'C', 'A Minor', 'Bm7 / E7', 'A Minor의 ii7→V7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(13730, 137, 30, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13731, 137, 31, 'C', 'A Minor', 'G6', 'A Minor의 bVII6(식스th (6)).', '4번줄 루트 (G6)'),
-(13732, 137, 32, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
+(20301, 203, 1, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20302, 203, 2, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20303, 203, 3, 'A1', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20304, 203, 4, 'A1', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(20305, 203, 5, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20306, 203, 6, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20307, 203, 7, 'A1', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20308, 203, 8, 'A1', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20309, 203, 9, 'B', 'G Minor', 'Eb7', 'G Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(20310, 203, 10, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20311, 203, 11, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20312, 203, 12, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20313, 203, 13, 'B', 'G Major', 'Bm7', 'G Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
+(20314, 203, 14, 'B', 'G Major', 'Em7', 'G Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
+(20315, 203, 15, 'B', 'G Major', 'Am7', 'G Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Am7)'),
+(20316, 203, 16, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(20317, 203, 17, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20318, 203, 18, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20319, 203, 19, 'A2', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20320, 203, 20, 'A2', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(20321, 203, 21, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20322, 203, 22, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20323, 203, 23, 'A2', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20324, 203, 24, 'A2', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20325, 203, 25, 'C', 'G Major', 'Eb7', 'G Major의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(20326, 203, 26, 'C', 'G Major', 'Am7b5 / D7b9', 'G Major의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20327, 203, 27, 'C', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20328, 203, 28, 'C', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20329, 203, 29, 'C', 'A Minor', 'Bm7 / E7', 'A Minor의 ii7→V7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20330, 203, 30, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20331, 203, 31, 'C', 'A Minor', 'G6', 'A Minor의 bVII6(식스th (6)).', '4번줄 루트 (G6)'),
+(20332, 203, 32, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(13701, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13702, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13703, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13704, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13705, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13706, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13707, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13708, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13709, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13710, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13710, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13711, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13712, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13712, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13713, 0.00, 4.00, 'Bm7', 'B', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(13714, 0.00, 4.00, 'Em7', 'E', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(13715, 0.00, 4.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13716, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13717, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13718, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13719, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13720, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13721, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13722, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13723, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13724, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13725, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13726, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13726, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13727, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13728, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13728, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13729, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(13729, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(13730, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13730, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13731, 0.00, 4.00, 'G6', 'G', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'B / E', 'G, A, B, C, D, E, F#'),
-(13732, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13732, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
+(20301, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20302, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20303, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20304, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20305, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20306, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20307, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20308, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20309, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20310, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20310, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20311, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20312, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20312, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20313, 0.00, 4.00, 'Bm7', 'B', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20314, 0.00, 4.00, 'Em7', 'E', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(20315, 0.00, 4.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20316, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20317, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20318, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20319, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20320, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20321, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20322, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20323, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20324, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20325, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20326, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20326, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20327, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20328, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20328, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20329, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20329, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20330, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20330, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20331, 0.00, 4.00, 'G6', 'G', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'B / E', 'G, A, B, C, D, E, F#'),
+(20332, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20332, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
 
 -- ---------------------------------------------------------------------
 -- Anthropology (anthropology)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(138, 'anthropology', 'Anthropology', 'Charlie Parker', '', 'Bb Major', 220, '4/4', '32마디 A–A–B–A', '고급', 'jazz standard, bebop, rhythm changes, Bb major', '리듬 체인지(I Got Rhythm) 위에 Parker와 Gillespie가 쓴 비밥 주제. Bbmaj7–G7–Cm7–F7로 도는 I–VI–ii–V가 A의 뼈대이고, 브리지는 D7–G7–C7–F7 도미넌트가 5도씩 내려갑니다.', 1);
+(204, 'anthropology', 'Anthropology', 'Charlie Parker', '', 'Bb Major', 220, '4/4', '32마디 A–A–B–A', '고급', 'jazz standard, bebop, rhythm changes, Bb major', '리듬 체인지(I Got Rhythm) 위에 Parker와 Gillespie가 쓴 비밥 주제. Bbmaj7–G7–Cm7–F7로 도는 I–VI–ii–V가 A의 뼈대이고, 브리지는 D7–G7–C7–F7 도미넌트가 5도씩 내려갑니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(138, 'A1', 'A1', 1, 8, 'C Minor', 'Bbmaj7–G7–Cm7–F7 두 번, Fm7–Bb7–Eb7–Ab7로 빠져나가는 1엔딩.', 1),
-(138, 'A2', 'A2', 9, 16, 'C Minor', '', 2),
-(138, 'B', 'B', 17, 24, 'G Major', 'D7–G7–C7–F7이 두 마디씩. 도미넌트가 5도씩 내려가는 연쇄를 3·b7으로 잡으세요.', 3),
-(138, 'A3', 'A3', 25, 32, 'C Minor', 'A를 다시 연주하고 Cm7–F7–Bb6로 끝나는 2엔딩.', 4);
+(204, 'A1', 'A1', 1, 8, 'C Minor', 'Bbmaj7–G7–Cm7–F7 두 번, Fm7–Bb7–Eb7–Ab7로 빠져나가는 1엔딩.', 1),
+(204, 'A2', 'A2', 9, 16, 'C Minor', '', 2),
+(204, 'B', 'B', 17, 24, 'G Major', 'D7–G7–C7–F7이 두 마디씩. 도미넌트가 5도씩 내려가는 연쇄를 3·b7으로 잡으세요.', 3),
+(204, 'A3', 'A3', 25, 32, 'C Minor', 'A를 다시 연주하고 Cm7–F7–Bb6로 끝나는 2엔딩.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(13801, 138, 1, 'A1', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(13802, 138, 2, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13803, 138, 3, 'A1', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(13804, 138, 4, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13805, 138, 5, 'A1', 'C Minor', 'Fm7 / Bb7', 'C Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(13806, 138, 6, 'A1', 'C Minor', 'Eb7 / Ab7', 'C Minor의 bIII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
-(13807, 138, 7, 'A1', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(13808, 138, 8, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13809, 138, 9, 'A2', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(13810, 138, 10, 'A2', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13811, 138, 11, 'A2', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(13812, 138, 12, 'A2', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13813, 138, 13, 'A2', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(13814, 138, 14, 'A2', 'Eb Major', 'Eb7 / Ab7', 'Eb Major의 I7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
-(13815, 138, 15, 'A2', 'Eb Major', 'Cm7 / F7', 'Eb Major의 vi7→II7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13816, 138, 16, 'A2', 'Eb Major', 'Bb6', 'Eb Major의 V6(식스th (6)).', '4번줄 루트 (Bb6)'),
-(13817, 138, 17, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(13818, 138, 18, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(13819, 138, 19, 'B', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(13820, 138, 20, 'B', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(13821, 138, 21, 'B', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(13822, 138, 22, 'B', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(13823, 138, 23, 'B', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(13824, 138, 24, 'B', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(13825, 138, 25, 'A3', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(13826, 138, 26, 'A3', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13827, 138, 27, 'A3', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(13828, 138, 28, 'A3', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13829, 138, 29, 'A3', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(13830, 138, 30, 'A3', 'Eb Major', 'Eb7 / Ab7', 'Eb Major의 I7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
-(13831, 138, 31, 'A3', 'Eb Major', 'Cm7 / F7', 'Eb Major의 vi7→II7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(13832, 138, 32, 'A3', 'Eb Major', 'Bb6', 'Eb Major의 V6(식스th (6)).', '4번줄 루트 (Bb6)');
+(20401, 204, 1, 'A1', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20402, 204, 2, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20403, 204, 3, 'A1', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(20404, 204, 4, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20405, 204, 5, 'A1', 'C Minor', 'Fm7 / Bb7', 'C Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(20406, 204, 6, 'A1', 'C Minor', 'Eb7 / Ab7', 'C Minor의 bIII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
+(20407, 204, 7, 'A1', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(20408, 204, 8, 'A1', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20409, 204, 9, 'A2', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20410, 204, 10, 'A2', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20411, 204, 11, 'A2', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(20412, 204, 12, 'A2', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20413, 204, 13, 'A2', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(20414, 204, 14, 'A2', 'Eb Major', 'Eb7 / Ab7', 'Eb Major의 I7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
+(20415, 204, 15, 'A2', 'Eb Major', 'Cm7 / F7', 'Eb Major의 vi7→II7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20416, 204, 16, 'A2', 'Eb Major', 'Bb6', 'Eb Major의 V6(식스th (6)).', '4번줄 루트 (Bb6)'),
+(20417, 204, 17, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(20418, 204, 18, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(20419, 204, 19, 'B', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(20420, 204, 20, 'B', 'G Major', 'G7', 'G Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(20421, 204, 21, 'B', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(20422, 204, 22, 'B', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(20423, 204, 23, 'B', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20424, 204, 24, 'B', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20425, 204, 25, 'A3', 'C Minor', 'Bbmaj7 / G7', 'C Minor의 bVIImaj7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20426, 204, 26, 'A3', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20427, 204, 27, 'A3', 'C Minor', 'Dm7 / G7', 'C Minor의 ii7→V7, 기본 ii–V. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(20428, 204, 28, 'A3', 'C Minor', 'Cm7 / F7', 'C Minor의 i7→IV7, ii–V(2-5) 진행. Bb 코드를 향하는 흐름으로, F7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20429, 204, 29, 'A3', 'Eb Major', 'Fm7 / Bb7', 'Eb Major의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(20430, 204, 30, 'A3', 'Eb Major', 'Eb7 / Ab7', 'Eb Major의 I7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
+(20431, 204, 31, 'A3', 'Eb Major', 'Cm7 / F7', 'Eb Major의 vi7→II7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(20432, 204, 32, 'A3', 'Eb Major', 'Bb6', 'Eb Major의 V6(식스th (6)).', '4번줄 루트 (Bb6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(13801, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(13801, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13802, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13802, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13803, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(13803, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13804, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13804, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13805, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13805, 2.00, 2.00, 'Bb7', 'Bb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13806, 0.00, 2.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13806, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13807, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(13807, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13808, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13808, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13809, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(13809, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13810, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13810, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13811, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(13811, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13812, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13812, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13813, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13813, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13814, 0.00, 2.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13814, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13815, 0.00, 2.00, 'Cm7', 'C', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13815, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13816, 0.00, 4.00, 'Bb6', 'Bb', '6', 'V6', '도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
-(13817, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13818, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13819, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13820, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13821, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13822, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13823, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13824, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13825, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(13825, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13826, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13826, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13827, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(13827, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(13828, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13828, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13829, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13829, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13830, 0.00, 2.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(13830, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(13831, 0.00, 2.00, 'Cm7', 'C', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(13831, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(13832, 0.00, 4.00, 'Bb6', 'Bb', '6', 'V6', '도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A');
+(20401, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20401, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20402, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20402, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20403, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20403, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20404, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20404, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20405, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20405, 2.00, 2.00, 'Bb7', 'Bb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20406, 0.00, 2.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20406, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20407, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20407, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20408, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20408, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20409, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20409, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20410, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20410, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20411, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20411, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20412, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20412, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20413, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20413, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20414, 0.00, 2.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20414, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20415, 0.00, 2.00, 'Cm7', 'C', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20415, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20416, 0.00, 4.00, 'Bb6', 'Bb', '6', 'V6', '도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
+(20417, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20418, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20419, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20420, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20421, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20422, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20423, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20424, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20425, 0.00, 2.00, 'Bbmaj7', 'Bb', 'maj7', 'bVIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20425, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20426, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20426, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20427, 0.00, 2.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20427, 2.00, 2.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20428, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20428, 2.00, 2.00, 'F7', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20429, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20429, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20430, 0.00, 2.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20430, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20431, 0.00, 2.00, 'Cm7', 'C', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20431, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20432, 0.00, 4.00, 'Bb6', 'Bb', '6', 'V6', '도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A');
 
 -- ---------------------------------------------------------------------
 -- How High the Moon (how-high-the-moon)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(139, 'how-high-the-moon', 'How High the Moon', 'Morgan Lewis', '', 'G Major', 176, '4/4', '32마디 A–B–A–C', '중급', 'jazz standard, swing, G major', '1940년 브로드웨이 뮤지컬 《Two for the Show》의 곡. Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7로 4도권을 따라 내려가는 8마디가 인상적이며, 비밥 곡 Ornithology가 바로 이 코드를 씁니다.', 1);
+(205, 'how-high-the-moon', 'How High the Moon', 'Morgan Lewis', '', 'G Major', 176, '4/4', '32마디 A–B–A–C', '중급', 'jazz standard, swing, G major', '1940년 브로드웨이 뮤지컬 《Two for the Show》의 곡. Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7로 4도권을 따라 내려가는 8마디가 인상적이며, 비밥 곡 Ornithology가 바로 이 코드를 씁니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(139, 'A1', 'A1', 1, 8, 'G Major', '', 1),
-(139, 'B', 'B', 9, 16, 'G Minor', 'Ebmaj7–Am7b5–D7b9–Gm7로 시작해 Gmaj7–Am7–D7–Bm7–E7–Am7–D7로 도는 브리지.', 2),
-(139, 'A2', 'A2', 17, 24, 'G Major', '', 3),
-(139, 'C', 'C', 25, 32, 'G Major', 'Gmaj7에 착지한 뒤 Am7–D7로 다시 도는 마지막 A.', 4);
+(205, 'A1', 'A1', 1, 8, 'G Major', '', 1),
+(205, 'B', 'B', 9, 16, 'G Minor', 'Ebmaj7–Am7b5–D7b9–Gm7로 시작해 Gmaj7–Am7–D7–Bm7–E7–Am7–D7로 도는 브리지.', 2),
+(205, 'A2', 'A2', 17, 24, 'G Major', '', 3),
+(205, 'C', 'C', 25, 32, 'G Major', 'Gmaj7에 착지한 뒤 Am7–D7로 다시 도는 마지막 A.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(13901, 139, 1, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13902, 139, 2, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13903, 139, 3, 'A1', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13904, 139, 4, 'A1', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(13905, 139, 5, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13906, 139, 6, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13907, 139, 7, 'A1', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13908, 139, 8, 'A1', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13909, 139, 9, 'B', 'G Minor', 'Ebmaj7', 'G Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13910, 139, 10, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13911, 139, 11, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13912, 139, 12, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13913, 139, 13, 'B', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13914, 139, 14, 'B', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13915, 139, 15, 'B', 'G Major', 'Bm7 / E7', 'G Major의 iii7→VI7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(13916, 139, 16, 'B', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13917, 139, 17, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13918, 139, 18, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13919, 139, 19, 'A2', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(13920, 139, 20, 'A2', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(13921, 139, 21, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13922, 139, 22, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(13923, 139, 23, 'A2', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(13924, 139, 24, 'A2', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(13925, 139, 25, 'C', 'G Major', 'Ebmaj7', 'G Major의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(13926, 139, 26, 'C', 'G Major', 'Am7b5 / D7b9', 'G Major의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(13927, 139, 27, 'C', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(13928, 139, 28, 'C', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13929, 139, 29, 'C', 'A Minor', 'Bm7 / E7', 'A Minor의 ii7→V7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(13930, 139, 30, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(13931, 139, 31, 'C', 'A Minor', 'G6', 'A Minor의 bVII6(식스th (6)).', '4번줄 루트 (G6)'),
-(13932, 139, 32, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
+(20501, 205, 1, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20502, 205, 2, 'A1', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20503, 205, 3, 'A1', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20504, 205, 4, 'A1', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(20505, 205, 5, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20506, 205, 6, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20507, 205, 7, 'A1', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20508, 205, 8, 'A1', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20509, 205, 9, 'B', 'G Minor', 'Ebmaj7', 'G Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20510, 205, 10, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20511, 205, 11, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20512, 205, 12, 'B', 'G Minor', 'Am7b5 / D7b9', 'G Minor의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20513, 205, 13, 'B', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20514, 205, 14, 'B', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20515, 205, 15, 'B', 'G Major', 'Bm7 / E7', 'G Major의 iii7→VI7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20516, 205, 16, 'B', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20517, 205, 17, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20518, 205, 18, 'A2', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20519, 205, 19, 'A2', 'G Major', 'Gm7', 'G Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20520, 205, 20, 'A2', 'G Major', 'C7', 'G Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(20521, 205, 21, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20522, 205, 22, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20523, 205, 23, 'A2', 'F Major', 'Fm7', 'F Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20524, 205, 24, 'A2', 'F Major', 'Bb7', 'F Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20525, 205, 25, 'C', 'G Major', 'Ebmaj7', 'G Major의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20526, 205, 26, 'C', 'G Major', 'Am7b5 / D7b9', 'G Major의 ii7b5→V7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20527, 205, 27, 'C', 'G Major', 'Gmaj7', 'G Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20528, 205, 28, 'C', 'G Major', 'Am7 / D7', 'G Major의 ii7→V7, 기본 ii–V. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20529, 205, 29, 'C', 'A Minor', 'Bm7 / E7', 'A Minor의 ii7→V7, 기본 ii–V. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20530, 205, 30, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20531, 205, 31, 'C', 'A Minor', 'G6', 'A Minor의 bVII6(식스th (6)).', '4번줄 루트 (G6)'),
+(20532, 205, 32, 'C', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(13901, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13902, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13903, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13904, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13905, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13906, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13907, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13908, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13909, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13910, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13910, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13911, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13912, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13912, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13913, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13914, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13914, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13915, 0.00, 2.00, 'Bm7', 'B', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(13915, 2.00, 2.00, 'E7', 'E', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(13916, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13916, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13917, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13918, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13919, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(13920, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(13921, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13922, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(13923, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(13924, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(13925, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(13926, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(13926, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13927, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(13928, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13928, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13929, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(13929, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(13930, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13930, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(13931, 0.00, 4.00, 'G6', 'G', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'B / E', 'G, A, B, C, D, E, F#'),
-(13932, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(13932, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
+(20501, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20502, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20503, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20504, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20505, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20506, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20507, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20508, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20509, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20510, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20510, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20511, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20512, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20512, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20513, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20514, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20514, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20515, 0.00, 2.00, 'Bm7', 'B', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20515, 2.00, 2.00, 'E7', 'E', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20516, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20516, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20517, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20518, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20519, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20520, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20521, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20522, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20523, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20524, 0.00, 4.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20525, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20526, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20526, 2.00, 2.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20527, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20528, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20528, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20529, 0.00, 2.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20529, 2.00, 2.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20530, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20530, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20531, 0.00, 4.00, 'G6', 'G', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'B / E', 'G, A, B, C, D, E, F#'),
+(20532, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20532, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
 
 -- ---------------------------------------------------------------------
 -- Tune Up (tune-up)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(140, 'tune-up', 'Tune Up', 'Miles Davis', '', 'D Major', 180, '4/4', '32마디 A(16)×2', '중급', 'jazz standard, bebop, ii-V-I, D major', 'Miles Davis의 ii–V–I 연습곡. Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 세 쌍의 ii–V–I가 8마디를 이루고, 4마디 엔딩이 붙어 16마디 A가 됩니다.', 1);
+(206, 'tune-up', 'Tune Up', 'Miles Davis', '', 'D Major', 180, '4/4', '32마디 A(16)×2', '중급', 'jazz standard, bebop, ii-V-I, D major', 'Miles Davis의 ii–V–I 연습곡. Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 세 쌍의 ii–V–I가 8마디를 이루고, 4마디 엔딩이 붙어 16마디 A가 됩니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(140, 'A1', 'A1', 1, 16, 'Bb Major', 'Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 ii–V–I 세 쌍.', 1),
-(140, 'A2', 'A2', 17, 32, 'D Major', '같은 진행을 다시 가고 Em7–A7–Dmaj7으로 마무리하는 2엔딩.', 2);
+(206, 'A1', 'A1', 1, 16, 'Bb Major', 'Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 ii–V–I 세 쌍.', 1),
+(206, 'A2', 'A2', 17, 32, 'D Major', '같은 진행을 다시 가고 Em7–A7–Dmaj7으로 마무리하는 2엔딩.', 2);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14001, 140, 1, 'A1', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(14002, 140, 2, 'A1', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(14003, 140, 3, 'A1', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(14004, 140, 4, 'A1', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(14005, 140, 5, 'A1', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
-(14006, 140, 6, 'A1', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(14007, 140, 7, 'A1', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
-(14008, 140, 8, 'A1', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
-(14009, 140, 9, 'A1', 'Bb Major', 'Cm7', 'Bb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
-(14010, 140, 10, 'A1', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14011, 140, 11, 'A1', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(14012, 140, 12, 'A1', 'Bb Major', 'Gm7', 'Bb Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(14013, 140, 13, 'A1', 'Bb Major', 'Em7', 'Bb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
-(14014, 140, 14, 'A1', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14015, 140, 15, 'A1', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(14016, 140, 16, 'A1', 'Bb Major', 'A7', 'Bb Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(14017, 140, 17, 'A2', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(14018, 140, 18, 'A2', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(14019, 140, 19, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(14020, 140, 20, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(14021, 140, 21, 'A2', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
-(14022, 140, 22, 'A2', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(14023, 140, 23, 'A2', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
-(14024, 140, 24, 'A2', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
-(14025, 140, 25, 'A2', 'Bb Major', 'Cm7', 'Bb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
-(14026, 140, 26, 'A2', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14027, 140, 27, 'A2', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(14028, 140, 28, 'A2', 'Bb Major', 'Gm7', 'Bb Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(14029, 140, 29, 'A2', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(14030, 140, 30, 'A2', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(14031, 140, 31, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(14032, 140, 32, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)');
+(20601, 206, 1, 'A1', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(20602, 206, 2, 'A1', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(20603, 206, 3, 'A1', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(20604, 206, 4, 'A1', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(20605, 206, 5, 'A1', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
+(20606, 206, 6, 'A1', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(20607, 206, 7, 'A1', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
+(20608, 206, 8, 'A1', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
+(20609, 206, 9, 'A1', 'Bb Major', 'Cm7', 'Bb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
+(20610, 206, 10, 'A1', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(20611, 206, 11, 'A1', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20612, 206, 12, 'A1', 'Bb Major', 'Gm7', 'Bb Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20613, 206, 13, 'A1', 'Bb Major', 'Em7', 'Bb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
+(20614, 206, 14, 'A1', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(20615, 206, 15, 'A1', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20616, 206, 16, 'A1', 'Bb Major', 'A7', 'Bb Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(20617, 206, 17, 'A2', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(20618, 206, 18, 'A2', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(20619, 206, 19, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(20620, 206, 20, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(20621, 206, 21, 'A2', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
+(20622, 206, 22, 'A2', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(20623, 206, 23, 'A2', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
+(20624, 206, 24, 'A2', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
+(20625, 206, 25, 'A2', 'Bb Major', 'Cm7', 'Bb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
+(20626, 206, 26, 'A2', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(20627, 206, 27, 'A2', 'Bb Major', 'Bbmaj7', 'Bb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(20628, 206, 28, 'A2', 'Bb Major', 'Gm7', 'Bb Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(20629, 206, 29, 'A2', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(20630, 206, 30, 'A2', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(20631, 206, 31, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(20632, 206, 32, 'A2', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14001, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(14002, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14003, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(14004, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(14005, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(14006, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14007, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
-(14008, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
-(14009, 0.00, 4.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14010, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14011, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(14012, 0.00, 4.00, 'Gm7', 'G', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14013, 0.00, 4.00, 'Em7', 'E', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(14014, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14015, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(14016, 0.00, 4.00, 'A7', 'A', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14017, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(14018, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14019, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(14020, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(14021, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(14022, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14023, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
-(14024, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
-(14025, 0.00, 4.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14026, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14027, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(14028, 0.00, 4.00, 'Gm7', 'G', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14029, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(14030, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14031, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(14032, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#');
+(20601, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(20602, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20603, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(20604, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(20605, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20606, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20607, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
+(20608, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
+(20609, 0.00, 4.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20610, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20611, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20612, 0.00, 4.00, 'Gm7', 'G', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20613, 0.00, 4.00, 'Em7', 'E', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(20614, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20615, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20616, 0.00, 4.00, 'A7', 'A', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20617, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(20618, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20619, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(20620, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(20621, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20622, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20623, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
+(20624, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
+(20625, 0.00, 4.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20626, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20627, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(20628, 0.00, 4.00, 'Gm7', 'G', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20629, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(20630, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20631, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(20632, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#');
 
 -- ---------------------------------------------------------------------
 -- Doxy (doxy)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(141, 'doxy', 'Doxy', 'Sonny Rollins', '', 'Bb Major', 152, '4/4', '16마디', '중급', 'jazz standard, swing, bluesy, Bb major', '1954년 Sonny Rollins의 16마디 곡. Bb7–D7–G7–C7–F7로 5도권을 타고 내려간 뒤 9~12마디에서 Eb7–Eo7로 반음 위를 스치는, 12마디 블루스에 가까운 짧은 진행입니다.', 1);
+(207, 'doxy', 'Doxy', 'Sonny Rollins', '', 'Bb Major', 152, '4/4', '16마디', '중급', 'jazz standard, swing, bluesy, Bb major', '1954년 Sonny Rollins의 16마디 곡. Bb7–D7–G7–C7–F7로 5도권을 타고 내려간 뒤 9~12마디에서 Eb7–Eo7로 반음 위를 스치는, 12마디 블루스에 가까운 짧은 진행입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(141, 'A', 'A', 1, 16, 'Eb Major', 'Bb7–D7–G7–C7–F7–Bb7로 도는 5도권. 9~12마디 Eb7–Eo7–Bb7의 반음 이동이 포인트.', 1);
+(207, 'A', 'A', 1, 16, 'Eb Major', 'Bb7–D7–G7–C7–F7–Bb7로 도는 5도권. 9~12마디 Eb7–Eo7–Bb7의 반음 이동이 포인트.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14101, 141, 1, 'A', 'Eb Major', 'Bb7 / D7', 'Eb Major의 V7(도미넌트) → VII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
-(14102, 141, 2, 'A', 'Eb Major', 'G7', 'Eb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(14103, 141, 3, 'A', 'Eb Major', 'C7 / F7', 'Eb Major의 VI7(토닉 대리) → II7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
-(14104, 141, 4, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(14105, 141, 5, 'A', 'F Major', 'Bb7 / D7', 'F Major의 IV7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
-(14106, 141, 6, 'A', 'F Major', 'G7', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(14107, 141, 7, 'A', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(14108, 141, 8, 'A', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(14109, 141, 9, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(14110, 141, 10, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(14111, 141, 11, 'A', 'Eb Major', 'Eb7', 'Eb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(14112, 141, 12, 'A', 'Eb Major', 'Edim7', 'Eb Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Edim7)'),
-(14113, 141, 13, 'A', 'Bb Major', 'Bb7 / D7', 'Bb Major의 I7(토닉) → III7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
-(14114, 141, 14, 'A', 'Bb Major', 'G7', 'Bb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(14115, 141, 15, 'A', 'Bb Major', 'C7 / F7', 'Bb Major의 II7(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
-(14116, 141, 16, 'A', 'Bb Major', 'Bb7 / F7', 'Bb Major의 I7(토닉) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)');
+(20701, 207, 1, 'A', 'Eb Major', 'Bb7 / D7', 'Eb Major의 V7(도미넌트) → VII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
+(20702, 207, 2, 'A', 'Eb Major', 'G7', 'Eb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(20703, 207, 3, 'A', 'Eb Major', 'C7 / F7', 'Eb Major의 VI7(토닉 대리) → II7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
+(20704, 207, 4, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20705, 207, 5, 'A', 'F Major', 'Bb7 / D7', 'F Major의 IV7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
+(20706, 207, 6, 'A', 'F Major', 'G7', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(20707, 207, 7, 'A', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(20708, 207, 8, 'A', 'F Major', 'F7', 'F Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(20709, 207, 9, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20710, 207, 10, 'A', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(20711, 207, 11, 'A', 'Eb Major', 'Eb7', 'Eb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(20712, 207, 12, 'A', 'Eb Major', 'Edim7', 'Eb Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Edim7)'),
+(20713, 207, 13, 'A', 'Bb Major', 'Bb7 / D7', 'Bb Major의 I7(토닉) → III7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)'),
+(20714, 207, 14, 'A', 'Bb Major', 'G7', 'Bb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(20715, 207, 15, 'A', 'Bb Major', 'C7 / F7', 'Bb Major의 II7(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (C7)'),
+(20716, 207, 16, 'A', 'Bb Major', 'Bb7 / F7', 'Bb Major의 I7(토닉) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Bb7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14101, 0.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14101, 2.00, 2.00, 'D7', 'D', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14102, 0.00, 4.00, 'G7', 'G', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14103, 0.00, 2.00, 'C7', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14103, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14104, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14105, 0.00, 2.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14105, 2.00, 2.00, 'D7', 'D', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14106, 0.00, 4.00, 'G7', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14107, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14108, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14109, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14110, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14111, 0.00, 4.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14112, 0.00, 4.00, 'Edim7', 'E', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
-(14113, 0.00, 2.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14113, 2.00, 2.00, 'D7', 'D', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14114, 0.00, 4.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14115, 0.00, 2.00, 'C7', 'C', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14115, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14116, 0.00, 2.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14116, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
+(20701, 0.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20701, 2.00, 2.00, 'D7', 'D', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20702, 0.00, 4.00, 'G7', 'G', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20703, 0.00, 2.00, 'C7', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20703, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20704, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20705, 0.00, 2.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20705, 2.00, 2.00, 'D7', 'D', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20706, 0.00, 4.00, 'G7', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20707, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20708, 0.00, 4.00, 'F7', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20709, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20710, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20711, 0.00, 4.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20712, 0.00, 4.00, 'Edim7', 'E', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
+(20713, 0.00, 2.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20713, 2.00, 2.00, 'D7', 'D', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20714, 0.00, 4.00, 'G7', 'G', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20715, 0.00, 2.00, 'C7', 'C', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20715, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20716, 0.00, 2.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20716, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Joy Spring (joy-spring)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(142, 'joy-spring', 'Joy Spring', 'Clifford Brown', '', 'F Major', 168, '4/4', '32마디 A–B–C–A', '고급', 'jazz standard, bebop, Clifford Brown, F major', '1954년 트럼펫터 Clifford Brown의 대표작. Fmaj7–Gm7–C7–Bbm7–Eb7–Am7–Ab7–Gm7–C7–Abm7–Db7로 반음씩 미끄러지는 A와 Gbmaj7로 반음 위에 올라서는 브리지가 특징입니다.', 1);
+(208, 'joy-spring', 'Joy Spring', 'Clifford Brown', '', 'F Major', 168, '4/4', '32마디 A–B–C–A', '고급', 'jazz standard, bebop, Clifford Brown, F major', '1954년 트럼펫터 Clifford Brown의 대표작. Fmaj7–Gm7–C7–Bbm7–Eb7–Am7–Ab7–Gm7–C7–Abm7–Db7로 반음씩 미끄러지는 A와 Gbmaj7로 반음 위에 올라서는 브리지가 특징입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(142, 'A1', 'A1', 1, 8, 'F Major', '', 1),
-(142, 'B', 'B', 9, 16, 'Gb Major', 'Gbmaj7–Abm7–Db7로 반음 위 Gb에 올라섰다가 Bm7–E7, Bbm7–A7로 비틀며 내려오는 브리지.', 2),
-(142, 'C', 'C', 17, 24, 'F Major', 'Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7–Ebmaj7–Abm7–Db7–Gbmaj7–Gm7–C7로 반음씩 내려오는 C 섹션.', 3),
-(142, 'A2', 'A2', 25, 32, 'F Major', '', 4);
+(208, 'A1', 'A1', 1, 8, 'F Major', '', 1),
+(208, 'B', 'B', 9, 16, 'Gb Major', 'Gbmaj7–Abm7–Db7로 반음 위 Gb에 올라섰다가 Bm7–E7, Bbm7–A7로 비틀며 내려오는 브리지.', 2),
+(208, 'C', 'C', 17, 24, 'F Major', 'Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7–Ebmaj7–Abm7–Db7–Gbmaj7–Gm7–C7로 반음씩 내려오는 C 섹션.', 3),
+(208, 'A2', 'A2', 25, 32, 'F Major', '', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14201, 142, 1, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14202, 142, 2, 'A1', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14203, 142, 3, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14204, 142, 4, 'A1', 'F Major', 'Bbm7 / Eb7', 'F Major의 iv7→bVII7, ii–V(2-5) 진행. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
-(14205, 142, 5, 'A1', 'F Major', 'Am7 / Ab7', 'F Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
-(14206, 142, 6, 'A1', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14207, 142, 7, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14208, 142, 8, 'A1', 'F Major', 'Abm7 / Db7', 'F Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14209, 142, 9, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(14210, 142, 10, 'B', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14211, 142, 11, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(14212, 142, 12, 'B', 'Gb Major', 'Bm7 / E7', 'Gb Major의 iv7→bVII7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(14213, 142, 13, 'B', 'Gb Major', 'Bbm7 / A7', 'Gb Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Bbm7)'),
-(14214, 142, 14, 'B', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14215, 142, 15, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(14216, 142, 16, 'B', 'Gb Major', 'Am7 / D7', 'Gb Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(14217, 142, 17, 'C', 'F Major', 'Gmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(14218, 142, 18, 'C', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14219, 142, 19, 'C', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14220, 142, 20, 'C', 'F Major', 'Fm7 / Bb7', 'F Major의 i7→IV7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(14221, 142, 21, 'C', 'Gb Major', 'Ebmaj7', 'Gb Major의 VImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(14222, 142, 22, 'C', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14223, 142, 23, 'C', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(14224, 142, 24, 'C', 'Gb Major', 'Gm7 / C7', 'Gb Major의 bii7→#IV7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14225, 142, 25, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14226, 142, 26, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14227, 142, 27, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14228, 142, 28, 'A2', 'F Major', 'Bbm7 / Eb7', 'F Major의 iv7→bVII7, ii–V(2-5) 진행. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
-(14229, 142, 29, 'A2', 'F Major', 'Am7 / Ab7', 'F Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
-(14230, 142, 30, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14231, 142, 31, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14232, 142, 32, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
+(20801, 208, 1, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20802, 208, 2, 'A1', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20803, 208, 3, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20804, 208, 4, 'A1', 'F Major', 'Bbm7 / Eb7', 'F Major의 iv7→bVII7, ii–V(2-5) 진행. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
+(20805, 208, 5, 'A1', 'F Major', 'Am7 / Ab7', 'F Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
+(20806, 208, 6, 'A1', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20807, 208, 7, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20808, 208, 8, 'A1', 'F Major', 'Abm7 / Db7', 'F Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(20809, 208, 9, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(20810, 208, 10, 'B', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(20811, 208, 11, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(20812, 208, 12, 'B', 'Gb Major', 'Bm7 / E7', 'Gb Major의 iv7→bVII7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20813, 208, 13, 'B', 'Gb Major', 'Bbm7 / A7', 'Gb Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Bbm7)'),
+(20814, 208, 14, 'B', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(20815, 208, 15, 'B', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(20816, 208, 16, 'B', 'Gb Major', 'Am7 / D7', 'Gb Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(20817, 208, 17, 'C', 'F Major', 'Gmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20818, 208, 18, 'C', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20819, 208, 19, 'C', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20820, 208, 20, 'C', 'F Major', 'Fm7 / Bb7', 'F Major의 i7→IV7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(20821, 208, 21, 'C', 'Gb Major', 'Ebmaj7', 'Gb Major의 VImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(20822, 208, 22, 'C', 'Gb Major', 'Abm7 / Db7', 'Gb Major의 ii7→V7, 기본 ii–V. 다음 Gb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(20823, 208, 23, 'C', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(20824, 208, 24, 'C', 'Gb Major', 'Gm7 / C7', 'Gb Major의 bii7→#IV7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20825, 208, 25, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20826, 208, 26, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20827, 208, 27, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20828, 208, 28, 'A2', 'F Major', 'Bbm7 / Eb7', 'F Major의 iv7→bVII7, ii–V(2-5) 진행. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
+(20829, 208, 29, 'A2', 'F Major', 'Am7 / Ab7', 'F Major의 iii7(토닉 대리) → bIII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
+(20830, 208, 30, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20831, 208, 31, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20832, 208, 32, 'A2', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14201, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14202, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14202, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14203, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14204, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14204, 2.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14205, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14205, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(14206, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14206, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14207, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14208, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14208, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14209, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(14210, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14210, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14211, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(14212, 0.00, 2.00, 'Bm7', 'B', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(14212, 2.00, 2.00, 'E7', 'E', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(14213, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14213, 2.00, 2.00, 'A7', 'A', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14214, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14214, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14215, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(14216, 0.00, 2.00, 'Am7', 'A', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14216, 2.00, 2.00, 'D7', 'D', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14217, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'IImaj7', '서브도미넌트', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(14218, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14218, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14219, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14220, 0.00, 2.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(14220, 2.00, 2.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14221, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'VImaj7', '토닉 대리', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(14222, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14222, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14223, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(14224, 0.00, 2.00, 'Gm7', 'G', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14224, 2.00, 2.00, 'C7', 'C', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14225, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14226, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14226, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14227, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14228, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14228, 2.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14229, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14229, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(14230, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14230, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14231, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14232, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14232, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
+(20801, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20802, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20802, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20803, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20804, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20804, 2.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20805, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20805, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20806, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20806, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20807, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20808, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20808, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20809, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(20810, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20810, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20811, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(20812, 0.00, 2.00, 'Bm7', 'B', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20812, 2.00, 2.00, 'E7', 'E', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20813, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20813, 2.00, 2.00, 'A7', 'A', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20814, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20814, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20815, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(20816, 0.00, 2.00, 'Am7', 'A', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20816, 2.00, 2.00, 'D7', 'D', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20817, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'IImaj7', '서브도미넌트', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20818, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20818, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20819, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20820, 0.00, 2.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20820, 2.00, 2.00, 'Bb7', 'Bb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20821, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'VImaj7', '토닉 대리', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(20822, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(20822, 2.00, 2.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(20823, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(20824, 0.00, 2.00, 'Gm7', 'G', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20824, 2.00, 2.00, 'C7', 'C', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20825, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20826, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20826, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20827, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20828, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20828, 2.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(20829, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(20829, 2.00, 2.00, 'Ab7', 'Ab', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20830, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20830, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20831, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20832, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20832, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
 
 -- ---------------------------------------------------------------------
 -- Along Came Betty (along-came-betty)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(143, 'along-came-betty', 'Along Came Betty', 'Benny Golson', '', 'Ab Major', 160, '4/4', '32마디 A–B–C', '고급', 'jazz standard, hard bop, Benny Golson, Ab major', '1958년 Benny Golson의 하드밥 표준곡. Bbm7–Bm7–E7으로 반음 위로 비켜 가는 2마디가 계속 나오고, Amaj7–Ab7–Gmaj7–Gb7로 장7도씩 내려가는 4마디가 인상적입니다.', 1);
+(209, 'along-came-betty', 'Along Came Betty', 'Benny Golson', '', 'Ab Major', 160, '4/4', '32마디 A–B–C', '고급', 'jazz standard, hard bop, Benny Golson, Ab major', '1958년 Benny Golson의 하드밥 표준곡. Bbm7–Bm7–E7으로 반음 위로 비켜 가는 2마디가 계속 나오고, Amaj7–Ab7–Gmaj7–Gb7로 장7도씩 내려가는 4마디가 인상적입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(143, 'A1', 'A1', 1, 16, 'Ab Major', 'Bbm7–Bm7–E7으로 반음 위에 비켰다가 Amaj7–Ab7–Gmaj7–Gb7로 한 마디씩 내려오는 16마디.', 1),
-(143, 'B', 'B', 17, 24, 'Ab Major', 'Cm7–F7–Am7b5–D7b9–Gm7–Gm7/F로 이어지는 8마디 브리지.', 2),
-(143, 'C', 'C', 25, 32, 'Ab Major', 'A를 축약해 다시 가고 Cm7b5–F7b13–Bbm7b5–Eb7#9로 Abmaj7에 착지하는 마지막 8마디.', 3);
+(209, 'A1', 'A1', 1, 16, 'Ab Major', 'Bbm7–Bm7–E7으로 반음 위에 비켰다가 Amaj7–Ab7–Gmaj7–Gb7로 한 마디씩 내려오는 16마디.', 1),
+(209, 'B', 'B', 17, 24, 'Ab Major', 'Cm7–F7–Am7b5–D7b9–Gm7–Gm7/F로 이어지는 8마디 브리지.', 2),
+(209, 'C', 'C', 25, 32, 'Ab Major', 'A를 축약해 다시 가고 Cm7b5–F7b13–Bbm7b5–Eb7#9로 Abmaj7에 착지하는 마지막 8마디.', 3);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14301, 143, 1, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(14302, 143, 2, 'A1', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(14303, 143, 3, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(14304, 143, 4, 'A1', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(14305, 143, 5, 'A1', 'Ab Major', 'Amaj7', 'Ab Major의 bIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(14306, 143, 6, 'A1', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(14307, 143, 7, 'A1', 'Ab Major', 'Gmaj7', 'Ab Major의 VIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(14308, 143, 8, 'A1', 'Ab Major', 'Gb7', 'Ab Major의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
-(14309, 143, 9, 'A1', 'Ab Major', 'F#m7', 'Ab Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(14310, 143, 10, 'A1', 'Ab Major', 'Gm7 / C7', 'Ab Major의 vii7→III7, ii–V(2-5) 진행. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14311, 143, 11, 'A1', 'Ab Major', 'F#m7', 'Ab Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(14312, 143, 12, 'A1', 'Ab Major', 'Gm7 / C7', 'Ab Major의 vii7→III7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(14313, 143, 13, 'A1', 'Ab Major', 'Fmaj7', 'Ab Major의 VImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14314, 143, 14, 'A1', 'Ab Major', 'A7b9', 'Ab Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
-(14315, 143, 15, 'A1', 'Ab Major', 'Dm7', 'Ab Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(14316, 143, 16, 'A1', 'Ab Major', 'G7', 'Ab Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(14317, 143, 17, 'B', 'Ab Major', 'Cm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
-(14318, 143, 18, 'B', 'Ab Major', 'F7', 'Ab Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14319, 143, 19, 'B', 'Ab Major', 'Am7b5 / D7b9', 'Ab Major의 bii7b5→#IV7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
-(14320, 143, 20, 'B', 'Ab Major', 'Gm7 / Gm7/F', 'Ab Major의 vii7(컬러 코드) → vii7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Gm7)'),
-(14321, 143, 21, 'B', 'Ab Major', 'Em7b5', 'Ab Major의 bvi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
-(14322, 143, 22, 'B', 'Ab Major', 'A7b9', 'Ab Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
-(14323, 143, 23, 'B', 'Ab Major', 'Fm7', 'Ab Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(14324, 143, 24, 'B', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14325, 143, 25, 'C', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(14326, 143, 26, 'C', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(14327, 143, 27, 'C', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
-(14328, 143, 28, 'C', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(14329, 143, 29, 'C', 'Ab Major', 'Cm7b5', 'Ab Major의 iii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(14330, 143, 30, 'C', 'Ab Major', 'F7b13', 'Ab Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7b13)'),
-(14331, 143, 31, 'C', 'Ab Major', 'Bbm7b5', 'Ab Major의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Bbm7b5)'),
-(14332, 143, 32, 'C', 'Ab Major', 'Eb7#9', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7#9)');
+(20901, 209, 1, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20902, 209, 2, 'A1', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20903, 209, 3, 'A1', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20904, 209, 4, 'A1', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20905, 209, 5, 'A1', 'Ab Major', 'Amaj7', 'Ab Major의 bIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(20906, 209, 6, 'A1', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(20907, 209, 7, 'A1', 'Ab Major', 'Gmaj7', 'Ab Major의 VIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(20908, 209, 8, 'A1', 'Ab Major', 'Gb7', 'Ab Major의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
+(20909, 209, 9, 'A1', 'Ab Major', 'F#m7', 'Ab Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(20910, 209, 10, 'A1', 'Ab Major', 'Gm7 / C7', 'Ab Major의 vii7→III7, ii–V(2-5) 진행. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20911, 209, 11, 'A1', 'Ab Major', 'F#m7', 'Ab Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(20912, 209, 12, 'A1', 'Ab Major', 'Gm7 / C7', 'Ab Major의 vii7→III7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(20913, 209, 13, 'A1', 'Ab Major', 'Fmaj7', 'Ab Major의 VImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(20914, 209, 14, 'A1', 'Ab Major', 'A7b9', 'Ab Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
+(20915, 209, 15, 'A1', 'Ab Major', 'Dm7', 'Ab Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(20916, 209, 16, 'A1', 'Ab Major', 'G7', 'Ab Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(20917, 209, 17, 'B', 'Ab Major', 'Cm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Cm7)'),
+(20918, 209, 18, 'B', 'Ab Major', 'F7', 'Ab Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(20919, 209, 19, 'B', 'Ab Major', 'Am7b5 / D7b9', 'Ab Major의 bii7b5→#IV7. G를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Am7b5)'),
+(20920, 209, 20, 'B', 'Ab Major', 'Gm7 / Gm7/F', 'Ab Major의 vii7(컬러 코드) → vii7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Gm7)'),
+(20921, 209, 21, 'B', 'Ab Major', 'Em7b5', 'Ab Major의 bvi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
+(20922, 209, 22, 'B', 'Ab Major', 'A7b9', 'Ab Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
+(20923, 209, 23, 'B', 'Ab Major', 'Fm7', 'Ab Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(20924, 209, 24, 'B', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(20925, 209, 25, 'C', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20926, 209, 26, 'C', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20927, 209, 27, 'C', 'Ab Major', 'Bbm7', 'Ab Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bbm7)'),
+(20928, 209, 28, 'C', 'Ab Major', 'Bm7 / E7', 'Ab Major의 biii7→bVI7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(20929, 209, 29, 'C', 'Ab Major', 'Cm7b5', 'Ab Major의 iii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(20930, 209, 30, 'C', 'Ab Major', 'F7b13', 'Ab Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7b13)'),
+(20931, 209, 31, 'C', 'Ab Major', 'Bbm7b5', 'Ab Major의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Bbm7b5)'),
+(20932, 209, 32, 'C', 'Ab Major', 'Eb7#9', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7#9)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14301, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14302, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(14302, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(14303, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14304, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(14304, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(14305, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'bIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(14306, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(14307, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'VIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(14308, 0.00, 4.00, 'Gb7', 'Gb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(14309, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(14310, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14310, 2.00, 2.00, 'C7', 'C', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14311, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(14312, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14312, 2.00, 2.00, 'C7', 'C', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14313, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'VImaj7', '토닉 대리', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14314, 0.00, 4.00, 'A7b9', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14315, 0.00, 4.00, 'Dm7', 'D', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(14316, 0.00, 4.00, 'G7', 'G', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14317, 0.00, 4.00, 'Cm7', 'C', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14318, 0.00, 4.00, 'F7', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14319, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'bii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(14319, 2.00, 2.00, 'D7b9', 'D', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14320, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14320, 2.00, 2.00, 'Gm7/F', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14321, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'bvi7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(14322, 0.00, 4.00, 'A7b9', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14323, 0.00, 4.00, 'Fm7', 'F', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(14324, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14325, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14326, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(14326, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(14327, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14328, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(14328, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(14329, 0.00, 4.00, 'Cm7b5', 'C', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(14330, 0.00, 4.00, 'F7b13', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14331, 0.00, 4.00, 'Bbm7b5', 'Bb', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Db / Ab', 'Bb, Cb, Db, Eb, Fb, Gb, Ab'),
-(14332, 0.00, 4.00, 'Eb7#9', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
+(20901, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20902, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20902, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20903, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20904, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20904, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20905, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'bIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(20906, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(20907, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'VIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(20908, 0.00, 4.00, 'Gb7', 'Gb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(20909, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(20910, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20910, 2.00, 2.00, 'C7', 'C', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20911, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(20912, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20912, 2.00, 2.00, 'C7', 'C', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(20913, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'VImaj7', '토닉 대리', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(20914, 0.00, 4.00, 'A7b9', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20915, 0.00, 4.00, 'Dm7', 'D', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(20916, 0.00, 4.00, 'G7', 'G', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(20917, 0.00, 4.00, 'Cm7', 'C', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(20918, 0.00, 4.00, 'F7', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20919, 0.00, 2.00, 'Am7b5', 'A', 'm7b5', 'bii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(20919, 2.00, 2.00, 'D7b9', 'D', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(20920, 0.00, 2.00, 'Gm7', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20920, 2.00, 2.00, 'Gm7/F', 'G', 'm7', 'vii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(20921, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'bvi7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(20922, 0.00, 4.00, 'A7b9', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(20923, 0.00, 4.00, 'Fm7', 'F', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(20924, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(20925, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20926, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20926, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20927, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(20928, 0.00, 2.00, 'Bm7', 'B', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(20928, 2.00, 2.00, 'E7', 'E', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(20929, 0.00, 4.00, 'Cm7b5', 'C', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(20930, 0.00, 4.00, 'F7b13', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(20931, 0.00, 4.00, 'Bbm7b5', 'Bb', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Db / Ab', 'Bb, Cb, Db, Eb, Fb, Gb, Ab'),
+(20932, 0.00, 4.00, 'Eb7#9', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
 
 -- ---------------------------------------------------------------------
 -- Blues for Alice (blues-for-alice)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(144, 'blues-for-alice', 'Blues for Alice', 'Charlie Parker', '', 'F Major', 210, '4/4', '12마디 블루스', '고급', 'jazz standard, bebop, bird blues, F major', '1951년 Charlie Parker의 ''버드 블루스''. 12마디 블루스의 매 마디에 ii–V를 끼워 넣어 Fmaj7–Em7b5–A7b9–Dm7–G7–Cm7–F7–Bb7–Bbm7–Eb7–Am7–D7–Abm7–Db7–Gm7–C7로 반음씩 내려갑니다.', 1);
+(210, 'blues-for-alice', 'Blues for Alice', 'Charlie Parker', '', 'F Major', 210, '4/4', '12마디 블루스', '고급', 'jazz standard, bebop, bird blues, F major', '1951년 Charlie Parker의 ''버드 블루스''. 12마디 블루스의 매 마디에 ii–V를 끼워 넣어 Fmaj7–Em7b5–A7b9–Dm7–G7–Cm7–F7–Bb7–Bbm7–Eb7–Am7–D7–Abm7–Db7–Gm7–C7로 반음씩 내려갑니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(144, 'A', 'A', 1, 12, 'D Minor', '12마디지만 코드는 30개. ii–V가 마디마다 반음씩 내려가는 ''버드 블루스'' 진행입니다.', 1);
+(210, 'A', 'A', 1, 12, 'D Minor', '12마디지만 코드는 30개. ii–V가 마디마다 반음씩 내려가는 ''버드 블루스'' 진행입니다.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14401, 144, 1, 'A', 'D Minor', 'Fmaj7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(14402, 144, 2, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
-(14403, 144, 3, 'A', 'D Minor', 'Dm7 / G7', 'D Minor의 i7→IV7, ii–V(2-5) 진행. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(14404, 144, 4, 'A', 'D Minor', 'Cm7 / F7', 'D Minor의 bvii7→bIII7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(14405, 144, 5, 'A', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14406, 144, 6, 'A', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
-(14407, 144, 7, 'A', 'Ab Major', 'Am7 / D7', 'Ab Major의 bii7→#IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(14408, 144, 8, 'A', 'Ab Major', 'Abm7 / Db7', 'Ab Major의 i7→IV7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14409, 144, 9, 'A', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
-(14410, 144, 10, 'A', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(14411, 144, 11, 'A', 'F Major', 'Am7 / Dm7', 'F Major의 iii7(토닉 대리) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
-(14412, 144, 12, 'A', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
+(21001, 210, 1, 'A', 'D Minor', 'Fmaj7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(21002, 210, 2, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
+(21003, 210, 3, 'A', 'D Minor', 'Dm7 / G7', 'D Minor의 i7→IV7, ii–V(2-5) 진행. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(21004, 210, 4, 'A', 'D Minor', 'Cm7 / F7', 'D Minor의 bvii7→bIII7, ii–V(2-5) 진행. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(21005, 210, 5, 'A', 'Ab Major', 'Bb7', 'Ab Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21006, 210, 6, 'A', 'Ab Major', 'Bbm7 / Eb7', 'Ab Major의 ii7→V7, 기본 ii–V. Ab 코드를 향하는 흐름으로, Eb7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bbm7)'),
+(21007, 210, 7, 'A', 'Ab Major', 'Am7 / D7', 'Ab Major의 bii7→#IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(21008, 210, 8, 'A', 'Ab Major', 'Abm7 / Db7', 'Ab Major의 i7→IV7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(21009, 210, 9, 'A', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
+(21010, 210, 10, 'A', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(21011, 210, 11, 'A', 'F Major', 'Am7 / Dm7', 'F Major의 iii7(토닉 대리) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Am7)'),
+(21012, 210, 12, 'A', 'F Major', 'Gm7 / C7', 'F Major의 ii7→V7, 기본 ii–V. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14401, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(14402, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(14402, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14403, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(14403, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14404, 0.00, 2.00, 'Cm7', 'C', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14404, 2.00, 2.00, 'F7', 'F', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14405, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14406, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14406, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14407, 0.00, 2.00, 'Am7', 'A', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14407, 2.00, 2.00, 'D7', 'D', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14408, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14408, 2.00, 2.00, 'Db7', 'Db', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14409, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14410, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14411, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14411, 2.00, 2.00, 'Dm7', 'D', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(14412, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14412, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
+(21001, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(21002, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21002, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21003, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21003, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(21004, 0.00, 2.00, 'Cm7', 'C', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21004, 2.00, 2.00, 'F7', 'F', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21005, 0.00, 4.00, 'Bb7', 'Bb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21006, 0.00, 2.00, 'Bbm7', 'Bb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21006, 2.00, 2.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21007, 0.00, 2.00, 'Am7', 'A', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(21007, 2.00, 2.00, 'D7', 'D', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21008, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21008, 2.00, 2.00, 'Db7', 'Db', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21009, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21010, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21011, 0.00, 2.00, 'Am7', 'A', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(21011, 2.00, 2.00, 'Dm7', 'D', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21012, 0.00, 2.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21012, 2.00, 2.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
 
 -- ---------------------------------------------------------------------
 -- Au Privave (au-privave)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(145, 'au-privave', 'Au Privave', 'Charlie Parker', '', 'F Major', 200, '4/4', '12마디 블루스', '중급', 'jazz standard, bebop, blues, F major', '1949년 Charlie Parker의 12마디 블루스. F7–Bb7–F7–Cm7–F7로 시작해 8마디째 Am7–D7, 11마디째 F7–D7–Gm7–C7로 도는 단순하지만 정통적인 비밥 블루스입니다.', 1);
+(211, 'au-privave', 'Au Privave', 'Charlie Parker', '', 'F Major', 200, '4/4', '12마디 블루스', '중급', 'jazz standard, bebop, blues, F major', '1949년 Charlie Parker의 12마디 블루스. F7–Bb7–F7–Cm7–F7로 시작해 8마디째 Am7–D7, 11마디째 F7–D7–Gm7–C7로 도는 단순하지만 정통적인 비밥 블루스입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(145, 'A', 'A', 1, 12, 'G Minor', 'F7–Bb7–F7–Cm7 F7 / Bb7–Bo7–F7–Am7 D7 / Gm7–C7–F7 D7–Gm7 C7. 6마디째 Bo7이 포인트.', 1);
+(211, 'A', 'A', 1, 12, 'G Minor', 'F7–Bb7–F7–Cm7 F7 / Bb7–Bo7–F7–Am7 D7 / Gm7–C7–F7 D7–Gm7 C7. 6마디째 Bo7이 포인트.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14501, 145, 1, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14502, 145, 2, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14503, 145, 3, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14504, 145, 4, 'A', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
-(14505, 145, 5, 'A', 'G Minor', 'Bb7', 'G Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14506, 145, 6, 'A', 'G Minor', 'Bdim7', 'G Minor의 iii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
-(14507, 145, 7, 'A', 'G Minor', 'F7', 'G Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
-(14508, 145, 8, 'A', 'G Minor', 'Am7 / D7', 'G Minor의 ii7→V7, 기본 ii–V. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(14509, 145, 9, 'A', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(14510, 145, 10, 'A', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(14511, 145, 11, 'A', 'G Minor', 'F7 / D7', 'G Minor의 bVII7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (F7)'),
-(14512, 145, 12, 'A', 'G Minor', 'Gm7 / C7', 'G Minor의 i7→IV7, ii–V(2-5) 진행. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
+(21101, 211, 1, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(21102, 211, 2, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21103, 211, 3, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(21104, 211, 4, 'A', 'Bb Major', 'Cm7 / F7', 'Bb Major의 ii7→V7, 기본 ii–V. 다음 Bb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Cm7)'),
+(21105, 211, 5, 'A', 'G Minor', 'Bb7', 'G Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21106, 211, 6, 'A', 'G Minor', 'Bdim7', 'G Minor의 iii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
+(21107, 211, 7, 'A', 'G Minor', 'F7', 'G Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7)'),
+(21108, 211, 8, 'A', 'G Minor', 'Am7 / D7', 'G Minor의 ii7→V7, 기본 ii–V. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(21109, 211, 9, 'A', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(21110, 211, 10, 'A', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(21111, 211, 11, 'A', 'G Minor', 'F7 / D7', 'G Minor의 bVII7(컬러 코드) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (F7)'),
+(21112, 211, 12, 'A', 'G Minor', 'Gm7 / C7', 'G Minor의 i7→IV7, ii–V(2-5) 진행. F 코드를 향하는 흐름으로, C7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14501, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14502, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14503, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14504, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14504, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14505, 0.00, 4.00, 'Bb7', 'Bb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14506, 0.00, 4.00, 'Bdim7', 'B', 'dim7', 'iii°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
-(14507, 0.00, 4.00, 'F7', 'F', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14508, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(14508, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14509, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14510, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14511, 0.00, 2.00, 'F7', 'F', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14511, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(14512, 0.00, 2.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(14512, 2.00, 2.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
+(21101, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21102, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21103, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21104, 0.00, 2.00, 'Cm7', 'C', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21104, 2.00, 2.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21105, 0.00, 4.00, 'Bb7', 'Bb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21106, 0.00, 4.00, 'Bdim7', 'B', 'dim7', 'iii°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
+(21107, 0.00, 4.00, 'F7', 'F', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21108, 0.00, 2.00, 'Am7', 'A', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(21108, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21109, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21110, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21111, 0.00, 2.00, 'F7', 'F', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21111, 2.00, 2.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21112, 0.00, 2.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21112, 2.00, 2.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb');
 
 -- ---------------------------------------------------------------------
 -- Straight, No Chaser (straight-no-chaser)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(146, 'straight-no-chaser', 'Straight, No Chaser', 'Thelonious Monk', '', 'Bb Major', 160, '4/4', '12마디 블루스', '중급', 'jazz standard, blues, Monk, Bb major', '1951년 Thelonious Monk의 12마디 블루스. Bb7–Eb7–Bb7–F7만으로 도는 단순한 진행이지만 4마디·4마디를 나눠 리프를 얹는 몽크 특유의 구성입니다.', 1);
+(212, 'straight-no-chaser', 'Straight, No Chaser', 'Thelonious Monk', '', 'Bb Major', 160, '4/4', '12마디 블루스', '중급', 'jazz standard, blues, Monk, Bb major', '1951년 Thelonious Monk의 12마디 블루스. Bb7–Eb7–Bb7–F7만으로 도는 단순한 진행이지만 4마디·4마디를 나눠 리프를 얹는 몽크 특유의 구성입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(146, 'A', 'A', 1, 12, 'Bb Major', 'Bb7 두 마디 → Eb7 두 마디 → Bb7 두 마디 → F7 두 마디. 리프를 세 번 반복하는 구성.', 1);
+(212, 'A', 'A', 1, 12, 'Bb Major', 'Bb7 두 마디 → Eb7 두 마디 → Bb7 두 마디 → F7 두 마디. 리프를 세 번 반복하는 구성.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14601, 146, 1, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14602, 146, 2, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(14603, 146, 3, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14604, 146, 4, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14605, 146, 5, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(14606, 146, 6, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(14607, 146, 7, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14608, 146, 8, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14609, 146, 9, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14610, 146, 10, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
-(14611, 146, 11, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(14612, 146, 12, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)');
+(21201, 212, 1, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21202, 212, 2, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(21203, 212, 3, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21204, 212, 4, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21205, 212, 5, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(21206, 212, 6, 'A', 'Bb Major', 'Eb7', 'Bb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(21207, 212, 7, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21208, 212, 8, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21209, 212, 9, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(21210, 212, 10, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)'),
+(21211, 212, 11, 'A', 'Bb Major', 'Bb7', 'Bb Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(21212, 212, 12, 'A', 'Bb Major', 'F7', 'Bb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14601, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14602, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14603, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14604, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14605, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14606, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(14607, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14608, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14609, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14610, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14611, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(14612, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
+(21201, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21202, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21203, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21204, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21205, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21206, 0.00, 4.00, 'Eb7', 'Eb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21207, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21208, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21209, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21210, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21211, 0.00, 4.00, 'Bb7', 'Bb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21212, 0.00, 4.00, 'F7', 'F', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Mr. P.C. (mr-pc)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(147, 'mr-pc', 'Mr. P.C.', 'John Coltrane', '', 'C Minor', 200, '4/4', '12마디 단조 블루스', '고급', 'jazz standard, minor blues, Coltrane, C minor', '1959년 John Coltrane이 베이시스트 Paul Chambers에게 바친 12마디 단조 블루스. Cm7–Fm7–Ab7–G7b13으로 도는 단순한 골격 위에서 텐션을 마음껏 쓸 수 있습니다.', 1);
+(213, 'mr-pc', 'Mr. P.C.', 'John Coltrane', '', 'C Minor', 200, '4/4', '12마디 단조 블루스', '고급', 'jazz standard, minor blues, Coltrane, C minor', '1959년 John Coltrane이 베이시스트 Paul Chambers에게 바친 12마디 단조 블루스. Cm7–Fm7–Ab7–G7b13으로 도는 단순한 골격 위에서 텐션을 마음껏 쓸 수 있습니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(147, 'A', 'A', 1, 12, 'C Minor', 'Cm7 4마디 → Fm7 2마디 → Cm7 2마디 → Ab7–G7b13–Cm7–Cm7. 9마디째 Ab7이 단조 블루스의 표식.', 1);
+(213, 'A', 'A', 1, 12, 'C Minor', 'Cm7 4마디 → Fm7 2마디 → Cm7 2마디 → Ab7–G7b13–Cm7–Cm7. 9마디째 Ab7이 단조 블루스의 표식.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14701, 147, 1, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14702, 147, 2, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14703, 147, 3, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14704, 147, 4, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14705, 147, 5, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(14706, 147, 6, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(14707, 147, 7, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14708, 147, 8, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14709, 147, 9, 'A', 'C Minor', 'Ab7', 'C Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(14710, 147, 10, 'A', 'C Minor', 'G7b13', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7b13)'),
-(14711, 147, 11, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(14712, 147, 12, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)');
+(21301, 213, 1, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21302, 213, 2, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21303, 213, 3, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21304, 213, 4, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21305, 213, 5, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(21306, 213, 6, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(21307, 213, 7, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21308, 213, 8, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21309, 213, 9, 'A', 'C Minor', 'Ab7', 'C Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(21310, 213, 10, 'A', 'C Minor', 'G7b13', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7b13)'),
+(21311, 213, 11, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(21312, 213, 12, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14701, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14702, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14703, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14704, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14705, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(14706, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(14707, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14708, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14709, 0.00, 4.00, 'Ab7', 'Ab', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(14710, 0.00, 4.00, 'G7b13', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(14711, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(14712, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb');
+(21301, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21302, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21303, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21304, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21305, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21306, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21307, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21308, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21309, 0.00, 4.00, 'Ab7', 'Ab', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21310, 0.00, 4.00, 'G7b13', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(21311, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(21312, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb');
 
 -- ---------------------------------------------------------------------
 -- Equinox (equinox)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(148, 'equinox', 'Equinox', 'John Coltrane', '', 'C# Minor', 96, '4/4', '12마디 단조 블루스', '중급', 'jazz standard, minor blues, Coltrane, ballad, C# minor', '1960년 Coltrane의 느린 단조 블루스. C#m7–F#m7–A7#11–G#7으로 도는 12마디로, 9마디의 A7#11(반음 위 도미넌트)이 만들어내는 어두운 긴장이 곡의 표정입니다.', 1);
+(214, 'equinox', 'Equinox', 'John Coltrane', '', 'C# Minor', 96, '4/4', '12마디 단조 블루스', '중급', 'jazz standard, minor blues, Coltrane, ballad, C# minor', '1960년 Coltrane의 느린 단조 블루스. C#m7–F#m7–A7#11–G#7으로 도는 12마디로, 9마디의 A7#11(반음 위 도미넌트)이 만들어내는 어두운 긴장이 곡의 표정입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(148, 'A', 'A', 1, 12, 'C# Minor', 'C#m7 4마디 → F#m7 2마디 → C#m7 2마디 → A7#11–G#7–C#m7–C#m7.', 1);
+(214, 'A', 'A', 1, 12, 'C# Minor', 'C#m7 4마디 → F#m7 2마디 → C#m7 2마디 → A7#11–G#7–C#m7–C#m7.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14801, 148, 1, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14802, 148, 2, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14803, 148, 3, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14804, 148, 4, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14805, 148, 5, 'A', 'C# Minor', 'F#m7', 'C# Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(14806, 148, 6, 'A', 'C# Minor', 'F#m7', 'C# Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(14807, 148, 7, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14808, 148, 8, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14809, 148, 9, 'A', 'C# Minor', 'A7#11', 'C# Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7#11)'),
-(14810, 148, 10, 'A', 'C# Minor', 'G#7', 'C# Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G#7)'),
-(14811, 148, 11, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
-(14812, 148, 12, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)');
+(21401, 214, 1, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21402, 214, 2, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21403, 214, 3, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21404, 214, 4, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21405, 214, 5, 'A', 'C# Minor', 'F#m7', 'C# Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(21406, 214, 6, 'A', 'C# Minor', 'F#m7', 'C# Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(21407, 214, 7, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21408, 214, 8, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21409, 214, 9, 'A', 'C# Minor', 'A7#11', 'C# Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7#11)'),
+(21410, 214, 10, 'A', 'C# Minor', 'G#7', 'C# Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G#7)'),
+(21411, 214, 11, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)'),
+(21412, 214, 12, 'A', 'C# Minor', 'C#m7', 'C# Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14801, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14802, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14803, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14804, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14805, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(14806, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(14807, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14808, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14809, 0.00, 4.00, 'A7#11', 'A', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(14810, 0.00, 4.00, 'G#7', 'G#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
-(14811, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(14812, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B');
+(21401, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21402, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21403, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21404, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21405, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(21406, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(21407, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21408, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21409, 0.00, 4.00, 'A7#11', 'A', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21410, 0.00, 4.00, 'G#7', 'G#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
+(21411, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(21412, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B');
 
 -- ---------------------------------------------------------------------
 -- Birk's Works (birks-works)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(149, 'birks-works', 'Birk''s Works', 'Dizzy Gillespie', '', 'F Minor', 200, '4/4', '12마디 단조 블루스', '중급', 'jazz standard, bebop, minor blues, F minor', '1951년 Dizzy Gillespie의 단조 블루스. Fm6–Gm7b5–C7b9–Cm7b5–F7b9–Bbm7–Abm7–Db7의 반음과 5도권이 섞인 12마디로, 단조 블루스 중에서도 색이 진합니다.', 1);
+(215, 'birks-works', 'Birk''s Works', 'Dizzy Gillespie', '', 'F Minor', 200, '4/4', '12마디 단조 블루스', '중급', 'jazz standard, bebop, minor blues, F minor', '1951년 Dizzy Gillespie의 단조 블루스. Fm6–Gm7b5–C7b9–Cm7b5–F7b9–Bbm7–Abm7–Db7의 반음과 5도권이 섞인 12마디로, 단조 블루스 중에서도 색이 진합니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(149, 'A', 'A', 1, 12, 'F Minor', 'Fm6–Gm7b5 C7b9–Fm6–Cm7b5 F7b9–Bbm7–Bbm7–Fm6–Fm6–Abm7 Db7–Gm7b5 C7b9–Fm6–Fm6.', 1);
+(215, 'A', 'A', 1, 12, 'F Minor', 'Fm6–Gm7b5 C7b9–Fm6–Cm7b5 F7b9–Bbm7–Bbm7–Fm6–Fm6–Abm7 Db7–Gm7b5 C7b9–Fm6–Fm6.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(14901, 149, 1, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
-(14902, 149, 2, 'A', 'F Minor', 'Gm7b5 / C7b9', 'F Minor의 ii7b5→V7. F를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Gm7b5)'),
-(14903, 149, 3, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
-(14904, 149, 4, 'A', 'F Minor', 'Cm7b5 / F7b9', 'F Minor의 v7b5→I7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(14905, 149, 5, 'A', 'F Minor', 'Bbm7', 'F Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(14906, 149, 6, 'A', 'F Minor', 'Bbm7', 'F Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(14907, 149, 7, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
-(14908, 149, 8, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
-(14909, 149, 9, 'A', 'F Minor', 'Abm7 / Db7', 'F Minor의 biii7→bVI7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(14910, 149, 10, 'A', 'F Minor', 'Gm7b5 / C7b9', 'F Minor의 ii7b5→V7. F를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Gm7b5)'),
-(14911, 149, 11, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
-(14912, 149, 12, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)');
+(21501, 215, 1, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
+(21502, 215, 2, 'A', 'F Minor', 'Gm7b5 / C7b9', 'F Minor의 ii7b5→V7. F를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Gm7b5)'),
+(21503, 215, 3, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
+(21504, 215, 4, 'A', 'F Minor', 'Cm7b5 / F7b9', 'F Minor의 v7b5→I7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21505, 215, 5, 'A', 'F Minor', 'Bbm7', 'F Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(21506, 215, 6, 'A', 'F Minor', 'Bbm7', 'F Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(21507, 215, 7, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
+(21508, 215, 8, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
+(21509, 215, 9, 'A', 'F Minor', 'Abm7 / Db7', 'F Minor의 biii7→bVI7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(21510, 215, 10, 'A', 'F Minor', 'Gm7b5 / C7b9', 'F Minor의 ii7b5→V7. F를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Gm7b5)'),
+(21511, 215, 11, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)'),
+(21512, 215, 12, 'A', 'F Minor', 'Fm6', 'F Minor의 i6(마이너 6th).', '4번줄 루트 (Fm6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(14901, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
-(14902, 0.00, 2.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
-(14902, 2.00, 2.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14903, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
-(14904, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'v7b5', '도미넌트', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(14904, 2.00, 2.00, 'F7b9', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(14905, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14906, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(14907, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
-(14908, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
-(14909, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(14909, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(14910, 0.00, 2.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
-(14910, 2.00, 2.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(14911, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
-(14912, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb');
+(21501, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
+(21502, 0.00, 2.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
+(21502, 2.00, 2.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21503, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
+(21504, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'v7b5', '도미넌트', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21504, 2.00, 2.00, 'F7b9', 'F', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21505, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21506, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21507, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
+(21508, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
+(21509, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21509, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21510, 0.00, 2.00, 'Gm7b5', 'G', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
+(21510, 2.00, 2.00, 'C7b9', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21511, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb'),
+(21512, 0.00, 4.00, 'Fm6', 'F', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Ab / D', 'F, G, Ab, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Body and Soul (body-and-soul)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(150, 'body-and-soul', 'Body and Soul', 'Johnny Green', '', 'Db Major', 66, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, ballad, Db major', '1930년 Johnny Green의 발라드. Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7으로 이어지는 8마디가 두 번, 브리지는 Dmaj7로 반음 위에 올라섰다가 Dm7–G7로 내려오는 8마디입니다. 재즈 발라드의 화성 교과서로 꼽힙니다.', 1);
+(216, 'body-and-soul', 'Body and Soul', 'Johnny Green', '', 'Db Major', 66, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, ballad, Db major', '1930년 Johnny Green의 발라드. Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7으로 이어지는 8마디가 두 번, 브리지는 Dmaj7로 반음 위에 올라섰다가 Dm7–G7로 내려오는 8마디입니다. 재즈 발라드의 화성 교과서로 꼽힙니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(150, 'A1', 'A1', 1, 8, 'Db Major', 'Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7. iv–bVII7–I의 반음 이동이 계속됩니다.', 1),
-(150, 'A2', 'A2', 9, 16, 'Db Major', '', 2),
-(150, 'B', 'B', 17, 24, 'D Major', 'Dmaj7로 반음 위에 올라섰다가 Dm7–G7–Cmaj7–Ebo7로 내려오는 8마디 브리지.', 3),
-(150, 'A3', 'A3', 25, 32, 'Db Major', 'A를 다시 가고 Db6–Gb7–Fm7b5–Bb7로 착지하는 마지막 8마디.', 4);
+(216, 'A1', 'A1', 1, 8, 'Db Major', 'Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7. iv–bVII7–I의 반음 이동이 계속됩니다.', 1),
+(216, 'A2', 'A2', 9, 16, 'Db Major', '', 2),
+(216, 'B', 'B', 17, 24, 'D Major', 'Dmaj7로 반음 위에 올라섰다가 Dm7–G7–Cmaj7–Ebo7로 내려오는 8마디 브리지.', 3),
+(216, 'A3', 'A3', 25, 32, 'Db Major', 'A를 다시 가고 Db6–Gb7–Fm7b5–Bb7로 착지하는 마지막 8마디.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15001, 150, 1, 'A1', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15002, 150, 2, 'A1', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15003, 150, 3, 'A1', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15004, 150, 4, 'A1', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
-(15005, 150, 5, 'A1', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15006, 150, 6, 'A1', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15007, 150, 7, 'A1', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15008, 150, 8, 'A1', 'Db Major', 'Db6 / Gb7 / Fm7b5 / Bb7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)'),
-(15009, 150, 9, 'A2', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15010, 150, 10, 'A2', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15011, 150, 11, 'A2', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15012, 150, 12, 'A2', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
-(15013, 150, 13, 'A2', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15014, 150, 14, 'A2', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15015, 150, 15, 'A2', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15016, 150, 16, 'A2', 'Db Major', 'Db6 / Em7 / A7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)'),
-(15017, 150, 17, 'B', 'D Major', 'Dmaj7 / Em7', 'D Major의 Imaj7(토닉) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(15018, 150, 18, 'B', 'D Major', 'Dmaj7/F# / Gm7 / C7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7/F#)'),
-(15019, 150, 19, 'B', 'D Major', 'F#m7 / Bm7 / Em7 / A7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
-(15020, 150, 20, 'B', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(15021, 150, 21, 'B', 'D Major', 'Dm7 / G7', 'D Major의 i7→IV7, ii–V(2-5) 진행. C 코드를 향하는 흐름으로, G7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(15022, 150, 22, 'B', 'D Major', 'Em7 / Ebdim7', 'D Major의 ii7(서브도미넌트) → bii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Em7)'),
-(15023, 150, 23, 'B', 'D Major', 'Dm7 / G7', 'D Major의 i7→IV7, ii–V(2-5) 진행. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
-(15024, 150, 24, 'B', 'D Major', 'C7 / B7 / Bb7', 'D Major의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(15025, 150, 25, 'A3', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15026, 150, 26, 'A3', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15027, 150, 27, 'A3', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15028, 150, 28, 'A3', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
-(15029, 150, 29, 'A3', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15030, 150, 30, 'A3', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15031, 150, 31, 'A3', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15032, 150, 32, 'A3', 'Db Major', 'Db6 / Gb7 / Fm7b5 / Bb7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)');
+(21601, 216, 1, 'A1', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21602, 216, 2, 'A1', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21603, 216, 3, 'A1', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(21604, 216, 4, 'A1', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
+(21605, 216, 5, 'A1', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21606, 216, 6, 'A1', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21607, 216, 7, 'A1', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(21608, 216, 8, 'A1', 'Db Major', 'Db6 / Gb7 / Fm7b5 / Bb7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)'),
+(21609, 216, 9, 'A2', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21610, 216, 10, 'A2', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21611, 216, 11, 'A2', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(21612, 216, 12, 'A2', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
+(21613, 216, 13, 'A2', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21614, 216, 14, 'A2', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21615, 216, 15, 'A2', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(21616, 216, 16, 'A2', 'Db Major', 'Db6 / Em7 / A7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)'),
+(21617, 216, 17, 'B', 'D Major', 'Dmaj7 / Em7', 'D Major의 Imaj7(토닉) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(21618, 216, 18, 'B', 'D Major', 'Dmaj7/F# / Gm7 / C7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7/F#)'),
+(21619, 216, 19, 'B', 'D Major', 'F#m7 / Bm7 / Em7 / A7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
+(21620, 216, 20, 'B', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(21621, 216, 21, 'B', 'D Major', 'Dm7 / G7', 'D Major의 i7→IV7, ii–V(2-5) 진행. C 코드를 향하는 흐름으로, G7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(21622, 216, 22, 'B', 'D Major', 'Em7 / Ebdim7', 'D Major의 ii7(서브도미넌트) → bii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Em7)'),
+(21623, 216, 23, 'B', 'D Major', 'Dm7 / G7', 'D Major의 i7→IV7, ii–V(2-5) 진행. 다음 C 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Dm7)'),
+(21624, 216, 24, 'B', 'D Major', 'C7 / B7 / Bb7', 'D Major의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(21625, 216, 25, 'A3', 'Db Major', 'Ebm7 / Bb7b13', 'Db Major의 ii7(서브도미넌트) → VI7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21626, 216, 26, 'A3', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21627, 216, 27, 'A3', 'Db Major', 'Dbmaj7 / Gb7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(21628, 216, 28, 'A3', 'Db Major', 'Fm7 / Edim7', 'Db Major의 iii7(토닉 대리) → biii°7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Fm7)'),
+(21629, 216, 29, 'A3', 'Db Major', 'Ebm7 / Ebm7/Db', 'Db Major의 ii7(서브도미넌트) → ii7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21630, 216, 30, 'A3', 'Db Major', 'Cm7b5 / F7b9', 'Db Major의 vii7b5→III7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21631, 216, 31, 'A3', 'Db Major', 'Bbm7 / Ebm7 / Ab7', 'Db Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(21632, 216, 32, 'A3', 'Db Major', 'Db6 / Gb7 / Fm7b5 / Bb7', 'Db Major의 I6(식스th (6)).', '4번줄 루트 (Db6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15001, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15001, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15002, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15002, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15003, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15003, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15004, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15004, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
-(15005, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15005, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15006, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15006, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15007, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15007, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15007, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15008, 0.00, 1.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15008, 1.00, 1.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15008, 2.00, 1.00, 'Fm7b5', 'F', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
-(15008, 3.00, 1.00, 'Bb7', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15009, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15009, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15010, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15010, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15011, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15011, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15012, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15012, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
-(15013, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15013, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15014, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15014, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15015, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15015, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15015, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15016, 0.00, 1.33, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15016, 1.33, 1.33, 'Em7', 'E', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(15016, 2.67, 1.33, 'A7', 'A', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15017, 0.00, 2.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(15017, 2.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(15018, 0.00, 1.33, 'Dmaj7/F#', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(15018, 1.33, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15018, 2.67, 1.33, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15019, 0.00, 1.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(15019, 1.00, 1.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(15019, 2.00, 1.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(15019, 3.00, 1.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15020, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(15021, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15021, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15022, 0.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(15022, 2.00, 2.00, 'Ebdim7', 'Eb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Gb / Dbb', 'Eb, F, Gb, Ab, Bbb, Cb, C, D'),
-(15023, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15023, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15024, 0.00, 1.33, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15024, 1.33, 1.33, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15024, 2.67, 1.33, 'Bb7', 'Bb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15025, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15025, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15026, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15026, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15027, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15027, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15028, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15028, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
-(15029, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15029, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15030, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15030, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15031, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15031, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15031, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15032, 0.00, 1.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15032, 1.00, 1.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15032, 2.00, 1.00, 'Fm7b5', 'F', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
-(15032, 3.00, 1.00, 'Bb7', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab');
+(21601, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21601, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21602, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21602, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21603, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21603, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21604, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21604, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
+(21605, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21605, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21606, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21606, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21607, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21607, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21607, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21608, 0.00, 1.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21608, 1.00, 1.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21608, 2.00, 1.00, 'Fm7b5', 'F', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
+(21608, 3.00, 1.00, 'Bb7', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21609, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21609, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21610, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21610, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21611, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21611, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21612, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21612, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
+(21613, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21613, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21614, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21614, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21615, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21615, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21615, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21616, 0.00, 1.33, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21616, 1.33, 1.33, 'Em7', 'E', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(21616, 2.67, 1.33, 'A7', 'A', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21617, 0.00, 2.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(21617, 2.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(21618, 0.00, 1.33, 'Dmaj7/F#', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(21618, 1.33, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21618, 2.67, 1.33, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21619, 0.00, 1.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(21619, 1.00, 1.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(21619, 2.00, 1.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(21619, 3.00, 1.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21620, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(21621, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21621, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(21622, 0.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(21622, 2.00, 2.00, 'Ebdim7', 'Eb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Gb / Dbb', 'Eb, F, Gb, Ab, Bbb, Cb, C, D'),
+(21623, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21623, 2.00, 2.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(21624, 0.00, 1.33, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21624, 1.33, 1.33, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21624, 2.67, 1.33, 'Bb7', 'Bb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21625, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21625, 2.00, 2.00, 'Bb7b13', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21626, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21626, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21627, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21627, 2.00, 2.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21628, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21628, 2.00, 2.00, 'Edim7', 'E', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'G / Db', 'E, F#, G, A, Bb, C, C#, D#'),
+(21629, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21629, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21630, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21630, 2.00, 2.00, 'F7b9', 'F', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21631, 0.00, 1.33, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21631, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21631, 2.67, 1.33, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21632, 0.00, 1.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21632, 1.00, 1.00, 'Gb7', 'Gb', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21632, 2.00, 1.00, 'Fm7b5', 'F', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
+(21632, 3.00, 1.00, 'Bb7', 'Bb', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab');
 
 -- ---------------------------------------------------------------------
 -- 'Round Midnight (round-midnight)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(151, 'round-midnight', '''Round Midnight', 'Thelonious Monk', '', 'Eb Minor', 66, '4/4', '32마디 (인트로 8 + A–B–A + 코다)', '고급', 'jazz standard, ballad, Monk, Eb minor', '1944년 Thelonious Monk의 발라드. Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7로 반음씩 기어가는 A, Cm7b5–B7#11–Bb7#11로 반음 위아래를 오가는 B, 그리고 마지막에 Ebmaj7#11로 끝나는 코다가 있습니다.', 1);
+(217, 'round-midnight', '''Round Midnight', 'Thelonious Monk', '', 'Eb Minor', 66, '4/4', '32마디 (인트로 8 + A–B–A + 코다)', '고급', 'jazz standard, ballad, Monk, Eb minor', '1944년 Thelonious Monk의 발라드. Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7로 반음씩 기어가는 A, Cm7b5–B7#11–Bb7#11로 반음 위아래를 오가는 B, 그리고 마지막에 Ebmaj7#11로 끝나는 코다가 있습니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(151, 'Intro', 'Intro', 1, 8, 'Eb Minor', 'Am7b5–D7#9–Gm7b5–C7#9–Fm7b5–Bb7#9–Ebm7–Ab7–Db7–Gb7–B7–Bb7#5. 반음씩 내려오는 인트로.', 1),
-(151, 'A1', 'A1', 9, 16, 'Eb Minor', 'Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7. iv–iii–ii–V–i의 하행이 곡의 뼈대입니다.', 2),
-(151, 'B', 'B', 17, 24, 'Eb Minor', 'Cm7b5–B7#11–Bb7#11이 두 번, Abm7–Fm7–Bb7로 이어지는 브리지.', 3),
-(151, 'A2', 'A2', 25, 32, 'Eb Minor', '', 4),
-(151, 'Coda', 'Coda', 33, 41, 'Eb Minor', 'Cm7b5–F7–F#m7–B7–Bm7–E7–Fm7–Bb7–Eb–Ab–Db–Gb–Bb7b5b9–Ebmaj7#11로 끝나는 코다.', 5);
+(217, 'Intro', 'Intro', 1, 8, 'Eb Minor', 'Am7b5–D7#9–Gm7b5–C7#9–Fm7b5–Bb7#9–Ebm7–Ab7–Db7–Gb7–B7–Bb7#5. 반음씩 내려오는 인트로.', 1),
+(217, 'A1', 'A1', 9, 16, 'Eb Minor', 'Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7. iv–iii–ii–V–i의 하행이 곡의 뼈대입니다.', 2),
+(217, 'B', 'B', 17, 24, 'Eb Minor', 'Cm7b5–B7#11–Bb7#11이 두 번, Abm7–Fm7–Bb7로 이어지는 브리지.', 3),
+(217, 'A2', 'A2', 25, 32, 'Eb Minor', '', 4),
+(217, 'Coda', 'Coda', 33, 41, 'Eb Minor', 'Cm7b5–F7–F#m7–B7–Bm7–E7–Fm7–Bb7–Eb–Ab–Db–Gb–Bb7b5b9–Ebmaj7#11로 끝나는 코다.', 5);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15101, 151, 1, 'Intro', 'Eb Minor', 'Am7b5', 'Eb Minor의 #iv7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
-(15102, 151, 2, 'Intro', 'Eb Minor', 'D7#9', 'Eb Minor의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7#9)'),
-(15103, 151, 3, 'Intro', 'Eb Minor', 'Gm7b5', 'Eb Minor의 iii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Gm7b5)'),
-(15104, 151, 4, 'Intro', 'Eb Minor', 'C7#9', 'Eb Minor의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7#9)'),
-(15105, 151, 5, 'Intro', 'Eb Minor', 'Fm7b5', 'Eb Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
-(15106, 151, 6, 'Intro', 'Eb Minor', 'Bb7#9', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#9)'),
-(15107, 151, 7, 'Intro', 'Eb Minor', 'Ebm7 / Ab7 / Db7', 'Eb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
-(15108, 151, 8, 'Intro', 'Eb Minor', 'Gb7 / B7 / Bb7#5', 'Eb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
-(15109, 151, 9, 'A1', 'Eb Minor', 'Ebm7 / Ebm7/Db', 'Eb Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15110, 151, 10, 'A1', 'Eb Minor', 'Cdim7 / Abm7 / Db7', 'Eb Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Cdim7)'),
-(15111, 151, 11, 'A1', 'Eb Minor', 'Ebm6', 'Eb Minor의 i6(마이너 6th).', '4번줄 루트 (Ebm6)'),
-(15112, 151, 12, 'A1', 'Eb Minor', 'Bm7 / E7 / Bbm7 / Eb7', 'Eb Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
-(15113, 151, 13, 'A1', 'Eb Minor', 'Abm7 / Db7', 'Eb Minor의 iv7→bVII7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(15114, 151, 14, 'A1', 'Eb Minor', 'Ebm7 / Ab7', 'Eb Minor의 i7→IV7, ii–V(2-5) 진행. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15115, 151, 15, 'A1', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15116, 151, 16, 'A1', 'Eb Minor', 'Bb7', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(15117, 151, 17, 'B', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15118, 151, 18, 'B', 'Eb Minor', 'Bb7#11', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#11)'),
-(15119, 151, 19, 'B', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15120, 151, 20, 'B', 'Eb Minor', 'Bb7#11', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#11)'),
-(15121, 151, 21, 'B', 'Eb Minor', 'Abm7 / Fm7 / Bb7', 'Eb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15122, 151, 22, 'B', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15123, 151, 23, 'B', 'Eb Minor', 'Db9 / B9', 'Eb Minor의 bVII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Db9)'),
-(15124, 151, 24, 'B', 'Eb Minor', 'Abm7 / Fm7 / Bb7', 'Eb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15125, 151, 25, 'A2', 'Eb Minor', 'Ebm7 / Ebm7/Db', 'Eb Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
-(15126, 151, 26, 'A2', 'Eb Minor', 'Cdim7 / Abm7 / Db7', 'Eb Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Cdim7)'),
-(15127, 151, 27, 'A2', 'Eb Minor', 'Ebm6', 'Eb Minor의 i6(마이너 6th).', '4번줄 루트 (Ebm6)'),
-(15128, 151, 28, 'A2', 'Eb Minor', 'Bm7 / E7 / Bbm7 / Eb7', 'Eb Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
-(15129, 151, 29, 'A2', 'Eb Minor', 'Abm7 / Db7', 'Eb Minor의 iv7→bVII7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
-(15130, 151, 30, 'A2', 'Eb Minor', 'Ebm7 / Ab7', 'Eb Minor의 i7→IV7, ii–V(2-5) 진행. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15131, 151, 31, 'A2', 'Eb Minor', 'Cm7b5 / B7 / Bb7sus', 'Eb Minor의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15132, 151, 32, 'A2', 'Eb Minor', 'Eb6', 'Eb Minor의 I6(식스th (6)).', '4번줄 루트 (Eb6)'),
-(15133, 151, 33, 'Coda', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15134, 151, 34, 'Coda', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(15135, 151, 35, 'Coda', 'Eb Minor', 'F#m7 / B7', 'Eb Minor의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
-(15136, 151, 36, 'Coda', 'Eb Minor', 'F#m7 / B7', 'Eb Minor의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
-(15137, 151, 37, 'Coda', 'Eb Minor', 'Bm7 / E7', 'Eb Minor의 bvi7→bII7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(15138, 151, 38, 'Coda', 'Eb Minor', 'Fm7 / Bb7', 'Eb Minor의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(15139, 151, 39, 'Coda', 'Eb Minor', 'Eb / Ab / Db / Gb', 'Eb Minor의 I(메이저 트라이어드).', '4번줄 루트 (Eb)'),
-(15140, 151, 40, 'Coda', 'Eb Minor', 'Bb7b5b9', 'Eb Minor의 V7b5(b5 도미넌트).', '4번줄 루트 (Bb7b5b9)'),
-(15141, 151, 41, 'Coda', 'Eb Minor', 'Ebmaj7#11', 'Eb Minor의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7#11)');
+(21701, 217, 1, 'Intro', 'Eb Minor', 'Am7b5', 'Eb Minor의 #iv7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
+(21702, 217, 2, 'Intro', 'Eb Minor', 'D7#9', 'Eb Minor의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7#9)'),
+(21703, 217, 3, 'Intro', 'Eb Minor', 'Gm7b5', 'Eb Minor의 iii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Gm7b5)'),
+(21704, 217, 4, 'Intro', 'Eb Minor', 'C7#9', 'Eb Minor의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7#9)'),
+(21705, 217, 5, 'Intro', 'Eb Minor', 'Fm7b5', 'Eb Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
+(21706, 217, 6, 'Intro', 'Eb Minor', 'Bb7#9', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#9)'),
+(21707, 217, 7, 'Intro', 'Eb Minor', 'Ebm7 / Ab7 / Db7', 'Eb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Ebm7)'),
+(21708, 217, 8, 'Intro', 'Eb Minor', 'Gb7 / B7 / Bb7#5', 'Eb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Gb7)'),
+(21709, 217, 9, 'A1', 'Eb Minor', 'Ebm7 / Ebm7/Db', 'Eb Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21710, 217, 10, 'A1', 'Eb Minor', 'Cdim7 / Abm7 / Db7', 'Eb Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Cdim7)'),
+(21711, 217, 11, 'A1', 'Eb Minor', 'Ebm6', 'Eb Minor의 i6(마이너 6th).', '4번줄 루트 (Ebm6)'),
+(21712, 217, 12, 'A1', 'Eb Minor', 'Bm7 / E7 / Bbm7 / Eb7', 'Eb Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
+(21713, 217, 13, 'A1', 'Eb Minor', 'Abm7 / Db7', 'Eb Minor의 iv7→bVII7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(21714, 217, 14, 'A1', 'Eb Minor', 'Ebm7 / Ab7', 'Eb Minor의 i7→IV7, ii–V(2-5) 진행. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21715, 217, 15, 'A1', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21716, 217, 16, 'A1', 'Eb Minor', 'Bb7', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(21717, 217, 17, 'B', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21718, 217, 18, 'B', 'Eb Minor', 'Bb7#11', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#11)'),
+(21719, 217, 19, 'B', 'Eb Minor', 'Cm7b5 / B7#11', 'Eb Minor의 vi7b5(토닉 대리) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21720, 217, 20, 'B', 'Eb Minor', 'Bb7#11', 'Eb Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7#11)'),
+(21721, 217, 21, 'B', 'Eb Minor', 'Abm7 / Fm7 / Bb7', 'Eb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(21722, 217, 22, 'B', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21723, 217, 23, 'B', 'Eb Minor', 'Db9 / B9', 'Eb Minor의 bVII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Db9)'),
+(21724, 217, 24, 'B', 'Eb Minor', 'Abm7 / Fm7 / Bb7', 'Eb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(21725, 217, 25, 'A2', 'Eb Minor', 'Ebm7 / Ebm7/Db', 'Eb Minor의 i7(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Ebm7)'),
+(21726, 217, 26, 'A2', 'Eb Minor', 'Cdim7 / Abm7 / Db7', 'Eb Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Cdim7)'),
+(21727, 217, 27, 'A2', 'Eb Minor', 'Ebm6', 'Eb Minor의 i6(마이너 6th).', '4번줄 루트 (Ebm6)'),
+(21728, 217, 28, 'A2', 'Eb Minor', 'Bm7 / E7 / Bbm7 / Eb7', 'Eb Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
+(21729, 217, 29, 'A2', 'Eb Minor', 'Abm7 / Db7', 'Eb Minor의 iv7→bVII7, ii–V(2-5) 진행. Gb 코드를 향하는 흐름으로, Db7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Abm7)'),
+(21730, 217, 30, 'A2', 'Eb Minor', 'Ebm7 / Ab7', 'Eb Minor의 i7→IV7, ii–V(2-5) 진행. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21731, 217, 31, 'A2', 'Eb Minor', 'Cm7b5 / B7 / Bb7sus', 'Eb Minor의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21732, 217, 32, 'A2', 'Eb Minor', 'Eb6', 'Eb Minor의 I6(식스th (6)).', '4번줄 루트 (Eb6)'),
+(21733, 217, 33, 'Coda', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21734, 217, 34, 'Coda', 'Eb Minor', 'Cm7b5 / F7', 'Eb Minor의 vi7b5→II7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(21735, 217, 35, 'Coda', 'Eb Minor', 'F#m7 / B7', 'Eb Minor의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
+(21736, 217, 36, 'Coda', 'Eb Minor', 'F#m7 / B7', 'Eb Minor의 biii7→bVI7, ii–V(2-5) 진행. E 코드를 향하는 흐름으로, B7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (F#m7)'),
+(21737, 217, 37, 'Coda', 'Eb Minor', 'Bm7 / E7', 'Eb Minor의 bvi7→bII7, ii–V(2-5) 진행. A 코드를 향하는 흐름으로, E7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(21738, 217, 38, 'Coda', 'Eb Minor', 'Fm7 / Bb7', 'Eb Minor의 ii7→V7, 기본 ii–V. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(21739, 217, 39, 'Coda', 'Eb Minor', 'Eb / Ab / Db / Gb', 'Eb Minor의 I(메이저 트라이어드).', '4번줄 루트 (Eb)'),
+(21740, 217, 40, 'Coda', 'Eb Minor', 'Bb7b5b9', 'Eb Minor의 V7b5(b5 도미넌트).', '4번줄 루트 (Bb7b5b9)'),
+(21741, 217, 41, 'Coda', 'Eb Minor', 'Ebmaj7#11', 'Eb Minor의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7#11)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15101, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', '#iv7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(15102, 0.00, 4.00, 'D7#9', 'D', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(15103, 0.00, 4.00, 'Gm7b5', 'G', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
-(15104, 0.00, 4.00, 'C7#9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15105, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
-(15106, 0.00, 4.00, 'Bb7#9', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15107, 0.00, 1.33, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15107, 1.33, 1.33, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15107, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15108, 0.00, 1.33, 'Gb7', 'Gb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
-(15108, 1.33, 1.33, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15108, 2.67, 1.33, 'Bb7#5', 'Bb', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
-(15109, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15109, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15110, 0.00, 1.33, 'Cdim7', 'C', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Eb / Bbb', 'C, D, Eb, F, Gb, Ab, A, B'),
-(15110, 1.33, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15110, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15111, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15112, 0.00, 1.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(15112, 1.00, 1.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(15112, 2.00, 1.00, 'Bbm7', 'Bb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15112, 3.00, 1.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15113, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15113, 2.00, 2.00, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15114, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15114, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15115, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15115, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15116, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15117, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15117, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15118, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15119, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15119, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15120, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15121, 0.00, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15121, 1.33, 1.33, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15121, 2.67, 1.33, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15122, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15122, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15123, 0.00, 2.00, 'Db9', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15123, 2.00, 2.00, 'B9', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15124, 0.00, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15124, 1.33, 1.33, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15124, 2.67, 1.33, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15125, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15125, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15126, 0.00, 1.33, 'Cdim7', 'C', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Eb / Bbb', 'C, D, Eb, F, Gb, Ab, A, B'),
-(15126, 1.33, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15126, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15127, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15128, 0.00, 1.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(15128, 1.00, 1.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(15128, 2.00, 1.00, 'Bbm7', 'Bb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15128, 3.00, 1.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15129, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15129, 2.00, 2.00, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15130, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15130, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15131, 0.00, 1.33, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15131, 1.33, 1.33, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15131, 2.67, 1.33, 'Bb7sus', 'Bb', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'Eb / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15132, 0.00, 4.00, 'Eb6', 'Eb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'G / C', 'Eb, F, G, Ab, Bb, C, D'),
-(15133, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15133, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15134, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15134, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15135, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(15135, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15136, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(15136, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(15137, 0.00, 2.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(15137, 2.00, 2.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(15138, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15138, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15139, 0.00, 1.00, 'Eb', 'Eb', 'maj', 'I', '토닉', 'Ionian', 'Major Pentatonic', 'G / Bb', 'Eb, F, G, Ab, Bb, C, D'),
-(15139, 1.00, 1.00, 'Ab', 'Ab', 'maj', 'IV', '서브도미넌트', 'Ionian', 'Major Pentatonic', 'C / Eb', 'Ab, Bb, C, Db, Eb, F, G'),
-(15139, 2.00, 1.00, 'Db', 'Db', 'maj', 'bVII', '컬러 코드', 'Ionian', 'Major Pentatonic', 'F / Ab', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15139, 3.00, 1.00, 'Gb', 'Gb', 'maj', 'bIII', '컬러 코드', 'Ionian', 'Major Pentatonic', 'Bb / Db', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(15140, 0.00, 4.00, 'Bb7b5b9', 'Bb', '7b5', 'V7b5', '도미넌트', 'Whole Tone', 'Whole Tone / Lydian Dominant', 'D / Ab', 'Bb, C, D, E, F#, G#'),
-(15141, 0.00, 4.00, 'Ebmaj7#11', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D');
+(21701, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', '#iv7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(21702, 0.00, 4.00, 'D7#9', 'D', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21703, 0.00, 4.00, 'Gm7b5', 'G', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Bb / F', 'G, Ab, Bb, C, Db, Eb, F'),
+(21704, 0.00, 4.00, 'C7#9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21705, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
+(21706, 0.00, 4.00, 'Bb7#9', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21707, 0.00, 1.33, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21707, 1.33, 1.33, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21707, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21708, 0.00, 1.33, 'Gb7', 'Gb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'Bb / Fb', 'Gb, Ab, Bb, Cb, Db, Eb, Fb'),
+(21708, 1.33, 1.33, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21708, 2.67, 1.33, 'Bb7#5', 'Bb', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
+(21709, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21709, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21710, 0.00, 1.33, 'Cdim7', 'C', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Eb / Bbb', 'C, D, Eb, F, Gb, Ab, A, B'),
+(21710, 1.33, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21710, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21711, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21712, 0.00, 1.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(21712, 1.00, 1.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(21712, 2.00, 1.00, 'Bbm7', 'Bb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21712, 3.00, 1.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21713, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21713, 2.00, 2.00, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21714, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21714, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21715, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21715, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21716, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21717, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21717, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21718, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21719, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21719, 2.00, 2.00, 'B7#11', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21720, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21721, 0.00, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21721, 1.33, 1.33, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21721, 2.67, 1.33, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21722, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21722, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21723, 0.00, 2.00, 'Db9', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21723, 2.00, 2.00, 'B9', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21724, 0.00, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21724, 1.33, 1.33, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21724, 2.67, 1.33, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21725, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21725, 2.00, 2.00, 'Ebm7/Db', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21726, 0.00, 1.33, 'Cdim7', 'C', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Eb / Bbb', 'C, D, Eb, F, Gb, Ab, A, B'),
+(21726, 1.33, 1.33, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21726, 2.67, 1.33, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21727, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21728, 0.00, 1.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(21728, 1.00, 1.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(21728, 2.00, 1.00, 'Bbm7', 'Bb', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21728, 3.00, 1.00, 'Eb7', 'Eb', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21729, 0.00, 2.00, 'Abm7', 'Ab', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(21729, 2.00, 2.00, 'Db7', 'Db', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(21730, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21730, 2.00, 2.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21731, 0.00, 1.33, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21731, 1.33, 1.33, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21731, 2.67, 1.33, 'Bb7sus', 'Bb', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'Eb / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21732, 0.00, 4.00, 'Eb6', 'Eb', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'G / C', 'Eb, F, G, Ab, Bb, C, D'),
+(21733, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21733, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21734, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(21734, 2.00, 2.00, 'F7', 'F', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21735, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(21735, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21736, 0.00, 2.00, 'F#m7', 'F#', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(21736, 2.00, 2.00, 'B7', 'B', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(21737, 0.00, 2.00, 'Bm7', 'B', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(21737, 2.00, 2.00, 'E7', 'E', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(21738, 0.00, 2.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(21738, 2.00, 2.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(21739, 0.00, 1.00, 'Eb', 'Eb', 'maj', 'I', '토닉', 'Ionian', 'Major Pentatonic', 'G / Bb', 'Eb, F, G, Ab, Bb, C, D'),
+(21739, 1.00, 1.00, 'Ab', 'Ab', 'maj', 'IV', '서브도미넌트', 'Ionian', 'Major Pentatonic', 'C / Eb', 'Ab, Bb, C, Db, Eb, F, G'),
+(21739, 2.00, 1.00, 'Db', 'Db', 'maj', 'bVII', '컬러 코드', 'Ionian', 'Major Pentatonic', 'F / Ab', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21739, 3.00, 1.00, 'Gb', 'Gb', 'maj', 'bIII', '컬러 코드', 'Ionian', 'Major Pentatonic', 'Bb / Db', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(21740, 0.00, 4.00, 'Bb7b5b9', 'Bb', '7b5', 'V7b5', '도미넌트', 'Whole Tone', 'Whole Tone / Lydian Dominant', 'D / Ab', 'Bb, C, D, E, F#, G#'),
+(21741, 0.00, 4.00, 'Ebmaj7#11', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D');
 
 -- ---------------------------------------------------------------------
 -- In a Sentimental Mood (in-a-sentimental-mood)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(152, 'in-a-sentimental-mood', 'In a Sentimental Mood', 'Duke Ellington', '', 'D Minor', 66, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, ballad, Ellington, D minor', '1935년 Duke Ellington의 발라드. Dm–Dm(maj7)–Dm7–Dm6로 반음씩 내려가는 4마디가 곡의 표식이고, 브리지는 Dbmaj7로 반음 위 장조로 확 밝아집니다.', 1);
+(218, 'in-a-sentimental-mood', 'In a Sentimental Mood', 'Duke Ellington', '', 'D Minor', 66, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, ballad, Ellington, D minor', '1935년 Duke Ellington의 발라드. Dm–Dm(maj7)–Dm7–Dm6로 반음씩 내려가는 4마디가 곡의 표식이고, 브리지는 Dbmaj7로 반음 위 장조로 확 밝아집니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(152, 'A1', 'A1', 1, 8, 'D Minor', 'Dm–Dm(maj7)–Dm7–Dm6로 7도가 반음씩 내려가고 Gm–Gm(maj7)–Gm7–Em7b5 A7로 이어집니다.', 1),
-(152, 'A2', 'A2', 9, 16, 'D Minor', '', 2),
-(152, 'B', 'B', 17, 24, 'Db Major', 'Dbmaj7–Bbm7–Ebm7–Ab7로 반음 위 장조. A의 단조와 대비되는 밝은 8마디.', 3),
-(152, 'A3', 'A3', 25, 32, 'D Minor', 'A를 다시 가고 Gm7–C7b9–F6–Em7b5 A7로 끝나는 마지막 8마디.', 4);
+(218, 'A1', 'A1', 1, 8, 'D Minor', 'Dm–Dm(maj7)–Dm7–Dm6로 7도가 반음씩 내려가고 Gm–Gm(maj7)–Gm7–Em7b5 A7로 이어집니다.', 1),
+(218, 'A2', 'A2', 9, 16, 'D Minor', '', 2),
+(218, 'B', 'B', 17, 24, 'Db Major', 'Dbmaj7–Bbm7–Ebm7–Ab7로 반음 위 장조. A의 단조와 대비되는 밝은 8마디.', 3),
+(218, 'A3', 'A3', 25, 32, 'D Minor', 'A를 다시 가고 Gm7–C7b9–F6–Em7b5 A7로 끝나는 마지막 8마디.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15201, 152, 1, 'A1', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
-(15202, 152, 2, 'A1', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
-(15203, 152, 3, 'A1', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
-(15204, 152, 4, 'A1', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(15205, 152, 5, 'A1', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(15206, 152, 6, 'A1', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
-(15207, 152, 7, 'A1', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(15208, 152, 8, 'A1', 'D Minor', 'Fmaj7 / Em7b5 / A7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(15209, 152, 9, 'A2', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
-(15210, 152, 10, 'A2', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
-(15211, 152, 11, 'A2', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
-(15212, 152, 12, 'A2', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(15213, 152, 13, 'A2', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(15214, 152, 14, 'A2', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
-(15215, 152, 15, 'A2', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(15216, 152, 16, 'A2', 'D Minor', 'F6 / Ebm7 / Ab7', 'D Minor의 bIII6(식스th (6)).', '4번줄 루트 (F6)'),
-(15217, 152, 17, 'B', 'Db Major', 'Dbmaj7 / Bbm7', 'Db Major의 Imaj7(토닉) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15218, 152, 18, 'B', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15219, 152, 19, 'B', 'Db Major', 'Db6 / Bb7#5', 'Db Major의 I6(토닉) → VI7#5(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Db6)'),
-(15220, 152, 20, 'B', 'Db Major', 'Eb7 / Ab7', 'Db Major의 II7(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
-(15221, 152, 21, 'B', 'Db Major', 'Dbmaj7 / Bbm7', 'Db Major의 Imaj7(토닉) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15222, 152, 22, 'B', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
-(15223, 152, 23, 'B', 'Db Major', 'Gm7', 'Db Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(15224, 152, 24, 'B', 'Db Major', 'C7', 'Db Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(15225, 152, 25, 'A3', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
-(15226, 152, 26, 'A3', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
-(15227, 152, 27, 'A3', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
-(15228, 152, 28, 'A3', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(15229, 152, 29, 'A3', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(15230, 152, 30, 'A3', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
-(15231, 152, 31, 'A3', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
-(15232, 152, 32, 'A3', 'D Minor', 'F6 / Em7b5 / A7', 'D Minor의 bIII6(식스th (6)).', '4번줄 루트 (F6)');
+(21801, 218, 1, 'A1', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
+(21802, 218, 2, 'A1', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
+(21803, 218, 3, 'A1', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
+(21804, 218, 4, 'A1', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(21805, 218, 5, 'A1', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(21806, 218, 6, 'A1', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
+(21807, 218, 7, 'A1', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(21808, 218, 8, 'A1', 'D Minor', 'Fmaj7 / Em7b5 / A7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(21809, 218, 9, 'A2', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
+(21810, 218, 10, 'A2', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
+(21811, 218, 11, 'A2', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
+(21812, 218, 12, 'A2', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(21813, 218, 13, 'A2', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(21814, 218, 14, 'A2', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
+(21815, 218, 15, 'A2', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(21816, 218, 16, 'A2', 'D Minor', 'F6 / Ebm7 / Ab7', 'D Minor의 bIII6(식스th (6)).', '4번줄 루트 (F6)'),
+(21817, 218, 17, 'B', 'Db Major', 'Dbmaj7 / Bbm7', 'Db Major의 Imaj7(토닉) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(21818, 218, 18, 'B', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21819, 218, 19, 'B', 'Db Major', 'Db6 / Bb7#5', 'Db Major의 I6(토닉) → VI7#5(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Db6)'),
+(21820, 218, 20, 'B', 'Db Major', 'Eb7 / Ab7', 'Db Major의 II7(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
+(21821, 218, 21, 'B', 'Db Major', 'Dbmaj7 / Bbm7', 'Db Major의 Imaj7(토닉) → vi7(토닉 대리). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(21822, 218, 22, 'B', 'Db Major', 'Ebm7 / Ab7', 'Db Major의 ii7→V7, 기본 ii–V. Db 코드를 향하는 흐름으로, Ab7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Ebm7)'),
+(21823, 218, 23, 'B', 'Db Major', 'Gm7', 'Db Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(21824, 218, 24, 'B', 'Db Major', 'C7', 'Db Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(21825, 218, 25, 'A3', 'D Minor', 'Dm / Dm7', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
+(21826, 218, 26, 'A3', 'D Minor', 'Dm7 / Dm6', 'D Minor의 i7(토닉) → i6(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Dm7)'),
+(21827, 218, 27, 'A3', 'D Minor', 'Gm / Gm7', 'D Minor의 iv(서브도미넌트) → iv7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Gm)'),
+(21828, 218, 28, 'A3', 'D Minor', 'Gm7 / Em7b5 / A7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(21829, 218, 29, 'A3', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(21830, 218, 30, 'A3', 'D Minor', 'D7', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
+(21831, 218, 31, 'A3', 'D Minor', 'Gm7 / C7b9', 'D Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 F 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Gm7)'),
+(21832, 218, 32, 'A3', 'D Minor', 'F6 / Em7b5 / A7', 'D Minor의 bIII6(식스th (6)).', '4번줄 루트 (F6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15201, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15201, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15202, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15202, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
-(15203, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
-(15203, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15204, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15204, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15204, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15205, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15206, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(15207, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15207, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15208, 0.00, 1.33, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(15208, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15208, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15209, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15209, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15210, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15210, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
-(15211, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
-(15211, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15212, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15212, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15212, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15213, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15214, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(15215, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15215, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15216, 0.00, 1.33, 'F6', 'F', '6', 'bIII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'A / D', 'F, G, A, Bb, C, D, E'),
-(15216, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15216, 2.67, 1.33, 'Ab7', 'Ab', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15217, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15217, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15218, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15218, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15219, 0.00, 2.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15219, 2.00, 2.00, 'Bb7#5', 'Bb', '7#5', 'VI7#5', '토닉 대리', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
-(15220, 0.00, 2.00, 'Eb7', 'Eb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15220, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15221, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15221, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15222, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(15222, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15223, 0.00, 4.00, 'Gm7', 'G', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15224, 0.00, 4.00, 'C7', 'C', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15225, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15225, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15226, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15226, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
-(15227, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
-(15227, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15228, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15228, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15228, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15229, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15230, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(15231, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(15231, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15232, 0.00, 1.33, 'F6', 'F', '6', 'bIII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'A / D', 'F, G, A, Bb, C, D, E'),
-(15232, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15232, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
+(21801, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21801, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21802, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21802, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
+(21803, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
+(21803, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21804, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21804, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21804, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21805, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21806, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21807, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21807, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21808, 0.00, 1.33, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(21808, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21808, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21809, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21809, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21810, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21810, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
+(21811, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
+(21811, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21812, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21812, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21812, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21813, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21814, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21815, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21815, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21816, 0.00, 1.33, 'F6', 'F', '6', 'bIII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'A / D', 'F, G, A, Bb, C, D, E'),
+(21816, 1.33, 1.33, 'Ebm7', 'Eb', 'm7', 'bii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21816, 2.67, 1.33, 'Ab7', 'Ab', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21817, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21817, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21818, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21818, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21819, 0.00, 2.00, 'Db6', 'Db', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21819, 2.00, 2.00, 'Bb7#5', 'Bb', '7#5', 'VI7#5', '토닉 대리', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
+(21820, 0.00, 2.00, 'Eb7', 'Eb', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(21820, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21821, 0.00, 2.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(21821, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(21822, 0.00, 2.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(21822, 2.00, 2.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(21823, 0.00, 4.00, 'Gm7', 'G', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21824, 0.00, 4.00, 'C7', 'C', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21825, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21825, 2.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21826, 0.00, 2.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21826, 2.00, 2.00, 'Dm6', 'D', 'm6', 'i6', '토닉', 'Dorian', 'Dorian / Melodic Minor', 'F / B', 'D, E, F, G, A, B, C'),
+(21827, 0.00, 2.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
+(21827, 2.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21828, 0.00, 1.33, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21828, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21828, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21829, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21830, 0.00, 4.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21831, 0.00, 2.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(21831, 2.00, 2.00, 'C7b9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21832, 0.00, 1.33, 'F6', 'F', '6', 'bIII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'A / D', 'F, G, A, Bb, C, D, E'),
+(21832, 1.33, 1.33, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21832, 2.67, 1.33, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
 
 -- ---------------------------------------------------------------------
 -- Yesterdays (yesterdays)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(153, 'yesterdays', 'Yesterdays', 'Jerome Kern', '', 'D Minor', 132, '4/4', '16마디', '중급', 'jazz standard, swing, Jerome Kern, D minor', '1933년 Jerome Kern의 곡. Dm–Em7b5–A7b9로 시작해 Dm–Dm(maj7)–Dm7–Dm6의 반음 하행을 지나 A7#5–D9–G13–C9–F13–Bbmaj7–Em7b5–A7b9로 5도권을 타고 내려오는 16마디입니다.', 1);
+(219, 'yesterdays', 'Yesterdays', 'Jerome Kern', '', 'D Minor', 132, '4/4', '16마디', '중급', 'jazz standard, swing, Jerome Kern, D minor', '1933년 Jerome Kern의 곡. Dm–Em7b5–A7b9로 시작해 Dm–Dm(maj7)–Dm7–Dm6의 반음 하행을 지나 A7#5–D9–G13–C9–F13–Bbmaj7–Em7b5–A7b9로 5도권을 타고 내려오는 16마디입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(153, 'A', 'A', 1, 16, 'D Minor', 'Dm–Em7b5 A7b9가 두 번, Dm(maj7)–Dm7–Dm6로 7도 하행, 그리고 A7#5부터 5도권으로 내려오는 후반부.', 1);
+(219, 'A', 'A', 1, 16, 'D Minor', 'Dm–Em7b5 A7b9가 두 번, Dm(maj7)–Dm7–Dm6로 7도 하행, 그리고 A7#5부터 5도권으로 내려오는 후반부.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15301, 153, 1, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(15302, 153, 2, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
-(15303, 153, 3, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(15304, 153, 4, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
-(15305, 153, 5, 'A', 'D Minor', 'Dm / Dm7/C#', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
-(15306, 153, 6, 'A', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
-(15307, 153, 7, 'A', 'D Minor', 'Bm7b5', 'D Minor의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Bm7b5)'),
-(15308, 153, 8, 'A', 'D Minor', 'E7', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(15309, 153, 9, 'A', 'D Minor', 'A7#5', 'D Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (A7#5)'),
-(15310, 153, 10, 'A', 'D Minor', 'D9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D9)'),
-(15311, 153, 11, 'A', 'D Minor', 'G13', 'D Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G13)'),
-(15312, 153, 12, 'A', 'D Minor', 'C9', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C9)'),
-(15313, 153, 13, 'A', 'D Minor', 'F13', 'D Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F13)'),
-(15314, 153, 14, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(15315, 153, 15, 'A', 'D Minor', 'Em7b5', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
-(15316, 153, 16, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)');
+(21901, 219, 1, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(21902, 219, 2, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
+(21903, 219, 3, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(21904, 219, 4, 'A', 'D Minor', 'Em7b5 / A7b9', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
+(21905, 219, 5, 'A', 'D Minor', 'Dm / Dm7/C#', 'D Minor의 i(토닉) → i7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Dm)'),
+(21906, 219, 6, 'A', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
+(21907, 219, 7, 'A', 'D Minor', 'Bm7b5', 'D Minor의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Bm7b5)'),
+(21908, 219, 8, 'A', 'D Minor', 'E7', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(21909, 219, 9, 'A', 'D Minor', 'A7#5', 'D Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (A7#5)'),
+(21910, 219, 10, 'A', 'D Minor', 'D9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D9)'),
+(21911, 219, 11, 'A', 'D Minor', 'G13', 'D Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G13)'),
+(21912, 219, 12, 'A', 'D Minor', 'C9', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C9)'),
+(21913, 219, 13, 'A', 'D Minor', 'F13', 'D Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F13)'),
+(21914, 219, 14, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(21915, 219, 15, 'A', 'D Minor', 'Em7b5', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
+(21916, 219, 16, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15301, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15302, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15302, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15303, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15304, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15304, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15305, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(15305, 2.00, 2.00, 'Dm7/C#', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15306, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15307, 0.00, 4.00, 'Bm7b5', 'B', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
-(15308, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(15309, 0.00, 4.00, 'A7#5', 'A', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'C# / G', 'A, Bb, C, Db, Eb, F, G'),
-(15310, 0.00, 4.00, 'D9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(15311, 0.00, 4.00, 'G13', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15312, 0.00, 4.00, 'C9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15313, 0.00, 4.00, 'F13', 'F', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15314, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(15315, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(15316, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
+(21901, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21902, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21902, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21903, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21904, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21904, 2.00, 2.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(21905, 0.00, 2.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(21905, 2.00, 2.00, 'Dm7/C#', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21906, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(21907, 0.00, 4.00, 'Bm7b5', 'B', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
+(21908, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(21909, 0.00, 4.00, 'A7#5', 'A', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'C# / G', 'A, Bb, C, Db, Eb, F, G'),
+(21910, 0.00, 4.00, 'D9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(21911, 0.00, 4.00, 'G13', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(21912, 0.00, 4.00, 'C9', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(21913, 0.00, 4.00, 'F13', 'F', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(21914, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(21915, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(21916, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
 
 -- ---------------------------------------------------------------------
 -- Softly, as in a Morning Sunrise (softly-as-in-a-morning-sunrise)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(154, 'softly-as-in-a-morning-sunrise', 'Softly, as in a Morning Sunrise', 'Sigmund Romberg', '', 'C Minor', 132, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, minor swing, C minor', '1928년 오페레타 《The New Moon》의 곡. Cm7–Dm7b5–G7b9로 도는 단조 ii–V가 계속되고, 브리지는 Ebmaj7–C7b9–Fm7–F#o7–Dm7b5–G7b9로 장조와 단조를 오갑니다.', 1);
+(220, 'softly-as-in-a-morning-sunrise', 'Softly, as in a Morning Sunrise', 'Sigmund Romberg', '', 'C Minor', 132, '4/4', '32마디 A–A–B–A', '중급', 'jazz standard, minor swing, C minor', '1928년 오페레타 《The New Moon》의 곡. Cm7–Dm7b5–G7b9로 도는 단조 ii–V가 계속되고, 브리지는 Ebmaj7–C7b9–Fm7–F#o7–Dm7b5–G7b9로 장조와 단조를 오갑니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(154, 'A1', 'A1', 1, 8, 'C Minor', 'Cm7–Dm7b5 G7b9를 세 번 반복하고 마지막 두 마디로 도는 8마디.', 1),
-(154, 'A2', 'A2', 9, 16, 'C Minor', '', 2),
-(154, 'B', 'B', 17, 24, 'Eb Major', 'Ebmaj7 두 마디 뒤 C7b9–Fm7–F#o7–Dm7b5–G7b9로 Cm에 돌아오는 브리지.', 3),
-(154, 'A3', 'A3', 25, 32, 'C Minor', '', 4);
+(220, 'A1', 'A1', 1, 8, 'C Minor', 'Cm7–Dm7b5 G7b9를 세 번 반복하고 마지막 두 마디로 도는 8마디.', 1),
+(220, 'A2', 'A2', 9, 16, 'C Minor', '', 2),
+(220, 'B', 'B', 17, 24, 'Eb Major', 'Ebmaj7 두 마디 뒤 C7b9–Fm7–F#o7–Dm7b5–G7b9로 Cm에 돌아오는 브리지.', 3),
+(220, 'A3', 'A3', 25, 32, 'C Minor', '', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15401, 154, 1, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15402, 154, 2, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15403, 154, 3, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15404, 154, 4, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15405, 154, 5, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15406, 154, 6, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15407, 154, 7, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15408, 154, 8, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15409, 154, 9, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15410, 154, 10, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15411, 154, 11, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15412, 154, 12, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15413, 154, 13, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15414, 154, 14, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15415, 154, 15, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15416, 154, 16, 'A2', 'C Minor', 'Fm7 / Bb7', 'C Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
-(15417, 154, 17, 'B', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(15418, 154, 18, 'B', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(15419, 154, 19, 'B', 'Eb Major', 'C7b9', 'Eb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
-(15420, 154, 20, 'B', 'Eb Major', 'C7b9', 'Eb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
-(15421, 154, 21, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(15422, 154, 22, 'B', 'Eb Major', 'F#dim7', 'Eb Major의 biii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (F#dim7)'),
-(15423, 154, 23, 'B', 'Eb Major', 'Dm7b5', 'Eb Major의 vii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15424, 154, 24, 'B', 'Eb Major', 'G7b9', 'Eb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
-(15425, 154, 25, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15426, 154, 26, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15427, 154, 27, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15428, 154, 28, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15429, 154, 29, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15430, 154, 30, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
-(15431, 154, 31, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15432, 154, 32, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)');
+(22001, 220, 1, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22002, 220, 2, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22003, 220, 3, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22004, 220, 4, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22005, 220, 5, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22006, 220, 6, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22007, 220, 7, 'A1', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22008, 220, 8, 'A1', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22009, 220, 9, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22010, 220, 10, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22011, 220, 11, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22012, 220, 12, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22013, 220, 13, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22014, 220, 14, 'A2', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22015, 220, 15, 'A2', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22016, 220, 16, 'A2', 'C Minor', 'Fm7 / Bb7', 'C Minor의 iv7→bVII7, ii–V(2-5) 진행. 다음 Eb 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Fm7)'),
+(22017, 220, 17, 'B', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(22018, 220, 18, 'B', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(22019, 220, 19, 'B', 'Eb Major', 'C7b9', 'Eb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
+(22020, 220, 20, 'B', 'Eb Major', 'C7b9', 'Eb Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7b9)'),
+(22021, 220, 21, 'B', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(22022, 220, 22, 'B', 'Eb Major', 'F#dim7', 'Eb Major의 biii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (F#dim7)'),
+(22023, 220, 23, 'B', 'Eb Major', 'Dm7b5', 'Eb Major의 vii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22024, 220, 24, 'B', 'Eb Major', 'G7b9', 'Eb Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
+(22025, 220, 25, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22026, 220, 26, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22027, 220, 27, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22028, 220, 28, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22029, 220, 29, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22030, 220, 30, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)'),
+(22031, 220, 31, 'A3', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22032, 220, 32, 'A3', 'C Minor', 'Dm7b5 / G7b9', 'C Minor의 ii7b5→V7. C를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Dm7b5)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15401, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15402, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15402, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15403, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15404, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15404, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15405, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15406, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15406, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15407, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15408, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15408, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15409, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15410, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15410, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15411, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15412, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15412, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15413, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15414, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15414, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15415, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15416, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15416, 2.00, 2.00, 'Bb7', 'Bb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(15417, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(15418, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(15419, 0.00, 4.00, 'C7b9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15420, 0.00, 4.00, 'C7b9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15421, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15422, 0.00, 4.00, 'F#dim7', 'F#', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'A / Eb', 'F#, G#, A, B, C, D, D#, E#'),
-(15423, 0.00, 4.00, 'Dm7b5', 'D', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15424, 0.00, 4.00, 'G7b9', 'G', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15425, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15426, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15426, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15427, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15428, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15428, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15429, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15430, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15430, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(15431, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15432, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
-(15432, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F');
+(22001, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22002, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22002, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22003, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22004, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22004, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22005, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22006, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22006, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22007, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22008, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22008, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22009, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22010, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22010, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22011, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22012, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22012, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22013, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22014, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22014, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22015, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22016, 0.00, 2.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22016, 2.00, 2.00, 'Bb7', 'Bb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(22017, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(22018, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(22019, 0.00, 4.00, 'C7b9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22020, 0.00, 4.00, 'C7b9', 'C', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22021, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22022, 0.00, 4.00, 'F#dim7', 'F#', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'A / Eb', 'F#, G#, A, B, C, D, D#, E#'),
+(22023, 0.00, 4.00, 'Dm7b5', 'D', 'm7b5', 'vii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22024, 0.00, 4.00, 'G7b9', 'G', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22025, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22026, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22026, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22027, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22028, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22028, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22029, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22030, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22030, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22031, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22032, 0.00, 2.00, 'Dm7b5', 'D', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'F / C', 'D, Eb, F, G, Ab, Bb, C'),
+(22032, 2.00, 2.00, 'G7b9', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F');
 
 -- ---------------------------------------------------------------------
 -- Song for My Father (song-for-my-father)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(155, 'song-for-my-father', 'Song for My Father', 'Horace Silver', '', 'F Minor', 130, '4/4', '24마디 A–B–A', '중급', 'jazz standard, latin, hard bop, F minor', '1964년 Horace Silver가 아버지에게 바친 곡. Fm7–Eb7–Db7–C7sus로 도는 8마디가 A, Eb7–Fm7–Db7–C7로 도는 8마디가 B이며, 보사노바/라틴 그루브로 연주됩니다.', 1);
+(221, 'song-for-my-father', 'Song for My Father', 'Horace Silver', '', 'F Minor', 130, '4/4', '24마디 A–B–A', '중급', 'jazz standard, latin, hard bop, F minor', '1964년 Horace Silver가 아버지에게 바친 곡. Fm7–Eb7–Db7–C7sus로 도는 8마디가 A, Eb7–Fm7–Db7–C7로 도는 8마디가 B이며, 보사노바/라틴 그루브로 연주됩니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(155, 'A1', 'A1', 1, 8, 'F Minor', 'Fm7–Eb7–Db7–C7sus. 단조 i–bVII–bVI–V의 하행이 리프처럼 반복됩니다.', 1),
-(155, 'B', 'B', 9, 16, 'F Minor', 'Eb7–Fm7–Db7–C7로 4도 위에서 시작해 다시 Fm으로 돌아오는 8마디.', 2),
-(155, 'A2', 'A2', 17, 24, 'F Minor', '', 3);
+(221, 'A1', 'A1', 1, 8, 'F Minor', 'Fm7–Eb7–Db7–C7sus. 단조 i–bVII–bVI–V의 하행이 리프처럼 반복됩니다.', 1),
+(221, 'B', 'B', 9, 16, 'F Minor', 'Eb7–Fm7–Db7–C7로 4도 위에서 시작해 다시 Fm으로 돌아오는 8마디.', 2),
+(221, 'A2', 'A2', 17, 24, 'F Minor', '', 3);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15501, 155, 1, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15502, 155, 2, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15503, 155, 3, 'A1', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15504, 155, 4, 'A1', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15505, 155, 5, 'A1', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(15506, 155, 6, 'A1', 'F Minor', 'C7sus', 'F Minor의 V7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
-(15507, 155, 7, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15508, 155, 8, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15509, 155, 9, 'B', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15510, 155, 10, 'B', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15511, 155, 11, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15512, 155, 12, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15513, 155, 13, 'B', 'F Minor', 'Eb7 / Db7', 'F Minor의 bVII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
-(15514, 155, 14, 'B', 'F Minor', 'C7', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(15515, 155, 15, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15516, 155, 16, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15517, 155, 17, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15518, 155, 18, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15519, 155, 19, 'A2', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15520, 155, 20, 'A2', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(15521, 155, 21, 'A2', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(15522, 155, 22, 'A2', 'F Minor', 'C7sus', 'F Minor의 V7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
-(15523, 155, 23, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15524, 155, 24, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)');
+(22101, 221, 1, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22102, 221, 2, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22103, 221, 3, 'A1', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22104, 221, 4, 'A1', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22105, 221, 5, 'A1', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(22106, 221, 6, 'A1', 'F Minor', 'C7sus', 'F Minor의 V7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
+(22107, 221, 7, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22108, 221, 8, 'A1', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22109, 221, 9, 'B', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22110, 221, 10, 'B', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22111, 221, 11, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22112, 221, 12, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22113, 221, 13, 'B', 'F Minor', 'Eb7 / Db7', 'F Minor의 bVII7(컬러 코드) → bVI7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Shell (Eb7)'),
+(22114, 221, 14, 'B', 'F Minor', 'C7', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(22115, 221, 15, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22116, 221, 16, 'B', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22117, 221, 17, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22118, 221, 18, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22119, 221, 19, 'A2', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22120, 221, 20, 'A2', 'F Minor', 'Eb7', 'F Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22121, 221, 21, 'A2', 'F Minor', 'Db7', 'F Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(22122, 221, 22, 'A2', 'F Minor', 'C7sus', 'F Minor의 V7sus(서스 도미넌트).', '4번줄 루트 (C7sus)'),
+(22123, 221, 23, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22124, 221, 24, 'A2', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15501, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15502, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15503, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15504, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15505, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15506, 0.00, 4.00, 'C7sus', 'C', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
-(15507, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15508, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15509, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15510, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15511, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15512, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15513, 0.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15513, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15514, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(15515, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15516, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15517, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15518, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15519, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15520, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15521, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15522, 0.00, 4.00, 'C7sus', 'C', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
-(15523, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15524, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb');
+(22101, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22102, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22103, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22104, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22105, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22106, 0.00, 4.00, 'C7sus', 'C', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
+(22107, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22108, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22109, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22110, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22111, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22112, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22113, 0.00, 2.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22113, 2.00, 2.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22114, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22115, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22116, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22117, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22118, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22119, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22120, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22121, 0.00, 4.00, 'Db7', 'Db', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22122, 0.00, 4.00, 'C7sus', 'C', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'F / Bb', 'C, D, E, F, G, A, Bb'),
+(22123, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22124, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Nica's Dream (nicas-dream)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(156, 'nicas-dream', 'Nica''s Dream', 'Horace Silver', '', 'Bb Minor', 168, '4/4', '32마디 A–B', '고급', 'jazz standard, latin, hard bop, Bb minor', '1956년 Horace Silver의 라틴 재즈곡. Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5로 장7도 화음이 반음씩 내려가는 A와, Ab7sus–Fm7b5–Bb7#5로 도는 B가 대비됩니다.', 1);
+(222, 'nicas-dream', 'Nica''s Dream', 'Horace Silver', '', 'Bb Minor', 168, '4/4', '32마디 A–B', '고급', 'jazz standard, latin, hard bop, Bb minor', '1956년 Horace Silver의 라틴 재즈곡. Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5로 장7도 화음이 반음씩 내려가는 A와, Ab7sus–Fm7b5–Bb7#5로 도는 B가 대비됩니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(156, 'A1', 'A1', 1, 16, 'Bb Minor', 'Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5. 메이저 7도 화음의 반음 하행이 인상적입니다.', 1),
-(156, 'B', 'B', 17, 32, 'Ab Major', 'Ab7sus–Fm7b5–Bb7#5–Eb7–Ab7–Dbmaj7–Em7 A7로 이어지는 16마디.', 2);
+(222, 'A1', 'A1', 1, 16, 'Bb Minor', 'Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5. 메이저 7도 화음의 반음 하행이 인상적입니다.', 1),
+(222, 'B', 'B', 17, 32, 'Ab Major', 'Ab7sus–Fm7b5–Bb7#5–Eb7–Ab7–Dbmaj7–Em7 A7로 이어지는 16마디.', 2);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15601, 156, 1, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15602, 156, 2, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15603, 156, 3, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15604, 156, 4, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15605, 156, 5, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15606, 156, 6, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15607, 156, 7, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15608, 156, 8, 'A1', 'Bb Minor', 'Db7', 'Bb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(15609, 156, 9, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
-(15610, 156, 10, 'A1', 'Bb Minor', 'Db7', 'Bb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(15611, 156, 11, 'A1', 'Bb Minor', 'Gbmaj7', 'Bb Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(15612, 156, 12, 'A1', 'Bb Minor', 'C7#5#9', 'Bb Minor의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (C7#5#9)'),
-(15613, 156, 13, 'A1', 'Bb Minor', 'F7#5', 'Bb Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (F7#5)'),
-(15614, 156, 14, 'A1', 'Bb Minor', 'F7#5', 'Bb Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (F7#5)'),
-(15615, 156, 15, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15616, 156, 16, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
-(15617, 156, 17, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
-(15618, 156, 18, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
-(15619, 156, 19, 'B', 'Ab Major', 'Fm7b5', 'Ab Major의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
-(15620, 156, 20, 'B', 'Ab Major', 'Bb7#5', 'Ab Major의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (Bb7#5)'),
-(15621, 156, 21, 'B', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
-(15622, 156, 22, 'B', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(15623, 156, 23, 'B', 'Ab Major', 'Dbmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15624, 156, 24, 'B', 'Ab Major', 'Em7 / A7', 'Ab Major의 bvi7→bII7, ii–V(2-5) 진행. D 코드를 향하는 흐름으로, A7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Em7)'),
-(15625, 156, 25, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
-(15626, 156, 26, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
-(15627, 156, 27, 'B', 'Ab Major', 'Fm7b5', 'Ab Major의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
-(15628, 156, 28, 'B', 'Ab Major', 'Bb7#5', 'Ab Major의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (Bb7#5)'),
-(15629, 156, 29, 'B', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
-(15630, 156, 30, 'B', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(15631, 156, 31, 'B', 'Ab Major', 'Dbmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(15632, 156, 32, 'B', 'Ab Major', 'Cm7b5 / F7b9', 'Ab Major의 iii7b5→VI7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)');
+(22201, 222, 1, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22202, 222, 2, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22203, 222, 3, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(22204, 222, 4, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(22205, 222, 5, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22206, 222, 6, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22207, 222, 7, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(22208, 222, 8, 'A1', 'Bb Minor', 'Db7', 'Bb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(22209, 222, 9, 'A1', 'Bb Minor', 'Abm7', 'Bb Minor의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Abm7)'),
+(22210, 222, 10, 'A1', 'Bb Minor', 'Db7', 'Bb Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(22211, 222, 11, 'A1', 'Bb Minor', 'Gbmaj7', 'Bb Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(22212, 222, 12, 'A1', 'Bb Minor', 'C7#5#9', 'Bb Minor의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (C7#5#9)'),
+(22213, 222, 13, 'A1', 'Bb Minor', 'F7#5', 'Bb Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (F7#5)'),
+(22214, 222, 14, 'A1', 'Bb Minor', 'F7#5', 'Bb Minor의 V7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (F7#5)'),
+(22215, 222, 15, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22216, 222, 16, 'A1', 'Bb Minor', 'Bbm7', 'Bb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bbm7)'),
+(22217, 222, 17, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
+(22218, 222, 18, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
+(22219, 222, 19, 'B', 'Ab Major', 'Fm7b5', 'Ab Major의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
+(22220, 222, 20, 'B', 'Ab Major', 'Bb7#5', 'Ab Major의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (Bb7#5)'),
+(22221, 222, 21, 'B', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
+(22222, 222, 22, 'B', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(22223, 222, 23, 'B', 'Ab Major', 'Dbmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(22224, 222, 24, 'B', 'Ab Major', 'Em7 / A7', 'Ab Major의 bvi7→bII7, ii–V(2-5) 진행. D 코드를 향하는 흐름으로, A7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Em7)'),
+(22225, 222, 25, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
+(22226, 222, 26, 'B', 'Ab Major', 'Ab7sus', 'Ab Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Ab7sus)'),
+(22227, 222, 27, 'B', 'Ab Major', 'Fm7b5', 'Ab Major의 vi7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Fm7b5)'),
+(22228, 222, 28, 'B', 'Ab Major', 'Bb7#5', 'Ab Major의 II7#5. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (Bb7#5)'),
+(22229, 222, 29, 'B', 'Ab Major', 'Eb7', 'Ab Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Eb7)'),
+(22230, 222, 30, 'B', 'Ab Major', 'Ab7', 'Ab Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(22231, 222, 31, 'B', 'Ab Major', 'Dbmaj7', 'Ab Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(22232, 222, 32, 'B', 'Ab Major', 'Cm7b5 / F7b9', 'Ab Major의 iii7b5→VI7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15601, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15602, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15603, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15604, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15605, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15606, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15607, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15608, 0.00, 4.00, 'Db7', 'Db', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15609, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
-(15610, 0.00, 4.00, 'Db7', 'Db', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15611, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(15612, 0.00, 4.00, 'C7#5#9', 'C', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'E / Bb', 'C, Db, Eb, Fb, Gb, Ab, Bb'),
-(15613, 0.00, 4.00, 'F7#5', 'F', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'A / Eb', 'F, Gb, Ab, Bbb, Cb, Db, Eb'),
-(15614, 0.00, 4.00, 'F7#5', 'F', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'A / Eb', 'F, Gb, Ab, Bbb, Cb, Db, Eb'),
-(15615, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15616, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(15617, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15618, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15619, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
-(15620, 0.00, 4.00, 'Bb7#5', 'Bb', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
-(15621, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15622, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15623, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15624, 0.00, 2.00, 'Em7', 'E', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(15624, 2.00, 2.00, 'A7', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(15625, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15626, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15627, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
-(15628, 0.00, 4.00, 'Bb7#5', 'Bb', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
-(15629, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15630, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(15631, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(15632, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(15632, 2.00, 2.00, 'F7b9', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
+(22201, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22202, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22203, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(22204, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(22205, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22206, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22207, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(22208, 0.00, 4.00, 'Db7', 'Db', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22209, 0.00, 4.00, 'Abm7', 'Ab', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Cb / Gb', 'Ab, Bb, Cb, Db, Eb, F, Gb'),
+(22210, 0.00, 4.00, 'Db7', 'Db', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22211, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(22212, 0.00, 4.00, 'C7#5#9', 'C', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'E / Bb', 'C, Db, Eb, Fb, Gb, Ab, Bb'),
+(22213, 0.00, 4.00, 'F7#5', 'F', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'A / Eb', 'F, Gb, Ab, Bbb, Cb, Db, Eb'),
+(22214, 0.00, 4.00, 'F7#5', 'F', '7#5', 'V7#5', '도미넌트', 'Altered', 'Whole Tone', 'A / Eb', 'F, Gb, Ab, Bbb, Cb, Db, Eb'),
+(22215, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22216, 0.00, 4.00, 'Bbm7', 'Bb', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22217, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22218, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22219, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
+(22220, 0.00, 4.00, 'Bb7#5', 'Bb', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
+(22221, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22222, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22223, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(22224, 0.00, 2.00, 'Em7', 'E', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22224, 2.00, 2.00, 'A7', 'A', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22225, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22226, 0.00, 4.00, 'Ab7sus', 'Ab', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Db / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22227, 0.00, 4.00, 'Fm7b5', 'F', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Ab / Eb', 'F, Gb, Ab, Bb, Cb, Db, Eb'),
+(22228, 0.00, 4.00, 'Bb7#5', 'Bb', '7#5', 'II7#5', '서브도미넌트', 'Altered', 'Whole Tone', 'D / Ab', 'Bb, Cb, Db, Ebb, Fb, Gb, Ab'),
+(22229, 0.00, 4.00, 'Eb7', 'Eb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22230, 0.00, 4.00, 'Ab7', 'Ab', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22231, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(22232, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'iii7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(22232, 2.00, 2.00, 'F7b9', 'F', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Footprints (footprints)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(157, 'footprints', 'Footprints', 'Wayne Shorter', '', 'C Minor', 132, '3/4', '24마디 (3/4)', '중급', 'jazz standard, modal, waltz, Wayne Shorter, C minor', '1966년 Wayne Shorter의 3/4 모달 곡. Cm11이 8마디, Fm11이 4마디, Cm11이 4마디 이어지고 후반 8마디는 F#m7b5–F7#11–E7alt–A7alt로 반음씩 움직이는 브리지입니다. 앱에서는 3/4 박자로 재생됩니다.', 1);
+(223, 'footprints', 'Footprints', 'Wayne Shorter', '', 'C Minor', 132, '3/4', '24마디 (3/4)', '중급', 'jazz standard, modal, waltz, Wayne Shorter, C minor', '1966년 Wayne Shorter의 3/4 모달 곡. Cm11이 8마디, Fm11이 4마디, Cm11이 4마디 이어지고 후반 8마디는 F#m7b5–F7#11–E7alt–A7alt로 반음씩 움직이는 브리지입니다. 앱에서는 3/4 박자로 재생됩니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(157, 'A', 'A', 1, 24, 'C Minor', 'Cm11 8마디 → Fm11 4마디 → Cm11 4마디 → F#m7b5–F7#11–E7alt–A7alt 4마디 → Cm11 4마디.', 1);
+(223, 'A', 'A', 1, 24, 'C Minor', 'Cm11 8마디 → Fm11 4마디 → Cm11 4마디 → F#m7b5–F7#11–E7alt–A7alt 4마디 → Cm11 4마디.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15701, 157, 1, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15702, 157, 2, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15703, 157, 3, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15704, 157, 4, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15705, 157, 5, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15706, 157, 6, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15707, 157, 7, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15708, 157, 8, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15709, 157, 9, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15710, 157, 10, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15711, 157, 11, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15712, 157, 12, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15713, 157, 13, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15714, 157, 14, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15715, 157, 15, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15716, 157, 16, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15717, 157, 17, 'A', 'C Minor', 'F#m7b5', 'C Minor의 #iv7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (F#m7b5)'),
-(15718, 157, 18, 'A', 'C Minor', 'F7#11', 'C Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7#11)'),
-(15719, 157, 19, 'A', 'C Minor', 'E7alt', 'C Minor의 III7alt. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (E7alt)'),
-(15720, 157, 20, 'A', 'C Minor', 'A7alt', 'C Minor의 VI7alt. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (A7alt)'),
-(15721, 157, 21, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15722, 157, 22, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15723, 157, 23, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(15724, 157, 24, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)');
+(22301, 223, 1, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22302, 223, 2, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22303, 223, 3, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22304, 223, 4, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22305, 223, 5, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22306, 223, 6, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22307, 223, 7, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22308, 223, 8, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22309, 223, 9, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22310, 223, 10, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22311, 223, 11, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22312, 223, 12, 'A', 'C Minor', 'Fm7', 'C Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22313, 223, 13, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22314, 223, 14, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22315, 223, 15, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22316, 223, 16, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22317, 223, 17, 'A', 'C Minor', 'F#m7b5', 'C Minor의 #iv7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (F#m7b5)'),
+(22318, 223, 18, 'A', 'C Minor', 'F7#11', 'C Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F7#11)'),
+(22319, 223, 19, 'A', 'C Minor', 'E7alt', 'C Minor의 III7alt. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (E7alt)'),
+(22320, 223, 20, 'A', 'C Minor', 'A7alt', 'C Minor의 VI7alt. b9·#9·b13 얼터드 텐션으로 반음 해결하는 긴장감을 만듭니다.', '6번줄 루트 Shell (A7alt)'),
+(22321, 223, 21, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22322, 223, 22, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22323, 223, 23, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22324, 223, 24, 'A', 'C Minor', 'Cm7', 'C Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15701, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15702, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15703, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15704, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15705, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15706, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15707, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15708, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15709, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15710, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15711, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15712, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15713, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15714, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15715, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15716, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15717, 0.00, 4.00, 'F#m7b5', 'F#', 'm7b5', '#iv7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'A / E', 'F#, G, A, B, C, D, E'),
-(15718, 0.00, 4.00, 'F7#11', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15719, 0.00, 4.00, 'E7alt', 'E', '7alt', 'III7alt', '토닉 대리', 'Altered', 'Half-Whole Diminished', 'G# / D', 'E, F, G, Ab, Bb, C, D'),
-(15720, 0.00, 4.00, 'A7alt', 'A', '7alt', 'VI7alt', '토닉 대리', 'Altered', 'Half-Whole Diminished', 'C# / G', 'A, Bb, C, Db, Eb, F, G'),
-(15721, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15722, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15723, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(15724, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb');
+(22301, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22302, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22303, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22304, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22305, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22306, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22307, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22308, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22309, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22310, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22311, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22312, 0.00, 4.00, 'Fm7', 'F', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22313, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22314, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22315, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22316, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22317, 0.00, 4.00, 'F#m7b5', 'F#', 'm7b5', '#iv7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'A / E', 'F#, G, A, B, C, D, E'),
+(22318, 0.00, 4.00, 'F7#11', 'F', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22319, 0.00, 4.00, 'E7alt', 'E', '7alt', 'III7alt', '토닉 대리', 'Altered', 'Half-Whole Diminished', 'G# / D', 'E, F, G, Ab, Bb, C, D'),
+(22320, 0.00, 4.00, 'A7alt', 'A', '7alt', 'VI7alt', '토닉 대리', 'Altered', 'Half-Whole Diminished', 'C# / G', 'A, Bb, C, Db, Eb, F, G'),
+(22321, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22322, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22323, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22324, 0.00, 4.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb');
 
 -- ---------------------------------------------------------------------
 -- Maiden Voyage (maiden-voyage)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(158, 'maiden-voyage', 'Maiden Voyage', 'Herbie Hancock', '', 'D Major', 120, '4/4', '32마디 A–B–A–B', '중급', 'jazz standard, modal, Herbie Hancock, D major', '1965년 Herbie Hancock의 모달 곡. D9sus와 F9sus가 4마디씩 번갈아 나오고, B 섹션은 Eb9sus–C#m9로 반음 위아래를 오갑니다. sus 화음만으로 만드는 떠 있는 느낌이 핵심입니다.', 1);
+(224, 'maiden-voyage', 'Maiden Voyage', 'Herbie Hancock', '', 'D Major', 120, '4/4', '32마디 A–B–A–B', '중급', 'jazz standard, modal, Herbie Hancock, D major', '1965년 Herbie Hancock의 모달 곡. D9sus와 F9sus가 4마디씩 번갈아 나오고, B 섹션은 Eb9sus–C#m9로 반음 위아래를 오갑니다. sus 화음만으로 만드는 떠 있는 느낌이 핵심입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(158, 'A1', 'A1', 1, 8, 'D Major', 'D9sus 4마디 → F9sus 4마디. 근음만 옮겨 다니며 같은 sus 색을 유지합니다.', 1),
-(158, 'B1', 'B1', 9, 16, 'Eb Major', 'Eb9sus 4마디 → C#m9 4마디. 반음 위아래로 흔들리는 모달 브리지.', 2),
-(158, 'A2', 'A2', 17, 24, 'D Major', '', 3),
-(158, 'B2', 'B2', 25, 32, 'Eb Major', '', 4);
+(224, 'A1', 'A1', 1, 8, 'D Major', 'D9sus 4마디 → F9sus 4마디. 근음만 옮겨 다니며 같은 sus 색을 유지합니다.', 1),
+(224, 'B1', 'B1', 9, 16, 'Eb Major', 'Eb9sus 4마디 → C#m9 4마디. 반음 위아래로 흔들리는 모달 브리지.', 2),
+(224, 'A2', 'A2', 17, 24, 'D Major', '', 3),
+(224, 'B2', 'B2', 25, 32, 'Eb Major', '', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15801, 158, 1, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15802, 158, 2, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15803, 158, 3, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15804, 158, 4, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15805, 158, 5, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15806, 158, 6, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15807, 158, 7, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15808, 158, 8, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15809, 158, 9, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15810, 158, 10, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15811, 158, 11, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15812, 158, 12, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15813, 158, 13, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15814, 158, 14, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15815, 158, 15, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15816, 158, 16, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15817, 158, 17, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15818, 158, 18, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15819, 158, 19, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15820, 158, 20, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
-(15821, 158, 21, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15822, 158, 22, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15823, 158, 23, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15824, 158, 24, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
-(15825, 158, 25, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15826, 158, 26, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15827, 158, 27, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15828, 158, 28, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
-(15829, 158, 29, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15830, 158, 30, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15831, 158, 31, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
-(15832, 158, 32, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)');
+(22401, 224, 1, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22402, 224, 2, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22403, 224, 3, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22404, 224, 4, 'A1', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22405, 224, 5, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22406, 224, 6, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22407, 224, 7, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22408, 224, 8, 'A1', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22409, 224, 9, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22410, 224, 10, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22411, 224, 11, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22412, 224, 12, 'B1', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22413, 224, 13, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22414, 224, 14, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22415, 224, 15, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22416, 224, 16, 'B1', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22417, 224, 17, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22418, 224, 18, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22419, 224, 19, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22420, 224, 20, 'A2', 'D Major', 'D7sus', 'D Major의 I7sus(서스 도미넌트).', '4번줄 루트 (D7sus)'),
+(22421, 224, 21, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22422, 224, 22, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22423, 224, 23, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22424, 224, 24, 'A2', 'D Major', 'F7sus', 'D Major의 bIII7sus(서스 도미넌트).', '4번줄 루트 (F7sus)'),
+(22425, 224, 25, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22426, 224, 26, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22427, 224, 27, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22428, 224, 28, 'B2', 'Eb Major', 'Eb7sus', 'Eb Major의 I7sus(서스 도미넌트).', '4번줄 루트 (Eb7sus)'),
+(22429, 224, 29, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22430, 224, 30, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22431, 224, 31, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)'),
+(22432, 224, 32, 'B2', 'Eb Major', 'C#m9', 'Eb Major의 bvii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (C#m9)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15801, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15802, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15803, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15804, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15805, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15806, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15807, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15808, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15809, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15810, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15811, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15812, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15813, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15814, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15815, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15816, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15817, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15818, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15819, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15820, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
-(15821, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15822, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15823, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15824, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
-(15825, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15826, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15827, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15828, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(15829, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15830, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15831, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(15832, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B');
+(22401, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22402, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22403, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22404, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22405, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22406, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22407, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22408, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22409, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22410, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22411, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22412, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22413, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22414, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22415, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22416, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22417, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22418, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22419, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22420, 0.00, 4.00, 'D7sus', 'D', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'G / C', 'D, E, F#, G, A, B, C'),
+(22421, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22422, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22423, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22424, 0.00, 4.00, 'F7sus', 'F', '7sus', 'bIII7sus', '컬러 코드', 'Mixolydian', 'Mixolydian (sus)', 'Bb / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22425, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22426, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22427, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22428, 0.00, 4.00, 'Eb7sus', 'Eb', '7sus', 'I7sus', '토닉', 'Mixolydian', 'Mixolydian (sus)', 'Ab / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22429, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22430, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22431, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22432, 0.00, 4.00, 'C#m9', 'C#', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B');
 
 -- ---------------------------------------------------------------------
 -- Cantaloupe Island (cantaloupe-island)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(159, 'cantaloupe-island', 'Cantaloupe Island', 'Herbie Hancock', '', 'F Minor', 110, '4/4', '16마디', '초중급', 'jazz standard, modal, funk, Herbie Hancock, F minor', '1964년 Herbie Hancock의 펑크 재즈곡. Fm11 4마디, Db7#11 4마디, Dm11 4마디, Fm11 4마디로 단 네 개의 화음만 16마디를 돕니다. 리프와 컴핑의 그루브가 전부인 곡입니다.', 1);
+(225, 'cantaloupe-island', 'Cantaloupe Island', 'Herbie Hancock', '', 'F Minor', 110, '4/4', '16마디', '초중급', 'jazz standard, modal, funk, Herbie Hancock, F minor', '1964년 Herbie Hancock의 펑크 재즈곡. Fm11 4마디, Db7#11 4마디, Dm11 4마디, Fm11 4마디로 단 네 개의 화음만 16마디를 돕니다. 리프와 컴핑의 그루브가 전부인 곡입니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(159, 'A', 'A', 1, 16, 'F Minor', 'Fm11 → Db7#11 → Dm11 → Fm11. 화음은 네 개뿐이고 리듬이 곡을 만듭니다.', 1);
+(225, 'A', 'A', 1, 16, 'F Minor', 'Fm11 → Db7#11 → Dm11 → Fm11. 화음은 네 개뿐이고 리듬이 곡을 만듭니다.', 1);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(15901, 159, 1, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15902, 159, 2, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15903, 159, 3, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15904, 159, 4, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15905, 159, 5, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
-(15906, 159, 6, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
-(15907, 159, 7, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
-(15908, 159, 8, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
-(15909, 159, 9, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(15910, 159, 10, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(15911, 159, 11, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(15912, 159, 12, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(15913, 159, 13, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15914, 159, 14, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15915, 159, 15, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(15916, 159, 16, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)');
+(22501, 225, 1, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22502, 225, 2, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22503, 225, 3, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22504, 225, 4, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22505, 225, 5, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
+(22506, 225, 6, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
+(22507, 225, 7, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
+(22508, 225, 8, 'A', 'Db Major', 'Db7#11', 'Db Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7#11)'),
+(22509, 225, 9, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22510, 225, 10, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22511, 225, 11, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22512, 225, 12, 'A', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22513, 225, 13, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22514, 225, 14, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22515, 225, 15, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22516, 225, 16, 'A', 'F Minor', 'Fm7', 'F Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(15901, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15902, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15903, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15904, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15905, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15906, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15907, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15908, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(15909, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15910, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15911, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15912, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(15913, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15914, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15915, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(15916, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb');
+(22501, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22502, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22503, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22504, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22505, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22506, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22507, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22508, 0.00, 4.00, 'Db7#11', 'Db', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22509, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22510, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22511, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22512, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22513, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22514, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22515, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22516, 0.00, 4.00, 'Fm7', 'F', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb');
 
 -- ---------------------------------------------------------------------
 -- Corcovado (corcovado)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(160, 'corcovado', 'Corcovado', 'Antonio Carlos Jobim', '', 'C Major', 128, '4/4', '32마디 A–B–A–C', '중급', 'bossa nova, Jobim, C major', '1960년 Jobim의 보사노바. D7/A–Abo7–Gm7–C7–Fo7–Fmaj7로 반음씩 내려가는 A와 Fm7–Bb7–Em7–A7b13로 단조를 스치는 B가 조용히 이어집니다.', 1);
+(226, 'corcovado', 'Corcovado', 'Antonio Carlos Jobim', '', 'C Major', 128, '4/4', '32마디 A–B–A–C', '중급', 'bossa nova, Jobim, C major', '1960년 Jobim의 보사노바. D7/A–Abo7–Gm7–C7–Fo7–Fmaj7로 반음씩 내려가는 A와 Fm7–Bb7–Em7–A7b13로 단조를 스치는 B가 조용히 이어집니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(160, 'A1', 'A1', 1, 8, 'G Major', 'D7/A–Abo7–Gm7–C7–Fo7–Fmaj7. 반음 하행 베이스가 곡의 표정입니다.', 1),
-(160, 'B', 'B', 9, 16, 'D Minor', 'Fm7–Bb7–Em7–A7b13–D7–Dm7–Abo7로 도는 8마디 브리지.', 2),
-(160, 'A2', 'A2', 17, 24, 'G Major', '', 3),
-(160, 'C', 'C', 25, 32, 'A Minor', 'Fm7–Bb7#11–Em7–Am7–Dm7–G7–Em7–A7b13으로 마무리하는 8마디.', 4);
+(226, 'A1', 'A1', 1, 8, 'G Major', 'D7/A–Abo7–Gm7–C7–Fo7–Fmaj7. 반음 하행 베이스가 곡의 표정입니다.', 1),
+(226, 'B', 'B', 9, 16, 'D Minor', 'Fm7–Bb7–Em7–A7b13–D7–Dm7–Abo7로 도는 8마디 브리지.', 2),
+(226, 'A2', 'A2', 17, 24, 'G Major', '', 3),
+(226, 'C', 'C', 25, 32, 'A Minor', 'Fm7–Bb7#11–Em7–Am7–Dm7–G7–Em7–A7b13으로 마무리하는 8마디.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(16001, 160, 1, 'A1', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
-(16002, 160, 2, 'A1', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
-(16003, 160, 3, 'A1', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
-(16004, 160, 4, 'A1', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
-(16005, 160, 5, 'A1', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
-(16006, 160, 6, 'A1', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(16007, 160, 7, 'A1', 'F Major', 'Fdim7 / Fmaj7', 'F Major의 i°7(토닉) → Imaj7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Fdim7)'),
-(16008, 160, 8, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16009, 160, 9, 'B', 'D Minor', 'Fm7', 'D Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(16010, 160, 10, 'B', 'D Minor', 'Bb7', 'D Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
-(16011, 160, 11, 'B', 'D Minor', 'Em7', 'D Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16012, 160, 12, 'B', 'D Minor', 'A7b13', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b13)'),
-(16013, 160, 13, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(16014, 160, 14, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(16015, 160, 15, 'B', 'G Major', 'Dm7', 'G Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16016, 160, 16, 'B', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
-(16017, 160, 17, 'A2', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
-(16018, 160, 18, 'A2', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
-(16019, 160, 19, 'A2', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
-(16020, 160, 20, 'A2', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
-(16021, 160, 21, 'A2', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
-(16022, 160, 22, 'A2', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(16023, 160, 23, 'A2', 'F Major', 'Fdim7 / Fmaj7', 'F Major의 i°7(토닉) → Imaj7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Fdim7)'),
-(16024, 160, 24, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16025, 160, 25, 'C', 'A Minor', 'Fm7', 'A Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
-(16026, 160, 26, 'C', 'A Minor', 'Bb7#11', 'A Minor의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7#11)'),
-(16027, 160, 27, 'C', 'A Minor', 'Em7', 'A Minor의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
-(16028, 160, 28, 'C', 'A Minor', 'Am7', 'A Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am7)'),
-(16029, 160, 29, 'C', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16030, 160, 30, 'C', 'D Minor', 'G7', 'D Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(16031, 160, 31, 'C', 'D Minor', 'Em7', 'D Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16032, 160, 32, 'C', 'D Minor', 'A7b13', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b13)');
+(22601, 226, 1, 'A1', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
+(22602, 226, 2, 'A1', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
+(22603, 226, 3, 'A1', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
+(22604, 226, 4, 'A1', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
+(22605, 226, 5, 'A1', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
+(22606, 226, 6, 'A1', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(22607, 226, 7, 'A1', 'F Major', 'Fdim7 / Fmaj7', 'F Major의 i°7(토닉) → Imaj7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Fdim7)'),
+(22608, 226, 8, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22609, 226, 9, 'B', 'D Minor', 'Fm7', 'D Minor의 biii7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22610, 226, 10, 'B', 'D Minor', 'Bb7', 'D Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7)'),
+(22611, 226, 11, 'B', 'D Minor', 'Em7', 'D Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22612, 226, 12, 'B', 'D Minor', 'A7b13', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b13)'),
+(22613, 226, 13, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(22614, 226, 14, 'B', 'G Major', 'D7', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(22615, 226, 15, 'B', 'G Major', 'Dm7', 'G Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22616, 226, 16, 'B', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
+(22617, 226, 17, 'A2', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
+(22618, 226, 18, 'A2', 'G Major', 'D7/A', 'G Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7/A)'),
+(22619, 226, 19, 'A2', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
+(22620, 226, 20, 'A2', 'G Major', 'Abdim7', 'G Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Abdim7)'),
+(22621, 226, 21, 'A2', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
+(22622, 226, 22, 'A2', 'F Major', 'C7', 'F Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(22623, 226, 23, 'A2', 'F Major', 'Fdim7 / Fmaj7', 'F Major의 i°7(토닉) → Imaj7(토닉). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Fdim7)'),
+(22624, 226, 24, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22625, 226, 25, 'C', 'A Minor', 'Fm7', 'A Minor의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Fm7)'),
+(22626, 226, 26, 'C', 'A Minor', 'Bb7#11', 'A Minor의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Bb7#11)'),
+(22627, 226, 27, 'C', 'A Minor', 'Em7', 'A Minor의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
+(22628, 226, 28, 'C', 'A Minor', 'Am7', 'A Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am7)'),
+(22629, 226, 29, 'C', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22630, 226, 30, 'C', 'D Minor', 'G7', 'D Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(22631, 226, 31, 'C', 'D Minor', 'Em7', 'D Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22632, 226, 32, 'C', 'D Minor', 'A7b13', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b13)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(16001, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16002, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16003, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
-(16004, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
-(16005, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16006, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16007, 0.00, 2.00, 'Fdim7', 'F', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
-(16007, 2.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16008, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16009, 0.00, 4.00, 'Fm7', 'F', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(16010, 0.00, 4.00, 'Bb7', 'Bb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(16011, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16012, 0.00, 4.00, 'A7b13', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16013, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16014, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16015, 0.00, 4.00, 'Dm7', 'D', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16016, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
-(16017, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16018, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16019, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
-(16020, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
-(16021, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16022, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16023, 0.00, 2.00, 'Fdim7', 'F', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
-(16023, 2.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16024, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16025, 0.00, 4.00, 'Fm7', 'F', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(16026, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(16027, 0.00, 4.00, 'Em7', 'E', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16028, 0.00, 4.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(16029, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16030, 0.00, 4.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16031, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16032, 0.00, 4.00, 'A7b13', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
+(22601, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22602, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22603, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
+(22604, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
+(22605, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22606, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22607, 0.00, 2.00, 'Fdim7', 'F', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
+(22607, 2.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22608, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22609, 0.00, 4.00, 'Fm7', 'F', 'm7', 'biii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22610, 0.00, 4.00, 'Bb7', 'Bb', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(22611, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22612, 0.00, 4.00, 'A7b13', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22613, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22614, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22615, 0.00, 4.00, 'Dm7', 'D', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22616, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
+(22617, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22618, 0.00, 4.00, 'D7/A', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22619, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
+(22620, 0.00, 4.00, 'Abdim7', 'Ab', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Cb / Gbb', 'Ab, Bb, Cb, Db, Ebb, Fb, F, G'),
+(22621, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22622, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22623, 0.00, 2.00, 'Fdim7', 'F', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
+(22623, 2.00, 2.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22624, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22625, 0.00, 4.00, 'Fm7', 'F', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22626, 0.00, 4.00, 'Bb7#11', 'Bb', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(22627, 0.00, 4.00, 'Em7', 'E', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22628, 0.00, 4.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(22629, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22630, 0.00, 4.00, 'G7', 'G', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22631, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22632, 0.00, 4.00, 'A7b13', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
 
 -- ---------------------------------------------------------------------
 -- Desafinado (desafinado)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(161, 'desafinado', 'Desafinado', 'Antonio Carlos Jobim', '', 'F Major', 128, '4/4', '64마디 A–A–B–A', '중급', 'bossa nova, Jobim, F major', '1959년 Jobim의 보사노바. Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9로 반음과 4도를 오가는 A가 두 번, B는 Amaj7–Bbo7–Bm7–E7로 3도 위에 올라섰다 내려옵니다.', 1);
+(227, 'desafinado', 'Desafinado', 'Antonio Carlos Jobim', '', 'F Major', 128, '4/4', '64마디 A–A–B–A', '중급', 'bossa nova, Jobim, F major', '1959년 Jobim의 보사노바. Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9로 반음과 4도를 오가는 A가 두 번, B는 Amaj7–Bbo7–Bm7–E7로 3도 위에 올라섰다 내려옵니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(161, 'A1', 'A1', 1, 16, 'G Minor', 'Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9–Gm7–A7b9–D7–D7b9–G7b9–Gbmaj7. 반음 이동이 잦은 16마디.', 1),
-(161, 'A2', 'A2', 17, 32, 'F Major', '', 2),
-(161, 'B', 'B', 33, 48, 'A Major', 'Amaj7–Bbo7–Bm7–E7로 3도 위 A에 올라섰다가 Cmaj7–C#o7–Dm7–G7로 내려오는 16마디.', 3),
-(161, 'A3', 'A3', 49, 64, 'F Major', 'A를 다시 가고 Gm7–Bbm6–Fmaj7–Dm7–G7–Eb7–G7–Gm7 C7–F6으로 끝나는 마지막 16마디.', 4);
+(227, 'A1', 'A1', 1, 16, 'G Minor', 'Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9–Gm7–A7b9–D7–D7b9–G7b9–Gbmaj7. 반음 이동이 잦은 16마디.', 1),
+(227, 'A2', 'A2', 17, 32, 'F Major', '', 2),
+(227, 'B', 'B', 33, 48, 'A Major', 'Amaj7–Bbo7–Bm7–E7로 3도 위 A에 올라섰다가 Cmaj7–C#o7–Dm7–G7로 내려오는 16마디.', 3),
+(227, 'A3', 'A3', 49, 64, 'F Major', 'A를 다시 가고 Gm7–Bbm6–Fmaj7–Dm7–G7–Eb7–G7–Gm7 C7–F6으로 끝나는 마지막 16마디.', 4);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(16101, 161, 1, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16102, 161, 2, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16103, 161, 3, 'A1', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16104, 161, 4, 'A1', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16105, 161, 5, 'A1', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16106, 161, 6, 'A1', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(16107, 161, 7, 'A1', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
-(16108, 161, 8, 'A1', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
-(16109, 161, 9, 'A1', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16110, 161, 10, 'A1', 'G Minor', 'A7b9', 'G Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
-(16111, 161, 11, 'A1', 'G Minor', 'D7', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
-(16112, 161, 12, 'A1', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
-(16113, 161, 13, 'A1', 'Gb Major', 'G7b9', 'Gb Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
-(16114, 161, 14, 'A1', 'Gb Major', 'G7b9', 'Gb Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
-(16115, 161, 15, 'A1', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(16116, 161, 16, 'A1', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
-(16117, 161, 17, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16118, 161, 18, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16119, 161, 19, 'A2', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16120, 161, 20, 'A2', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16121, 161, 21, 'A2', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16122, 161, 22, 'A2', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(16123, 161, 23, 'A2', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
-(16124, 161, 24, 'A2', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
-(16125, 161, 25, 'A2', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
-(16126, 161, 26, 'A2', 'F Major', 'Bbm6', 'F Major의 iv6(마이너 6th).', '4번줄 루트 (Bbm6)'),
-(16127, 161, 27, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16128, 161, 28, 'A2', 'F Major', 'E7#9', 'F Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7#9)'),
-(16129, 161, 29, 'A2', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16130, 161, 30, 'A2', 'A Major', 'Bbdim7', 'A Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bbdim7)'),
-(16131, 161, 31, 'A2', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
-(16132, 161, 32, 'A2', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
-(16133, 161, 33, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16134, 161, 34, 'B', 'A Major', 'Bbdim7', 'A Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bbdim7)'),
-(16135, 161, 35, 'B', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
-(16136, 161, 36, 'B', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
-(16137, 161, 37, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16138, 161, 38, 'B', 'A Major', 'F#m7', 'A Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(16139, 161, 39, 'B', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
-(16140, 161, 40, 'B', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
-(16141, 161, 41, 'B', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
-(16142, 161, 42, 'B', 'C Major', 'C#dim7', 'C Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (C#dim7)'),
-(16143, 161, 43, 'B', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
-(16144, 161, 44, 'B', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(16145, 161, 45, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16146, 161, 46, 'B', 'G Minor', 'Ebm6', 'G Minor의 bvi6(마이너 6th).', '4번줄 루트 (Ebm6)'),
-(16147, 161, 47, 'B', 'G Minor', 'G7', 'G Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(16148, 161, 48, 'B', 'G Minor', 'C7b9', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7b9)'),
-(16149, 161, 49, 'A3', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16150, 161, 50, 'A3', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16151, 161, 51, 'A3', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16152, 161, 52, 'A3', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
-(16153, 161, 53, 'A3', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16154, 161, 54, 'A3', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(16155, 161, 55, 'A3', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
-(16156, 161, 56, 'A3', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
-(16157, 161, 57, 'A3', 'D Minor', 'Gm7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16158, 161, 58, 'A3', 'D Minor', 'Bbm6', 'D Minor의 bvi6(마이너 6th).', '4번줄 루트 (Bbm6)'),
-(16159, 161, 59, 'A3', 'D Minor', 'Fmaj7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
-(16160, 161, 60, 'A3', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16161, 161, 61, 'A3', 'C Minor', 'G7', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(16162, 161, 62, 'A3', 'C Minor', 'G7', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
-(16163, 161, 63, 'A3', 'C Minor', 'Eb7', 'C Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
-(16164, 161, 64, 'A3', 'C Minor', 'Eb7', 'C Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)');
+(22701, 227, 1, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22702, 227, 2, 'A1', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22703, 227, 3, 'A1', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22704, 227, 4, 'A1', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22705, 227, 5, 'A1', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22706, 227, 6, 'A1', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(22707, 227, 7, 'A1', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
+(22708, 227, 8, 'A1', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
+(22709, 227, 9, 'A1', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22710, 227, 10, 'A1', 'G Minor', 'A7b9', 'G Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7b9)'),
+(22711, 227, 11, 'A1', 'G Minor', 'D7', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7)'),
+(22712, 227, 12, 'A1', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
+(22713, 227, 13, 'A1', 'Gb Major', 'G7b9', 'Gb Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
+(22714, 227, 14, 'A1', 'Gb Major', 'G7b9', 'Gb Major의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7b9)'),
+(22715, 227, 15, 'A1', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(22716, 227, 16, 'A1', 'Gb Major', 'Gbmaj7', 'Gb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gbmaj7)'),
+(22717, 227, 17, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22718, 227, 18, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22719, 227, 19, 'A2', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22720, 227, 20, 'A2', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22721, 227, 21, 'A2', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22722, 227, 22, 'A2', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(22723, 227, 23, 'A2', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
+(22724, 227, 24, 'A2', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
+(22725, 227, 25, 'A2', 'F Major', 'Gm7', 'F Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Gm7)'),
+(22726, 227, 26, 'A2', 'F Major', 'Bbm6', 'F Major의 iv6(마이너 6th).', '4번줄 루트 (Bbm6)'),
+(22727, 227, 27, 'A2', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22728, 227, 28, 'A2', 'F Major', 'E7#9', 'F Major의 VII7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7#9)'),
+(22729, 227, 29, 'A2', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(22730, 227, 30, 'A2', 'A Major', 'Bbdim7', 'A Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bbdim7)'),
+(22731, 227, 31, 'A2', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
+(22732, 227, 32, 'A2', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
+(22733, 227, 33, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(22734, 227, 34, 'B', 'A Major', 'Bbdim7', 'A Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bbdim7)'),
+(22735, 227, 35, 'B', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
+(22736, 227, 36, 'B', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
+(22737, 227, 37, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(22738, 227, 38, 'B', 'A Major', 'F#m7', 'A Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(22739, 227, 39, 'B', 'A Major', 'Bm7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
+(22740, 227, 40, 'B', 'A Major', 'E7', 'A Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
+(22741, 227, 41, 'B', 'C Major', 'Cmaj7', 'C Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Cmaj7)'),
+(22742, 227, 42, 'B', 'C Major', 'C#dim7', 'C Major의 bii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (C#dim7)'),
+(22743, 227, 43, 'B', 'C Major', 'Dm7', 'C Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
+(22744, 227, 44, 'B', 'C Major', 'G7', 'C Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(22745, 227, 45, 'B', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22746, 227, 46, 'B', 'G Minor', 'Ebm6', 'G Minor의 bvi6(마이너 6th).', '4번줄 루트 (Ebm6)'),
+(22747, 227, 47, 'B', 'G Minor', 'G7', 'G Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(22748, 227, 48, 'B', 'G Minor', 'C7b9', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7b9)'),
+(22749, 227, 49, 'A3', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22750, 227, 50, 'A3', 'F Major', 'Fmaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22751, 227, 51, 'A3', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22752, 227, 52, 'A3', 'F Major', 'G7#11', 'F Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7#11)'),
+(22753, 227, 53, 'A3', 'G Minor', 'Gm7', 'G Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22754, 227, 54, 'A3', 'G Minor', 'C7', 'G Minor의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(22755, 227, 55, 'A3', 'G Minor', 'Am7b5', 'G Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Am7b5)'),
+(22756, 227, 56, 'A3', 'G Minor', 'D7b9', 'G Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (D7b9)'),
+(22757, 227, 57, 'A3', 'D Minor', 'Gm7', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22758, 227, 58, 'A3', 'D Minor', 'Bbm6', 'D Minor의 bvi6(마이너 6th).', '4번줄 루트 (Bbm6)'),
+(22759, 227, 59, 'A3', 'D Minor', 'Fmaj7', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj7)'),
+(22760, 227, 60, 'A3', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22761, 227, 61, 'A3', 'C Minor', 'G7', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(22762, 227, 62, 'A3', 'C Minor', 'G7', 'C Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (G7)'),
+(22763, 227, 63, 'A3', 'C Minor', 'Eb7', 'C Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)'),
+(22764, 227, 64, 'A3', 'C Minor', 'Eb7', 'C Minor의 bIII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Eb7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(16101, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16102, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16103, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16104, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16105, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16106, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16107, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(16108, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16109, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16110, 0.00, 4.00, 'A7b9', 'A', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16111, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16112, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16113, 0.00, 4.00, 'G7b9', 'G', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16114, 0.00, 4.00, 'G7b9', 'G', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16115, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(16116, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
-(16117, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16118, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16119, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16120, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16121, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16122, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16123, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(16124, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16125, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16126, 0.00, 4.00, 'Bbm6', 'Bb', 'm6', 'iv6', '서브도미넌트', 'Dorian', 'Dorian / Melodic Minor', 'Db / G', 'Bb, C, Db, Eb, F, G, Ab'),
-(16127, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16128, 0.00, 4.00, 'E7#9', 'E', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16129, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16130, 0.00, 4.00, 'Bbdim7', 'Bb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Db / Abb', 'Bb, C, Db, Eb, Fb, Gb, G, A'),
-(16131, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16132, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16133, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16134, 0.00, 4.00, 'Bbdim7', 'Bb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Db / Abb', 'Bb, C, Db, Eb, Fb, Gb, G, A'),
-(16135, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16136, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16137, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16138, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(16139, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16140, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16141, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
-(16142, 0.00, 4.00, 'C#dim7', 'C#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'E / Bb', 'C#, D#, E, F#, G, A, A#, B#'),
-(16143, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16144, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16145, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16146, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'bvi6', '컬러 코드', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(16147, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16148, 0.00, 4.00, 'C7b9', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16149, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16150, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16151, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16152, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16153, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16154, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16155, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
-(16156, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16157, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16158, 0.00, 4.00, 'Bbm6', 'Bb', 'm6', 'bvi6', '컬러 코드', 'Dorian', 'Dorian / Melodic Minor', 'Db / G', 'Bb, C, Db, Eb, F, G, Ab'),
-(16159, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16160, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16161, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16162, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16163, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
-(16164, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
+(22701, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22702, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22703, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22704, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22705, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22706, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22707, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(22708, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22709, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22710, 0.00, 4.00, 'A7b9', 'A', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22711, 0.00, 4.00, 'D7', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22712, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22713, 0.00, 4.00, 'G7b9', 'G', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22714, 0.00, 4.00, 'G7b9', 'G', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22715, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(22716, 0.00, 4.00, 'Gbmaj7', 'Gb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'Bb / F', 'Gb, Ab, Bb, Cb, Db, Eb, F'),
+(22717, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22718, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22719, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22720, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22721, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22722, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22723, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(22724, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22725, 0.00, 4.00, 'Gm7', 'G', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22726, 0.00, 4.00, 'Bbm6', 'Bb', 'm6', 'iv6', '서브도미넌트', 'Dorian', 'Dorian / Melodic Minor', 'Db / G', 'Bb, C, Db, Eb, F, G, Ab'),
+(22727, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22728, 0.00, 4.00, 'E7#9', 'E', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22729, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(22730, 0.00, 4.00, 'Bbdim7', 'Bb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Db / Abb', 'Bb, C, Db, Eb, Fb, Gb, G, A'),
+(22731, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(22732, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22733, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(22734, 0.00, 4.00, 'Bbdim7', 'Bb', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Db / Abb', 'Bb, C, Db, Eb, Fb, Gb, G, A'),
+(22735, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(22736, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22737, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(22738, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(22739, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(22740, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22741, 0.00, 4.00, 'Cmaj7', 'C', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E / B', 'C, D, E, F, G, A, B'),
+(22742, 0.00, 4.00, 'C#dim7', 'C#', 'dim7', 'bii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'E / Bb', 'C#, D#, E, F#, G, A, A#, B#'),
+(22743, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22744, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22745, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22746, 0.00, 4.00, 'Ebm6', 'Eb', 'm6', 'bvi6', '컬러 코드', 'Dorian', 'Dorian / Melodic Minor', 'Gb / C', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(22747, 0.00, 4.00, 'G7', 'G', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22748, 0.00, 4.00, 'C7b9', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22749, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22750, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22751, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22752, 0.00, 4.00, 'G7#11', 'G', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22753, 0.00, 4.00, 'Gm7', 'G', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22754, 0.00, 4.00, 'C7', 'C', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22755, 0.00, 4.00, 'Am7b5', 'A', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'C / G', 'A, Bb, C, D, Eb, F, G'),
+(22756, 0.00, 4.00, 'D7b9', 'D', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22757, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22758, 0.00, 4.00, 'Bbm6', 'Bb', 'm6', 'bvi6', '컬러 코드', 'Dorian', 'Dorian / Melodic Minor', 'Db / G', 'Bb, C, Db, Eb, F, G, Ab'),
+(22759, 0.00, 4.00, 'Fmaj7', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22760, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22761, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22762, 0.00, 4.00, 'G7', 'G', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(22763, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db'),
+(22764, 0.00, 4.00, 'Eb7', 'Eb', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G / Db', 'Eb, F, G, Ab, Bb, C, Db');
 
 -- ---------------------------------------------------------------------
 -- Chega de Saudade (chega-de-saudade)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(162, 'chega-de-saudade', 'Chega de Saudade', 'Antonio Carlos Jobim', '', 'D Minor', 130, '4/4', '76마디 (인트로 8 + A–B–C–D)', '고급', 'bossa nova, Jobim, No More Blues, D minor', '1958년 Jobim과 Vinicius de Moraes의 곡으로 보사노바의 출발점이 된 작품. Dm–Dm7/C–E7b9/B–Em7b5/Bb–A7b9로 반음씩 내려가는 A, Dmaj7로 밝아지는 C가 대비됩니다.', 1);
+(228, 'chega-de-saudade', 'Chega de Saudade', 'Antonio Carlos Jobim', '', 'D Minor', 130, '4/4', '76마디 (인트로 8 + A–B–C–D)', '고급', 'bossa nova, Jobim, No More Blues, D minor', '1958년 Jobim과 Vinicius de Moraes의 곡으로 보사노바의 출발점이 된 작품. Dm–Dm7/C–E7b9/B–Em7b5/Bb–A7b9로 반음씩 내려가는 A, Dmaj7로 밝아지는 C가 대비됩니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(162, 'Intro', 'Intro', 1, 8, 'D Minor', '', 1),
-(162, 'A', 'A', 9, 24, 'D Minor', 'Dm–Dm7/C–E7b9/B–Em7b5/Bb–A7b9. 베이스가 반음씩 내려가는 보사노바의 교과서적 진행.', 2),
-(162, 'B', 'B', 25, 40, 'D Minor', '', 3),
-(162, 'C', 'C', 41, 56, 'D Major', 'Dmaj7–B7/D#–Em7–A7sus–A7–Do7로 장조로 밝아지는 구간.', 4),
-(162, 'D', 'D', 57, 76, 'D Major', 'Dmaj7–Bm7–E7–F#7–Bm7–Am7 D7–Gmaj7–Gm7–F#m7–B7–E7–A7로 5도권을 도는 마지막 구간.', 5);
+(228, 'Intro', 'Intro', 1, 8, 'D Minor', '', 1),
+(228, 'A', 'A', 9, 24, 'D Minor', 'Dm–Dm7/C–E7b9/B–Em7b5/Bb–A7b9. 베이스가 반음씩 내려가는 보사노바의 교과서적 진행.', 2),
+(228, 'B', 'B', 25, 40, 'D Minor', '', 3),
+(228, 'C', 'C', 41, 56, 'D Major', 'Dmaj7–B7/D#–Em7–A7sus–A7–Do7로 장조로 밝아지는 구간.', 4),
+(228, 'D', 'D', 57, 76, 'D Major', 'Dmaj7–Bm7–E7–F#7–Bm7–Am7 D7–Gmaj7–Gm7–F#m7–B7–E7–A7로 5도권을 도는 마지막 구간.', 5);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(16201, 162, 1, 'Intro', 'D Minor', 'Gm9', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm9)'),
-(16202, 162, 2, 'Intro', 'D Minor', 'C7', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
-(16203, 162, 3, 'Intro', 'D Minor', 'Fmaj9', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj9)'),
-(16204, 162, 4, 'Intro', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(16205, 162, 5, 'Intro', 'D Minor', 'Bdim7', 'D Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
-(16206, 162, 6, 'Intro', 'D Minor', 'Em / A7', 'D Minor의 ii(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Em)'),
-(16207, 162, 7, 'Intro', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16208, 162, 8, 'Intro', 'D Minor', 'A7', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(16209, 162, 9, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16210, 162, 10, 'A', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
-(16211, 162, 11, 'A', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
-(16212, 162, 12, 'A', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
-(16213, 162, 13, 'A', 'D Minor', 'Em7b5/Bb', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5/Bb)'),
-(16214, 162, 14, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
-(16215, 162, 15, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16216, 162, 16, 'A', 'D Minor', 'Em7b5 / A7', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
-(16217, 162, 17, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16218, 162, 18, 'A', 'D Minor', 'Bm7b5 / E7', 'D Minor의 vi7b5→II7. A를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Bm7b5)'),
-(16219, 162, 19, 'A', 'D Minor', 'Am', 'D Minor의 v(마이너 트라이어드).', '4번줄 루트 (Am)'),
-(16220, 162, 20, 'A', 'D Minor', 'Am', 'D Minor의 v(마이너 트라이어드).', '4번줄 루트 (Am)'),
-(16221, 162, 21, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(16222, 162, 22, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
-(16223, 162, 23, 'A', 'D Minor', 'Em7b5', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
-(16224, 162, 24, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
-(16225, 162, 25, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16226, 162, 26, 'B', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
-(16227, 162, 27, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
-(16228, 162, 28, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
-(16229, 162, 29, 'B', 'D Minor', 'Em7b5/Bb', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5/Bb)'),
-(16230, 162, 30, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
-(16231, 162, 31, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16232, 162, 32, 'B', 'D Minor', 'D7b9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7b9)'),
-(16233, 162, 33, 'B', 'D Minor', 'Gm', 'D Minor의 iv(마이너 트라이어드).', '4번줄 루트 (Gm)'),
-(16234, 162, 34, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
-(16235, 162, 35, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16236, 162, 36, 'B', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
-(16237, 162, 37, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
-(16238, 162, 38, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
-(16239, 162, 39, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
-(16240, 162, 40, 'B', 'D Minor', 'Em7 / A7', 'D Minor의 ii7→V7, 기본 ii–V. 다음 D 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Em7)'),
-(16241, 162, 41, 'C', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(16242, 162, 42, 'C', 'D Major', 'B7/D#', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7/D#)'),
-(16243, 162, 43, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16244, 162, 44, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16245, 162, 45, 'C', 'D Major', 'A7sus', 'D Major의 V7sus(서스 도미넌트).', '4번줄 루트 (A7sus)'),
-(16246, 162, 46, 'C', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(16247, 162, 47, 'C', 'D Major', 'Ddim7', 'D Major의 i°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Ddim7)'),
-(16248, 162, 48, 'C', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(16249, 162, 49, 'C', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
-(16250, 162, 50, 'C', 'D Major', 'Fdim7', 'D Major의 biii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Fdim7)'),
-(16251, 162, 51, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16252, 162, 52, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
-(16253, 162, 53, 'C', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16254, 162, 54, 'C', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16255, 162, 55, 'C', 'D Major', 'Em7b5', 'D Major의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
-(16256, 162, 56, 'C', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(16257, 162, 57, 'D', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(16258, 162, 58, 'D', 'D Major', 'Bm7', 'D Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
-(16259, 162, 59, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16260, 162, 60, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16261, 162, 61, 'D', 'D Major', 'F#7', 'D Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F#7)'),
-(16262, 162, 62, 'D', 'D Major', 'F#7', 'D Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F#7)'),
-(16263, 162, 63, 'D', 'D Major', 'Bm7 / Bbm7', 'D Major의 vi7(토닉 대리) → bvi7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Bm7)'),
-(16264, 162, 64, 'D', 'D Major', 'Am7 / D7', 'D Major의 v7→I7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(16265, 162, 65, 'D', 'D Major', 'Gmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
-(16266, 162, 66, 'D', 'D Major', 'Gm7', 'D Major의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
-(16267, 162, 67, 'D', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
-(16268, 162, 68, 'D', 'D Major', 'B7', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7)'),
-(16269, 162, 69, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16270, 162, 70, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(16271, 162, 71, 'D', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
-(16272, 162, 72, 'D', 'D Major', 'B7', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7)'),
-(16273, 162, 73, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
-(16274, 162, 74, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
-(16275, 162, 75, 'D', 'D Major', 'D6', 'D Major의 I6(식스th (6)).', '4번줄 루트 (D6)'),
-(16276, 162, 76, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)');
+(22801, 228, 1, 'Intro', 'D Minor', 'Gm9', 'D Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm9)'),
+(22802, 228, 2, 'Intro', 'D Minor', 'C7', 'D Minor의 bVII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (C7)'),
+(22803, 228, 3, 'Intro', 'D Minor', 'Fmaj9', 'D Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Fmaj9)'),
+(22804, 228, 4, 'Intro', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(22805, 228, 5, 'Intro', 'D Minor', 'Bdim7', 'D Minor의 vi°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Bdim7)'),
+(22806, 228, 6, 'Intro', 'D Minor', 'Em / A7', 'D Minor의 ii(서브도미넌트) → V7(도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '4번줄 루트 (Em)'),
+(22807, 228, 7, 'Intro', 'D Minor', 'Dm7', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22808, 228, 8, 'Intro', 'D Minor', 'A7', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(22809, 228, 9, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22810, 228, 10, 'A', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
+(22811, 228, 11, 'A', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
+(22812, 228, 12, 'A', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
+(22813, 228, 13, 'A', 'D Minor', 'Em7b5/Bb', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5/Bb)'),
+(22814, 228, 14, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
+(22815, 228, 15, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22816, 228, 16, 'A', 'D Minor', 'Em7b5 / A7', 'D Minor의 ii7b5→V7. D를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Em7b5)'),
+(22817, 228, 17, 'A', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22818, 228, 18, 'A', 'D Minor', 'Bm7b5 / E7', 'D Minor의 vi7b5→II7. A를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Bm7b5)'),
+(22819, 228, 19, 'A', 'D Minor', 'Am', 'D Minor의 v(마이너 트라이어드).', '4번줄 루트 (Am)'),
+(22820, 228, 20, 'A', 'D Minor', 'Am', 'D Minor의 v(마이너 트라이어드).', '4번줄 루트 (Am)'),
+(22821, 228, 21, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(22822, 228, 22, 'A', 'D Minor', 'Bbmaj7', 'D Minor의 bVImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bbmaj7)'),
+(22823, 228, 23, 'A', 'D Minor', 'Em7b5', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
+(22824, 228, 24, 'A', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
+(22825, 228, 25, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22826, 228, 26, 'B', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
+(22827, 228, 27, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
+(22828, 228, 28, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
+(22829, 228, 29, 'B', 'D Minor', 'Em7b5/Bb', 'D Minor의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5/Bb)'),
+(22830, 228, 30, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
+(22831, 228, 31, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22832, 228, 32, 'B', 'D Minor', 'D7b9', 'D Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7b9)'),
+(22833, 228, 33, 'B', 'D Minor', 'Gm', 'D Minor의 iv(마이너 트라이어드).', '4번줄 루트 (Gm)'),
+(22834, 228, 34, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
+(22835, 228, 35, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22836, 228, 36, 'B', 'D Minor', 'Dm7/C', 'D Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7/C)'),
+(22837, 228, 37, 'B', 'D Minor', 'E7b9/B', 'D Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7b9/B)'),
+(22838, 228, 38, 'B', 'D Minor', 'A7b9', 'D Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7b9)'),
+(22839, 228, 39, 'B', 'D Minor', 'Dm', 'D Minor의 i(마이너 트라이어드).', '4번줄 루트 (Dm)'),
+(22840, 228, 40, 'B', 'D Minor', 'Em7 / A7', 'D Minor의 ii7→V7, 기본 ii–V. 다음 D 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Em7)'),
+(22841, 228, 41, 'C', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(22842, 228, 42, 'C', 'D Major', 'B7/D#', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7/D#)'),
+(22843, 228, 43, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22844, 228, 44, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22845, 228, 45, 'C', 'D Major', 'A7sus', 'D Major의 V7sus(서스 도미넌트).', '4번줄 루트 (A7sus)'),
+(22846, 228, 46, 'C', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(22847, 228, 47, 'C', 'D Major', 'Ddim7', 'D Major의 i°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Ddim7)'),
+(22848, 228, 48, 'C', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(22849, 228, 49, 'C', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
+(22850, 228, 50, 'C', 'D Major', 'Fdim7', 'D Major의 biii°7(패싱 디미니시드). 근음 없는 도미넌트 7(b9)처럼 다음 코드로 해결됩니다.', '4번줄 루트 (Fdim7)'),
+(22851, 228, 51, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22852, 228, 52, 'C', 'D Major', 'Em7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Em7)'),
+(22853, 228, 53, 'C', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22854, 228, 54, 'C', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22855, 228, 55, 'C', 'D Major', 'Em7b5', 'D Major의 ii7b5(하프 디미니시드). 단조 ii–V의 ii로, b5가 다음 V7의 3도로 반음 해결됩니다.', '5번줄 루트 Drop 3 (Em7b5)'),
+(22856, 228, 56, 'C', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(22857, 228, 57, 'D', 'D Major', 'Dmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(22858, 228, 58, 'D', 'D Major', 'Bm7', 'D Major의 vi7. 토닉 대리 컬러로, 같은 조의 3도·5도를 공통음으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
+(22859, 228, 59, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22860, 228, 60, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22861, 228, 61, 'D', 'D Major', 'F#7', 'D Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F#7)'),
+(22862, 228, 62, 'D', 'D Major', 'F#7', 'D Major의 III7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (F#7)'),
+(22863, 228, 63, 'D', 'D Major', 'Bm7 / Bbm7', 'D Major의 vi7(토닉 대리) → bvi7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Bm7)'),
+(22864, 228, 64, 'D', 'D Major', 'Am7 / D7', 'D Major의 v7→I7, ii–V(2-5) 진행. 다음 G 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(22865, 228, 65, 'D', 'D Major', 'Gmaj7', 'D Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Gmaj7)'),
+(22866, 228, 66, 'D', 'D Major', 'Gm7', 'D Major의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Gm7)'),
+(22867, 228, 67, 'D', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
+(22868, 228, 68, 'D', 'D Major', 'B7', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7)'),
+(22869, 228, 69, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22870, 228, 70, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(22871, 228, 71, 'D', 'D Major', 'F#m7', 'D Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (F#m7)'),
+(22872, 228, 72, 'D', 'D Major', 'B7', 'D Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (B7)'),
+(22873, 228, 73, 'D', 'D Major', 'E7', 'D Major의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (E7)'),
+(22874, 228, 74, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)'),
+(22875, 228, 75, 'D', 'D Major', 'D6', 'D Major의 I6(식스th (6)).', '4번줄 루트 (D6)'),
+(22876, 228, 76, 'D', 'D Major', 'A7', 'D Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (A7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(16201, 0.00, 4.00, 'Gm9', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16202, 0.00, 4.00, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16203, 0.00, 4.00, 'Fmaj9', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16204, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(16205, 0.00, 4.00, 'Bdim7', 'B', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
-(16206, 0.00, 2.00, 'Em', 'E', 'm', 'ii', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'G / B', 'E, F#, G, A, B, C, D'),
-(16206, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16207, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16208, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16209, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16210, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16211, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16212, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16213, 0.00, 4.00, 'Em7b5/Bb', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(16214, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16215, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16216, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(16216, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16217, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16218, 0.00, 2.00, 'Bm7b5', 'B', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
-(16218, 2.00, 2.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16219, 0.00, 4.00, 'Am', 'A', 'm', 'v', '도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
-(16220, 0.00, 4.00, 'Am', 'A', 'm', 'v', '도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
-(16221, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(16222, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
-(16223, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(16224, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16225, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16226, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16227, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16228, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16229, 0.00, 4.00, 'Em7b5/Bb', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(16230, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16231, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16232, 0.00, 4.00, 'D7b9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16233, 0.00, 4.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
-(16234, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16235, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16236, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16237, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16238, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16239, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
-(16240, 0.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16240, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16241, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(16242, 0.00, 4.00, 'B7/D#', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16243, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16244, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16245, 0.00, 4.00, 'A7sus', 'A', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'D / G', 'A, B, C#, D, E, F#, G'),
-(16246, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16247, 0.00, 4.00, 'Ddim7', 'D', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'F / Cb', 'D, E, F, G, Ab, Bb, B, C#'),
-(16248, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(16249, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(16250, 0.00, 4.00, 'Fdim7', 'F', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
-(16251, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16252, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16253, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16254, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16255, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
-(16256, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16257, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(16258, 0.00, 4.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16259, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16260, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16261, 0.00, 4.00, 'F#7', 'F#', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16262, 0.00, 4.00, 'F#7', 'F#', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16263, 0.00, 2.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16263, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
-(16264, 0.00, 2.00, 'Am7', 'A', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(16264, 2.00, 2.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16265, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
-(16266, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
-(16267, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(16268, 0.00, 4.00, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16269, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16270, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16271, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(16272, 0.00, 4.00, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16273, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16274, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16275, 0.00, 4.00, 'D6', 'D', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F# / B', 'D, E, F#, G, A, B, C#'),
-(16276, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
+(22801, 0.00, 4.00, 'Gm9', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22802, 0.00, 4.00, 'C7', 'C', '7', 'bVII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22803, 0.00, 4.00, 'Fmaj9', 'F', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(22804, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(22805, 0.00, 4.00, 'Bdim7', 'B', 'dim7', 'vi°7', '토닉 대리', 'Whole-Half Diminished', 'Half-Whole Diminished', 'D / Ab', 'B, C#, D, E, F, G, G#, A#'),
+(22806, 0.00, 2.00, 'Em', 'E', 'm', 'ii', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'G / B', 'E, F#, G, A, B, C, D'),
+(22806, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22807, 0.00, 4.00, 'Dm7', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22808, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22809, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22810, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22811, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22812, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22813, 0.00, 4.00, 'Em7b5/Bb', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(22814, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22815, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22816, 0.00, 2.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(22816, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22817, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22818, 0.00, 2.00, 'Bm7b5', 'B', 'm7b5', 'vi7b5', '토닉 대리', 'Locrian', 'Locrian #2', 'D / A', 'B, C, D, E, F, G, A'),
+(22818, 2.00, 2.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22819, 0.00, 4.00, 'Am', 'A', 'm', 'v', '도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
+(22820, 0.00, 4.00, 'Am', 'A', 'm', 'v', '도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'C / E', 'A, B, C, D, E, F, G'),
+(22821, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(22822, 0.00, 4.00, 'Bbmaj7', 'Bb', 'maj7', 'bVImaj7', '컬러 코드', 'Ionian', 'Lydian', 'D / A', 'Bb, C, D, Eb, F, G, A'),
+(22823, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(22824, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22825, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22826, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22827, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22828, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22829, 0.00, 4.00, 'Em7b5/Bb', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(22830, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22831, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22832, 0.00, 4.00, 'D7b9', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22833, 0.00, 4.00, 'Gm', 'G', 'm', 'iv', '서브도미넌트', 'Aeolian', 'Aeolian / Minor Pentatonic', 'Bb / D', 'G, A, Bb, C, D, Eb, F'),
+(22834, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22835, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22836, 0.00, 4.00, 'Dm7/C', 'D', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22837, 0.00, 4.00, 'E7b9/B', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22838, 0.00, 4.00, 'A7b9', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22839, 0.00, 4.00, 'Dm', 'D', 'm', 'i', '토닉', 'Aeolian', 'Aeolian / Minor Pentatonic', 'F / A', 'D, E, F, G, A, Bb, C'),
+(22840, 0.00, 2.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22840, 2.00, 2.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22841, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(22842, 0.00, 4.00, 'B7/D#', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22843, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22844, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22845, 0.00, 4.00, 'A7sus', 'A', '7sus', 'V7sus', '도미넌트', 'Mixolydian', 'Mixolydian (sus)', 'D / G', 'A, B, C#, D, E, F#, G'),
+(22846, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22847, 0.00, 4.00, 'Ddim7', 'D', 'dim7', 'i°7', '토닉', 'Whole-Half Diminished', 'Half-Whole Diminished', 'F / Cb', 'D, E, F, G, Ab, Bb, B, C#'),
+(22848, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(22849, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(22850, 0.00, 4.00, 'Fdim7', 'F', 'dim7', 'biii°7', '컬러 코드', 'Whole-Half Diminished', 'Half-Whole Diminished', 'Ab / Ebb', 'F, G, Ab, Bb, Cb, Db, D, E'),
+(22851, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22852, 0.00, 4.00, 'Em7', 'E', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(22853, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22854, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22855, 0.00, 4.00, 'Em7b5', 'E', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'G / D', 'E, F, G, A, Bb, C, D'),
+(22856, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22857, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(22858, 0.00, 4.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(22859, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22860, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22861, 0.00, 4.00, 'F#7', 'F#', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(22862, 0.00, 4.00, 'F#7', 'F#', '7', 'III7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(22863, 0.00, 2.00, 'Bm7', 'B', 'm7', 'vi7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(22863, 2.00, 2.00, 'Bbm7', 'Bb', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Db / Ab', 'Bb, C, Db, Eb, F, G, Ab'),
+(22864, 0.00, 2.00, 'Am7', 'A', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(22864, 2.00, 2.00, 'D7', 'D', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(22865, 0.00, 4.00, 'Gmaj7', 'G', 'maj7', 'IVmaj7', '서브도미넌트', 'Ionian', 'Lydian', 'B / F#', 'G, A, B, C, D, E, F#'),
+(22866, 0.00, 4.00, 'Gm7', 'G', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Bb / F', 'G, A, Bb, C, D, E, F'),
+(22867, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(22868, 0.00, 4.00, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22869, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22870, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22871, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(22872, 0.00, 4.00, 'B7', 'B', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22873, 0.00, 4.00, 'E7', 'E', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(22874, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(22875, 0.00, 4.00, 'D6', 'D', '6', 'I6', '토닉', 'Ionian', 'Major Pentatonic / 6th', 'F# / B', 'D, E, F#, G, A, B, C#'),
+(22876, 0.00, 4.00, 'A7', 'A', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G');
 
 -- ---------------------------------------------------------------------
 -- One Note Samba (one-note-samba)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(163, 'one-note-samba', 'One Note Samba', 'Antonio Carlos Jobim', '', 'Bb Major', 140, '4/4', '40마디 A–B–A', '중급', 'bossa nova, Jobim, Bb major', '1960년 Jobim의 보사노바. Dm7–Db7–Cm7–B7#11로 반음씩 내려가는 4마디 리프가 곡의 전부이고, B 섹션에서 Ebm7–Ab7–Dbmaj7로 반음 위에 다녀옵니다. 멜로디가 거의 한 음만 쓰는 것으로 유명합니다.', 1);
+(229, 'one-note-samba', 'One Note Samba', 'Antonio Carlos Jobim', '', 'Bb Major', 140, '4/4', '40마디 A–B–A', '중급', 'bossa nova, Jobim, Bb major', '1960년 Jobim의 보사노바. Dm7–Db7–Cm7–B7#11로 반음씩 내려가는 4마디 리프가 곡의 전부이고, B 섹션에서 Ebm7–Ab7–Dbmaj7로 반음 위에 다녀옵니다. 멜로디가 거의 한 음만 쓰는 것으로 유명합니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(163, 'A1', 'A1', 1, 16, 'Gb Major', 'Dm7–Db7–Cm7–B7#11이 두 번, Fm7–Bb7–Ebmaj7–Ab7–Dm7–Db7–Cm7–B7#11–Bb6.', 1),
-(163, 'B', 'B', 17, 24, 'Db Major', 'Ebm7–Ab7–Dbmaj7–C#m7–F#7–Bmaj7–Cm7b5 F7로 반음 위에 다녀오는 8마디.', 2),
-(163, 'A2', 'A2', 25, 40, 'Gb Major', '', 3);
+(229, 'A1', 'A1', 1, 16, 'Gb Major', 'Dm7–Db7–Cm7–B7#11이 두 번, Fm7–Bb7–Ebmaj7–Ab7–Dm7–Db7–Cm7–B7#11–Bb6.', 1),
+(229, 'B', 'B', 17, 24, 'Db Major', 'Ebm7–Ab7–Dbmaj7–C#m7–F#7–Bmaj7–Cm7b5 F7로 반음 위에 다녀오는 8마디.', 2),
+(229, 'A2', 'A2', 25, 40, 'Gb Major', '', 3);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(16301, 163, 1, 'A1', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16302, 163, 2, 'A1', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(16303, 163, 3, 'A1', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(16304, 163, 4, 'A1', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
-(16305, 163, 5, 'A1', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16306, 163, 6, 'A1', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(16307, 163, 7, 'A1', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(16308, 163, 8, 'A1', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
-(16309, 163, 9, 'A1', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(16310, 163, 10, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(16311, 163, 11, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(16312, 163, 12, 'A1', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(16313, 163, 13, 'A1', 'C Minor', 'Dm7', 'C Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
-(16314, 163, 14, 'A1', 'C Minor', 'Db7', 'C Minor의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
-(16315, 163, 15, 'A1', 'C Minor', 'Cm7 / B7#11', 'C Minor의 i7(토닉) → VII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Cm7)'),
-(16316, 163, 16, 'A1', 'C Minor', 'Bb6', 'C Minor의 bVII6(식스th (6)).', '4번줄 루트 (Bb6)'),
-(16317, 163, 17, 'B', 'Db Major', 'Ebm7', 'Db Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Ebm7)'),
-(16318, 163, 18, 'B', 'Db Major', 'Ab7', 'Db Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Ab7)'),
-(16319, 163, 19, 'B', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(16320, 163, 20, 'B', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
-(16321, 163, 21, 'B', 'B Major', 'C#m7', 'B Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (C#m7)'),
-(16322, 163, 22, 'B', 'B Major', 'F#7', 'B Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F#7)'),
-(16323, 163, 23, 'B', 'B Major', 'Bmaj7', 'B Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bmaj7)'),
-(16324, 163, 24, 'B', 'B Major', 'Cm7b5 / F7', 'B Major의 bii7b5→#IV7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
-(16325, 163, 25, 'A2', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16326, 163, 26, 'A2', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(16327, 163, 27, 'A2', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(16328, 163, 28, 'A2', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
-(16329, 163, 29, 'A2', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
-(16330, 163, 30, 'A2', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
-(16331, 163, 31, 'A2', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
-(16332, 163, 32, 'A2', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
-(16333, 163, 33, 'A2', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
-(16334, 163, 34, 'A2', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
-(16335, 163, 35, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
-(16336, 163, 36, 'A2', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
-(16337, 163, 37, 'A2', 'F Minor', 'Db6', 'F Minor의 bVI6(식스th (6)).', '4번줄 루트 (Db6)'),
-(16338, 163, 38, 'A2', 'F Minor', 'C7', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
-(16339, 163, 39, 'A2', 'F Minor', 'Bmaj7', 'F Minor의 #IVmaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bmaj7)'),
-(16340, 163, 40, 'A2', 'F Minor', 'Bb6', 'F Minor의 IV6(식스th (6)).', '4번줄 루트 (Bb6)');
+(22901, 229, 1, 'A1', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22902, 229, 2, 'A1', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
+(22903, 229, 3, 'A1', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22904, 229, 4, 'A1', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
+(22905, 229, 5, 'A1', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22906, 229, 6, 'A1', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
+(22907, 229, 7, 'A1', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22908, 229, 8, 'A1', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
+(22909, 229, 9, 'A1', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(22910, 229, 10, 'A1', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(22911, 229, 11, 'A1', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(22912, 229, 12, 'A1', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(22913, 229, 13, 'A1', 'C Minor', 'Dm7', 'C Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Dm7)'),
+(22914, 229, 14, 'A1', 'C Minor', 'Db7', 'C Minor의 bII7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Db7)'),
+(22915, 229, 15, 'A1', 'C Minor', 'Cm7 / B7#11', 'C Minor의 i7(토닉) → VII7(컬러 코드). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '5번줄 루트 Shell (Cm7)'),
+(22916, 229, 16, 'A1', 'C Minor', 'Bb6', 'C Minor의 bVII6(식스th (6)).', '4번줄 루트 (Bb6)'),
+(22917, 229, 17, 'B', 'Db Major', 'Ebm7', 'Db Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Ebm7)'),
+(22918, 229, 18, 'B', 'Db Major', 'Ab7', 'Db Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Ab7)'),
+(22919, 229, 19, 'B', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(22920, 229, 20, 'B', 'Db Major', 'Dbmaj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Dbmaj7)'),
+(22921, 229, 21, 'B', 'B Major', 'C#m7', 'B Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (C#m7)'),
+(22922, 229, 22, 'B', 'B Major', 'F#7', 'B Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F#7)'),
+(22923, 229, 23, 'B', 'B Major', 'Bmaj7', 'B Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Bmaj7)'),
+(22924, 229, 24, 'B', 'B Major', 'Cm7b5 / F7', 'B Major의 bii7b5→#IV7. Bb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (Cm7b5)'),
+(22925, 229, 25, 'A2', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22926, 229, 26, 'A2', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
+(22927, 229, 27, 'A2', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22928, 229, 28, 'A2', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
+(22929, 229, 29, 'A2', 'Gb Major', 'Dm7', 'Gb Major의 bvi7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Dm7)'),
+(22930, 229, 30, 'A2', 'Gb Major', 'Db7', 'Gb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Db7)'),
+(22931, 229, 31, 'A2', 'Gb Major', 'Cm7', 'Gb Major의 #iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Cm7)'),
+(22932, 229, 32, 'A2', 'Gb Major', 'B7#11', 'Gb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7#11)'),
+(22933, 229, 33, 'A2', 'Eb Major', 'Fm7', 'Eb Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Fm7)'),
+(22934, 229, 34, 'A2', 'Eb Major', 'Bb7', 'Eb Major의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (Bb7)'),
+(22935, 229, 35, 'A2', 'Eb Major', 'Ebmaj7', 'Eb Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Ebmaj7)'),
+(22936, 229, 36, 'A2', 'Eb Major', 'Ab7', 'Eb Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (Ab7)'),
+(22937, 229, 37, 'A2', 'F Minor', 'Db6', 'F Minor의 bVI6(식스th (6)).', '4번줄 루트 (Db6)'),
+(22938, 229, 38, 'A2', 'F Minor', 'C7', 'F Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (C7)'),
+(22939, 229, 39, 'A2', 'F Minor', 'Bmaj7', 'F Minor의 #IVmaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Bmaj7)'),
+(22940, 229, 40, 'A2', 'F Minor', 'Bb6', 'F Minor의 IV6(식스th (6)).', '4번줄 루트 (Bb6)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(16301, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16302, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(16303, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(16304, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16305, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16306, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(16307, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(16308, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16309, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(16310, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(16311, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(16312, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(16313, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16314, 0.00, 4.00, 'Db7', 'Db', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(16315, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(16315, 2.00, 2.00, 'B7#11', 'B', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16316, 0.00, 4.00, 'Bb6', 'Bb', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
-(16317, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
-(16318, 0.00, 4.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(16319, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(16320, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(16321, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(16322, 0.00, 4.00, 'F#7', 'F#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16323, 0.00, 4.00, 'Bmaj7', 'B', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D# / A#', 'B, C#, D#, E, F#, G#, A#'),
-(16324, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'bii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
-(16324, 2.00, 2.00, 'F7', 'F', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
-(16325, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16326, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(16327, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(16328, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16329, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
-(16330, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
-(16331, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
-(16332, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16333, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
-(16334, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
-(16335, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
-(16336, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
-(16337, 0.00, 4.00, 'Db6', 'Db', '6', 'bVI6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
-(16338, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
-(16339, 0.00, 4.00, 'Bmaj7', 'B', 'maj7', '#IVmaj7', '컬러 코드', 'Ionian', 'Lydian', 'D# / A#', 'B, C#, D#, E, F#, G#, A#'),
-(16340, 0.00, 4.00, 'Bb6', 'Bb', '6', 'IV6', '서브도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A');
+(22901, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22902, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22903, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22904, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22905, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22906, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22907, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22908, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22909, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22910, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(22911, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(22912, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22913, 0.00, 4.00, 'Dm7', 'D', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22914, 0.00, 4.00, 'Db7', 'Db', '7', 'bII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22915, 0.00, 2.00, 'Cm7', 'C', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22915, 2.00, 2.00, 'B7#11', 'B', '7', 'VII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22916, 0.00, 4.00, 'Bb6', 'Bb', '6', 'bVII6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A'),
+(22917, 0.00, 4.00, 'Ebm7', 'Eb', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Gb / Db', 'Eb, F, Gb, Ab, Bb, C, Db'),
+(22918, 0.00, 4.00, 'Ab7', 'Ab', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22919, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(22920, 0.00, 4.00, 'Dbmaj7', 'Db', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'F / C', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(22921, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(22922, 0.00, 4.00, 'F#7', 'F#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(22923, 0.00, 4.00, 'Bmaj7', 'B', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'D# / A#', 'B, C#, D#, E, F#, G#, A#'),
+(22924, 0.00, 2.00, 'Cm7b5', 'C', 'm7b5', 'bii7b5', '컬러 코드', 'Locrian', 'Locrian #2', 'Eb / Bb', 'C, Db, Eb, F, Gb, Ab, Bb'),
+(22924, 2.00, 2.00, 'F7', 'F', '7', '#IV7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A / Eb', 'F, G, A, Bb, C, D, Eb'),
+(22925, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22926, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22927, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22928, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22929, 0.00, 4.00, 'Dm7', 'D', 'm7', 'bvi7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F / C', 'D, E, F, G, A, B, C'),
+(22930, 0.00, 4.00, 'Db7', 'Db', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F / Cb', 'Db, Eb, F, Gb, Ab, Bb, Cb'),
+(22931, 0.00, 4.00, 'Cm7', 'C', 'm7', '#iv7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Eb / Bb', 'C, D, Eb, F, G, A, Bb'),
+(22932, 0.00, 4.00, 'B7#11', 'B', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(22933, 0.00, 4.00, 'Fm7', 'F', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'Ab / Eb', 'F, G, Ab, Bb, C, D, Eb'),
+(22934, 0.00, 4.00, 'Bb7', 'Bb', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D / Ab', 'Bb, C, D, Eb, F, G, Ab'),
+(22935, 0.00, 4.00, 'Ebmaj7', 'Eb', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'G / D', 'Eb, F, G, Ab, Bb, C, D'),
+(22936, 0.00, 4.00, 'Ab7', 'Ab', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C / Gb', 'Ab, Bb, C, Db, Eb, F, Gb'),
+(22937, 0.00, 4.00, 'Db6', 'Db', '6', 'bVI6', '컬러 코드', 'Ionian', 'Major Pentatonic / 6th', 'F / Bb', 'Db, Eb, F, Gb, Ab, Bb, C'),
+(22938, 0.00, 4.00, 'C7', 'C', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E / Bb', 'C, D, E, F, G, A, Bb'),
+(22939, 0.00, 4.00, 'Bmaj7', 'B', 'maj7', '#IVmaj7', '컬러 코드', 'Ionian', 'Lydian', 'D# / A#', 'B, C#, D#, E, F#, G#, A#'),
+(22940, 0.00, 4.00, 'Bb6', 'Bb', '6', 'IV6', '서브도미넌트', 'Ionian', 'Major Pentatonic / 6th', 'D / G', 'Bb, C, D, Eb, F, G, A');
 
 -- ---------------------------------------------------------------------
 -- Triste (triste)
 -- ---------------------------------------------------------------------
 INSERT INTO songs (id, slug, title, composer, lyricist, original_key, tempo_bpm, meter, song_form, difficulty, tags, description, is_seed) VALUES
-(164, 'triste', 'Triste', 'Antonio Carlos Jobim', '', 'A Major', 132, '4/4', '32마디 A–B', '중급', 'bossa nova, Jobim, A major', '1967년 Jobim의 보사노바. Amaj7–Fmaj7#11–C#m7–F#7b9–Bm7–G#m7b5–C#7b9로 도는 A와 Amaj7–Am7–D7으로 장조에서 단조로 흐려지는 B가 있습니다.', 1);
+(230, 'triste', 'Triste', 'Antonio Carlos Jobim', '', 'A Major', 132, '4/4', '32마디 A–B', '중급', 'bossa nova, Jobim, A major', '1967년 Jobim의 보사노바. Amaj7–Fmaj7#11–C#m7–F#7b9–Bm7–G#m7b5–C#7b9로 도는 A와 Amaj7–Am7–D7으로 장조에서 단조로 흐려지는 B가 있습니다.', 1);
 
 INSERT INTO sections (song_id, code, label, start_measure, end_measure, key_center, note, sort_order) VALUES
-(164, 'A', 'A', 1, 16, 'F Major', 'Amaj7–Fmaj7#11–C#m7–F#7b9–Bm7–G#m7b5 C#7b9–F#m7–G#7#9–C#maj7–D#m7 G#7–Bm7 E7.', 1),
-(164, 'B', 'B', 17, 32, 'A Major', 'Amaj7–Am7–D7로 같은 근음에서 장조와 단조를 오가는 16마디.', 2);
+(230, 'A', 'A', 1, 16, 'F Major', 'Amaj7–Fmaj7#11–C#m7–F#7b9–Bm7–G#m7b5 C#7b9–F#m7–G#7#9–C#maj7–D#m7 G#7–Bm7 E7.', 1),
+(230, 'B', 'B', 17, 32, 'A Major', 'Amaj7–Am7–D7로 같은 근음에서 장조와 단조를 오가는 16마디.', 2);
 
 INSERT INTO measures (id, song_id, measure_no, section_code, key_center, chords_text, analysis, voicing_hint) VALUES
-(16401, 164, 1, 'A', 'F Major', 'Amaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16402, 164, 2, 'A', 'F Major', 'Amaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16403, 164, 3, 'A', 'F Major', 'Fmaj7#11', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7#11)'),
-(16404, 164, 4, 'A', 'F Major', 'Fmaj7#11', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7#11)'),
-(16405, 164, 5, 'A', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16406, 164, 6, 'A', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16407, 164, 7, 'A', 'A Major', 'C#m7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (C#m7)'),
-(16408, 164, 8, 'A', 'A Major', 'F#7b9', 'A Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F#7b9)'),
-(16409, 164, 9, 'A', 'Gb Minor', 'Bm7', 'Gb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
-(16410, 164, 10, 'A', 'Gb Minor', 'G#m7b5 / C#7b9', 'Gb Minor의 ii7b5→V7. Gb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (G#m7b5)'),
-(16411, 164, 11, 'A', 'Gb Minor', 'F#m7', 'Gb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
-(16412, 164, 12, 'A', 'Gb Minor', 'G#7#9', 'Gb Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G#7#9)'),
-(16413, 164, 13, 'A', 'Db Major', 'C#maj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (C#maj7)'),
-(16414, 164, 14, 'A', 'Db Major', 'D#m7 / G#7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (D#m7)'),
-(16415, 164, 15, 'A', 'Db Major', 'C#maj7 / F#7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (C#maj7)'),
-(16416, 164, 16, 'A', 'Db Major', 'Bm7 / E7', 'Db Major의 bvii7→bIII7, ii–V(2-5) 진행. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
-(16417, 164, 17, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16418, 164, 18, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16419, 164, 19, 'B', 'A Major', 'Am7', 'A Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am7)'),
-(16420, 164, 20, 'B', 'A Major', 'D7', 'A Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
-(16421, 164, 21, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16422, 164, 22, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
-(16423, 164, 23, 'B', 'A Major', 'Em7', 'A Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
-(16424, 164, 24, 'B', 'A Major', 'A7', 'A Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7)'),
-(16425, 164, 25, 'B', 'B Minor', 'Dmaj7', 'B Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
-(16426, 164, 26, 'B', 'B Minor', 'G7', 'B Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
-(16427, 164, 27, 'B', 'B Minor', 'C#m7 / F#7', 'B Minor의 ii7→V7, 기본 ii–V. 다음 B 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (C#m7)'),
-(16428, 164, 28, 'B', 'B Minor', 'B7', 'B Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7)'),
-(16429, 164, 29, 'B', 'A Minor', 'Bm7', 'A Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
-(16430, 164, 30, 'B', 'A Minor', 'E7', 'A Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
-(16431, 164, 31, 'B', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
-(16432, 164, 32, 'B', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
+(23001, 230, 1, 'A', 'F Major', 'Amaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23002, 230, 2, 'A', 'F Major', 'Amaj7', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23003, 230, 3, 'A', 'F Major', 'Fmaj7#11', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7#11)'),
+(23004, 230, 4, 'A', 'F Major', 'Fmaj7#11', 'F Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Fmaj7#11)'),
+(23005, 230, 5, 'A', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23006, 230, 6, 'A', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23007, 230, 7, 'A', 'A Major', 'C#m7', 'A Major의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (C#m7)'),
+(23008, 230, 8, 'A', 'A Major', 'F#7b9', 'A Major의 VI7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (F#7b9)'),
+(23009, 230, 9, 'A', 'Gb Minor', 'Bm7', 'Gb Minor의 iv7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Bm7)'),
+(23010, 230, 10, 'A', 'Gb Minor', 'G#m7b5 / C#7b9', 'Gb Minor의 ii7b5→V7. Gb를 향하는 단조 ii–V. b5가 V7의 3도로 반음 해결되는 소리를 확인하세요.', '5번줄 루트 Drop 3 (G#m7b5)'),
+(23011, 230, 11, 'A', 'Gb Minor', 'F#m7', 'Gb Minor의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (F#m7)'),
+(23012, 230, 12, 'A', 'Gb Minor', 'G#7#9', 'Gb Minor의 II7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G#7#9)'),
+(23013, 230, 13, 'A', 'Db Major', 'C#maj7', 'Db Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (C#maj7)'),
+(23014, 230, 14, 'A', 'Db Major', 'D#m7 / G#7', 'Db Major의 ii7→V7, 기본 ii–V. 다음 Db 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (D#m7)'),
+(23015, 230, 15, 'A', 'Db Major', 'C#maj7 / F#7', 'Db Major의 Imaj7(토닉) → IV7(서브도미넌트). 두 코드의 가이드톤을 이어서 라인을 만들어 보세요.', '6번줄 루트 Drop 3 (C#maj7)'),
+(23016, 230, 16, 'A', 'Db Major', 'Bm7 / E7', 'Db Major의 bvii7→bIII7, ii–V(2-5) 진행. 다음 A 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Bm7)'),
+(23017, 230, 17, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23018, 230, 18, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23019, 230, 19, 'B', 'A Major', 'Am7', 'A Major의 i7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Am7)'),
+(23020, 230, 20, 'B', 'A Major', 'D7', 'A Major의 IV7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (D7)'),
+(23021, 230, 21, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23022, 230, 22, 'B', 'A Major', 'Amaj7', 'A Major의 Imaj7, 토닉. 3도·7도를 축으로 멜로디를 얹고 필요하면 9도·#11을 더하세요.', '6번줄 루트 Drop 3 (Amaj7)'),
+(23023, 230, 23, 'B', 'A Major', 'Em7', 'A Major의 v7. 마이너 계열 코드로, 도리안 스케일의 9도·13도를 텐션으로 쓸 수 있습니다.', '5번줄 루트 Shell (Em7)'),
+(23024, 230, 24, 'B', 'A Major', 'A7', 'A Major의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (A7)'),
+(23025, 230, 25, 'B', 'B Minor', 'Dmaj7', 'B Minor의 bIIImaj7. 메이저 7th의 밝은 사운드. 7도가 다음 코드의 3도로 이어지는지 확인하세요.', '6번줄 루트 Drop 3 (Dmaj7)'),
+(23026, 230, 26, 'B', 'B Minor', 'G7', 'B Minor의 bVI7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (G7)'),
+(23027, 230, 27, 'B', 'B Minor', 'C#m7 / F#7', 'B Minor의 ii7→V7, 기본 ii–V. 다음 B 코드의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (C#m7)'),
+(23028, 230, 28, 'B', 'B Minor', 'B7', 'B Minor의 I7. 도미넌트 7th. 반음 위/아래 코드로 해결되는 방향을 확인하세요.', '6번줄 루트 Shell (B7)'),
+(23029, 230, 29, 'B', 'A Minor', 'Bm7', 'A Minor의 ii7. 다음 도미넌트로 가는 서브도미넌트. 3도·7도 가이드톤을 기억하세요.', '5번줄 루트 Shell (Bm7)'),
+(23030, 230, 30, 'B', 'A Minor', 'E7', 'A Minor의 V7. b9·#9·b13 텐션으로 다음 토닉의 3도를 반음으로 노려보세요.', '6번줄 루트 Shell (E7)'),
+(23031, 230, 31, 'B', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)'),
+(23032, 230, 32, 'B', 'A Minor', 'Am7 / D7', 'A Minor의 i7→IV7, ii–V(2-5) 진행. G 코드를 향하는 흐름으로, D7의 3도·7도를 목표로 잡으세요.', '5번줄 루트 Shell (Am7)');
 
 INSERT INTO chords (measure_id, beat, beats, symbol, root, quality, roman, function_label, scale_name, scale_alt, guide_tones, scale_notes) VALUES
-(16401, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'IIImaj7', '토닉 대리', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16402, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'IIImaj7', '토닉 대리', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16403, 0.00, 4.00, 'Fmaj7#11', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16404, 0.00, 4.00, 'Fmaj7#11', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
-(16405, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16406, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16407, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(16408, 0.00, 4.00, 'F#7b9', 'F#', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16409, 0.00, 4.00, 'Bm7', 'B', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16410, 0.00, 2.00, 'G#m7b5', 'G#', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'B / F#', 'G#, A, B, C#, D, E, F#'),
-(16410, 2.00, 2.00, 'C#7b9', 'C#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E# / B', 'C#, D#, E#, F#, G#, A#, B'),
-(16411, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
-(16412, 0.00, 4.00, 'G#7#9', 'G#', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
-(16413, 0.00, 4.00, 'C#maj7', 'C#', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E# / B#', 'C#, D#, E#, F#, G#, A#, B#'),
-(16414, 0.00, 2.00, 'D#m7', 'D#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F# / C#', 'D#, E#, F#, G#, A#, B#, C#'),
-(16414, 2.00, 2.00, 'G#7', 'G#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
-(16415, 0.00, 2.00, 'C#maj7', 'C#', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E# / B#', 'C#, D#, E#, F#, G#, A#, B#'),
-(16415, 2.00, 2.00, 'F#7', 'F#', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16416, 0.00, 2.00, 'Bm7', 'B', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16416, 2.00, 2.00, 'E7', 'E', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16417, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16418, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16419, 0.00, 4.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(16420, 0.00, 4.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16421, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16422, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
-(16423, 0.00, 4.00, 'Em7', 'E', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
-(16424, 0.00, 4.00, 'A7', 'A', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
-(16425, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
-(16426, 0.00, 4.00, 'G7', 'G', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
-(16427, 0.00, 2.00, 'C#m7', 'C#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
-(16427, 2.00, 2.00, 'F#7', 'F#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
-(16428, 0.00, 4.00, 'B7', 'B', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
-(16429, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
-(16430, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
-(16431, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(16431, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
-(16432, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
-(16432, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
+(23001, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'IIImaj7', '토닉 대리', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23002, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'IIImaj7', '토닉 대리', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23003, 0.00, 4.00, 'Fmaj7#11', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(23004, 0.00, 4.00, 'Fmaj7#11', 'F', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'A / E', 'F, G, A, Bb, C, D, E'),
+(23005, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23006, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23007, 0.00, 4.00, 'C#m7', 'C#', 'm7', 'iii7', '토닉 대리', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(23008, 0.00, 4.00, 'F#7b9', 'F#', '7', 'VI7', '토닉 대리', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(23009, 0.00, 4.00, 'Bm7', 'B', 'm7', 'iv7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(23010, 0.00, 2.00, 'G#m7b5', 'G#', 'm7b5', 'ii7b5', '서브도미넌트', 'Locrian', 'Locrian #2', 'B / F#', 'G#, A, B, C#, D, E, F#'),
+(23010, 2.00, 2.00, 'C#7b9', 'C#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'E# / B', 'C#, D#, E#, F#, G#, A#, B'),
+(23011, 0.00, 4.00, 'F#m7', 'F#', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'A / E', 'F#, G#, A, B, C#, D#, E'),
+(23012, 0.00, 4.00, 'G#7#9', 'G#', '7', 'II7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
+(23013, 0.00, 4.00, 'C#maj7', 'C#', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E# / B#', 'C#, D#, E#, F#, G#, A#, B#'),
+(23014, 0.00, 2.00, 'D#m7', 'D#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'F# / C#', 'D#, E#, F#, G#, A#, B#, C#'),
+(23014, 2.00, 2.00, 'G#7', 'G#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B# / F#', 'G#, A#, B#, C#, D#, E#, F#'),
+(23015, 0.00, 2.00, 'C#maj7', 'C#', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'E# / B#', 'C#, D#, E#, F#, G#, A#, B#'),
+(23015, 2.00, 2.00, 'F#7', 'F#', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(23016, 0.00, 2.00, 'Bm7', 'B', 'm7', 'bvii7', '컬러 코드', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(23016, 2.00, 2.00, 'E7', 'E', '7', 'bIII7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(23017, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23018, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23019, 0.00, 4.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(23020, 0.00, 4.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(23021, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23022, 0.00, 4.00, 'Amaj7', 'A', 'maj7', 'Imaj7', '토닉', 'Ionian', 'Lydian', 'C# / G#', 'A, B, C#, D, E, F#, G#'),
+(23023, 0.00, 4.00, 'Em7', 'E', 'm7', 'v7', '도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'G / D', 'E, F#, G, A, B, C#, D'),
+(23024, 0.00, 4.00, 'A7', 'A', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'C# / G', 'A, B, C#, D, E, F#, G'),
+(23025, 0.00, 4.00, 'Dmaj7', 'D', 'maj7', 'bIIImaj7', '컬러 코드', 'Ionian', 'Lydian', 'F# / C#', 'D, E, F#, G, A, B, C#'),
+(23026, 0.00, 4.00, 'G7', 'G', '7', 'bVI7', '컬러 코드', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'B / F', 'G, A, B, C, D, E, F'),
+(23027, 0.00, 2.00, 'C#m7', 'C#', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'E / B', 'C#, D#, E, F#, G#, A#, B'),
+(23027, 2.00, 2.00, 'F#7', 'F#', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'A# / E', 'F#, G#, A#, B, C#, D#, E'),
+(23028, 0.00, 4.00, 'B7', 'B', '7', 'I7', '토닉', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'D# / A', 'B, C#, D#, E, F#, G#, A'),
+(23029, 0.00, 4.00, 'Bm7', 'B', 'm7', 'ii7', '서브도미넌트', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'D / A', 'B, C#, D, E, F#, G#, A'),
+(23030, 0.00, 4.00, 'E7', 'E', '7', 'V7', '도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'G# / D', 'E, F#, G#, A, B, C#, D'),
+(23031, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(23031, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C'),
+(23032, 0.00, 2.00, 'Am7', 'A', 'm7', 'i7', '토닉', 'Dorian', 'Aeolian / Minor Pentatonic + 9', 'C / G', 'A, B, C, D, E, F#, G'),
+(23032, 2.00, 2.00, 'D7', 'D', '7', 'IV7', '서브도미넌트', 'Mixolydian', 'Lydian Dominant / Bebop Dominant', 'F# / C', 'D, E, F#, G, A, B, C');
 
 -- ---------------------------------------------------------------------
 -- 마디 <-> 릭 연결 (릭 id 1~18 은 seed_attya.sql 이 넣는 릭)
@@ -7623,2271 +7623,2271 @@ SELECT 13431, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHE
 INSERT INTO measure_licks (measure_id, lick_id, note)
 SELECT 13432, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13501, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20101, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13501, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20101, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13502, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20102, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13502, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20102, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13503, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20103, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13504, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20104, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13504, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20104, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13505, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20105, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13506, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20106, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13507, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20107, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13508, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20108, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13509, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20109, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13509, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 20109, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13510, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20110, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13510, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20110, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13511, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20111, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13511, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20111, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13512, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20112, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13513, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20113, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13514, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20114, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13515, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20115, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13515, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20115, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13516, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20116, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13517, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20117, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13518, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20118, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13519, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20119, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13520, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20120, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13521, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20121, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13522, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20122, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13523, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20123, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13524, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20124, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13525, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20125, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13526, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 20126, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13527, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 20127, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13528, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20128, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13529, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20129, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13530, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20130, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13530, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20130, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13531, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20131, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13532, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20132, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13601, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20201, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13601, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20201, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13602, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20202, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13602, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20202, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13603, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20203, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13603, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20203, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13604, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20204, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13605, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20205, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13605, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20205, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13606, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20206, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13606, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20206, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13607, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20207, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13607, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20207, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13608, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20208, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13608, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20208, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13609, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20209, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13610, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20210, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13611, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20211, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13611, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20211, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13612, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20212, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13613, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20213, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13613, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20213, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13614, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20214, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13614, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20214, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13615, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20215, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13615, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20215, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13616, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 20216, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13616, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20216, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13617, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20217, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13618, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20218, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13618, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20218, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13619, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20219, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13620, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20220, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13621, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20221, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13621, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20221, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13622, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20222, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13623, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20223, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13624, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20224, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13625, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20225, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13626, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20226, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13627, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20227, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13628, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20228, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13629, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20229, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13629, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20229, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13630, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20230, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13630, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20230, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13631, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20231, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13631, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20231, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13632, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 20232, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13701, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20301, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13701, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20301, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13702, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20302, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13702, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20302, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13703, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20303, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13703, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20303, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13704, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20304, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13705, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20305, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13705, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20305, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13706, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20306, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13706, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20306, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13707, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20307, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13707, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20307, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13708, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20308, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13708, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20308, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13709, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20309, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13709, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20309, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13710, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20310, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13710, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20310, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13711, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20311, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13711, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20311, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13712, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20312, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13713, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20313, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13714, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20314, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13715, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20315, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13715, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 20315, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13716, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20316, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13717, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20317, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13718, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20318, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13719, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20319, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13720, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20320, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13721, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20321, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13721, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20321, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13722, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20322, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13723, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20323, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13723, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20323, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13724, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20324, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13725, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20325, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13726, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20326, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13727, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20327, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13727, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20327, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13728, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20328, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13729, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20329, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13730, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20330, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13731, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20331, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13732, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20332, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13801, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20401, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13801, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20401, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13802, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 20402, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13802, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 20402, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13803, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20403, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13803, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20403, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13804, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 20404, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13804, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 20404, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13805, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 20405, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13806, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 20406, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13806, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20406, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13807, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20407, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13807, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20407, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13808, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20408, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13808, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20408, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13809, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 20409, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13809, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 20409, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13810, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20410, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13811, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20411, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13811, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20411, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13812, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 20412, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13812, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20412, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13813, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20413, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13813, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20413, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13814, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20414, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13814, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20414, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13815, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20415, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13815, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20415, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13816, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20416, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13817, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20417, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13817, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20417, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13818, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20418, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13819, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20419, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13820, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20420, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13821, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20421, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13821, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20421, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13822, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20422, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13822, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20422, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13823, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20423, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13823, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20423, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13824, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20424, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13824, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20424, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13825, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20425, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13826, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 20426, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13827, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20427, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13827, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20427, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13828, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 20428, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13829, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20429, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13829, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20429, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13830, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20430, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13831, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20431, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13832, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20432, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13901, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20501, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13901, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20501, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13902, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20502, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13902, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20502, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13903, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20503, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13903, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20503, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13904, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20504, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13905, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20505, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13905, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20505, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13906, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20506, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13906, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20506, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13907, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20507, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13907, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20507, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13908, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20508, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13908, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20508, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13909, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20509, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13909, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20509, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13910, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20510, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13910, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20510, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13911, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20511, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13911, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20511, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13912, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20512, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13912, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20512, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13913, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20513, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13913, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20513, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13914, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 20514, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13914, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20514, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13915, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20515, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13915, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20515, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13916, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20516, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13916, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20516, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13917, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20517, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13918, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20518, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13919, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20519, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13920, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20520, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13921, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20521, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13921, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20521, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13922, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20522, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13923, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20523, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13923, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20523, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13924, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20524, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13924, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20524, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13925, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20525, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13926, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20526, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13927, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 20527, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13927, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20527, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13928, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20528, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13929, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20529, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13930, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20530, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13931, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20531, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 13932, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20532, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14001, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20601, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14001, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 20601, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14002, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20602, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14003, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20603, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14004, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20604, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14004, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 20604, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14005, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 20605, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14005, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20605, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14006, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 20606, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14006, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20606, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14007, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20607, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14007, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20607, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14008, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20608, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14008, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20608, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14009, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20609, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14009, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20609, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14010, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20610, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14010, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20610, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14011, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20611, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14012, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20612, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14013, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20613, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14014, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20614, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14015, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20615, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14016, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20616, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14017, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20617, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14018, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 20618, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14019, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20619, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14020, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20620, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14021, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 20621, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14021, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20621, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14022, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 20622, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14022, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20622, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14023, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 20623, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14023, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20623, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14024, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20624, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14025, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20625, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14026, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20626, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14027, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20627, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14028, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20628, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14029, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20629, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14030, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20630, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14031, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20631, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14032, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20632, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14101, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20701, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14101, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20701, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14102, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20702, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14102, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20702, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14103, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20703, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14103, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20703, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14104, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20704, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14105, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20705, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14105, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20705, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14106, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20706, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14106, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20706, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14107, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20707, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14107, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20707, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14108, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20708, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14108, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20708, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14109, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20709, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14110, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20710, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14110, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20710, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14111, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20711, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14112, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20712, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14113, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20713, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14113, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20713, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14114, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20714, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14114, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20714, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14115, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20715, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14116, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20716, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14201, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20801, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14201, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20801, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14202, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20802, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14202, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20802, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14203, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20803, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14203, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20803, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14204, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20804, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14204, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20804, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14205, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20805, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14205, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20805, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14206, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20806, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14206, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20806, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14207, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20807, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14207, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20807, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14208, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20808, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14208, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20808, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14209, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20809, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14210, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20810, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14211, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20811, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14212, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20812, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14212, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 20812, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14213, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20813, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14214, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20814, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14215, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 20815, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14216, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20816, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14216, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20816, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14217, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 20817, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14217, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20817, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14218, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20818, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14218, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20818, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14219, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20819, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14219, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 20819, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14220, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20820, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14220, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20820, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14221, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 20821, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14221, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20821, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14222, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20822, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14223, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 20823, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14224, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 20824, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14224, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20824, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14225, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20825, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14225, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20825, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14226, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20826, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14226, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20826, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14227, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20827, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14228, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20828, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14229, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20829, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14230, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20830, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14230, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20830, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14231, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 20831, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14232, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 20832, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14301, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20901, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14301, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20901, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14302, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20902, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14302, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20902, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14303, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20903, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14303, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 20903, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14304, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20904, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14304, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20904, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14305, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20905, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14305, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20905, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14306, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 20906, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14306, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 20906, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14307, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20907, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14307, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 20907, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14308, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20908, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14309, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 20909, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14309, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20909, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14310, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 20910, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14310, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 20910, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14311, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20911, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14312, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 20912, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14312, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20912, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14313, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 20913, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14314, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 20914, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14314, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 20914, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14315, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 20915, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14315, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 20915, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14316, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 20916, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14317, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 20917, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14317, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 20917, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14318, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20918, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14318, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 20918, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14319, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 20919, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14319, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 20919, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14320, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20920, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14321, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 20921, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14322, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20922, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14323, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 20923, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14323, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 20923, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14324, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 20924, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14325, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 20925, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14326, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 20926, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14327, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 20927, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14328, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 20928, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14329, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 20929, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14330, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 20930, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14331, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 20931, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14332, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 20932, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14401, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21001, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14401, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21001, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14402, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21002, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14402, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21002, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14403, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21003, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14403, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21003, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14404, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21004, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14405, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21005, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14405, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21005, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14406, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 21006, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14406, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21006, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14407, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 21007, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14407, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 21007, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14408, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 21008, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14408, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 21008, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14409, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21009, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14409, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 21009, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14410, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21010, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14410, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21010, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14411, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 21011, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14411, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 21011, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14412, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21012, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14412, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 21012, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14501, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21101, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14501, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21101, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14502, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21102, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14502, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 21102, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14503, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21103, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14503, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 21103, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14504, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21104, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14504, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21104, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14505, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21105, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14506, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 21106, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14507, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21107, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14508, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21108, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14508, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21108, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14509, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21109, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14510, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21110, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14511, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21111, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14512, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 21112, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14601, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21201, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14601, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 21201, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14602, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21202, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14603, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21203, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14604, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21204, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14605, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21205, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14606, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 21206, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14607, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21207, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14608, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21208, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14608, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 21208, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14609, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 21209, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14610, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 21210, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14611, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21211, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14612, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21212, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14701, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21301, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14701, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21301, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14702, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 21302, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14702, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 21302, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14703, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21303, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14703, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21303, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14704, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 21304, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14704, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 21304, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14705, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 21305, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14706, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 21306, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14706, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21306, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14707, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21307, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14708, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 21308, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14709, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21309, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14710, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21310, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14710, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21310, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14711, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 21311, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14712, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 21312, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14801, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21401, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14802, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21402, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14803, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21403, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14804, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21404, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14805, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21405, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14806, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21406, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14807, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21407, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14808, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21408, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14809, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21409, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14810, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21410, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14811, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21411, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14812, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21412, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14901, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21501, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14901, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21501, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14902, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21502, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14902, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21502, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14903, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21503, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14903, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21503, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14904, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21504, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14905, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21505, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14906, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21506, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14907, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 21507, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14908, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21508, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14909, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21509, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14909, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21509, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14910, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21510, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14911, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21511, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 14912, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21512, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15001, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21601, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15002, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21602, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15002, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21602, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15003, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 21603, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15004, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21604, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15005, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21605, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15005, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21605, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15006, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21606, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15006, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 21606, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15007, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21607, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15007, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21607, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15008, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21608, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15008, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 21608, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15009, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21609, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15010, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 21610, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15010, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 21610, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15011, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21611, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15012, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 21612, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15013, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21613, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15013, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21613, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15014, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21614, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15015, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 21615, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15015, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 21615, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15016, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 21616, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15016, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 21616, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15017, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 21617, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15017, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 21617, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15018, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21618, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15018, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 21618, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15019, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21619, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15019, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 21619, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15020, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 21620, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15020, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 21620, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15021, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 21621, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15022, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 21622, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15023, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 21623, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15024, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21624, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15025, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21625, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15026, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21626, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15027, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 21627, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15028, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 21628, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15029, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21629, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15030, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21630, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15031, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 21631, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15032, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21632, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15101, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21701, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15101, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21701, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15102, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21702, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15103, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21703, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15103, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21703, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15104, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21704, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15105, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21705, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15106, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21706, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15107, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21707, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15108, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21708, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15109, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21709, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15110, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 21710, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15111, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21711, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15112, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21712, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15112, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21712, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15113, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21713, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15114, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21714, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15115, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21715, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15116, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 21716, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15117, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21717, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15118, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21718, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15119, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21719, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15120, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21720, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15121, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21721, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15122, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21722, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15123, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21723, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15124, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 21724, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15125, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21725, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15126, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 21726, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15127, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21727, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15128, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21728, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15129, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 21729, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15130, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21730, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15131, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21731, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15132, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21732, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15133, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21733, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15134, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 21734, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15135, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21735, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15136, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 21736, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15137, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21737, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15138, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 21738, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15139, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21739, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15140, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21740, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15141, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21741, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15201, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21801, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15202, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 21802, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15203, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21803, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15203, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21803, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15204, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21804, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15204, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21804, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15205, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21805, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15206, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 21806, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15207, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21807, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15207, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21807, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15208, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21808, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15209, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21809, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15210, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 21810, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15211, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21811, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15212, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21812, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15212, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21812, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15213, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21813, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15214, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21814, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15215, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 21815, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15216, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 21816, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15216, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 21816, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15217, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 21817, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15217, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 21817, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15218, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21818, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15219, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21819, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15220, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 21820, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15221, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 21821, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15222, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 21822, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15223, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 21823, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15223, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 21823, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15224, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 21824, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15225, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21825, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15226, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 21826, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15227, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21827, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15228, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21828, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15229, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21829, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15230, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 21830, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15231, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21831, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15232, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21832, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15301, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21901, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15301, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 21901, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15302, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 21902, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15302, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 21902, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15303, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21903, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15304, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 21904, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15305, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21905, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15306, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 21906, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15307, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 21907, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15308, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21908, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15309, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21909, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15310, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21910, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15311, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21911, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15312, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21912, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15313, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 21913, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15314, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 21914, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15315, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 21915, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15316, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 21916, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15401, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22001, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15401, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22001, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15402, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22002, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15402, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22002, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15403, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22003, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15403, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22003, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15404, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22004, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15404, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22004, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15405, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22005, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15405, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22005, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15406, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22006, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15406, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22006, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15407, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22007, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15407, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22007, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15408, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22008, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15408, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22008, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15409, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22009, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15409, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22009, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15410, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22010, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15410, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22010, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15411, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22011, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15411, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22011, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15412, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22012, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15412, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22012, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15413, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22013, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15414, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22014, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15415, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22015, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15416, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22016, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15416, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22016, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15417, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22017, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15417, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22017, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15418, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22018, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15418, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22018, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15419, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22019, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15420, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22020, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15420, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22020, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15421, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22021, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15422, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22022, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15423, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22023, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15424, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22024, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15425, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22025, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15426, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22026, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15427, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22027, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15428, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22028, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15429, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22029, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15430, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 22030, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15431, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22031, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15432, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22032, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15501, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22101, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15502, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22102, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15503, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22103, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15504, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22104, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15505, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22105, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15506, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22106, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15507, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22107, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15508, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22108, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15509, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22109, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15510, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22110, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15511, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22111, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15512, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22112, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15513, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22113, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15514, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22114, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15515, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22115, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15516, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 22116, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15517, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22117, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15518, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22118, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15519, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22119, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15520, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22120, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15521, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22121, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15522, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22122, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15523, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22123, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15524, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22124, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15601, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22201, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15602, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22202, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15603, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22203, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15604, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22204, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15605, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22205, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15606, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 22206, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15607, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22207, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15608, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22208, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15609, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22209, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15610, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22210, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15611, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22211, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15612, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22212, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15612, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22212, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15613, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22213, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15614, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22214, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15615, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22215, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15616, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22216, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15617, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22217, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15617, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22217, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15618, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22218, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15618, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22218, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15619, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22219, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15619, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22219, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15620, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 22220, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15620, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22220, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15621, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22221, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15621, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22221, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15622, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22222, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15622, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22222, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15623, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22223, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15623, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22223, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15624, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22224, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15624, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22224, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15625, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22225, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15626, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22226, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15627, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22227, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15628, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22228, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15629, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22229, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15630, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22230, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15631, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22231, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15631, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22231, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15632, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22232, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15632, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22232, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15701, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22301, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15701, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22301, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15702, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22302, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15702, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22302, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15703, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22303, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15703, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22303, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15704, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22304, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15704, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22304, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15705, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22305, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15706, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22306, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15707, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22307, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15708, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22308, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15709, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22309, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15710, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22310, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15711, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22311, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15712, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22312, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15713, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22313, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15714, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22314, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15715, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22315, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15716, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22316, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15717, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22317, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15718, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22318, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15719, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22319, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15720, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22320, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15721, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 22321, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15722, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22322, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15723, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22323, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15724, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22324, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15801, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22401, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15802, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22402, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15803, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22403, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15804, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22404, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15805, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22405, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15806, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22406, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15807, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22407, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15808, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22408, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15809, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22409, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15809, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22409, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15810, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22410, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15810, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22410, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15811, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22411, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15812, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22412, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15813, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22413, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15814, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22414, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15815, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22415, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15816, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22416, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15817, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22417, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15818, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22418, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15819, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22419, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15820, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22420, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15821, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22421, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15822, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22422, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15823, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22423, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15824, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22424, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15825, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22425, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15826, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22426, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15827, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22427, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15828, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22428, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15829, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22429, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15830, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22430, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15831, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22431, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15832, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22432, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15901, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22501, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15902, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22502, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15903, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22503, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15904, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22504, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15905, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22505, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15906, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22506, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15907, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22507, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15908, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22508, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15909, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22509, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15910, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22510, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15911, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22511, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15912, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22512, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15913, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22513, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15914, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22514, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15915, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22515, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 15916, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22516, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16001, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22601, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16001, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22601, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16002, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22602, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16003, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22603, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16004, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22604, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16004, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22604, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16005, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22605, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16005, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22605, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16006, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22606, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16006, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22606, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16007, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22607, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16007, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22607, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16008, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22608, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16008, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 22608, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16009, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22609, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16010, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22610, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16011, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22611, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16012, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22612, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16013, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22613, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16014, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22614, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16015, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22615, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16016, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22616, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16017, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22617, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16018, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22618, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16019, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22619, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16020, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22620, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16021, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22621, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16021, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22621, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16022, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22622, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16022, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22622, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16023, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22623, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16024, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22624, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16025, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22625, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16026, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22626, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16027, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22627, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16028, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22628, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16029, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22629, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16029, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22629, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16030, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22630, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16031, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22631, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16032, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22632, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16101, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22701, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16101, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22701, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16102, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22702, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16102, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22702, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16103, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22703, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16103, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 22703, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16104, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22704, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16104, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22704, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16105, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22705, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16106, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22706, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16107, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22707, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16107, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22707, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16108, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22708, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16109, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22709, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16110, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22710, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16111, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22711, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16112, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22712, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16113, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22713, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16114, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22714, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16115, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22715, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16116, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22716, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16117, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22717, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16117, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22717, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16118, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22718, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16118, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22718, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16119, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22719, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16120, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22720, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16121, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22721, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16122, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22722, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16123, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22723, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16124, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22724, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16125, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22725, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16126, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 22726, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16126, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22726, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16127, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22727, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16128, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22728, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16129, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22729, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16130, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22730, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16131, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22731, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16132, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22732, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16133, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 22733, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16134, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 22734, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16135, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22735, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16136, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22736, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16137, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22737, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16138, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22738, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16139, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 22739, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16140, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 22740, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16141, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22741, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16141, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22741, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16142, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22742, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16142, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22742, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16143, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22743, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16143, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22743, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16144, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22744, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16144, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22744, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16145, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22745, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16146, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22746, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16147, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22747, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16148, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22748, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16149, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 22749, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16150, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
+SELECT 22750, 29, 'Whole Tone Dominant 7#5' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 29);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16151, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22751, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16152, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22752, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16153, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22753, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16154, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22754, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16155, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22755, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16156, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22756, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16157, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22757, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16158, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22758, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16159, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22759, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16160, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22760, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16161, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22761, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16161, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22761, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16162, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22762, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16163, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22763, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16164, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22764, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16201, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22801, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16202, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22802, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16203, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22803, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16204, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22804, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16205, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22805, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16206, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22806, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16207, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22807, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16208, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22808, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16209, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22809, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16210, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22810, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16211, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22811, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16212, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22812, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16213, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22813, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16213, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22813, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16214, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22814, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16215, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22815, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16215, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22815, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16216, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22816, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16217, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22817, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16218, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22818, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16219, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22819, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16220, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22820, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16221, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22821, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16222, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22822, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16223, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22823, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16224, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22824, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16225, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22825, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16226, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22826, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16227, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22827, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16228, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22828, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16229, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22829, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16230, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22830, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16231, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22831, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16232, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22832, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16233, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22833, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16234, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22834, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16235, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22835, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16236, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22836, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16237, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22837, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16238, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 22838, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16239, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22839, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16240, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22840, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16241, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22841, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16242, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22842, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16243, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22843, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16244, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22844, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16245, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22845, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16246, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22846, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16247, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22847, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16248, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22848, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16249, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22849, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16250, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 22850, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16251, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22851, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16252, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 22852, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16253, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22853, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16254, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22854, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16255, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22855, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16256, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22856, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16257, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22857, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16258, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22858, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16259, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22859, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16260, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22860, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16261, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22861, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16262, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22862, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16263, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 22863, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16264, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22864, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16264, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 22864, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16265, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22865, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16266, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22866, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16267, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22867, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16268, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22868, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16269, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22869, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16270, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22870, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16271, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22871, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16272, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 22872, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16273, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22873, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16274, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22874, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16275, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22875, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16276, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 22876, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16301, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
+SELECT 22901, 37, 'Dorian Vamp' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 37);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16302, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22902, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16303, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22903, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16304, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22904, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16305, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 22905, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16306, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22906, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16307, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22907, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16308, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22908, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16309, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22909, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16309, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22909, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16310, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22910, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16310, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22910, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16311, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22911, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16311, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22911, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16312, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22912, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16313, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22913, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16313, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22913, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16314, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22914, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16314, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
+SELECT 22914, 34, 'Blues Minor Pentatonic in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 34);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16315, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 22915, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16315, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
+SELECT 22915, 26, 'Minor ii-V-i Diminished' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 26);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16316, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 22916, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16317, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22917, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16318, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22918, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16319, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22919, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16320, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 22920, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16321, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 22921, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16322, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 22922, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16323, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22923, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16323, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 22923, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16324, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 22924, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16324, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 22924, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16325, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
+SELECT 22925, 18, 'ii-V Enclosure' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 18);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16326, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22926, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16327, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 22927, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16328, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22928, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16329, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
+SELECT 22929, 19, 'ii-V-I Bebop Enclosure in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 19);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16330, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22930, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16331, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
+SELECT 22931, 27, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 27);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16332, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 22932, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16333, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
+SELECT 22933, 6, 'ii-V-I Major in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 6);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16333, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 22933, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16334, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
+SELECT 22934, 23, 'ii-V-I Chromatic Approach in Eb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 23);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16334, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22934, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16335, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
+SELECT 22935, 28, 'Lydian Dominant 7#11' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 28);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16335, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 22935, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16336, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 22936, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16337, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
+SELECT 22937, 10, 'Dominant 7th Altered (Emaj7 → C7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 10);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16338, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 22938, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16339, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 22939, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16340, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 22940, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16401, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 23001, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16401, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
+SELECT 23001, 22, 'ii-V-I Guide Tone Arpeggio in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 22);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16402, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 23002, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16402, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 23002, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16403, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
+SELECT 23003, 40, 'Blues Scale b3 to 3' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 40);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16403, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
+SELECT 23003, 21, 'Octave Line Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 21);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16404, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
+SELECT 23004, 33, 'Jazz Blues in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 33);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16404, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
+SELECT 23004, 35, 'Maj7 Solo Line in F' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 35);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16405, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 23005, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16406, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 23006, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16407, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 23007, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16408, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 23008, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16409, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 23009, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16409, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
+SELECT 23009, 16, 'Minor ii-V-i' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 16);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16410, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
+SELECT 23010, 24, 'Minor ii-V-i Harmonic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 24);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16410, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
+SELECT 23010, 25, 'Minor ii-V-i Melodic Minor' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 25);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16411, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 23011, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16412, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
+SELECT 23012, 11, 'Dominant 7th Altered' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 11);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16413, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 23013, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16414, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
+SELECT 23014, 32, 'Turnaround I-vi-ii-V in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 32);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16415, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
+SELECT 23015, 5, 'Major Bebop in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 5);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16416, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
+SELECT 23016, 8, 'ii-V-I Major in G' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 8);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16416, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
+SELECT 23016, 31, 'Tritone Substitution ii-V-I' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 31);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16417, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
+SELECT 23017, 12, 'Diminished Passing (B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 12);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16418, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
+SELECT 23018, 13, 'Turnaround (G7alt)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 13);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16419, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
+SELECT 23019, 38, 'Secondary ii-V (A7b9)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 38);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16419, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 23019, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16420, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
+SELECT 23020, 14, 'ii-V-I Major with b9 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 14);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16421, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
+SELECT 23021, 15, 'Chromatic Line (Dbmaj7-Dbm7-Cm7-B°7)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 15);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16422, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
+SELECT 23022, 17, 'Tritone Substitution' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 17);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16423, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
+SELECT 23023, 39, 'ii-V Sequence' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 39);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16424, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
+SELECT 23024, 30, 'Mixolydian Bebop Dominant' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 30);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16425, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
+SELECT 23025, 20, 'ii-V-I Zone Run in Bb' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 20);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16426, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
+SELECT 23026, 4, 'ii-V-I Major in C' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 4);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16427, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
+SELECT 23027, 36, 'm7 Solo Line (Dorian)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 36);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16428, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
+SELECT 23028, 9, 'ii-V-I Major in E' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 9);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16429, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
+SELECT 23029, 1, 'ii-V-I Major in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 1);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16430, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
+SELECT 23030, 2, 'ii-V-I Major in Ab (Guide Tone)' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 2);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16431, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
+SELECT 23031, 3, 'Lydian IVmaj7 in Ab' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 3);
 INSERT INTO measure_licks (measure_id, lick_id, note)
-SELECT 16432, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
+SELECT 23032, 7, 'Minor Line (Dorian) in Cm' FROM DUAL WHERE EXISTS (SELECT 1 FROM licks WHERE id = 7);
 
 SET FOREIGN_KEY_CHECKS = 1;
 

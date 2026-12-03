@@ -113,7 +113,7 @@ def bars_of(text):
 #   원본 섹션에 엔딩이 2개면 A1=main+1엔딩, A2=main+2엔딩으로 펼친다.
 # ---------------------------------------------------------------------------
 SONGS = [
-    dict(id=135, title="Four", slug="four", composer="Miles Davis", key="Eb Major", tempo=200,
+    dict(id=201, title="Four", slug="four", composer="Miles Davis", key="Eb Major", tempo=200,
          form="32마디 A–B–A–C", difficulty="중급",
          tags="jazz standard, bebop, ii-V, Eb major",
          description="1954년 Miles Davis가 자신의 콰르텟 앨범에 처음 담은 업템포 스윙. Ebmaj7이 두 마디 간 뒤 "
@@ -122,7 +122,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("A2", 2, None, None), ("C", 3, None, None)],
          notes={"B": "Ebmaj7/G–F#m7–B7–Fm7–Bb7을 두 번. F#m7–B7이 반음 위 E 키의 ii–V로 반짝 지나갑니다.",
                 "C": "브리지를 다시 가되 마지막 두 마디에 Gm7–Gbm7–Fm7–Bb7 반음 하행으로 Eb에 착지."}),
-    dict(id=136, title="Donna Lee", slug="donna-lee", composer="Charlie Parker", key="Ab Major", tempo=220,
+    dict(id=202, title="Donna Lee", slug="donna-lee", composer="Charlie Parker", key="Ab Major", tempo=220,
          form="32마디 A–B", difficulty="고급",
          tags="jazz standard, bebop, Indiana changes, Ab major",
          description="1947년 Charlie Parker와 Miles Davis가 함께 만든 비밥의 교과서. 인디애나(Back Home Again in Indiana)의 "
@@ -130,7 +130,7 @@ SONGS = [
                      "브리지는 Fm 위에서 C7b9가 세 번 맴도는 단조 구간입니다.",
          layout=[("A1", 0, None, None), ("B", 1, None, None)],
          notes={"B": "Fm–C7b9가 세 번 반복되고 Bdim7–Cm7–F7로 이어지는 단조 브리지. 반음 해결을 귀로 익히세요."}),
-    dict(id=137, title="Ornithology", slug="ornithology", composer="Charlie Parker", key="G Major", tempo=196,
+    dict(id=203, title="Ornithology", slug="ornithology", composer="Charlie Parker", key="G Major", tempo=196,
          form="32마디 A–B–A–C", difficulty="고급",
          tags="jazz standard, bebop, How High the Moon, G major",
          description="1946년 Charlie Parker가 How High the Moon의 코드 위에 새 멜로디를 얹은 비밥 표준곡. "
@@ -138,7 +138,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("A2", 2, None, None), ("C", 3, None, None)],
          notes={"B": "Eb7–Am7b5–D7b9–Gm7–Am7b5–D7b9–Bm7–Em7–Am7–D7. G로 향하는 단조 ii–V가 두 번 겹칩니다.",
                 "C": "Eb7–Am7b5–D7b9로 시작해 Gmaj7에 착지하고 Am7–D7로 마무리하는 엔딩."}),
-    dict(id=138, title="Anthropology", slug="anthropology", composer="Charlie Parker", key="Bb Major", tempo=220,
+    dict(id=204, title="Anthropology", slug="anthropology", composer="Charlie Parker", key="Bb Major", tempo=220,
          form="32마디 A–A–B–A", difficulty="고급",
          tags="jazz standard, bebop, rhythm changes, Bb major",
          description="리듬 체인지(I Got Rhythm) 위에 Parker와 Gillespie가 쓴 비밥 주제. Bbmaj7–G7–Cm7–F7로 도는 "
@@ -147,7 +147,7 @@ SONGS = [
          notes={"A1": "Bbmaj7–G7–Cm7–F7 두 번, Fm7–Bb7–Eb7–Ab7로 빠져나가는 1엔딩.",
                 "B": "D7–G7–C7–F7이 두 마디씩. 도미넌트가 5도씩 내려가는 연쇄를 3·b7으로 잡으세요.",
                 "A3": "A를 다시 연주하고 Cm7–F7–Bb6로 끝나는 2엔딩."}),
-    dict(id=139, title="How High the Moon", slug="how-high-the-moon", composer="Morgan Lewis", key="G Major",
+    dict(id=205, title="How High the Moon", slug="how-high-the-moon", composer="Morgan Lewis", key="G Major",
          tempo=176, form="32마디 A–B–A–C", difficulty="중급",
          tags="jazz standard, swing, G major",
          description="1940년 브로드웨이 뮤지컬 《Two for the Show》의 곡. Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7로 4도권을 따라 "
@@ -155,7 +155,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("A2", 2, None, None), ("C", 3, None, None)],
          notes={"B": "Ebmaj7–Am7b5–D7b9–Gm7로 시작해 Gmaj7–Am7–D7–Bm7–E7–Am7–D7로 도는 브리지.",
                 "C": "Gmaj7에 착지한 뒤 Am7–D7로 다시 도는 마지막 A."}),
-    dict(id=140, title="Tune Up", slug="tune-up", composer="Miles Davis", key="D Major", tempo=180,
+    dict(id=206, title="Tune Up", slug="tune-up", composer="Miles Davis", key="D Major", tempo=180,
          form="32마디 A(16)×2", difficulty="중급",
          tags="jazz standard, bebop, ii-V-I, D major",
          description="Miles Davis의 ii–V–I 연습곡. Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 "
@@ -163,14 +163,14 @@ SONGS = [
          layout=[("A1", 0, 0, None), ("A2", 0, 1, None)],
          notes={"A1": "Em7–A7–Dmaj7, Dm7–G7–Cmaj7, Cm7–F7–Bbmaj7로 4도씩 내려가는 ii–V–I 세 쌍.",
                 "A2": "같은 진행을 다시 가고 Em7–A7–Dmaj7으로 마무리하는 2엔딩."}),
-    dict(id=141, title="Doxy", slug="doxy", composer="Sonny Rollins", key="Bb Major", tempo=152,
+    dict(id=207, title="Doxy", slug="doxy", composer="Sonny Rollins", key="Bb Major", tempo=152,
          form="16마디", difficulty="중급",
          tags="jazz standard, swing, bluesy, Bb major",
          description="1954년 Sonny Rollins의 16마디 곡. Bb7–D7–G7–C7–F7로 5도권을 타고 내려간 뒤 9~12마디에서 "
                      "Eb7–Eo7로 반음 위를 스치는, 12마디 블루스에 가까운 짧은 진행입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Bb7–D7–G7–C7–F7–Bb7로 도는 5도권. 9~12마디 Eb7–Eo7–Bb7의 반음 이동이 포인트."}),
-    dict(id=142, title="Joy Spring", slug="joy-spring", composer="Clifford Brown", key="F Major", tempo=168,
+    dict(id=208, title="Joy Spring", slug="joy-spring", composer="Clifford Brown", key="F Major", tempo=168,
          form="32마디 A–B–C–A", difficulty="고급",
          tags="jazz standard, bebop, Clifford Brown, F major",
          description="1954년 트럼펫터 Clifford Brown의 대표작. Fmaj7–Gm7–C7–Bbm7–Eb7–Am7–Ab7–Gm7–C7–Abm7–Db7로 "
@@ -178,7 +178,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("C", 2, None, None), ("A2", 3, None, None)],
          notes={"B": "Gbmaj7–Abm7–Db7로 반음 위 Gb에 올라섰다가 Bm7–E7, Bbm7–A7로 비틀며 내려오는 브리지.",
                 "C": "Gmaj7–Gm7–C7–Fmaj7–Fm7–Bb7–Ebmaj7–Abm7–Db7–Gbmaj7–Gm7–C7로 반음씩 내려오는 C 섹션."}),
-    dict(id=143, title="Along Came Betty", slug="along-came-betty", composer="Benny Golson", key="Ab Major",
+    dict(id=209, title="Along Came Betty", slug="along-came-betty", composer="Benny Golson", key="Ab Major",
          tempo=160, form="32마디 A–B–C", difficulty="고급",
          tags="jazz standard, hard bop, Benny Golson, Ab major",
          description="1958년 Benny Golson의 하드밥 표준곡. Bbm7–Bm7–E7으로 반음 위로 비켜 가는 2마디가 계속 나오고, "
@@ -187,49 +187,49 @@ SONGS = [
          notes={"A1": "Bbm7–Bm7–E7으로 반음 위에 비켰다가 Amaj7–Ab7–Gmaj7–Gb7로 한 마디씩 내려오는 16마디.",
                 "B": "Cm7–F7–Am7b5–D7b9–Gm7–Gm7/F로 이어지는 8마디 브리지.",
                 "C": "A를 축약해 다시 가고 Cm7b5–F7b13–Bbm7b5–Eb7#9로 Abmaj7에 착지하는 마지막 8마디."}),
-    dict(id=144, title="Blues for Alice", slug="blues-for-alice", composer="Charlie Parker", key="F Major",
+    dict(id=210, title="Blues for Alice", slug="blues-for-alice", composer="Charlie Parker", key="F Major",
          tempo=210, form="12마디 블루스", difficulty="고급",
          tags="jazz standard, bebop, bird blues, F major",
          description="1951년 Charlie Parker의 '버드 블루스'. 12마디 블루스의 매 마디에 ii–V를 끼워 넣어 "
                      "Fmaj7–Em7b5–A7b9–Dm7–G7–Cm7–F7–Bb7–Bbm7–Eb7–Am7–D7–Abm7–Db7–Gm7–C7로 반음씩 내려갑니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "12마디지만 코드는 30개. ii–V가 마디마다 반음씩 내려가는 '버드 블루스' 진행입니다."}),
-    dict(id=145, title="Au Privave", slug="au-privave", composer="Charlie Parker", key="F Major", tempo=200,
+    dict(id=211, title="Au Privave", slug="au-privave", composer="Charlie Parker", key="F Major", tempo=200,
          form="12마디 블루스", difficulty="중급",
          tags="jazz standard, bebop, blues, F major",
          description="1949년 Charlie Parker의 12마디 블루스. F7–Bb7–F7–Cm7–F7로 시작해 8마디째 Am7–D7, "
                      "11마디째 F7–D7–Gm7–C7로 도는 단순하지만 정통적인 비밥 블루스입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "F7–Bb7–F7–Cm7 F7 / Bb7–Bo7–F7–Am7 D7 / Gm7–C7–F7 D7–Gm7 C7. 6마디째 Bo7이 포인트."}),
-    dict(id=146, title="Straight, No Chaser", slug="straight-no-chaser", composer="Thelonious Monk", key="Bb Major",
+    dict(id=212, title="Straight, No Chaser", slug="straight-no-chaser", composer="Thelonious Monk", key="Bb Major",
          tempo=160, form="12마디 블루스", difficulty="중급",
          tags="jazz standard, blues, Monk, Bb major",
          description="1951년 Thelonious Monk의 12마디 블루스. Bb7–Eb7–Bb7–F7만으로 도는 단순한 진행이지만 "
                      "4마디·4마디를 나눠 리프를 얹는 몽크 특유의 구성입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Bb7 두 마디 → Eb7 두 마디 → Bb7 두 마디 → F7 두 마디. 리프를 세 번 반복하는 구성."}),
-    dict(id=147, title="Mr. P.C.", slug="mr-pc", composer="John Coltrane", key="C Minor", tempo=200,
+    dict(id=213, title="Mr. P.C.", slug="mr-pc", composer="John Coltrane", key="C Minor", tempo=200,
          form="12마디 단조 블루스", difficulty="고급",
          tags="jazz standard, minor blues, Coltrane, C minor",
          description="1959년 John Coltrane이 베이시스트 Paul Chambers에게 바친 12마디 단조 블루스. "
                      "Cm7–Fm7–Ab7–G7b13으로 도는 단순한 골격 위에서 텐션을 마음껏 쓸 수 있습니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Cm7 4마디 → Fm7 2마디 → Cm7 2마디 → Ab7–G7b13–Cm7–Cm7. 9마디째 Ab7이 단조 블루스의 표식."}),
-    dict(id=148, title="Equinox", slug="equinox", composer="John Coltrane", key="C# Minor", tempo=96,
+    dict(id=214, title="Equinox", slug="equinox", composer="John Coltrane", key="C# Minor", tempo=96,
          form="12마디 단조 블루스", difficulty="중급",
          tags="jazz standard, minor blues, Coltrane, ballad, C# minor",
          description="1960년 Coltrane의 느린 단조 블루스. C#m7–F#m7–A7#11–G#7으로 도는 12마디로, "
                      "9마디의 A7#11(반음 위 도미넌트)이 만들어내는 어두운 긴장이 곡의 표정입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "C#m7 4마디 → F#m7 2마디 → C#m7 2마디 → A7#11–G#7–C#m7–C#m7."}),
-    dict(id=149, title="Birk's Works", slug="birks-works", composer="Dizzy Gillespie", key="F Minor", tempo=200,
+    dict(id=215, title="Birk's Works", slug="birks-works", composer="Dizzy Gillespie", key="F Minor", tempo=200,
          form="12마디 단조 블루스", difficulty="중급",
          tags="jazz standard, bebop, minor blues, F minor",
          description="1951년 Dizzy Gillespie의 단조 블루스. Fm6–Gm7b5–C7b9–Cm7b5–F7b9–Bbm7–Abm7–Db7의 "
                      "반음과 5도권이 섞인 12마디로, 단조 블루스 중에서도 색이 진합니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Fm6–Gm7b5 C7b9–Fm6–Cm7b5 F7b9–Bbm7–Bbm7–Fm6–Fm6–Abm7 Db7–Gm7b5 C7b9–Fm6–Fm6."}),
-    dict(id=150, title="Body and Soul", slug="body-and-soul", composer="Johnny Green", key="Db Major", tempo=66,
+    dict(id=216, title="Body and Soul", slug="body-and-soul", composer="Johnny Green", key="Db Major", tempo=66,
          form="32마디 A–A–B–A", difficulty="중급",
          tags="jazz standard, ballad, Db major",
          description="1930년 Johnny Green의 발라드. Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7으로 이어지는 8마디가 "
@@ -239,7 +239,7 @@ SONGS = [
          notes={"A1": "Ebm7–Bb7b13–Ebm7–Ab7–Dbmaj7–Gb7–Fm7–Eo7. iv–bVII7–I의 반음 이동이 계속됩니다.",
                 "B": "Dmaj7로 반음 위에 올라섰다가 Dm7–G7–Cmaj7–Ebo7로 내려오는 8마디 브리지.",
                 "A3": "A를 다시 가고 Db6–Gb7–Fm7b5–Bb7로 착지하는 마지막 8마디."}),
-    dict(id=151, title="'Round Midnight", slug="round-midnight", composer="Thelonious Monk", key="Eb Minor",
+    dict(id=217, title="'Round Midnight", slug="round-midnight", composer="Thelonious Monk", key="Eb Minor",
          tempo=66, form="32마디 (인트로 8 + A–B–A + 코다)", difficulty="고급",
          tags="jazz standard, ballad, Monk, Eb minor",
          description="1944년 Thelonious Monk의 발라드. Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7로 반음씩 기어가는 "
@@ -250,7 +250,7 @@ SONGS = [
                 "A1": "Ebm7–Ebm7/Db–Cm7b5–F7b9–Bbm7–Ebm7–Ab7. iv–iii–ii–V–i의 하행이 곡의 뼈대입니다.",
                 "B": "Cm7b5–B7#11–Bb7#11이 두 번, Abm7–Fm7–Bb7로 이어지는 브리지.",
                 "Coda": "Cm7b5–F7–F#m7–B7–Bm7–E7–Fm7–Bb7–Eb–Ab–Db–Gb–Bb7b5b9–Ebmaj7#11로 끝나는 코다."}),
-    dict(id=152, title="In a Sentimental Mood", slug="in-a-sentimental-mood", composer="Duke Ellington",
+    dict(id=218, title="In a Sentimental Mood", slug="in-a-sentimental-mood", composer="Duke Ellington",
          key="D Minor", tempo=66, form="32마디 A–A–B–A", difficulty="중급",
          tags="jazz standard, ballad, Ellington, D minor",
          description="1935년 Duke Ellington의 발라드. Dm–Dm(maj7)–Dm7–Dm6로 반음씩 내려가는 4마디가 곡의 표식이고, "
@@ -259,14 +259,14 @@ SONGS = [
          notes={"A1": "Dm–Dm(maj7)–Dm7–Dm6로 7도가 반음씩 내려가고 Gm–Gm(maj7)–Gm7–Em7b5 A7로 이어집니다.",
                 "B": "Dbmaj7–Bbm7–Ebm7–Ab7로 반음 위 장조. A의 단조와 대비되는 밝은 8마디.",
                 "A3": "A를 다시 가고 Gm7–C7b9–F6–Em7b5 A7로 끝나는 마지막 8마디."}),
-    dict(id=153, title="Yesterdays", slug="yesterdays", composer="Jerome Kern", key="D Minor", tempo=132,
+    dict(id=219, title="Yesterdays", slug="yesterdays", composer="Jerome Kern", key="D Minor", tempo=132,
          form="16마디", difficulty="중급",
          tags="jazz standard, swing, Jerome Kern, D minor",
          description="1933년 Jerome Kern의 곡. Dm–Em7b5–A7b9로 시작해 Dm–Dm(maj7)–Dm7–Dm6의 반음 하행을 지나 "
                      "A7#5–D9–G13–C9–F13–Bbmaj7–Em7b5–A7b9로 5도권을 타고 내려오는 16마디입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Dm–Em7b5 A7b9가 두 번, Dm(maj7)–Dm7–Dm6로 7도 하행, 그리고 A7#5부터 5도권으로 내려오는 후반부."}),
-    dict(id=154, title="Softly, as in a Morning Sunrise", slug="softly-as-in-a-morning-sunrise",
+    dict(id=220, title="Softly, as in a Morning Sunrise", slug="softly-as-in-a-morning-sunrise",
          composer="Sigmund Romberg", key="C Minor", tempo=132, form="32마디 A–A–B–A", difficulty="중급",
          tags="jazz standard, minor swing, C minor",
          description="1928년 오페레타 《The New Moon》의 곡. Cm7–Dm7b5–G7b9로 도는 단조 ii–V가 계속되고, "
@@ -274,7 +274,7 @@ SONGS = [
          layout=[("A1", 0, 0, None), ("A2", 0, 1, None), ("B", 1, None, None), ("A3", 2, None, None)],
          notes={"A1": "Cm7–Dm7b5 G7b9를 세 번 반복하고 마지막 두 마디로 도는 8마디.",
                 "B": "Ebmaj7 두 마디 뒤 C7b9–Fm7–F#o7–Dm7b5–G7b9로 Cm에 돌아오는 브리지."}),
-    dict(id=155, title="Song for My Father", slug="song-for-my-father", composer="Horace Silver", key="F Minor",
+    dict(id=221, title="Song for My Father", slug="song-for-my-father", composer="Horace Silver", key="F Minor",
          tempo=130, form="24마디 A–B–A", difficulty="중급",
          tags="jazz standard, latin, hard bop, F minor",
          description="1964년 Horace Silver가 아버지에게 바친 곡. Fm7–Eb7–Db7–C7sus로 도는 8마디가 A, "
@@ -282,7 +282,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("A2", 0, None, None)],
          notes={"A1": "Fm7–Eb7–Db7–C7sus. 단조 i–bVII–bVI–V의 하행이 리프처럼 반복됩니다.",
                 "B": "Eb7–Fm7–Db7–C7로 4도 위에서 시작해 다시 Fm으로 돌아오는 8마디."}),
-    dict(id=156, title="Nica's Dream", slug="nicas-dream", composer="Horace Silver", key="Bb Minor", tempo=168,
+    dict(id=222, title="Nica's Dream", slug="nicas-dream", composer="Horace Silver", key="Bb Minor", tempo=168,
          form="32마디 A–B", difficulty="고급",
          tags="jazz standard, latin, hard bop, Bb minor",
          description="1956년 Horace Silver의 라틴 재즈곡. Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5로 "
@@ -290,7 +290,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None)],
          notes={"A1": "Bbm(maj7)–Abm(maj7)–Abm7–Db7–Gbmaj7–C7#5#9–F7#5. 메이저 7도 화음의 반음 하행이 인상적입니다.",
                 "B": "Ab7sus–Fm7b5–Bb7#5–Eb7–Ab7–Dbmaj7–Em7 A7로 이어지는 16마디."}),
-    dict(id=157, title="Footprints", slug="footprints", composer="Wayne Shorter", key="C Minor", tempo=132,
+    dict(id=223, title="Footprints", slug="footprints", composer="Wayne Shorter", key="C Minor", tempo=132,
          form="24마디 (3/4)", difficulty="중급",
          tags="jazz standard, modal, waltz, Wayne Shorter, C minor",
          description="1966년 Wayne Shorter의 3/4 모달 곡. Cm11이 8마디, Fm11이 4마디, Cm11이 4마디 이어지고 "
@@ -300,7 +300,7 @@ SONGS = [
          notes={"A": "Cm11 8마디 → Fm11 4마디 → Cm11 4마디 → F#m7b5–F7#11–E7alt–A7alt 4마디 → Cm11 4마디."},
          key_plan=[("A", 1, 16, "C Minor"), ("A", 17, 24, "C Minor")],
          meter="3/4"),
-    dict(id=158, title="Maiden Voyage", slug="maiden-voyage", composer="Herbie Hancock", key="D Major", tempo=120,
+    dict(id=224, title="Maiden Voyage", slug="maiden-voyage", composer="Herbie Hancock", key="D Major", tempo=120,
          form="32마디 A–B–A–B", difficulty="중급",
          tags="jazz standard, modal, Herbie Hancock, D major",
          description="1965년 Herbie Hancock의 모달 곡. D9sus와 F9sus가 4마디씩 번갈아 나오고, "
@@ -308,14 +308,14 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B1", 1, None, None), ("A2", 0, None, None), ("B2", 1, None, None)],
          notes={"A1": "D9sus 4마디 → F9sus 4마디. 근음만 옮겨 다니며 같은 sus 색을 유지합니다.",
                 "B1": "Eb9sus 4마디 → C#m9 4마디. 반음 위아래로 흔들리는 모달 브리지."}),
-    dict(id=159, title="Cantaloupe Island", slug="cantaloupe-island", composer="Herbie Hancock", key="F Minor",
+    dict(id=225, title="Cantaloupe Island", slug="cantaloupe-island", composer="Herbie Hancock", key="F Minor",
          tempo=110, form="16마디", difficulty="초중급",
          tags="jazz standard, modal, funk, Herbie Hancock, F minor",
          description="1964년 Herbie Hancock의 펑크 재즈곡. Fm11 4마디, Db7#11 4마디, Dm11 4마디, Fm11 4마디로 "
                      "단 네 개의 화음만 16마디를 돕니다. 리프와 컴핑의 그루브가 전부인 곡입니다.",
          layout=[("A", 0, None, None)],
          notes={"A": "Fm11 → Db7#11 → Dm11 → Fm11. 화음은 네 개뿐이고 리듬이 곡을 만듭니다."}),
-    dict(id=160, title="Corcovado", slug="corcovado", composer="Antonio Carlos Jobim", key="C Major", tempo=128,
+    dict(id=226, title="Corcovado", slug="corcovado", composer="Antonio Carlos Jobim", key="C Major", tempo=128,
          form="32마디 A–B–A–C", difficulty="중급",
          tags="bossa nova, Jobim, C major",
          description="1960년 Jobim의 보사노바. D7/A–Abo7–Gm7–C7–Fo7–Fmaj7로 반음씩 내려가는 A와 "
@@ -324,7 +324,7 @@ SONGS = [
          notes={"A1": "D7/A–Abo7–Gm7–C7–Fo7–Fmaj7. 반음 하행 베이스가 곡의 표정입니다.",
                 "B": "Fm7–Bb7–Em7–A7b13–D7–Dm7–Abo7로 도는 8마디 브리지.",
                 "C": "Fm7–Bb7#11–Em7–Am7–Dm7–G7–Em7–A7b13으로 마무리하는 8마디."}),
-    dict(id=161, title="Desafinado", slug="desafinado", composer="Antonio Carlos Jobim", key="F Major", tempo=128,
+    dict(id=227, title="Desafinado", slug="desafinado", composer="Antonio Carlos Jobim", key="F Major", tempo=128,
          form="64마디 A–A–B–A", difficulty="중급",
          tags="bossa nova, Jobim, F major",
          description="1959년 Jobim의 보사노바. Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9로 반음과 4도를 오가는 A가 두 번, "
@@ -333,7 +333,7 @@ SONGS = [
          notes={"A1": "Fmaj7–G7#11–Gm7–C7–Am7b5–D7b9–Gm7–A7b9–D7–D7b9–G7b9–Gbmaj7. 반음 이동이 잦은 16마디.",
                 "B": "Amaj7–Bbo7–Bm7–E7로 3도 위 A에 올라섰다가 Cmaj7–C#o7–Dm7–G7로 내려오는 16마디.",
                 "A3": "A를 다시 가고 Gm7–Bbm6–Fmaj7–Dm7–G7–Eb7–G7–Gm7 C7–F6으로 끝나는 마지막 16마디."}),
-    dict(id=162, title="Chega de Saudade", slug="chega-de-saudade", composer="Antonio Carlos Jobim",
+    dict(id=228, title="Chega de Saudade", slug="chega-de-saudade", composer="Antonio Carlos Jobim",
          key="D Minor", tempo=130, form="76마디 (인트로 8 + A–B–C–D)", difficulty="고급",
          tags="bossa nova, Jobim, No More Blues, D minor",
          description="1958년 Jobim과 Vinicius de Moraes의 곡으로 보사노바의 출발점이 된 작품. "
@@ -343,7 +343,7 @@ SONGS = [
          notes={"A": "Dm–Dm7/C–E7b9/B–Em7b5/Bb–A7b9. 베이스가 반음씩 내려가는 보사노바의 교과서적 진행.",
                 "C": "Dmaj7–B7/D#–Em7–A7sus–A7–Do7로 장조로 밝아지는 구간.",
                 "D": "Dmaj7–Bm7–E7–F#7–Bm7–Am7 D7–Gmaj7–Gm7–F#m7–B7–E7–A7로 5도권을 도는 마지막 구간."}),
-    dict(id=163, title="One Note Samba", slug="one-note-samba", composer="Antonio Carlos Jobim", key="Bb Major",
+    dict(id=229, title="One Note Samba", slug="one-note-samba", composer="Antonio Carlos Jobim", key="Bb Major",
          tempo=140, form="40마디 A–B–A", difficulty="중급",
          tags="bossa nova, Jobim, Bb major",
          description="1960년 Jobim의 보사노바. Dm7–Db7–Cm7–B7#11로 반음씩 내려가는 4마디 리프가 곡의 전부이고, "
@@ -351,7 +351,7 @@ SONGS = [
          layout=[("A1", 0, None, None), ("B", 1, None, None), ("A2", 2, None, None)],
          notes={"A1": "Dm7–Db7–Cm7–B7#11이 두 번, Fm7–Bb7–Ebmaj7–Ab7–Dm7–Db7–Cm7–B7#11–Bb6.",
                 "B": "Ebm7–Ab7–Dbmaj7–C#m7–F#7–Bmaj7–Cm7b5 F7로 반음 위에 다녀오는 8마디."}),
-    dict(id=164, title="Triste", slug="triste", composer="Antonio Carlos Jobim", key="A Major", tempo=132,
+    dict(id=230, title="Triste", slug="triste", composer="Antonio Carlos Jobim", key="A Major", tempo=132,
          form="32마디 A–B", difficulty="중급",
          tags="bossa nova, Jobim, A major",
          description="1967년 Jobim의 보사노바. Amaj7–Fmaj7#11–C#m7–F#7b9–Bm7–G#m7b5–C#7b9로 도는 A와 "
