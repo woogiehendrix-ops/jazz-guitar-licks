@@ -47,7 +47,7 @@ $seedJson = json_encode($pack, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 /* 에셋 캐시 무효화: 파일이 바뀔 때마다 다른 버전 값을 붙인다 (브라우저가 옛 app.js/css 를 계속 쓰지 않도록) */
 $assetVer = 0;
 foreach (['assets/css/style.css', 'assets/shell.html', 'assets/js/theory.js', 'assets/js/fretboard.js',
-          'assets/js/audio.js', 'assets/js/melody.js', 'assets/js/backing.js', 'assets/js/tuner.js', 'assets/js/app.js'] as $rel) {
+          'assets/js/audio.js', 'assets/js/melody-data.js', 'assets/js/melody.js', 'assets/js/backing.js', 'assets/js/tuner.js', 'assets/js/app.js'] as $rel) {
     $mtime = @filemtime(__DIR__ . '/' . $rel);
     if ($mtime && $mtime > $assetVer) {
         $assetVer = (int) $mtime;

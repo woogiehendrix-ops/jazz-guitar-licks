@@ -1565,10 +1565,21 @@
     return /bossa|보사/i.test(text) ? 'bossa' : 'swing';
   }
 
-  /** 화면의 마디 → 백킹용 마디 데이터 (코드는 현재 이조 반영) */
+  /** 곡의 박자표 → 한 마디 박 수 (3/4 → 3, 4/4 → 4). 모르면 0 */
+  function meterBeatsOf(song) {
+    var m = /^(\d+)\s*\/\s*(\d+)$/.exec(String((song && song.meter) || '').trim());
+    if (!m) return 0;
+    var num = Number(m[1]);
+    return num >= 2 && num <= 12 ? num : 0;
+  }
+
+  /** 화면의 마디 → 백킹용 마디 데이터 (코드는 현재 이조 반영, 박자는 곡 박자표) */
   function backingBars() {
+    var songBeats = meterBeatsOf(state.song);
     return state.measures.map(function (m) {
-      var beats = Number(m.beats) || 4;
+      var chordBeats = (m.chords || []).map(function (c) { return Number(c.beat) || 0; });
+      var fits = !chordBeats.length || Math.max.apply(null, chordBeats) < (songBeats || 4) - 1e-9;
+      var beats = Number(m.beats) || (songBeats && fits ? songBeats : 0) || 4;
       return {
         number: m.number,
         section: m.section,

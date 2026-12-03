@@ -1,10 +1,18 @@
 /*!
- * RGMMELODY — 락·블루스 곡의 리드 멜로디 생성
+ * RGMMELODY — 락·블루스 곡의 리드 멜로디 (v19)
  * ---------------------------------------------------------------
- * 곡의 키·코드·마디·튜닝만으로 기타 리드 멜로디 트랙을 만든다.
- *  · 리프/리듬(낮은 음역)과 겹치지 않도록 한 옥타브 위(G4~D6)에서 노래한다.
- *  · 키의 펜타토닉 + 코드톤을 중심으로, 강박은 코드톤·프레이즈 끝은 근음/3도.
- *  · 4마디 동기를 반복·변주하고, 코러스는 조금 높고 세게, 솔로는 길게 뽑는다.
+ * 곡의 키·코드·마디·튜닝만으로 **박자가 어긋나지 않는** 리드 멜로디를 만든다.
+ *
+ *  · 박자 격자를 곡에서 먼저 읽는다.
+ *      셔플/12·8 곡: 곡의 노트가 1/3박에 많이 놓여 있으면 1/3박 격자.
+ *                    엇박 8분음표는 `박 + 2/3` (백킹 드럼과 같은 값).
+ *      스트레이트 곡: 1/2박 격자.
+ *    어떤 곡이든 멜로디 음은 이 격자 밖으로 나가지 않는다.
+ *  · 마디 배열(song.bars)의 실제 박 수를 그대로 따른다 (2/4·3/4 마디 포함).
+ *  · 프레이즈 = 4마디(진술 a · 응답 b · 진술 a · 카덴스 c). 카덴스는 길게
+ *    착지하고 마디 끝을 비운다. 절/코러스/솔로에 따라 음역·셀 밀도를 바꾼다.
+ *  · 강박은 코드톤, 그 사이는 키 스케일·펜타토닉 계단. 리프(낮은 음역)와
+ *    겹치지 않도록 G4~D6에서 노래한다.
  *  · 6줄 TAB·실시간 지판에 쓰도록 줄/프렛(s·f)도 함께 계산한다.
  *  · 리듬·베이스와 반음(단2도)이 부딪히는 음은 이웃 음으로 옮기거나 쉼으로 둔다.
  *
@@ -23,9 +31,9 @@
   "use strict";
 
   var LO = 66;              /* F#4 */
-  var HI = 86;              /* D6 (표준/Eb 튜닝 22프렛 안) */
-  var CENTER = 74;          /* D5 */
-  var VERSION = 1;
+  var HI = 86;              /* D6 */
+  var TPQ = 12;             /* 1박 = 12틱 (셔플 1/3박 = 4틱) */
+  var VERSION = 19;
 
   function mod12(n) { return ((Number(n) % 12) + 12) % 12; }
 
@@ -122,7 +130,6 @@
   /** 튜닝 반음 보정 (Eb = -1) */
   function tuningShift(tuning) {
     if (tuning === "Eb") return -1;
-    if (tuning === "DropD") return 0;
     return 0;
   }
 
@@ -144,55 +151,91 @@
     return end;
   }
 
-  /* ---- 리듬 세포 ---- */
-  var CELLS = [
-    [[0, 1], [1, 0.5], [1.5, 0.5], [2, 1], [3, 1]],
-    [[0, 0.5], [0.5, 0.5], [1, 1], [2, 0.5], [2.5, 0.5], [3, 1]],
-    [[0, 2], [2, 1], [3, 1]],
-    [[0, 0.5], [0.5, 0.5], [1, 0.5], [1.5, 0.5], [2, 2]],
-    [[0, 1.5], [1.5, 0.5], [2, 0.5], [2.5, 0.5], [3, 1]],
-    [[0, 0.25], [0.25, 0.25], [0.5, 0.25], [0.75, 0.25], [1, 1], [2, 1], [3, 1]],
-    [[0.5, 0.5], [1, 1.5], [2.5, 0.5], [3, 1]]
-  ];
+  /* ---- 리듬 세포: 4박 마디 (1박 = 12틱) ---- */
+  var CELLS = {
+    straight: [
+      { a: [[0, 12], [12, 12], [24, 12], [36, 12]],
+        b: [[0, 12], [12, 6], [18, 6], [24, 12], [36, 12]],
+        c: [[0, 24], [24, 12]] },
+      { a: [[0, 6], [6, 6], [12, 6], [18, 6], [24, 24]],
+        b: [[0, 12], [12, 12], [24, 24]],
+        c: [[0, 30]] },
+      { a: [[0, 12], [12, 6], [18, 6], [24, 12], [36, 12]],
+        b: [[0, 18], [18, 6], [24, 12], [36, 12]],
+        c: [[0, 12], [12, 12]] },
+      { a: [[0, 24], [24, 12], [36, 12]],
+        b: [[0, 12], [12, 24], [36, 12]],
+        c: [[0, 24], [24, 12]] }
+    ],
+    shuffle: [
+      { a: [[0, 12], [12, 8], [20, 4], [24, 12], [36, 12]],
+        b: [[0, 8], [8, 4], [12, 12], [24, 12], [36, 12]],
+        c: [[0, 24], [24, 12]] },
+      { a: [[0, 12], [12, 12], [24, 8], [32, 4], [36, 12]],
+        b: [[0, 12], [12, 8], [20, 4], [24, 24]],
+        c: [[0, 30]] },
+      { a: [[0, 8], [8, 4], [12, 8], [20, 4], [24, 12], [36, 12]],
+        b: [[0, 12], [12, 12], [24, 12], [36, 12]],
+        c: [[0, 24], [24, 12]] },
+      { a: [[0, 24], [24, 12], [36, 12]],
+        b: [[0, 12], [12, 24], [36, 12]],
+        c: [[0, 30]] }
+    ]
+  };
 
-  function degreeMidi(info, deg) {
-    var iv = info.scalePcs;               /* pc 목록이지만 반음 간격으로 다시 계산 */
-    var scale = (CHORD_QUAL[info.quality] || CHORD_QUAL.maj).scale;
-    var len = scale.length;
-    var oct = Math.floor(deg / len);
-    var idx = ((deg % len) + len) % len;
-    var base = 60 + mod12(info.rootPc);
-    return base + oct * 12 + scale[idx];
+  /** 3박 마디(3/4) 세포 */
+  var CELLS3 = {
+    straight: [
+      { a: [[0, 12], [12, 12], [24, 12]], b: [[0, 12], [12, 24]], c: [[0, 24]] },
+      { a: [[0, 6], [6, 6], [12, 12], [24, 12]], b: [[0, 12], [12, 12], [24, 12]], c: [[0, 12], [12, 12]] }
+    ],
+    shuffle: [
+      { a: [[0, 12], [12, 8], [20, 4], [24, 12]], b: [[0, 12], [12, 12], [24, 12]], c: [[0, 24]] },
+      { a: [[0, 8], [8, 4], [12, 12], [24, 12]], b: [[0, 12], [12, 8], [20, 4], [24, 12]], c: [[0, 12], [12, 12]] }
+    ]
+  };
+
+  /* ---- 곡의 박자 격자 읽기 ---- */
+  function barStarts(bars) {
+    var acc = 0, out = [];
+    (bars || []).forEach(function (b) { out.push(acc); acc += Number(b) || 4; });
+    return { starts: out, total: acc };
   }
 
-  function scaleLen(info) {
-    var scale = (CHORD_QUAL[info.quality] || CHORD_QUAL.maj).scale;
-    return scale.length;
-  }
-
-  function degreeNear(info, midi) {
-    var len = scaleLen(info);
-    var best = 0, bestD = Infinity;
-    for (var d = -len; d <= len * 3; d++) {
-      var dist = Math.abs(degreeMidi(info, d) - midi);
-      if (dist < bestD) { bestD = dist; best = d; }
+  /** 곡의 노트가 1/3박에 얼마나 놓여 있는지 → 셔플(12/8) 곡 판별 */
+  function detectGrid(song) {
+    var third = 0, half = 0;
+    (song.tracks || []).forEach(function (t) {
+      if (t.role === "drums") return;
+      (t.notes || []).forEach(function (n) {
+        var f = (Number(n.b) || 0) % 1;
+        if (Math.abs(f - 1 / 3) < 0.03 || Math.abs(f - 2 / 3) < 0.03) third++;
+        else if (Math.abs(f - 0.5) < 0.03) half++;
+      });
+    });
+    var h = (song.tracks || []).filter(function (t) { return t.role === "drums"; })[0];
+    if (h) {
+      (h.notes || []).forEach(function (n) {
+        var f = (Number(n.b) || 0) % 1;
+        if (Math.abs(f - 1 / 3) < 0.04 || Math.abs(f - 2 / 3) < 0.04) third += 1;
+      });
     }
-    return best;
+    return third >= Math.max(4, half * 0.35) ? "shuffle" : "straight";
   }
 
-  function isChordDeg(info, deg) {
-    var len = scaleLen(info);
-    var idx = ((deg % len) + len) % len;
-    var scale = (CHORD_QUAL[info.quality] || CHORD_QUAL.maj).scale;
-    var toneIvs = info.tonePcs.map(function (pc) { return mod12(pc - info.rootPc); });
-    return toneIvs.indexOf(scale[idx]) !== -1;
-  }
-
-  function snapChord(info, deg) {
-    if (isChordDeg(info, deg)) return deg;
-    if (isChordDeg(info, deg + 1)) return deg + 1;
-    if (isChordDeg(info, deg - 1)) return deg - 1;
-    return deg;
+  /** 마디 길이에 맞는 리듬 세포 */
+  function cellForBar(beats, grid, cell) {
+    var n = Number(beats) || 4;
+    if (n === 4) return cell;
+    if (n === 3) return CELLS3[grid === "shuffle" ? "shuffle" : "straight"][0];
+    if (n === 2) {
+      var a = cell.a.filter(function (e) { return e[0] < 24; });
+      if (!a.length) a = [[0, 12], [12, 12]];
+      return { a: a, b: a, c: a.slice(0, 1) };
+    }
+    var out = [];
+    for (var b = 0; b < n - 1e-9; b++) out.push([b * TPQ, TPQ]);
+    return { a: out, b: out, c: [[0, Math.max(TPQ, (n - 1) * TPQ)]] };
   }
 
   /** MIDI → (줄, 프렛). 손이 가까운 위치 우선 */
@@ -215,6 +258,70 @@
     return best;
   }
 
+  /* ---- 화성 골격 ---- */
+  function isChordPc(info, pc) {
+    for (var i = 0; i < info.tonePcs.length; i++) if (mod12(info.tonePcs[i]) === mod12(pc)) return true;
+    return false;
+  }
+
+  function notesWithPcs(pcs, lo, hi) {
+    var out = [];
+    for (var m = lo; m <= hi; m++) if (pcs.indexOf(mod12(m)) !== -1) out.push(m);
+    return out;
+  }
+
+  function nearestOf(list, ref) {
+    var best = list[0], bestD = Infinity;
+    for (var i = 0; i < list.length; i++) {
+      var d = Math.abs(list[i] - ref);
+      if (d < bestD) { bestD = d; best = list[i]; }
+    }
+    return best;
+  }
+
+  function stepIn(list, midi, dir) {
+    var idx = list.indexOf(midi);
+    if (idx === -1) return nearestOf(list, midi);
+    idx = Math.max(0, Math.min(list.length - 1, idx + (dir >= 0 ? 1 : -1)));
+    return list[idx];
+  }
+
+  /** 코드톤 중 목표에 가장 가까운 음 (직전 음에서 크게 벌어지지 않게) */
+  function pickTone(info, ref, prev, keyPcs) {
+    var pcs = info.tonePcs.concat(keyPcs || []);
+    var pool = notesWithPcs(pcs, LO, HI);
+    if (!pool.length) return Math.round(ref);
+    var up = prev != null && ref > prev + 0.5;
+    var down = prev != null && ref < prev - 0.5;
+    var best = null, bestCost = Infinity;
+    pool.forEach(function (m) {
+      var cost = Math.abs(m - ref);
+      if (prev != null) {
+        cost += Math.abs(m - prev) * 0.4;
+        if (Math.abs(m - prev) <= 2) cost -= 0.7;
+        if (up && m < prev) cost += 2.2;
+        if (down && m > prev) cost += 2.2;
+      }
+      if (cost < bestCost) { bestCost = cost; best = m; }
+    });
+    return best == null ? Math.round(ref) : best;
+  }
+
+  var ARCH = [0, 2, 4, -3];
+
+  function sectionAt(song, barIdx) {
+    var sec = (song.sections || []).filter(function (x) {
+      return barIdx >= Number(x.startBar) && barIdx < Number(x.endBar);
+    })[0];
+    var name = sec ? String(sec.name) : "";
+    return {
+      name: name,
+      chorus: /chorus|코러스/i.test(name),
+      solo: /solo|솔로/i.test(name),
+      intro: /intro/i.test(name)
+    };
+  }
+
   /* ---- 멜로디 생성 ---- */
   function build(song, opts) {
     opts = opts || {};
@@ -224,148 +331,165 @@
 
     var k = songKeyInfo(song);
     var shift = tuningShift(song.tuning);
+    var grid = opts.grid || detectGrid(song);
+    var cells = CELLS[grid];
     var rng = seeded(strHash(song.id || song.title || "rock"));
-    var totalBeats = bars.reduce(function (a, b) { return a + (Number(b) || 4); }, 0);
+    var cellOffset = Math.floor(rng() * cells.length);
+    var bs = barStarts(bars);
+    var keyPcs = k.scale.map(function (iv) { return mod12(k.rootPc + iv); });
+    var pentaPcs = k.penta.map(function (iv) { return mod12(k.rootPc + iv); });
 
-    /* 마디 시작 박 */
-    var barStart = [];
-    var acc = 0;
-    bars.forEach(function (b) { barStart.push(acc); acc += Number(b) || 4; });
-
-    /* 섹션별 성격 */
-    function sectionAt(barIdx) {
-      var sec = (song.sections || []).find(function (x) {
-        return barIdx >= Number(x.startBar) && barIdx < Number(x.endBar);
+    /* 마디별 앵커(코드톤) — 프레이즈 아치를 따라 */
+    var anchors = [];
+    var prev = null;
+    bars.forEach(function (beats, bi) {
+      var base = bs.starts[bi];
+      var barEnd = base + (Number(beats) || 4);
+      var sec = sectionAt(song, bi);
+      var pos = bi % 4;
+      var lift = sec.chorus ? 3 : sec.solo ? 2 : sec.intro ? -2 : 0;
+      var ch = chordAt(chords, base);
+      if (!ch) return;
+      var info = chordInfo(ch.name);
+      var ref = 74 + lift + ARCH[pos];
+      if (prev != null) ref = (ref + prev) / 2 + (pos === 2 ? 1 : 0);
+      var midi = pickTone(info, ref, prev, keyPcs);
+      anchors.push({ beat: base, midi: midi });
+      prev = midi;
+      /* 마디 안에서 코드가 바뀌면 그 지점에도 코드톤 앵커 */
+      chords.forEach(function (c) {
+        var cb = Number(c.b) || 0;
+        if (cb > base + 1e-6 && cb < barEnd - 1e-6) {
+          var inf2 = chordInfo(c.name);
+          var m2 = pickTone(inf2, midi + ARCH[pos] * 0.5, midi, keyPcs);
+          anchors.push({ beat: cb, midi: m2 });
+          prev = m2;
+        }
       });
-      var name = sec ? String(sec.name) : "";
-      return {
-        name: name,
-        chorus: /chorus|코러스/i.test(name),
-        solo: /solo|솔로/i.test(name),
-        intro: /intro/i.test(name)
-      };
+    });
+    if (!anchors.length) return [];
+
+    function around(beat) {
+      var p = null, n = null;
+      for (var i = 0; i < anchors.length; i++) {
+        if (anchors[i].beat <= beat + 1e-6) p = anchors[i];
+        else { n = anchors[i]; break; }
+      }
+      return { prev: p, next: n };
     }
 
     var melody = [];
     var prevMidi = null;
     var prevPos = null;
-    var motif = null;        /* {cells:[...], deltas:[...]} 4마디 동기 */
-    var lastSection = null;
-    var phraseIdx = 0;
 
     for (var bi = 0; bi < bars.length; bi++) {
       var barBeats = Number(bars[bi]) || 4;
-      var base = barStart[bi];
-      var sec = sectionAt(bi);
-      if (sec.name !== lastSection) { lastSection = sec.name; phraseIdx++; }
-      var posIn4 = bi % 4;
+      var base = bs.starts[bi];
+      var sec = sectionAt(song, bi);
+      var pos = bi % 4;
+      var phraseIdx = Math.floor(bi / 4);
+      var cell = cells[(cellOffset + phraseIdx) % cells.length];
+      var kind = pos === 1 ? "b" : pos === 3 ? "c" : "a";
+      var shaped = cellForBar(barBeats, grid, cell);
+      var rhythm = (shaped[kind] || []).filter(function (e) { return e[0] < barBeats * TPQ - 1e-9; });
+      if (!rhythm.length) continue;
+      if (pos === 0 && rhythm[0][0] !== 0) rhythm = [[0, TPQ]].concat(rhythm);
 
-      if (posIn4 === 0) {
-        var r = rng();
-        motif = {
-          cells: [
-            Math.floor(r * CELLS.length),
-            Math.floor(rng() * CELLS.length),
-            0, 0,
-          ],
-          deltas: null,
-          center: CENTER + (sec.chorus ? 3 : 0) + (sec.solo ? 2 : 0)
-        };
-      }
-      var cellIdx;
-      if (posIn4 === 0) cellIdx = motif.cells[0];
-      else if (posIn4 === 1) cellIdx = motif.cells[1];
-      else if (posIn4 === 2) cellIdx = motif.cells[0];
-      else cellIdx = motif.cells[1];
-      if (posIn4 === 3 && rng() < 0.18) cellIdx = 2;      /* 가끔 긴 음으로 숨 */
-      if (sec.solo && posIn4 === 3) cellIdx = 2;
-
-      var cell = CELLS[cellIdx].filter(function (e) { return e[0] < barBeats - 1e-9; });
-      if (!cell.length) continue;
-
-      for (var ni = 0; ni < cell.length; ni++) {
-        var onset = cell[ni][0];
-        var dur = cell[ni][1];
-        var beat = base + onset;
-        var ch = chordAt(chords, beat);
+      for (var ni = 0; ni < rhythm.length; ni++) {
+        var onsetT = rhythm[ni][0];
+        var durT = rhythm[ni][1];
+        var absTick = base * TPQ + onsetT;
+        var beat = Math.floor(absTick / TPQ) + (absTick % TPQ) / TPQ;
+        var onset = onsetT / TPQ;
+        var ch = chordAt(chords, beat + 1e-6);
         if (!ch) continue;
         var info = chordInfo(ch.name);
         var end = chordEnd(chords, beat, base + barBeats);
-        dur = Math.min(dur, end - onset);
-        if (dur < 0.2) continue;
+        durT = Math.min(durT, (end - beat) * TPQ);
+        if (durT < 3) continue;
 
-        var downbeat = Math.abs(onset) < 1e-6;
-        var strong = Math.abs(onset - Math.round(onset)) < 1e-6 && Math.round(onset) % 2 === 0;
-        var isLast = posIn4 === 3 && ni === cell.length - 1;
-        var rest = sec.solo ? 0.52 : sec.chorus ? 0.26 : 0.36;
-        if (!isLast && rng() < rest && !(downbeat && posIn4 === 0 && ni === 0)) continue;
+        var strong = (onsetT % (TPQ * 2) === 0);
+        var a = around(beat);
+        var onAnchor = a.prev && Math.abs(a.prev.beat - beat) < 1e-6;
+        var midi;
 
-        var deg;
-        if (posIn4 === 2 && motif.deltas && motif.deltas[ni] != null && prevMidi != null) {
-          deg = degreeNear(info, prevMidi + motif.deltas[ni]);
-        } else if (prevMidi == null) {
-          deg = snapChord(info, degreeNear(info, motif.center));
+        if (onAnchor) {
+          midi = a.prev.midi;
         } else {
-          var want = motif.center + (posIn4 === 1 ? 1 : posIn4 === 2 ? 2 : posIn4 === 3 ? 0 : 0);
-          var targetDeg = degreeNear(info, want);
-          var bias = targetDeg - degreeNear(info, prevMidi);
-          var dir = bias > 0 ? 1 : bias < 0 ? -1 : (rng() < 0.5 ? 1 : -1);
-          var q = rng();
-          var step = q < 0.55 ? 1 : q < 0.85 ? 2 : q < 0.96 ? 3 : 4;
-          deg = degreeNear(info, prevMidi) + dir * step;
-        }
-        if (strong && !isLast) deg = snapChord(info, deg);
-        /* 같은 음이 강박마다 되풀이되지 않게 — 코드톤 안에서 한 칸 옮긴다 */
-        for (var guard = 0; prevMidi != null && degreeMidi(info, deg) === prevMidi && !isLast && guard < 3; guard++) {
-          deg += 1;
-          if (strong) deg = snapChord(info, deg);
+          var P = a.prev, N = a.next, frac;
+          if (P && N && N.beat - P.beat > 1e-6) frac = (beat - P.beat) / (N.beat - P.beat);
+          else frac = 0.5;
+          var baseMidi = P ? P.midi : (N ? N.midi : 74);
+          var delta = (P && N) ? N.midi - P.midi : 0;
+          var amp = pos === 3 ? 0 : (pos === 2 ? 2.4 : 1.8);
+          var ideal = baseMidi + delta * frac + amp * Math.sin(Math.PI * frac);
+          /* 펜타토닉을 뼈대로, 강박은 코드톤 */
+          var pool = notesWithPcs(strong ? info.tonePcs.concat(keyPcs) : pentaPcs.concat(info.tonePcs), LO, HI);
+          if (!pool.length) pool = notesWithPcs(keyPcs, LO, HI);
+          if (!pool.length) pool = [Math.round(ideal)];
+          midi = nearestOf(pool, ideal);
         }
 
-        if (isLast) {
-          /* 프레이즈 끝: 근음·3도로 길게 */
-          var tones = [];
-          for (var d0 = -scaleLen(info); d0 <= scaleLen(info) * 2; d0++) {
-            if (isChordDeg(info, d0)) tones.push(d0);
+        /* 직전 음에서 크게 튀지 않게 */
+        if (prevMidi != null && !onAnchor) {
+          var scale = notesWithPcs(keyPcs, LO, HI);
+          if (scale.length) {
+            while (midi - prevMidi > 8) midi = stepIn(scale, midi, -1);
+            while (prevMidi - midi > 8) midi = stepIn(scale, midi, 1);
           }
-          var land = tones.reduce(function (a, b) {
-            return Math.abs(degreeMidi(info, b) - motif.center) < Math.abs(degreeMidi(info, a) - motif.center) ? b : a;
-          }, tones[0]);
-          deg = land;
-          dur = Math.max(dur, Math.min(3.2, barBeats - onset));
         }
-
-        var midi = degreeMidi(info, deg);
-        var len = scaleLen(info);
-        if (prevMidi != null) {
-          while (midi - prevMidi > 8 && midi - 12 >= LO) { deg -= len; midi -= 12; }
-          while (prevMidi - midi > 8 && midi + 12 <= HI) { deg += len; midi += 12; }
+        /* 같은 음 연속 금지 */
+        if (prevMidi != null && midi === prevMidi && !onAnchor) {
+          var dir = (a.next && a.next.midi < midi) ? -1 : 1;
+          var mv = stepIn(notesWithPcs(keyPcs, LO, HI), midi, dir);
+          if (mv >= LO && mv <= HI) midi = mv;
         }
-        while (midi < LO) { deg += len; midi = degreeMidi(info, deg); }
-        while (midi > HI) { deg -= len; midi = degreeMidi(info, deg); }
+        /* 강박은 코드톤 */
+        if (strong && !onAnchor) {
+          var tones = notesWithPcs(info.tonePcs, LO, HI);
+          if (tones.length) {
+            var t2 = nearestOf(tones, midi);
+            if (prevMidi != null && t2 === prevMidi) {
+              var alt = null;
+              tones.forEach(function (m) {
+                if (m === prevMidi) return;
+                if (alt == null || Math.abs(m - midi) < Math.abs(alt - midi)) alt = m;
+              });
+              if (alt != null) t2 = alt;
+            }
+            midi = t2;
+          }
+        }
+        while (midi < LO) midi += 12;
+        while (midi > HI) midi -= 12;
 
-        /* 실제 울리는 음(튜닝 보정)에 맞춰 줄/프렛 */
         var sounding = midi + shift;
         var posn = positionFor(sounding, song.tuning, prevPos);
         if (!posn) continue;
 
-        var vel = strong ? 96 + Math.round(rng() * 14) : 78 + Math.round(rng() * 12);
+        var cadenceEnd = (pos === 3 && ni === rhythm.length - 1);
+        var vel = strong ? 98 : 80;
         if (sec.chorus) vel += 6;
+        if (sec.solo) vel += 2;
+        if (cadenceEnd) { vel = Math.min(116, vel + 2); durT = Math.max(durT, Math.min(TPQ * 3, barBeats * TPQ - onsetT)); }
 
-        melody.push({ b: Math.round(beat * 1e4) / 1e4, d: Math.round(dur * 100) / 100, n: sounding, v: Math.min(120, vel), s: posn.s, f: posn.f });
-        if (posIn4 <= 1) {
-          motif.deltas = motif.deltas || [];
-          if (motif.deltas.length < 12) motif.deltas.push(prevMidi == null ? 0 : midi - prevMidi);
-        }
+        melody.push({
+          b: Math.round(beat * 1e4) / 1e4,
+          d: Math.round((durT / TPQ) * 100) / 100,
+          n: sounding,
+          v: Math.min(120, Math.round(vel)),
+          s: posn.s,
+          f: posn.f
+        });
         prevMidi = midi;
         prevPos = posn;
       }
     }
 
-    /* 같은 악기 한 성부 — 겹치지 않게 */
-    melody.sort(function (a, b) { return a.b - b.b; });
+    melody.sort(function (x, y) { return x.b - y.b; });
     for (var i = 0; i < melody.length - 1; i++) {
       var room = melody[i + 1].b - melody[i].b - 0.02;
-      if (room > 0.1 && melody[i].d > room) melody[i].d = room;
+      if (room > 0.08 && melody[i].d > room) melody[i].d = room;
     }
     return avoidClashes(melody, song);
   }
@@ -394,19 +518,16 @@
         return d === 1 || d === 11;
       });
       if (!clash) { out.push(n); return; }
-      /* 1순위: 그 코드의 스케일·코드톤 (조성 유지), 2순위: 반음 이웃 */
       var ch = chordAtBeat(n.b);
       var info = ch ? chordInfo(ch.name) : null;
       var kk = songKeyInfo(song);
       var keyPcs = kk.scale.map(function (iv) { return mod12(kk.rootPc + iv); });
       var pcs = info ? info.scalePcs.concat(info.tonePcs, keyPcs) : keyPcs;
       var tonal = [];
-      if (pcs.length) {
-        for (var mm = LO + shift; mm <= HI + shift; mm++) {
-          if (pcs.indexOf(mod12(mm - shift)) !== -1) tonal.push(mm);
-        }
-        tonal.sort(function (a, b) { return Math.abs(a - n.n) - Math.abs(b - n.n); });
+      for (var mm = LO + shift; mm <= HI + shift; mm++) {
+        if (pcs.indexOf(mod12(mm - shift)) !== -1) tonal.push(mm);
       }
+      tonal.sort(function (a, b) { return Math.abs(a - n.n) - Math.abs(b - n.n); });
       var cands = tonal.concat([n.n + 1, n.n - 1, n.n + 2, n.n - 2, n.n + 3, n.n - 3]);
       for (var i = 0; i < cands.length; i++) {
         var m = cands[i];
@@ -444,9 +565,6 @@
       generated: "rgm-melody-v" + VERSION,
       notes: notes
     });
-    if (song.tabTracks && song.tabTracks.indexOf("melody") === -1) {
-      /* TAB은 기존 Lead/Rhythm 그대로 — 멜로디는 믹서·지판에서 */
-    }
     return song;
   }
 
@@ -458,7 +576,9 @@
     parseChord: parseChord,
     positionFor: positionFor,
     songKeyInfo: songKeyInfo,
+    detectGrid: detectGrid,
     VERSION: VERSION,
+    TPQ: TPQ,
     LO: LO,
     HI: HI
   };

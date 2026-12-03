@@ -26,12 +26,20 @@ const mod12 = (n) => ((n % 12) + 12) % 12;
 const pcDist = (a, b) => Math.min(Math.abs(mod12(a) - mod12(b)), 12 - Math.abs(mod12(a) - mod12(b)));
 
 function barsOf(song) {
-  return song.measures.map((m) => ({
+  const mm = /^(\d+)\s*\/\s*(\d+)$/.exec(String((song.song && song.song.meter) || "").trim());
+  let want = mm ? Number(mm[1]) : 4;
+  if (!(want >= 2 && want <= 12)) want = 4;
+  const bars = song.measures.map((m) => ({
     number: m.number,
     section: m.section,
-    beats: 4,
+    beats: want,
     chords: (m.chords || []).map((c) => ({ beat: c.beat || 0, symbol: c.symbol }))
   }));
+  /* 곡 박자에 들어가지 않는 코드가 있으면 4박 (앱 backingBars와 같은 규칙) */
+  if (!bars.every((b) => b.chords.every((c) => c.beat < b.beats - 1e-9))) {
+    bars.forEach((b) => { b.beats = 4; });
+  }
+  return bars;
 }
 
 function fakeAudio(window) {
@@ -101,7 +109,7 @@ function test(name, fn) {
     assert.ok(a1.length >= 4);
     assert.strictEqual(a2.length, a1.length, "A1/A2 음 수");
     a1.forEach((n, i) => {
-      assert.strictEqual(a2[i].b, n.b, "위치");
+      assert.strictEqual(Math.round(a2[i].b * 1e6), Math.round(n.b * 1e6), "위치");
       assert.strictEqual(a2[i].n, n.n, "음높이");
       assert.ok(Math.abs(a2[i].d - n.d) < 1e-6, "길이");
     });
@@ -138,10 +146,14 @@ function test(name, fn) {
     let checked = 0;
     data.songs.forEach((s) => {
       const bars = barsOf(s);
+      const starts = [];
+      let acc = 0;
+      bars.forEach((b) => { starts.push(acc); acc += b.beats; });
       const mel = M.build(bars, { groove: "swing", seed: s.song.slug, tempo: s.song.tempo_bpm });
       mel.forEach((n) => {
-        const barIdx = Math.floor((n.b + 1e-6) / 4);
-        const onset = n.b - barIdx * 4;
+        let barIdx = bars.length - 1;
+        for (let k = 0; k < bars.length; k++) if (n.b < starts[k] + bars[k].beats - 1e-6) { barIdx = k; break; }
+        const onset = n.b - starts[barIdx];
         const strong = Math.abs(onset) < 1e-6 || Math.abs(onset - 2) < 1e-6;
         if (!strong) return; /* 2·4박·엇박은 경과음 허용 */
         const bar = bars[barIdx];
@@ -187,6 +199,80 @@ function test(name, fn) {
       });
     });
     assert.ok(pairs > 100000, "동시발음 쌍 " + pairs);
+  });
+
+  await test("그루브 격자: 스윙 1/3박 · 보사노바 1/2박 밖의 음 0 — 65곡 × 2그루브", () => {
+    let n = 0;
+    data.songs.forEach((s) => {
+      const bars = barsOf(s);
+      ["swing", "bossa"].forEach((groove) => {
+        const subs = groove === "bossa" ? 2 : 3;
+        const mel = M.build(bars, { groove: groove, seed: s.song.slug, tempo: s.song.tempo_bpm });
+        assert.ok(mel.length > 20, s.song.slug + " " + groove + " 음 수");
+        mel.forEach((x) => {
+          const k = x.b * subs;
+          assert.ok(Math.abs(k - Math.round(k)) < 1e-6,
+            s.song.slug + " " + groove + " 격자 이탈: " + x.b);
+          n++;
+        });
+      });
+    });
+    assert.ok(n > 12000, "검사 음 수 " + n);
+  });
+
+  await test("모든 음이 해당 마디 박 안에 있고 길이가 마디를 넘지 않음 — 65곡", () => {
+    data.songs.forEach((s) => {
+      const bars = barsOf(s);
+      const mel = M.build(bars, { groove: "swing", seed: s.song.slug, tempo: s.song.tempo_bpm });
+      let acc = 0;
+      const starts = bars.map((b) => { const at = acc; acc += b.beats; return at; });
+      const total = acc;
+      mel.forEach((x) => {
+        assert.ok(x.b >= -1e-6 && x.b < total - 1e-6, s.song.slug + " 마디 밖 " + x.b);
+        let bi = bars.length - 1;
+        for (let i = 0; i < bars.length; i++) if (x.b < starts[i] + bars[i].beats - 1e-6) { bi = i; break; }
+        const onset = x.b - starts[bi];
+        assert.ok(onset >= -1e-6 && onset < bars[bi].beats - 1e-6, s.song.slug + " 박 범위 " + onset);
+        assert.ok(onset + x.d <= bars[bi].beats + 1e-6, s.song.slug + " 마디 넘침 " + x.b + "+" + x.d);
+      });
+    });
+  });
+
+  await test("곡별 멜로디 데이터: 65곡 마디·박자·코드 서명 1:1, 격자 위, 저장값 그대로 재생", () => {
+    const mel = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "melodies.json"), "utf8"));
+    assert.strictEqual(Object.keys(mel.songs).length, 65);
+    M.setData(null);        /* 먼저 엔진으로 다시 만들어 저장값과 대조 */
+    let used = 0;
+    data.songs.forEach((s) => {
+      const bars = barsOf(s);
+      const entry = mel.songs[s.song.slug];
+      assert.ok(entry, s.song.slug + " 데이터");
+      assert.strictEqual(entry.bars, bars.length, s.song.slug + " 마디 수");
+      assert.strictEqual(entry.sig, M.signature(bars), s.song.slug + " 코드 서명");
+      ["swing", "bossa"].forEach((groove) => {
+        const out = M.build(bars, { groove: groove, seed: s.song.slug, tempo: s.song.tempo_bpm });
+        assert.strictEqual(out.length, entry[groove].length, s.song.slug + " " + groove + " 음 수");
+        out.forEach((n, i) => {
+          const a = entry[groove][i];
+          assert.ok(Math.abs(n.b * 12 - a[0]) < 1e-6, s.song.slug + " 위치");
+          assert.strictEqual(n.n, a[2], s.song.slug + " 음높이");
+          used++;
+        });
+      });
+    });
+    assert.ok(used > 14000, "저장 선율 사용 " + used);
+    /* 저장값을 켜면 같은 선율이 그대로 나온다 */
+    M.setData(mel);
+    const s1 = data.songs[0];
+    const stored = M.build(barsOf(s1), { groove: "swing", seed: s1.song.slug, tempo: s1.song.tempo_bpm });
+    const gen = mel.songs[s1.song.slug].swing;
+    assert.strictEqual(stored.length, gen.length);
+    stored.forEach((n, i) => assert.ok(Math.abs(n.b * 12 - gen[i][0]) < 1e-6 && n.n === gen[i][2]));
+    M.setData(null);
+    /* 데이터가 없으면 같은 엔진이 같은 선율을 만든다 (사용자 곡 폴백과 동일 경로) */
+    const s0 = data.songs[1];
+    const a = M.build(barsOf(s0), { groove: "swing", seed: s0.song.slug, tempo: s0.song.tempo_bpm });
+    assert.strictEqual(a.length, mel.songs[s0.song.slug].swing.length);
   });
 
   await test("사용자 코드 차트(멜로디 데이터 없음)도 생성 · 빈 마디 안전", () => {
