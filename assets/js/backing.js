@@ -520,9 +520,13 @@
     });
   }
 
-  /* ---- 보이스 리딩 ---- */
-  var COMP_LO = 48;   /* C3 */
-  var COMP_HI = 71;   /* B4 */
+  /* ---- 보이스 리딩 ----
+   * 컴핑은 베이스가 있는 반주라 **근음을 넣지 않는(rootless) 3·7도 중심 보이싱**을 쓴다.
+   * 근음을 넣으면 워킹 베이스 바로 위에서 근음·7도가 반음(장7/단9)으로 부딪혀
+   * 뭉개지고, 4성부 밀집 화음이 저음역을 덮어 불협하게 들린다.
+   * 컴핑 음역은 bass 최고음(G3) 위인 G3~C5 로 두어 베이스와 겹치지 않게 한다. */
+  var COMP_LO = 55;   /* G3 */
+  var COMP_HI = 72;   /* C5 */
 
   function numeric(a, b) { return a - b; }
 
@@ -596,21 +600,40 @@
     return best;
   }
 
-  /** 코드 심볼 → 컴핑용 MIDI (C3~B4 근처)
-   *  prevMidis 를 주면 3·7도 중심으로 성부를 최소 이동시킨 보이싱을 돌려준다. */
-  function compMidis(symbol, prevMidis) {
-    var p = JGA.parseChord(symbol);
+  /** 컴핑 보이싱의 구성음 — 근음을 뺀 3·7도(없으면 3·5도) + 색채음(9도/5도/4도) */
+  function compIntervals(p) {
     var q = JGA.QUALITIES[p.quality] || JGA.QUALITIES.maj7;
+    var ivs = q.intervals;
+    var out = [];
+    /* 3도 → 7도 → 9도(add9는 4도) → 5도 순. 근음(0)은 베이스가 맡는다. */
+    [1, 3, 4, 2].forEach(function (idx) {
+      var iv = ivs[idx];
+      if (iv == null) return;
+      if (out.indexOf(iv) !== -1) return;
+      out.push(iv);
+    });
+    if (!out.length) out = ivs.slice(1);
+    return out.slice(0, 3);
+  }
+
+  /** 근음 기준 보이싱 — 모든 음이 근음 + 고정 간격이라 이조해도 똑같이 평행 이동한다 */
+  function compVoicing(symbol) {
+    var p = JGA.parseChord(symbol);
     var root = rootMidiFor(p.root, 48);
-    var midis = q.intervals.map(function (iv) { return root + iv; });
-    var base = midis.sort(numeric);
+    var notes = compIntervals(p).map(function (iv) { return root + iv; });
+    notes = notes.map(function (m) { while (m < COMP_LO) m += 12; return m; });
+    return notes.sort(numeric);
+  }
+
+  /** 코드 심볼 → 컴핑용 MIDI (G3~C5, 근음 없는 재즈 보이싱)
+   *  prevMidis 를 주면 성부를 최소 이동시킨 보이싱을 돌려준다. */
+  function compMidis(symbol, prevMidis) {
+    var base = compVoicing(symbol);
+    if (!base.length) return [];
     if (!prevMidis || !prevMidis.length) return base;
     var pcs = [];
-    q.intervals.forEach(function (iv) {
-      var pc = mod12(root + iv);
-      if (pcs.indexOf(pc) === -1) pcs.push(pc);
-    });
-    if (pcs.length !== base.length) return base;    /* 중복음이 있는 화음은 기본 보이싱 */
+    base.forEach(function (m) { var pc = mod12(m); if (pcs.indexOf(pc) === -1) pcs.push(pc); });
+    if (pcs.length !== base.length) return base;      /* 중복음이 있는 화음은 기본 보이싱 */
     var led = voiceLead(pcs, prevMidis);
     if (!led) return base;
     /* 리딩이 오히려 더 벌어지면 기본 보이싱 유지 */
@@ -651,7 +674,8 @@
       line.forEach(function (e) {
         events.push({
           beat: start + e.beat, type: "bass", midi: e.midi,
-          dur: Math.min(e.dur, span - e.beat), vel: e.vel, ghost: !!e.ghost, hum: e.hum || 0
+          dur: Math.min(e.dur, span - e.beat), vel: e.vel, ghost: !!e.ghost,
+          approach: !!e.approach, hum: e.hum || 0
         });
       });
       if (i === 0) {
@@ -659,8 +683,19 @@
           var at = e.beat;
           var chordAt = chords.filter(function (x) { return (Number(x.beat) || 0) <= at + 1e-9; }).pop() || chords[0];
           var midis = compMidis(chordAt.symbol, prevComp);
+          if (!midis.length) return;
           prevComp = midis;
-          events.push({ beat: at, type: "comp", midis: midis, dur: e.dur, vel: e.vel, hum: e.hum || 0 });
+          /* 코드가 바뀌면 반드시 놓아준다 — 앞 코드의 3·7도가 다음 코드 위로
+           * 늘어져 울리면 근음과 반음(b9)으로 부딪히는 진짜 불협이 된다. */
+          var limit = beats;
+          chords.forEach(function (x) {
+            var b = Number(x.beat) || 0;
+            if (b > at + 1e-9 && b < limit) limit = b;
+          });
+          var room = limit - at - 0.03;
+          if (room < 0.1) return;                /* 코드가 곧 바뀌면 치지 않는다 (들리지도 않는 조각) */
+          var dur = Math.min(e.dur, room);
+          events.push({ beat: at, type: "comp", midis: midis, dur: dur, vel: e.vel, hum: e.hum || 0 });
         });
       }
     });
@@ -935,7 +970,8 @@
       osc.frequency.value = freq;
       var osc2 = c.createOscillator();
       osc2.type = "sine";
-      osc2.frequency.value = freq * 2.002;
+      /* 2배음 2.002(약 3.5센트) → 정확한 2.000. 맥놀이로 흔들리는 소리 제거 */
+      osc2.frequency.value = freq * 2;
       var g2 = c.createGain(); g2.gain.value = 0.18;
       var lp = c.createBiquadFilter();
       lp.type = "lowpass";

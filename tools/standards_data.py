@@ -603,3 +603,13 @@ KEY_PLANS.update({
 
 # v13 추가 20곡의 마디 구간별 조성
 KEY_PLANS.update(MORE_KEY_PLANS)
+
+# ---------------------------------------------------------------------------
+# v17 추가 30곡 (id 135~164, 총 65곡)
+#   · iReal Pro 커뮤니티 차트(공개 JSON 코퍼스)의 마디별 코드를 앱 표기로 정규화
+#   · 생성: python3 tools/import_ireal_v17.py
+# ---------------------------------------------------------------------------
+from standards_data_v17 import MORE_SONGS as MORE_SONGS_V17, MORE_KEY_PLANS as MORE_KEY_PLANS_V17  # noqa: E402
+
+NEW_SONGS += MORE_SONGS_V17
+KEY_PLANS.update(MORE_KEY_PLANS_V17)

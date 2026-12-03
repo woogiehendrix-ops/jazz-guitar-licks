@@ -263,11 +263,27 @@ test("컴핑: 스윙 찰스턴 · 보사노바 싱커페이션", () => {
   assert.deepStrictEqual(B.compBar("bossa", 0, 4).map((e) => e.beat), [0, 1.5, 2.5]);
 });
 
-test("컴핑 보이싱: 코드톤 4성부, 도미넌트는 3·b7 포함", () => {
+test("컴핑 보이싱: 근음 없는 3·7도 중심(도미넌트는 3·b7 포함)", () => {
   const g7 = B.compMidis("G7");
   const pcs = g7.map((m) => ((m % 12) + 12) % 12);
   assert.ok(pcs.indexOf(11) !== -1 && pcs.indexOf(5) !== -1, "3도(B)와 b7(F)");
-  assert.strictEqual(new Set(g7).size, 4);
+  assert.ok(pcs.indexOf(7) === -1, "근음 G는 베이스가 맡으므로 컴핑에 넣지 않는다");
+  assert.strictEqual(new Set(g7).size, pcs.length, "성부 중복 없음");
+  /* 7th 코드는 3성부(3·7·색채음), 트라이어드는 2성부 */
+  assert.strictEqual(g7.length, 3);
+  assert.strictEqual(B.compMidis("Am").length, 2);
+  /* 이조해도 같은 간격으로 평행 이동한다 (보이싱이 제멋대로 바뀌지 않음) */
+  assert.deepStrictEqual(B.compMidis("A7").map((m) => m - 2), B.compMidis("G7"));
+});
+
+test("컴핑은 코드가 바뀌는 지점을 넘겨 울리지 않는다", () => {
+  const bar = { number: 1, section: "A1", beats: 4, chords: [{ beat: 0, symbol: "Fmaj7" }, { beat: 1.33, symbol: "Am7" }, { beat: 2.67, symbol: "Abm7" }] };
+  const comp = B.buildBarEvents(bar, 0, "swing").filter((e) => e.type === "comp");
+  const changes = [1.33, 2.67, 4];
+  comp.forEach((e) => {
+    const limit = changes.filter((c) => c > e.beat + 1e-9).sort((a, b) => a - b)[0];
+    assert.ok(e.beat + e.dur <= limit + 1e-6, "컴핑 " + e.beat + "+" + e.dur.toFixed(2) + " 이 코드 변경 " + limit + " 을 넘음");
+  });
 });
 
 test("한 마디에 코드 2개: 각 코드 구간에 베이스가 붙고 컴핑은 첫 박", () => {
@@ -356,7 +372,7 @@ test("컴핑 보이스 리딩: 인접 코드 간 평균 성부 이동이 기본 
     const led = B.compMidis(sym, prevLed);
     assert.strictEqual(led.length, base.length, sym + " 성부 수 유지");
     assert.strictEqual(new Set(led).size, led.length, sym + " 성부 중복 없음: " + led.join(","));
-    led.forEach((m) => assert.ok(m >= 48 && m <= 71, sym + " C3~B4 안: " + nameOf(m)));
+    led.forEach((m) => assert.ok(m >= 55 && m <= 72, sym + " G3~C5 안: " + nameOf(m)));
     if (i) {
       naiveSum += B.motionCost(base, prev);
       ledSum += B.motionCost(led, prevLed);
@@ -364,7 +380,8 @@ test("컴핑 보이스 리딩: 인접 코드 간 평균 성부 이동이 기본 
     prev = base; prevLed = led;
   });
   const n = seq.length - 1;
-  assert.ok(ledSum / n < naiveSum / n, "보이스 리딩 평균 이동(" + (ledSum / n).toFixed(2) + ") < 기본(" + (naiveSum / n).toFixed(2) + ")");
+  assert.ok(ledSum / n <= naiveSum / n, "보이스 리딩 평균 이동(" + (ledSum / n).toFixed(2) + ") ≤ 기본(" + (naiveSum / n).toFixed(2) + ")");
+  assert.ok(ledSum / n < 3, "보이스 리딩 평균 이동이 3반음 미만: " + (ledSum / n).toFixed(2));
   /* 도미넌트는 여전히 3·b7 을 갖는다 */
   const g7 = B.compMidis("G7", B.compMidis("Dm7"));
   const pcs = g7.map((m) => ((m % 12) + 12) % 12);

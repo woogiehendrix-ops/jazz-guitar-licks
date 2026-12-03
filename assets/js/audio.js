@@ -45,14 +45,18 @@
     osc1.frequency.value = freq;
     var osc2 = c.createOscillator();
     osc2.type = 'sine';
-    osc2.frequency.value = freq * 2.005;
+    /* 2배음은 정확히 2.000 — 예전 2.005(약 8센트)는 배음이 어긋나
+     * "맞춤이 안 된 두 대의 기타"처럼 느린 맥놀이를 만들어 불협하게 들렸다. */
+    osc2.frequency.value = freq * 2;
     var g2 = c.createGain();
     g2.gain.value = 0.22;
     var osc3 = c.createOscillator();
     osc3.type = 'sawtooth';
-    osc3.frequency.value = freq * 0.998;
+    /* 기음도 정확히 1.000 — 예전 0.998 은 기음과 3센트 어긋나
+     * 모든 배음이 함께 떨려 음정이 흔들리는 소리가 났다. */
+    osc3.frequency.value = freq;
     var g3 = c.createGain();
-    g3.gain.value = 0.06;
+    g3.gain.value = 0.055;
 
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.linearRampToValueAtTime(vel, t + 0.006);

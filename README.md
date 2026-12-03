@@ -1,6 +1,6 @@
-# 🎸 재즈 기타 스탠다드 35곡 — 코드·릭 스터디
+# 🎸 재즈 기타 스탠다드 65곡 — 코드·릭 스터디
 
-재즈 스탠다드 **35곡**의 코드 진행을 교재로,
+재즈 스탠다드 **65곡**의 코드 진행을 교재로,
 **화성 분석 · 재즈 기타 보이싱 · 릭 40종 연습 · 지판으로 만드는 릭 악보**를 한 화면에서 하는 웹 애플리케이션입니다.
 
 - **XAMPP 버전** (PHP 8 + MySQL/MariaDB + Apache): `index.php`, `api/*.php`, `sql/*.sql`
@@ -18,7 +18,7 @@
 
 ---
 
-## 1. 수록 곡 (35곡)
+## 1. 수록 곡 (65곡)
 
 | # | 곡 | 키 | 마디 | 형식 |
 | --- | --- | --- | --- | --- |
@@ -58,7 +58,42 @@
 | 34 | Just Friends | G Major | 32 | ABAC |
 | 35 | My Funny Valentine | C Minor | 32 | AABA |
 
-각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다. (35곡 · 988마디)
+### 2026-12 추가 30곡 (36~65번)
+
+| # | 곡 | 키 | 마디 | 형식 |
+| --- | --- | --- | --- | --- |
+| 36 | Four | Eb Major | 32 | 32마디 A–B–A–C |
+| 37 | Donna Lee | Ab Major | 32 | 32마디 A–B |
+| 38 | Ornithology | G Major | 32 | 32마디 A–B–A–C |
+| 39 | Anthropology | Bb Major | 32 | 32마디 A–A–B–A |
+| 40 | How High the Moon | G Major | 32 | 32마디 A–B–A–C |
+| 41 | Tune Up | D Major | 32 | 32마디 A(16)×2 |
+| 42 | Doxy | Bb Major | 16 | 16마디 |
+| 43 | Joy Spring | F Major | 32 | 32마디 A–B–C–A |
+| 44 | Along Came Betty | Ab Major | 32 | 32마디 A–B–C |
+| 45 | Blues for Alice | F Major | 12 | 12마디 블루스 |
+| 46 | Au Privave | F Major | 12 | 12마디 블루스 |
+| 47 | Straight, No Chaser | Bb Major | 12 | 12마디 블루스 |
+| 48 | Mr. P.C. | C Minor | 12 | 12마디 단조 블루스 |
+| 49 | Equinox | C# Minor | 12 | 12마디 단조 블루스 |
+| 50 | Birk's Works | F Minor | 12 | 12마디 단조 블루스 |
+| 51 | Body and Soul | Db Major | 32 | 32마디 A–A–B–A |
+| 52 | 'Round Midnight | Eb Minor | 41 | 32마디 (인트로 8 + A–B–A + 코다) |
+| 53 | In a Sentimental Mood | D Minor | 32 | 32마디 A–A–B–A |
+| 54 | Yesterdays | D Minor | 16 | 16마디 |
+| 55 | Softly, as in a Morning Sunrise | C Minor | 32 | 32마디 A–A–B–A |
+| 56 | Song for My Father | F Minor | 24 | 24마디 A–B–A |
+| 57 | Nica's Dream | Bb Minor | 32 | 32마디 A–B |
+| 58 | Footprints | C Minor | 24 | 24마디 (3/4) |
+| 59 | Maiden Voyage | D Major | 32 | 32마디 A–B–A–B |
+| 60 | Cantaloupe Island | F Minor | 16 | 16마디 |
+| 61 | Corcovado | C Major | 32 | 32마디 A–B–A–C |
+| 62 | Desafinado | F Major | 64 | 64마디 A–A–B–A |
+| 63 | Chega de Saudade | D Minor | 76 | 76마디 (인트로 8 + A–B–C–D) |
+| 64 | One Note Samba | Bb Major | 40 | 40마디 A–B–A |
+| 65 | Triste | A Major | 32 | 32마디 A–B |
+
+각 곡은 **섹션 · 마디별 코드 · 키센터 · 로마숫자 · 스케일 · 가이드톤 · 코드톤 · 어울리는 릭**을 모두 갖고 있습니다. (65곡 · 1857마디)
 
 ---
 
@@ -154,7 +189,7 @@ host: localhost   user: root   password: ''   db: jazz_guitar_db   charset: utf8
 | 곡이 1개만 보임 | `sql/seed_standards.sql` 을 아직 가져오지 않음 |
 | `Unknown database 'jazz_guitar_db'` | `sql/schema.sql` 을 먼저 가져오기 |
 | `could not find driver` | `php.ini` 에서 `extension=pdo_mysql` 주석 해제 후 Apache 재시작 |
-| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 35곡 연습이 가능합니다. |
+| DB 없이 화면만 보고 싶다 | 그래도 화면은 열립니다. 내장 JSON 데이터로 65곡 연습이 가능합니다. |
 
 ---
 
@@ -179,7 +214,7 @@ jazz-guitar-apm/
 │   ├── seed_licks_v2.sql   # 릭 19~40 + 마디 연결만 추가 (기존 DB 업그레이드용)
 │   └── seed_standards.sql  # 추가 14곡 (자동 생성)
 ├── data/
-│   ├── standards.json      # 35곡 전체 988마디 (섹션/마디/코드/분석/릭 매핑)
+│   ├── standards.json      # 65곡 전체 1857마디 (섹션/마디/코드/분석/릭 매핑)
 │   ├── attya.json          # 1번 곡 원본
 │   ├── licks.json          # 릭 40개
 │   └── voicings.json       # 보이싱 라이브러리
@@ -194,7 +229,7 @@ jazz-guitar-apm/
 ├── docs/                   # GitHub Pages 정적 버전 (빌드 산출물)
 ├── tests/
 │   ├── theory_test.php     # 화성 엔진 점검
-│   ├── standards_test.py   # 35곡·40릭 데이터 검증
+│   ├── standards_test.py   # 65곡·40릭 데이터 검증
 │   ├── transpose_test.js   # 키 이조 일관성 (jsdom)
 │   ├── backing_test.js     # 백킹 트랙·CAGED 지판 (jsdom)
 │   ├── tuner_test.js       # 크로매틱 튜너 피치 검출 (jsdom)
@@ -297,7 +332,7 @@ node tests/transpose_test.js
 node tests/backing_test.js
 node tests/tuner_test.js
 
-# 35곡·40릭 데이터 검증
+# 65곡·40릭 데이터 검증
 python3 tests/standards_test.py
 
 # 14곡 데이터/SQL 재생성  (data/standards.json, sql/seed_standards.sql)
