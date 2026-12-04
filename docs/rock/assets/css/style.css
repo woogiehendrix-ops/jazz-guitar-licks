@@ -976,3 +976,13 @@ input[type="range"]::-moz-range-thumb {
   .side { order: 5; }
   .tracks { order: 6; }
 }
+
+/* v20 — .mid 가져오기 창은 트랙 매핑 표가 들어가도록 넓게 */
+#modal-add .modal-card { width: min(920px, 100%); }
+.map-table th, .map-table td { padding: 5px 5px; }
+.map-table select { max-width: 118px; }
+.map-table th:nth-child(3), .map-table td:nth-child(3) { max-width: 86px; }
+@media (max-width: 720px) {
+  #modal-add .modal-card { width: 100%; }
+  .map-table th:nth-child(3), .map-table td:nth-child(3) { display: none; }
+}

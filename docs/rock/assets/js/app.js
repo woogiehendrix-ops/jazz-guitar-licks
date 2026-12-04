@@ -302,14 +302,16 @@
 
   function guessRole(track, index) {
     var name = (track.name || "").toLowerCase();
+    var isGtrProg = track.program >= 24 && track.program <= 31;
     if (track.isDrum || track.channel === 9) return "drums";
     if (/drum|perc|kit|킥|스네어/.test(name)) return "drums";
     if (/bass|베이스/.test(name)) return "bass";
     if (track.program >= 32 && track.program <= 39) return "bass";
-    if (track.lowNote < 48 && track.highNote < 70) return "bass";
+    /* 이름·악기 번호를 먼저 본다 (저음역 기타를 베이스로 오인하지 않게) */
     if (/vocal|vox|voice|보컬|melody|mel|lead vocal|harmonica/.test(name)) return "melody";
-    if (/gtr|guitar|기타|lead|solo|riff/.test(name)) return track.program >= 24 && track.program <= 31 ? "lead" : "guitar";
-    if (track.program >= 24 && track.program <= 31) return "rhythm";
+    if (/gtr|guitar|기타|lead|solo|riff|rhythm/.test(name)) return isGtrProg || /gtr|guitar|기타|riff|rhythm/.test(name) ? "lead" : "rhythm";
+    if (isGtrProg) return "rhythm";
+    if (track.lowNote < 48 && track.highNote < 70) return "bass";
     if (track.program >= 0 && track.program <= 7) return "keys";
     if (track.program >= 40 && track.program <= 55) return "other";
     return index === 0 ? "melody" : "other";
@@ -1207,7 +1209,7 @@
     map.innerHTML =
       "<div class='map-head'><b>트랙 매핑</b><span class='hint'>체크 해제하면 그 트랙은 제외됩니다 · TAB/지판에 표시할 트랙을 하나 고르세요</span></div>" +
       "<div class='map-scroll'><table class='map-table'><thead><tr>" +
-      "<th>포함</th><th>트랙 이름</th><th>악기</th><th>노트</th><th>역할</th><th>음색 변경</th><th>TAB</th>" +
+      "<th>포함</th><th>트랙 이름</th><th>악기</th><th>노트</th><th>역할</th><th>음색</th><th>TAB</th>" +
       "</tr></thead><tbody>" + rows + "</tbody></table></div>";
     map.querySelectorAll("[data-map-tab]").forEach(function (r) {
       r.addEventListener("change", function () {
