@@ -67,6 +67,11 @@ function fakeAudio(window) {
     createOscillator() { return new Node(this); }
     createBuffer(ch, len) { return { getChannelData: () => new Float32Array(len) }; }
     createBufferSource() { return new Node(this); }
+    createWaveShaper() { return new Node(this); }
+    createConvolver() { return new Node(this); }
+    createDynamicsCompressor() { return new Node(this); }
+    createAnalyser() { return new Node(this); }
+    decodeAudioData(buf, ok) { if (ok) ok({ duration: 1 }); }
   }
   window.AudioContext = FakeCtx;
   window.webkitAudioContext = FakeCtx;

@@ -1,0 +1,329 @@
+{
+ "version": 20,
+ "songs": [
+  {
+   "slug": "all-along-the-watchtower",
+   "file": "all-along-the-watchtower.mid",
+   "title": "All Along the Watchtower",
+   "artist": "Jimi Hendrix",
+   "key": "C#m",
+   "tuning": "standard",
+   "tempo": 116,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 115,
+   "lengthSec": 238,
+   "tracks": 8,
+   "tabTrack": "Jimi Hendrix",
+   "note": "원곡 MIDI · 8트랙 · 115마디"
+  },
+  {
+   "slug": "bark-at-the-moon",
+   "file": "bark-at-the-moon.mid",
+   "title": "Bark at the Moon",
+   "artist": "Ozzy Osbourne",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 146,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 105,
+   "lengthSec": 173,
+   "tracks": 7,
+   "tabTrack": "Staff-3",
+   "note": "원곡 MIDI · 7트랙 · 105마디"
+  },
+  {
+   "slug": "comfortably-numb",
+   "file": "comfortably-numb.mid",
+   "title": "Comfortably Numb",
+   "artist": "Pink Floyd",
+   "key": "Bm",
+   "tuning": "standard",
+   "tempo": 126,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 202,
+   "lengthSec": 385,
+   "tracks": 12,
+   "tabTrack": "Lead Guitar",
+   "note": "원곡 MIDI · 12트랙 · 202마디"
+  },
+  {
+   "slug": "crazy-train",
+   "file": "crazy-train.mid",
+   "title": "Crazy Train",
+   "artist": "Ozzy Osbourne",
+   "key": "F#m",
+   "tuning": "standard",
+   "tempo": 67,
+   "meter": [
+    4,
+    8
+   ],
+   "bars": 173,
+   "lengthSec": 303,
+   "tracks": 6,
+   "tabTrack": "Distortion Guitar ch5",
+   "note": "원곡 MIDI · 6트랙 · 173마디"
+  },
+  {
+   "slug": "dont-cry",
+   "file": "dont-cry.mid",
+   "title": "Don't Cry",
+   "artist": "Guns N' Roses",
+   "key": "Am",
+   "tuning": "standard",
+   "tempo": 62,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 74,
+   "lengthSec": 283,
+   "tracks": 9,
+   "tabTrack": "Gtr. I | Guns n' Roses",
+   "note": "원곡 MIDI · 9트랙 · 74마디"
+  },
+  {
+   "slug": "hey-joe",
+   "file": "hey-joe.mid",
+   "title": "Hey Joe",
+   "artist": "Jimi Hendrix",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 86,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 76,
+   "lengthSec": 223,
+   "tracks": 10,
+   "tabTrack": "CLEAN GTR",
+   "note": "원곡 MIDI · 10트랙 · 76마디"
+  },
+  {
+   "slug": "highway-star",
+   "file": "highway-star.mid",
+   "title": "Highway Star",
+   "artist": "Deep Purple",
+   "key": "Am",
+   "tuning": "standard",
+   "tempo": 190,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 310,
+   "lengthSec": 392,
+   "tracks": 9,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 9트랙 · 310마디"
+  },
+  {
+   "slug": "knockin-on-heavens-door",
+   "file": "knockin-on-heavens-door.mid",
+   "title": "Knockin' on Heaven's Door",
+   "artist": "Bob Dylan",
+   "key": "G",
+   "tuning": "standard",
+   "tempo": 128,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 185,
+   "lengthSec": 347,
+   "tracks": 10,
+   "tabTrack": "tk3",
+   "note": "원곡 MIDI · 10트랙 · 185마디"
+  },
+  {
+   "slug": "layla",
+   "file": "layla.mid",
+   "title": "Layla",
+   "artist": "Derek and the Dominos",
+   "key": "Dm",
+   "tuning": "standard",
+   "tempo": 115,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 144,
+   "lengthSec": 302,
+   "tracks": 9,
+   "tabTrack": "LAYLA ch6",
+   "note": "원곡 MIDI · 9트랙 · 144마디"
+  },
+  {
+   "slug": "november-rain",
+   "file": "november-rain.mid",
+   "title": "November Rain",
+   "artist": "Guns N' Roses",
+   "key": "Bm",
+   "tuning": "standard",
+   "tempo": 80,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 171,
+   "lengthSec": 488,
+   "tracks": 7,
+   "tabTrack": "-Slash -Lead and rythem-",
+   "note": "원곡 MIDI · 7트랙 · 171마디"
+  },
+  {
+   "slug": "panama",
+   "file": "panama.mid",
+   "title": "Panama",
+   "artist": "Van Halen",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 142,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 126,
+   "lengthSec": 213,
+   "tracks": 7,
+   "tabTrack": "Distortion Guitar ch2",
+   "note": "원곡 MIDI · 7트랙 · 126마디"
+  },
+  {
+   "slug": "paradise-city",
+   "file": "paradise-city.mid",
+   "title": "Paradise City",
+   "artist": "Guns N' Roses",
+   "key": "G",
+   "tuning": "standard",
+   "tempo": 98,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 160,
+   "lengthSec": 374,
+   "tracks": 8,
+   "tabTrack": "PARADISE ch1",
+   "note": "원곡 MIDI · 8트랙 · 160마디"
+  },
+  {
+   "slug": "purple-haze",
+   "file": "purple-haze.mid",
+   "title": "Purple Haze",
+   "artist": "Jimi Hendrix",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 112,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 76,
+   "lengthSec": 163,
+   "tracks": 6,
+   "tabTrack": "Distortion Guitar1",
+   "note": "원곡 MIDI · 6트랙 · 76마디"
+  },
+  {
+   "slug": "smoke-on-the-water",
+   "file": "smoke-on-the-water.mid",
+   "title": "Smoke on the Water",
+   "artist": "Deep Purple",
+   "key": "Gm",
+   "tuning": "standard",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 165,
+   "lengthSec": 330,
+   "tracks": 23,
+   "tabTrack": "Electric Guitar (muted) ch4",
+   "note": "원곡 MIDI · 23트랙 · 165마디"
+  },
+  {
+   "slug": "stairway-to-heaven",
+   "file": "stairway-to-heaven.mid",
+   "title": "Stairway to Heaven",
+   "artist": "Led Zeppelin",
+   "key": "Am",
+   "tuning": "standard",
+   "tempo": 86,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 167,
+   "lengthSec": 454,
+   "tracks": 14,
+   "tabTrack": "acoustic guitar",
+   "note": "원곡 MIDI · 14트랙 · 167마디"
+  },
+  {
+   "slug": "sweet-child-o-mine",
+   "file": "sweet-child-o-mine.mid",
+   "title": "Sweet Child O' Mine",
+   "artist": "Guns N' Roses",
+   "key": "Db",
+   "tuning": "standard",
+   "tempo": 128,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 186,
+   "lengthSec": 349,
+   "tracks": 15,
+   "tabTrack": "Lead Guitar",
+   "note": "원곡 MIDI · 15트랙 · 186마디"
+  },
+  {
+   "slug": "voodoo-child-slight-return",
+   "file": "voodoo-child-slight-return.mid",
+   "title": "Voodoo Child (Slight Return)",
+   "artist": "Jimi Hendrix",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 86,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 46,
+   "lengthSec": 128,
+   "tracks": 13,
+   "tabTrack": "GtrChds5",
+   "note": "원곡 MIDI · 13트랙 · 46마디"
+  },
+  {
+   "slug": "whole-lotta-love",
+   "file": "whole-lotta-love.mid",
+   "title": "Whole Lotta Love",
+   "artist": "Led Zeppelin",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 87,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 88,
+   "lengthSec": 243,
+   "tracks": 7,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 7트랙 · 88마디"
+  }
+ ]
+}

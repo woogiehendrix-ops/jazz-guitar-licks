@@ -940,3 +940,39 @@ input[type="range"]::-moz-range-thumb {
 .tuner-ref.on { border-color: var(--amber); background: rgba(255, 138, 43, .1); }
 .tuner-ref.on b { color: var(--amber-2); }
 .tuner-help { font-size: 11px; color: var(--dim); margin: 2px 0 0; line-height: 1.5; text-align: center; }
+
+/* ==========================================================================
+   v20 — 멀티트랙 믹서 카드 · .mid 트랙 매핑 표 · 트랙 선택 콤보
+   ========================================================================== */
+.mixer-card { margin-bottom: 16px; }
+.mini-select {
+  height: 28px; max-width: 190px; font-size: 11px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+  padding: 0 6px;
+}
+.midi-map { margin-top: 12px; }
+.map-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.map-scroll { max-height: 42vh; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.map-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.map-table th, .map-table td { padding: 5px 6px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: middle; }
+.map-table th { position: sticky; top: 0; background: var(--panel-2); color: var(--muted); font-weight: 600; font-size: 11px; white-space: nowrap; }
+.map-table td.mname { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-table select { max-width: 130px; height: 26px; font-size: 11px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.map-table input[type="radio"], .map-table input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--amber); }
+.map-table tr:has(input[type="checkbox"]:not(:checked)) { opacity: .45; }
+.count-in-badge { display: block; text-align: center; font-size: 34px; font-weight: 800; color: var(--amber); letter-spacing: 2px; margin-top: 4px; }
+.count-in-badge[hidden] { display: none; }
+@media (max-width: 520px) {
+  .mini-select { max-width: 120px; }
+  .map-table th:nth-child(3), .map-table td:nth-child(3) { display: none; }
+}
+
+/* v20 모바일 카드 순서 (display:contents 로 펼쳐진 flex 아이템) */
+@media (max-width: 1040px) {
+  .player { order: 1; }
+  .tab-card { order: 2; }
+  .live-card { order: 3; }
+  .mixer-card { order: 4; }
+  .side { order: 5; }
+  .tracks { order: 6; }
+}

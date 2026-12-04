@@ -1060,23 +1060,58 @@
     track(osc); track(osc2); track(lfo);
   }
 
+  /* 실제 악기(GM 사운드폰트) 로 — 없으면 아래 내장 신스로 폴백 */
+  function instr() {
+    return (typeof window !== "undefined" && window.RGM && window.RGM.Instruments) || null;
+  }
+  var DRUM_NOTE = { kick: 36, snare: 38, hat: 42, ride: 51, rim: 37, crash: 49, tom: 45 };
+  var BACKING_PROGRAMS = { comp: 0, bass: 32, melody: 27 };
+
+  function vel127(v) {
+    var x = typeof v === "number" ? v : 0.8;
+    if (x > 1) return Math.max(1, Math.min(127, Math.round(x)));
+    return Math.max(1, Math.min(127, Math.round(x * 127)));
+  }
+
   function playEvent(ev, when) {
     if (!state.gains) return;
+    var I = instr();
     if (ev.type === "drum") {
       if (!state.mix.drums) return;
       var dest = state.gains.drums;
+      if (I) {
+        I.play({
+          isDrum: true, midi: DRUM_NOTE[ev.kind] || 42, when: when, dur: ev.dur || 0.2,
+          vel: vel127(ev.accent ? Math.max(0.9, ev.vel || 0.9) : (ev.vel || 0.7)), dest: dest
+        });
+        return;
+      }
       if (ev.kind === "ride") vRide(when, ev.accent, ev.dur, dest, ev.vel);
       else if (ev.kind === "hat") vHat(when, ev.accent, ev.dur, dest, ev.vel);
       else if (ev.kind === "kick") vKick(when, dest, ev.vel);
       else if (ev.kind === "rim") vRim(when, ev.accent, dest, ev.vel);
     } else if (ev.type === "bass") {
       if (!state.mix.bass) return;
+      if (I) {
+        I.play({ program: BACKING_PROGRAMS.bass, family: "bass", midi: ev.midi, when: when, dur: ev.dur, vel: vel127(ev.vel), dest: state.gains.bass });
+        return;
+      }
       vBass(ev.midi, when, ev.dur, state.gains.bass, ev.vel);
     } else if (ev.type === "comp") {
       if (!state.mix.comp) return;
+      if (I) {
+        ev.midis.forEach(function (m, i) {
+          I.play({ program: BACKING_PROGRAMS.comp, family: "piano", midi: m, when: when + i * 0.006, dur: ev.dur, vel: vel127(ev.vel), dest: state.gains.comp });
+        });
+        return;
+      }
       vComp(ev.midis, when, ev.dur, state.gains.comp, ev.vel);
     } else if (ev.type === "melody") {
       if (!state.mix.melody) return;
+      if (I) {
+        I.play({ program: BACKING_PROGRAMS.melody, family: "guitar", midi: ev.midi, when: when, dur: ev.dur, vel: vel127(ev.vel), dest: state.gains.melody });
+        return;
+      }
       vMelody(ev.midi, when, ev.dur, state.gains.melody, ev.vel);
     }
   }
@@ -1157,6 +1192,10 @@
     state.onLoop = opts.onLoop || null;
     buildGains();
     applyMix();
+    var I = instr();
+    if (I && I.preparePrograms) {
+      try { I.preparePrograms([BACKING_PROGRAMS.comp, BACKING_PROGRAMS.bass, BACKING_PROGRAMS.melody]); } catch (e) { /* noop */ }
+    }
     state.ctx = c;
     state.chunk = 0;
     state.cursor = 0;

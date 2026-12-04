@@ -32,7 +32,11 @@ def main():
 
     shutil.copy2(os.path.join(BASE, "assets", "css", "style.css"),
                  os.path.join(DOCS, "assets", "css", "style.css"))
-    for name in ["theory.js", "fretboard.js", "audio.js", "melody-data.js", "melody.js", "backing.js", "tuner.js", "app.js"]:
+    shutil.copy2(os.path.join(BASE, "assets", "css", "studio.css"),
+                 os.path.join(DOCS, "assets", "css", "studio.css"))
+    for name in ["midi.js", "soundfont.js", "instruments.js", "engine.js", "studio.js", "chord-detect.js",
+                 "theory.js", "fretboard.js", "audio.js", "melody-data.js", "melody.js", "backing.js",
+                 "jazz-midi.js", "tuner.js", "app.js"]:
         shutil.copy2(os.path.join(BASE, "assets", "js", name),
                      os.path.join(DOCS, "assets", "js", name))
 
@@ -74,6 +78,7 @@ def main():
 <meta property="og:title" content="재즈 기타 스탠다드 65곡 — 코드·릭 스터디">
 <meta property="og:description" content="65곡 화성 분석 · 코드 보이싱 · 릭 40종 · 릭 악보 에디터 · 코드 진행 분석">
 <link rel="stylesheet" href="assets/css/style.css?v=__ASSET_VER__">
+<link rel="stylesheet" href="assets/css/studio.css?v=__ASSET_VER__">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };

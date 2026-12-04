@@ -9,7 +9,8 @@
 <meta property="og:title" content="RGM Player — 락 기타 MIDI · 6줄 TAB">
 <meta property="og:description" content="November Rain · Sweet Child O' Mine · Crazy Train · Stairway to Heaven · Smoke on the Water · Gravity 등 62곡 — MIDI 반주 + 6줄 TAB 연습 플레이어">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="assets/css/style.css?v=1796333722">
+<link rel="stylesheet" href="assets/css/style.css?v=1796363268">
+<link rel="stylesheet" href="assets/css/studio.css?v=1796363268">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
 window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
@@ -61,89 +62,24 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
           <div class="meta" id="song-meta"></div>
         </div>
 
-        <div class="transpose-row" id="transpose-row"></div>
-
-        <div class="scrub">
-          <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="재생 위치">
-          <div class="scrub-labels">
-            <span id="pos-text">1마디 1박</span>
-            <span id="time-text">0:00 / 0:00</span>
-          </div>
-        </div>
-
-        <div class="transport">
-          <button class="tbtn" id="btn-stop" type="button" title="정지">■</button>
-          <button class="tbtn primary" id="btn-play" type="button" title="재생 (Space)">
-            <svg id="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
-          </button>
-          <button class="tbtn" id="btn-metro" type="button" title="메트로놈">◔</button>
-
-          <div class="tempo-block">
-            <div class="tempo-label"><span>템포</span><b id="tempo-pct">100%</b><em id="tempo-bpm"></em></div>
-            <input type="range" id="tempo" min="50" max="120" step="1" value="100" aria-label="템포">
-          </div>
-
-          <div class="master-block">
-            <span class="mini-label">볼륨</span>
-            <input type="range" id="master" min="0" max="100" value="80" aria-label="전체 볼륨">
-          </div>
-
-          <label class="melody-block" title="리드 기타 멜로디 켜기/끄기">
-            <span class="mini-label">멜로디</span>
-            <select id="melody-toggle" aria-label="기타 멜로디 켜기/끄기">
-              <option value="on" selected>켜기</option>
-              <option value="off">끄기</option>
-            </select>
-          </label>
-        </div>
-
-        <div class="loop-row">
-          <label class="switch">
-            <input type="checkbox" id="loop-on">
-            <span>구간 반복</span>
-          </label>
-          <div class="loop-range">
-            <input type="number" id="loop-start" min="1" value="1" aria-label="반복 시작 마디">
-            <span>마디</span>
-            <span class="dash">~</span>
-            <input type="number" id="loop-end" min="1" value="1" aria-label="반복 끝 마디">
-            <span>마디</span>
-            <button class="btn tiny" id="btn-loop-all" type="button">전체</button>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="count-in">
-            <span>카운트인 (1마디)</span>
-          </label>
-        </div>
-
-        <div class="speed-row" id="speed-row">
-          <label class="switch st-switch">
-            <input type="checkbox" id="speed-trainer">
-            <span>Speed Trainer <b>+5%</b></span>
-          </label>
-          <span class="st-read" id="st-read">루프 0회 · 시작 100%</span>
-          <label class="st-target">목표 <input type="number" id="st-target" min="50" max="120" step="5" value="100">%</label>
-        </div>
+        <div id="transport" aria-label="재생 컨트롤"></div>
+        <div id="timeline" class="tl" aria-label="곡 타임라인"></div>
         <span class="count-in-badge" id="count-in-badge" hidden></span>
       </div>
 
-      <div class="card live-card" id="live-card">
+      <div class="card mixer-card">
         <div class="tab-head">
           <div class="tab-title">
-            <h3>실시간 지판</h3>
-            <span class="tab-tuning" id="live-note">—</span>
+            <h3>멀티트랙 믹서</h3>
+            <span class="tab-tuning" id="mix-count">—</span>
           </div>
           <div class="tab-tools">
-            <label class="chip"><input type="radio" name="live-track" value="lead" checked><span>Lead</span></label>
-            <label class="chip"><input type="radio" name="live-track" value="rhythm"><span>Rhythm</span></label>
-            <label class="chip"><input type="radio" name="live-track" value="melody"><span>Melody</span></label>
+            <label class="chip" title="리얼 GM 음원 / 내장 신스 전환">
+              <input type="checkbox" id="sf-toggle" checked><span>리얼 음원</span>
+            </label>
           </div>
         </div>
-        <div class="live-scroll" id="live-scroll" aria-label="실시간 지판">
-          <div class="live-fret" id="live-fret"></div>
-        </div>
-        <div class="tab-legend"><span class="dot lead"></span> 지금 울리는 음 <span class="hint">재생하면 줄·프렛 위치에 불이 들어옵니다 · 키 이조와 함께 움직입니다</span></div>
+        <div id="mixer" aria-label="트랙 믹서"></div>
       </div>
 
       <div class="card tab-card">
@@ -153,29 +89,42 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
             <span class="tab-tuning" id="tab-tuning">Standard</span>
           </div>
           <div class="tab-tools">
-            <label class="chip"><input type="checkbox" id="show-lead" checked><span>Lead</span></label>
-            <label class="chip"><input type="checkbox" id="show-rhythm" checked><span>Rhythm</span></label>
+            <select id="tab-track" class="mini-select" aria-label="TAB에 표시할 트랙"></select>
             <label class="chip"><input type="checkbox" id="autoscroll" checked><span>자동 스크롤</span></label>
             <button class="btn tiny" id="btn-export" type="button">↓ .mid</button>
           </div>
         </div>
         <div class="tab-scroll" id="tab" tabindex="0" aria-label="기타 TAB 악보"></div>
         <div class="tab-legend">
-          <span class="dot lead"></span> Lead/Riff
-          <span class="dot rhythm"></span> Rhythm
-          <span class="hint">마디를 누르면 그 위치로 이동합니다 · 숫자는 프렛</span>
+          <span class="dot lead"></span> 선택한 트랙
+          <span class="hint">마디를 누르면 그 위치로 이동합니다 · 숫자는 프렛 · 재생 위치를 따라 자동 스크롤</span>
         </div>
+      </div>
+
+      <div class="card live-card" id="live-card">
+        <div class="tab-head">
+          <div class="tab-title">
+            <h3>실시간 지판</h3>
+            <span class="tab-tuning" id="live-note">—</span>
+          </div>
+          <div class="tab-tools">
+            <select id="live-track" class="mini-select" aria-label="지판에 표시할 트랙"></select>
+          </div>
+        </div>
+        <div class="live-scroll" id="live-scroll" aria-label="실시간 지판">
+          <div class="live-fret" id="live-fret"></div>
+        </div>
+        <div class="tab-legend"><span class="dot lead"></span> 지금 울리는 음 <span class="hint">재생하면 줄·프렛 위치에 불이 들어옵니다 · 키 이조와 함께 움직입니다</span></div>
       </div>
     </section>
 
     <aside class="col-side">
-      <div class="card tracks" id="tracks" aria-label="트랙 믹서"></div>
       <div class="card side" id="side-info"></div>
     </aside>
   </main>
 
   <footer class="foot">
-    <span>RGM Player · Web Audio + SMF(.mid) + 6줄 TAB</span>
+    <span>RGM Player · Web Audio + GM Soundfont + SMF(.mid) + 6줄 TAB</span>
     <span class="foot-links">
       <a href="#" id="link-about">크레딧·출처</a>
     </span>
@@ -194,74 +143,65 @@ window.RGM_CONFIG = { mode: 'static', apiBase: 'api/', jazzUrl: '../' };
       <button class="mtab" data-pane="pane-manual" type="button">② 코드·리프 입력</button>
     </div>
 
-    <section class="pane" id="pane-midi">
-      <label class="drop" id="drop" for="file-midi">
-        <strong>.mid / .midi 파일 올리기</strong>
-        <span>파일을 여기로 끌어다 놓거나 눌러서 선택하세요</span>
-        <span class="drop-note">트랙 이름·악기 번호를 보고 Lead · Rhythm · Bass · Drums 로 자동 분리합니다</span>
-      </label>
+    <div class="modal-body" id="pane-midi">
+      <p class="hint">Standard MIDI File(.mid)을 고르면 모든 트랙을 찾아 보여줍니다. 트랙별 역할·악기를 확인하고 등록하세요.
+        Format 0, 여러 채널이 섞인 트랙, 곡 중간 템포·박자 변화, 러닝 스테이터스도 지원합니다.</p>
+      <div class="drop" id="drop" role="button" tabindex="0">여기로 .mid 파일을 끌어다 놓거나 눌러서 선택</div>
       <input type="file" id="file-midi" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
-      <div class="preview" id="midi-preview" hidden></div>
-      <div class="pane-actions">
-        <button class="btn amber" id="save-midi" type="button" disabled>곡으로 저장</button>
+      <div class="midi-preview" id="midi-preview" hidden></div>
+      <div class="midi-map" id="midi-map" hidden></div>
+      <div class="modal-actions">
+        <button class="btn amber" id="save-midi" type="button" disabled>이대로 등록</button>
       </div>
-    </section>
+    </div>
 
-    <section class="pane" id="pane-manual" hidden>
+    <div class="modal-body" id="pane-manual" hidden>
+      <p class="hint">코드 진행만 넣어도 리듬·베이스·드럼 반주가 만들어집니다. 6줄 TAB을 붙여넣으면 리드 트랙에 들어갑니다.</p>
       <div class="form-grid">
-        <label>제목 <input type="text" id="f-title" placeholder="예: Sunshine of Your Love"></label>
-        <label>아티스트 <input type="text" id="f-artist" placeholder="예: Cream"></label>
+        <label>곡 제목 <input type="text" id="f-title" placeholder="예: Sweet Child O' Mine"></label>
+        <label>아티스트 <input type="text" id="f-artist" placeholder="예: Guns N' Roses"></label>
         <label>키 <input type="text" id="f-key" placeholder="예: D"></label>
         <label>BPM <input type="number" id="f-tempo" value="100" min="30" max="240"></label>
         <label>튜닝
           <select id="f-tuning">
             <option value="standard">Standard (E A D G B e)</option>
-            <option value="Eb">Eb Standard (반음 낮춤)</option>
-            <option value="DropD">Drop D (D A D G B e)</option>
+            <option value="Eb">Eb Standard</option>
+            <option value="DropD">Drop D</option>
           </select>
         </label>
       </div>
-      <label class="wide">코드 진행 <span class="hint">한 줄에 마디를 | 로 구분, 한 마디에 두 코드는 띄어쓰기</span>
-        <textarea id="f-chords" rows="5" placeholder="Em | G | Am | Em&#10;Bm Bb | Am C | G F | C D"></textarea>
-      </label>
-      <label class="wide">6줄 TAB <span class="hint">선택 · 6줄을 그대로 붙여넣으면 Lead 트랙이 됩니다</span>
-        <textarea id="f-tab" rows="7" class="mono" placeholder="e|--------------15----14-----|&#10;B|-----15--------------------|&#10;G|--------14--12----14----14-|&#10;D|--12-----------------------|&#10;A|---------------------------|&#10;E|---------------------------|"></textarea>
-      </label>
-      <div class="pane-actions">
-        <button class="btn amber" id="save-manual" type="button">곡으로 저장</button>
+      <label class="full">코드 진행 <textarea id="f-chords" rows="4" placeholder="Em | G | Am | Em&#10;Bm | Bb | Am | G"></textarea></label>
+      <label class="full">6줄 TAB (선택) <textarea id="f-tab" rows="6" placeholder="e|----------------|&#10;B|----------------|"></textarea></label>
+      <div class="modal-actions">
+        <button class="btn amber" id="save-manual" type="button">등록</button>
       </div>
-    </section>
+    </div>
   </div>
 </div>
 
-<!-- 도움말 / 크레딧 -->
+<!-- 도움말 -->
 <div class="modal" id="modal-info" hidden>
-  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="info-title">
     <header class="modal-head">
-      <h3 id="info-title">사용법 · 크레딧</h3>
+      <h3 id="info-title">도움말</h3>
       <button class="x" data-close="modal-info" type="button" aria-label="닫기">×</button>
     </header>
-    <div class="info-body" id="info-body"></div>
+    <div class="modal-body" id="info-body"></div>
   </div>
 </div>
 
 <div class="toast" id="toast" hidden></div>
 
-<script>
-/* 앱 전환: 서버(XAMPP)가 알려준 재즈 앱 경로로 링크를 맞춘다 (정적판은 ../ 그대로) */
-(function () {
-  var cfg = window.RGM_CONFIG || {};
-  var el = document.getElementById('mode-jazz');
-  if (el && cfg.jazzUrl) el.setAttribute('href', cfg.jazzUrl);
-})();
-</script>
-
-<script src="assets/js/tab.js?v=1796333722"></script>
-<script src="assets/js/midi.js?v=1796333722"></script>
-<script src="assets/js/songs.js?v=1796333722"></script>
-<script src="assets/js/melody.js?v=1796333722"></script>
-<script src="assets/js/audio.js?v=1796333722"></script>
-<script src="assets/js/tuner.js?v=1796333722"></script>
-<script src="assets/js/app.js?v=1796333722"></script>
+<script src="assets/js/tab.js?v=1796363268"></script>
+<script src="assets/js/midi.js?v=1796363268"></script>
+<script src="assets/js/soundfont.js?v=1796363268"></script>
+<script src="assets/js/instruments.js?v=1796363268"></script>
+<script src="assets/js/engine.js?v=1796363268"></script>
+<script src="assets/js/studio.js?v=1796363268"></script>
+<script src="assets/js/chord-detect.js?v=1796363268"></script>
+<script src="assets/js/songs.js?v=1796363268"></script>
+<script src="assets/js/melody.js?v=1796363268"></script>
+<script src="assets/js/tuner.js?v=1796363268"></script>
+<script src="assets/js/app.js?v=1796363268"></script>
 </body>
 </html>
