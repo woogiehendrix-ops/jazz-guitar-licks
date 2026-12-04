@@ -286,6 +286,11 @@
     var ctx = this.ensure();
     if (ctx.state === "suspended") ctx.resume();
     if (this.playing) return;
+    /* 실제 재생을 누른 뒤에야 리얼 음원을 받는다 (모바일 데이터 절약) */
+    if (!this._prepared && this._soundfontState.state === "idle") {
+      this._prepared = true;
+      this.prepare();
+    }
     var len = this.length();
     if (!len) return;
     this._rebuildGains();

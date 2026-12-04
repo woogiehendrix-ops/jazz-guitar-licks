@@ -142,7 +142,7 @@
       onMix: function () { /* 재생 중 즉시 반영 */ }
     });
     p.on("soundfont", function (s) { if (mid.transport) mid.transport.setSoundfont(s); });
-    if (mid.transport) mid.transport.setSoundfont({ state: "loading" });
+    if (mid.transport) mid.transport.setSoundfont({ state: "idle" });
   }
 
   function el(tag, cls, html) {

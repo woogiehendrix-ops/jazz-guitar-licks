@@ -333,6 +333,12 @@
     function setSoundfont(s) {
       state.soundfont = s;
       if (!el.sf) return;
+      if (s && s.state === "idle") {
+        el.sf.textContent = "🎹 리얼 음원 (재생 시 준비)";
+        el.sf.className = "sf-pill";
+        if (el.sfDetail) el.sfDetail.textContent = "재생을 누르면 곡에 필요한 GM 악기 샘플을 받아옵니다";
+        return;
+      }
       if (!s || s.state === "loading") {
         el.sf.textContent = "🎹 음원 준비…";
         el.sf.className = "sf-pill loading";

@@ -239,7 +239,11 @@
       try {
         var res = await fetch(apiUrl("songs.php"), { headers: { Accept: "application/json" } });
         var json = await res.json();
-        if (json && json.ok && Array.isArray(json.songs) && json.songs.length) return json.songs.concat(mids.map(toLazy));
+        if (json && json.ok && Array.isArray(json.songs) && json.songs.length) {
+          /* DB 곡 중 원곡 MIDI 가 있는 곡은 MIDI 판으로 대체 (중복 방지) */
+          var kept = json.songs.filter(function (s) { return !midiTitles[titleKey(s.title)]; });
+          return midiSongs.concat(kept);
+        }
       } catch (e) {
         console.warn("API를 읽지 못해 내장 데이터로 시작합니다.", e);
       }
@@ -525,8 +529,8 @@
     if (window.location.hash !== "#" + song.id) {
       try { history.replaceState(null, "", "#" + song.id); } catch (e) { /* file:// */ }
     }
-    /* 리얼 음원 준비 (캐시된 악기는 즉시) */
-    p.prepare();
+    /* 리얼 음원은 [재생]을 누를 때 받기 시작한다 (모바일 데이터 절약) */
+    if (state.transport) state.transport.setSoundfont({ state: "idle" });
     setPlayIcon(false);
   }
 
