@@ -506,7 +506,10 @@
     savePrefs();
     if (!opts || opts.remember !== false) pushRecent(song.id);
 
-    var p = state.player;
+    /* 곡을 바꿀 때마다 플레이어를 새로 만든다 (이벤트 리스너가 쌓이지 않도록) */
+    var p = new Engine.Player();
+    state.player = p;
+    window.RGM.player = p;
     p.setSong(song, { prepare: false });
     p.setSpeedLive(state.prefs.tempo / 100);
     p.setMasterVolume(state.prefs.master);
