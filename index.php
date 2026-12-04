@@ -49,7 +49,7 @@ $assetVer = 0;
 foreach (['assets/css/style.css', 'assets/css/studio.css', 'assets/shell.html', 'assets/js/midi.js', 'assets/js/soundfont.js',
           'assets/js/instruments.js', 'assets/js/engine.js', 'assets/js/studio.js', 'assets/js/chord-detect.js', 'assets/js/jazz-midi.js',
           'assets/js/theory.js', 'assets/js/fretboard.js',
-          'assets/js/audio.js', 'assets/js/melody-data.js', 'assets/js/melody.js', 'assets/js/backing.js', 'assets/js/tuner.js', 'assets/js/app.js'] as $rel) {
+          'assets/js/audio.js', 'assets/js/backing.js', 'assets/js/tuner.js', 'assets/js/app.js'] as $rel) {
     $mtime = @filemtime(__DIR__ . '/' . $rel);
     if ($mtime && $mtime > $assetVer) {
         $assetVer = (int) $mtime;
@@ -70,6 +70,7 @@ $shell = str_replace('__ASSET_VER__', (string) $assetVer, (string) file_get_cont
 window.JGA_CONFIG = {
   mode: 'api',
   apiBase: 'api/',
+  midiBase: 'data/midi/',
   rockUrl: <?= json_encode($rockUrl) ?>,
   dbConnected: <?= $dbOk ? 'true' : 'false' ?>
 };

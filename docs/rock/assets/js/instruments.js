@@ -64,11 +64,11 @@
     if (typeof ctx.createDynamicsCompressor === "function") {
       var comp = ctx.createDynamicsCompressor();
       try {
-        comp.threshold.value = -15;
-        comp.knee.value = 22;
-        comp.ratio.value = 3.2;
-        comp.attack.value = 0.004;
-        comp.release.value = 0.18;
+        comp.threshold.value = -18;
+        comp.knee.value = 12;
+        comp.ratio.value = 6;
+        comp.attack.value = 0.003;
+        comp.release.value = 0.16;
       } catch (e) { /* 최소 구현체 */ }
       master.connect(comp);
       audio.comp = comp;

@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "songs": [
   {
    "slug": "all-along-the-watchtower",
@@ -324,6 +324,671 @@
    "tracks": 7,
    "tabTrack": "Guitar 1",
    "note": "원곡 MIDI · 7트랙 · 88마디"
+  },
+  {
+   "slug": "little-wing",
+   "file": "little-wing.mid",
+   "title": "Little Wing",
+   "artist": "Jimi Hendrix",
+   "key": "Ebm",
+   "tuning": "Eb",
+   "tempo": 71,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 49,
+   "lengthSec": 164,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 49마디",
+   "source": "https://bitmidi.com/uploads/56048.mid"
+  },
+  {
+   "slug": "daddy-brother-lover-little-boy",
+   "file": "daddy-brother-lover-little-boy.mid",
+   "title": "Daddy, Brother, Lover, Little Boy",
+   "artist": "Mr. Big",
+   "key": "Gm",
+   "tuning": "standard",
+   "tempo": 186,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 162,
+   "lengthSec": 209,
+   "tracks": 12,
+   "tabTrack": "OVERDRIVE",
+   "note": "원곡 MIDI · 12트랙 · 162마디",
+   "source": "https://bitmidi.com/uploads/37308.mid"
+  },
+  {
+   "slug": "hotel-california",
+   "file": "hotel-california.mid",
+   "title": "Hotel California",
+   "artist": "Eagles",
+   "key": "Bm",
+   "tuning": "standard",
+   "tempo": 149,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 243,
+   "lengthSec": 392,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 243마디",
+   "source": "https://bitmidi.com/uploads/101107.mid"
+  },
+  {
+   "slug": "mr-crowley",
+   "file": "mr-crowley.mid",
+   "title": "Mr. Crowley",
+   "artist": "Ozzy Osbourne",
+   "key": "Dm",
+   "tuning": "standard",
+   "tempo": 92,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 131,
+   "lengthSec": 342,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 131마디",
+   "source": "https://bitmidi.com/uploads/76000.mid"
+  },
+  {
+   "slug": "sultans-of-swing",
+   "file": "sultans-of-swing.mid",
+   "title": "Sultans of Swing",
+   "artist": "Dire Straits",
+   "key": "Dm",
+   "tuning": "standard",
+   "tempo": 143,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 215,
+   "lengthSec": 361,
+   "tracks": 10,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 10트랙 · 215마디",
+   "source": "http://guitar.ru/files/midi/direstraits/sultansofswing.mid"
+  },
+  {
+   "slug": "back-in-black",
+   "file": "back-in-black.mid",
+   "title": "Back in Black",
+   "artist": "AC/DC",
+   "key": "E",
+   "tuning": "standard",
+   "tempo": 95,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 91,
+   "lengthSec": 230,
+   "tracks": 22,
+   "tabTrack": "main guitar",
+   "note": "원곡 MIDI · 22트랙 · 91마디",
+   "source": "https://www.midiworld.com/download/2260"
+  },
+  {
+   "slug": "highway-to-hell",
+   "file": "highway-to-hell.mid",
+   "title": "Highway to Hell",
+   "artist": "AC/DC",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 116,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 90,
+   "lengthSec": 186,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 90마디",
+   "source": "https://bitmidi.com/uploads/3651.mid"
+  },
+  {
+   "slug": "thunderstruck",
+   "file": "thunderstruck.mid",
+   "title": "Thunderstruck",
+   "artist": "AC/DC",
+   "key": "B",
+   "tuning": "standard",
+   "tempo": 129,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 162,
+   "lengthSec": 302,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 162마디",
+   "source": "https://bitmidi.com/uploads/3654.mid"
+  },
+  {
+   "slug": "enter-sandman",
+   "file": "enter-sandman.mid",
+   "title": "Enter Sandman",
+   "artist": "Metallica",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 123,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 163,
+   "lengthSec": 319,
+   "tracks": 20,
+   "tabTrack": "gUITARRA C/D",
+   "note": "원곡 MIDI · 20트랙 · 163마디",
+   "source": "https://www.midiworld.com/download/3290"
+  },
+  {
+   "slug": "master-of-puppets",
+   "file": "master-of-puppets.mid",
+   "title": "Master of Puppets",
+   "artist": "Metallica",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 220,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 380,
+   "lengthSec": 414,
+   "tracks": 25,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 25트랙 · 380마디",
+   "source": "https://bitmidi.com/uploads/73570.mid"
+  },
+  {
+   "slug": "nothing-else-matters",
+   "file": "nothing-else-matters.mid",
+   "title": "Nothing Else Matters",
+   "artist": "Metallica",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 69,
+   "meter": [
+    6,
+    8
+   ],
+   "bars": 150,
+   "lengthSec": 392,
+   "tracks": 17,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 17트랙 · 150마디",
+   "source": "https://bitmidi.com/uploads/73573.mid"
+  },
+  {
+   "slug": "fade-to-black",
+   "file": "fade-to-black.mid",
+   "title": "Fade to Black",
+   "artist": "Metallica",
+   "key": "Bm",
+   "tuning": "standard",
+   "tempo": 116,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 212,
+   "lengthSec": 439,
+   "tracks": 15,
+   "tabTrack": "Acoustic Guitar",
+   "note": "원곡 MIDI · 15트랙 · 212마디",
+   "source": "https://bitmidi.com/uploads/44999.mid"
+  },
+  {
+   "slug": "paranoid",
+   "file": "paranoid.mid",
+   "title": "Paranoid",
+   "artist": "Black Sabbath",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 154,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 108,
+   "lengthSec": 168,
+   "tracks": 9,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 9트랙 · 108마디",
+   "source": "https://bitmidi.com/uploads/17903.mid"
+  },
+  {
+   "slug": "iron-man",
+   "file": "iron-man.mid",
+   "title": "Iron Man",
+   "artist": "Black Sabbath",
+   "key": "Bm",
+   "tuning": "standard",
+   "tempo": 85,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 120,
+   "lengthSec": 339,
+   "tracks": 6,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 6트랙 · 120마디",
+   "source": "https://www.midiworld.com/download/2596"
+  },
+  {
+   "slug": "war-pigs",
+   "file": "war-pigs.mid",
+   "title": "War Pigs",
+   "artist": "Black Sabbath",
+   "key": "Em",
+   "tuning": "standard",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 330,
+   "lengthSec": 660,
+   "tracks": 16,
+   "tabTrack": "gUITARRA",
+   "note": "원곡 MIDI · 16트랙 · 330마디",
+   "source": "https://bitmidi.com/uploads/17915.mid"
+  },
+  {
+   "slug": "kashmir",
+   "file": "kashmir.mid",
+   "title": "Kashmir",
+   "artist": "Led Zeppelin",
+   "key": "D",
+   "tuning": "standard",
+   "tempo": 80,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 162,
+   "lengthSec": 486,
+   "tracks": 12,
+   "tabTrack": "Clean Guitar",
+   "note": "원곡 MIDI · 12트랙 · 162마디",
+   "source": "https://bitmidi.com/uploads/67997.mid"
+  },
+  {
+   "slug": "black-dog",
+   "file": "black-dog.mid",
+   "title": "Black Dog",
+   "artist": "Led Zeppelin",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 150,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 190,
+   "lengthSec": 304,
+   "tracks": 6,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 6트랙 · 190마디",
+   "source": "https://bitmidi.com/uploads/67983.mid"
+  },
+  {
+   "slug": "rock-and-roll",
+   "file": "rock-and-roll.mid",
+   "title": "Rock and Roll",
+   "artist": "Led Zeppelin",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 160,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 150,
+   "lengthSec": 225,
+   "tracks": 7,
+   "tabTrack": "Guitar 1",
+   "note": "원곡 MIDI · 7트랙 · 150마디",
+   "source": "https://bitmidi.com/uploads/68005.mid"
+  },
+  {
+   "slug": "sweet-home-alabama",
+   "file": "sweet-home-alabama.mid",
+   "title": "Sweet Home Alabama",
+   "artist": "Lynyrd Skynyrd",
+   "key": "D",
+   "tuning": "standard",
+   "tempo": 95,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 91,
+   "lengthSec": 230,
+   "tracks": 10,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 10트랙 · 91마디",
+   "source": "https://bitmidi.com/uploads/70660.mid"
+  },
+  {
+   "slug": "free-bird",
+   "file": "free-bird.mid",
+   "title": "Free Bird",
+   "artist": "Lynyrd Skynyrd",
+   "key": "G",
+   "tuning": "standard",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 231,
+   "lengthSec": 462,
+   "tracks": 11,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 11트랙 · 231마디",
+   "source": "https://www.midiworld.com/download/3232"
+  },
+  {
+   "slug": "cliffs-of-dover",
+   "file": "cliffs-of-dover.mid",
+   "title": "Cliffs of Dover",
+   "artist": "Eric Johnson",
+   "key": "G",
+   "tuning": "standard",
+   "tempo": 95,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 105,
+   "lengthSec": 265,
+   "tracks": 13,
+   "tabTrack": "Guitar",
+   "note": "원곡 MIDI · 13트랙 · 105마디",
+   "source": "http://guitar.ru/files/midi/johnson/white_cliffs_of_dover.mid"
+  },
+  {
+   "slug": "crossroads",
+   "file": "crossroads.mid",
+   "title": "Crossroads",
+   "artist": "Cream",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 250,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 103,
+   "lengthSec": 99,
+   "tracks": 25,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 25트랙 · 103마디",
+   "source": "https://www.midiworld.com/download/2134"
+  },
+  {
+   "slug": "sunshine-of-your-love",
+   "file": "sunshine-of-your-love.mid",
+   "title": "Sunshine of Your Love",
+   "artist": "Cream",
+   "key": "D",
+   "tuning": "standard",
+   "tempo": 118,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 152,
+   "lengthSec": 310,
+   "tracks": 10,
+   "tabTrack": "DISTORTION",
+   "note": "원곡 MIDI · 10트랙 · 152마디",
+   "source": "https://bitmidi.com/uploads/98057.mid"
+  },
+  {
+   "slug": "while-my-guitar-gently-weeps",
+   "file": "while-my-guitar-gently-weeps.mid",
+   "title": "While My Guitar Gently Weeps",
+   "artist": "The Beatles",
+   "key": "Am",
+   "tuning": "standard",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 96,
+   "lengthSec": 165,
+   "tracks": 13,
+   "tabTrack": "Overdrive Gtr 1",
+   "note": "원곡 MIDI · 13트랙 · 96마디",
+   "source": "https://bitmidi.com/uploads/100730.mid"
+  },
+  {
+   "slug": "black-magic-woman",
+   "file": "black-magic-woman.mid",
+   "title": "Black Magic Woman",
+   "artist": "Santana",
+   "key": "Dm",
+   "tuning": "standard",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 103,
+   "lengthSec": 206,
+   "tracks": 19,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 19트랙 · 103마디",
+   "source": "https://bitmidi.com/uploads/91449.mid"
+  },
+  {
+   "slug": "la-grange",
+   "file": "la-grange.mid",
+   "title": "La Grange",
+   "artist": "ZZ Top",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 82,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 71,
+   "lengthSec": 207,
+   "tracks": 15,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 15트랙 · 71마디",
+   "source": "https://bitmidi.com/uploads/113220.mid"
+  },
+  {
+   "slug": "smells-like-teen-spirit",
+   "file": "smells-like-teen-spirit.mid",
+   "title": "Smells Like Teen Spirit",
+   "artist": "Nirvana",
+   "key": "E",
+   "tuning": "Eb",
+   "tempo": 232,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 284,
+   "lengthSec": 294,
+   "tracks": 3,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 3트랙 · 284마디",
+   "source": "https://bitmidi.com/uploads/80605.mid"
+  },
+  {
+   "slug": "pride-and-joy",
+   "file": "pride-and-joy.mid",
+   "title": "Pride and Joy",
+   "artist": "Stevie Ray Vaughan",
+   "key": "Eb",
+   "tuning": "Eb",
+   "tempo": 130,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 137,
+   "lengthSec": 252,
+   "tracks": 26,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 26트랙 · 137마디",
+   "source": "http://guitar.ru/files/midi/vaughan/pride_n_joy.mid"
+  },
+  {
+   "slug": "texas-flood",
+   "file": "texas-flood.mid",
+   "title": "Texas Flood",
+   "artist": "Stevie Ray Vaughan",
+   "key": "Gb",
+   "tuning": "Eb",
+   "tempo": 90,
+   "meter": [
+    12,
+    8
+   ],
+   "bars": 78,
+   "lengthSec": 312,
+   "tracks": 5,
+   "tabTrack": "Guitar Ctr",
+   "note": "원곡 MIDI · 5트랙 · 78마디",
+   "source": "http://guitar.ru/files/midi/vaughan/texas_flood.mid"
+  },
+  {
+   "slug": "still-got-the-blues",
+   "file": "still-got-the-blues.mid",
+   "title": "Still Got the Blues",
+   "artist": "Gary Moore",
+   "key": "Am",
+   "tuning": "standard",
+   "tempo": 61,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 60,
+   "lengthSec": 235,
+   "tracks": 1,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 1트랙 · 60마디",
+   "source": "http://guitar.ru/files/midi/moore/still_got_the_blues.mid"
+  },
+  {
+   "slug": "aint-talkin-bout-love",
+   "file": "aint-talkin-bout-love.mid",
+   "title": "Ain't Talkin' 'bout Love",
+   "artist": "Van Halen",
+   "key": "Abm",
+   "tuning": "Eb",
+   "tempo": 135,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 130,
+   "lengthSec": 232,
+   "tracks": 8,
+   "tabTrack": "Guiter2",
+   "note": "원곡 MIDI · 8트랙 · 130마디",
+   "source": "http://guitar.ru/files/midi/vanhalen/ain't_talkin_bout_love.mid"
+  },
+  {
+   "slug": "satch-boogie",
+   "file": "satch-boogie.mid",
+   "title": "Satch Boogie",
+   "artist": "Joe Satriani",
+   "key": "A",
+   "tuning": "standard",
+   "tempo": 222,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 168,
+   "lengthSec": 181,
+   "tracks": 4,
+   "tabTrack": "gtr",
+   "note": "원곡 MIDI · 4트랙 · 168마디",
+   "source": "http://guitar.ru/files/midi/satriani/surfing/satch_boogie.mid"
+  },
+  {
+   "slug": "always-with-me",
+   "file": "always-with-me.mid",
+   "title": "Always with Me, Always with You",
+   "artist": "Joe Satriani",
+   "key": "G",
+   "tuning": "standard",
+   "tempo": 142,
+   "meter": [
+    3,
+    4
+   ],
+   "bars": 160,
+   "lengthSec": 203,
+   "tracks": 8,
+   "tabTrack": "",
+   "note": "원곡 MIDI · 8트랙 · 160마디",
+   "source": "http://guitar.ru/files/midi/satriani/surfing/always_with_me_always_with_you.mid"
+  },
+  {
+   "slug": "cemetery-gates",
+   "file": "cemetery-gates.mid",
+   "title": "Cemetery Gates",
+   "artist": "Pantera",
+   "key": "F#m",
+   "tuning": "standard",
+   "tempo": 121,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 249,
+   "lengthSec": 493,
+   "tracks": 21,
+   "tabTrack": "Rhythm Guitar (Double)",
+   "note": "원곡 MIDI · 21트랙 · 249마디",
+   "source": "https://bitmidi.com/uploads/83740.mid"
+  },
+  {
+   "slug": "jump",
+   "file": "jump.mid",
+   "title": "Jump",
+   "artist": "Van Halen",
+   "key": "B",
+   "tuning": "Eb",
+   "tempo": 129,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 127,
+   "lengthSec": 236,
+   "tracks": 13,
+   "tabTrack": "Lead Vox",
+   "note": "원곡 MIDI · 13트랙 · 127마디",
+   "source": "https://bitmidi.com/uploads/107487.mid"
   }
  ]
 }

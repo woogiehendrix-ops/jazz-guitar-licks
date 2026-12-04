@@ -35,10 +35,21 @@ def main():
     shutil.copy2(os.path.join(BASE, "assets", "css", "studio.css"),
                  os.path.join(DOCS, "assets", "css", "studio.css"))
     for name in ["midi.js", "soundfont.js", "instruments.js", "engine.js", "studio.js", "chord-detect.js",
-                 "theory.js", "fretboard.js", "audio.js", "melody-data.js", "melody.js", "backing.js",
+                 "theory.js", "fretboard.js", "audio.js", "backing.js",
                  "jazz-midi.js", "tuner.js", "app.js"]:
         shutil.copy2(os.path.join(BASE, "assets", "js", name),
                      os.path.join(DOCS, "assets", "js", name))
+
+    # 내장 원곡 MIDI (v21) — 매니페스트와 .mid 를 docs/data/midi 로 복사
+    midi_src = os.path.join(BASE, "data", "midi")
+    midi_dst = os.path.join(DOCS, "data", "midi")
+    midi_copied = 0
+    if os.path.isdir(midi_src):
+        os.makedirs(midi_dst, exist_ok=True)
+        for name in os.listdir(midi_src):
+            if name.endswith(".mid") or name == "manifest.json":
+                shutil.copy2(os.path.join(midi_src, name), os.path.join(midi_dst, name))
+                midi_copied += 1
 
     standards = read_json("standards.json")
     licks = read_json("licks.json")
@@ -61,8 +72,7 @@ def main():
     # 에셋 캐시 무효화: 파일이 바뀔 때마다 다른 버전 값을 붙인다
     ver_files = [
         "assets/css/style.css", "assets/shell.html", "assets/js/theory.js",
-        "assets/js/fretboard.js", "assets/js/audio.js", "assets/js/melody-data.js",
-        "assets/js/melody.js", "assets/js/backing.js",
+        "assets/js/fretboard.js", "assets/js/audio.js", "assets/js/backing.js",
         "assets/js/tuner.js", "assets/js/app.js",
     ]
     asset_ver = str(max(int(os.path.getmtime(os.path.join(BASE, p))) for p in ver_files))
@@ -81,7 +91,7 @@ def main():
 <link rel="stylesheet" href="assets/css/studio.css?v=__ASSET_VER__">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎸</text></svg>">
 <script>
-window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
+window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', midiBase: 'data/midi/', rockUrl: 'rock/' };
 </script>
 <script src="data/attya-data.js"></script>
 </head>
@@ -110,8 +120,8 @@ window.JGA_CONFIG = { mode: 'static', apiBase: 'api/', rockUrl: 'rock/' };
             for name in files:
                 shutil.copy2(os.path.join(root, name), os.path.join(target, name))
                 rock_copied += 1
-    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js (%d곡), docs/rock (%d파일)" % (
-        len(payload["songs"]), rock_copied))
+    print("docs/ 빌드 완료: index.html, assets/(css,js), data/attya-data.js (%d곡), data/midi (%d파일), docs/rock (%d파일)" % (
+        len(payload["songs"]), midi_copied, rock_copied))
 
 
 if __name__ == "__main__":

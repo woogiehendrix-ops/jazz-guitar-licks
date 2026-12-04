@@ -1,0 +1,950 @@
+{
+ "version": 21,
+ "count": 59,
+ "songs": [
+  {
+   "slug": "all-of-me",
+   "file": "all-of-me.mid",
+   "title": "All of Me",
+   "composer": "Gerald Marks",
+   "key": "C Major",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 68,
+   "lengthSec": 117,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 68마디"
+  },
+  {
+   "slug": "all-the-things-you-are",
+   "file": "all-the-things-you-are.mid",
+   "title": "All The Things You Are",
+   "composer": "Jerome Kern",
+   "key": "Ab Major",
+   "tempo": 180,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 76,
+   "lengthSec": 101,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 76마디"
+  },
+  {
+   "slug": "alone-together",
+   "file": "alone-together.mid",
+   "title": "Alone Together",
+   "composer": "Arthur Schwartz",
+   "key": "D Minor",
+   "tempo": 130,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 48,
+   "lengthSec": 88,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 48마디"
+  },
+  {
+   "slug": "anthropology",
+   "file": "anthropology.mid",
+   "title": "Anthropology",
+   "composer": "Charlie Parker",
+   "key": "Bb Major",
+   "tempo": 245,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 104,
+   "lengthSec": 102,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 104마디"
+  },
+  {
+   "slug": "au-privave",
+   "file": "au-privave.mid",
+   "title": "Au Privave",
+   "composer": "Charlie Parker",
+   "key": "F Major",
+   "tempo": 240,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 162,
+   "lengthSec": 162,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 162마디"
+  },
+  {
+   "slug": "autumn-in-new-york",
+   "file": "autumn-in-new-york.mid",
+   "title": "Autumn in New York",
+   "composer": "Vernon Duke",
+   "key": "F Major",
+   "tempo": 75,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 68,
+   "lengthSec": 218,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 68마디"
+  },
+  {
+   "slug": "autumn-leaves",
+   "file": "autumn-leaves.mid",
+   "title": "Autumn Leaves",
+   "composer": "Joseph Kosma",
+   "key": "G Minor",
+   "tempo": 125,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 98,
+   "lengthSec": 188,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 98마디"
+  },
+  {
+   "slug": "black-orpheus",
+   "file": "black-orpheus.mid",
+   "title": "Black Orpheus",
+   "composer": "Luiz Bonfá",
+   "key": "A Minor",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 105,
+   "lengthSec": 210,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 105마디"
+  },
+  {
+   "slug": "blue-bossa",
+   "file": "blue-bossa.mid",
+   "title": "Blue Bossa",
+   "composer": "Kenny Dorham",
+   "key": "C Minor",
+   "tempo": 180,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 133,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "blue-monk",
+   "file": "blue-monk.mid",
+   "title": "Blue Monk",
+   "composer": "Thelonious Monk",
+   "key": "Bb Major",
+   "tempo": 200,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 112,
+   "lengthSec": 135,
+   "tracks": 1,
+   "note": "원곡 MIDI · 1트랙 · 112마디"
+  },
+  {
+   "slug": "blues-for-alice",
+   "file": "blues-for-alice.mid",
+   "title": "Blues for Alice",
+   "composer": "Charlie Parker",
+   "key": "F Major",
+   "tempo": 210,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 40,
+   "lengthSec": 46,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 40마디"
+  },
+  {
+   "slug": "body-and-soul",
+   "file": "body-and-soul.mid",
+   "title": "Body and Soul",
+   "composer": "Johnny Green",
+   "key": "Db Major",
+   "tempo": 80,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 300,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "cantaloupe-island",
+   "file": "cantaloupe-island.mid",
+   "title": "Cantaloupe Island",
+   "composer": "Herbie Hancock",
+   "key": "F Minor",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 99,
+   "lengthSec": 198,
+   "tracks": 7,
+   "note": "원곡 MIDI · 7트랙 · 99마디"
+  },
+  {
+   "slug": "chega-de-saudade",
+   "file": "chega-de-saudade.mid",
+   "title": "Chega de Saudade",
+   "composer": "Antonio Carlos Jobim",
+   "key": "D Minor",
+   "tempo": 170,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 212,
+   "lengthSec": 300,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 212마디"
+  },
+  {
+   "slug": "confirmation",
+   "file": "confirmation.mid",
+   "title": "Confirmation",
+   "composer": "Charlie Parker",
+   "key": "F Major",
+   "tempo": 209,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 75,
+   "lengthSec": 86,
+   "tracks": 11,
+   "note": "원곡 MIDI · 11트랙 · 75마디"
+  },
+  {
+   "slug": "corcovado",
+   "file": "corcovado.mid",
+   "title": "Corcovado",
+   "composer": "Antonio Carlos Jobim",
+   "key": "C Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 106,
+   "lengthSec": 212,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 106마디"
+  },
+  {
+   "slug": "days-of-wine-and-roses",
+   "file": "days-of-wine-and-roses.mid",
+   "title": "Days of Wine and Roses",
+   "composer": "Henry Mancini",
+   "key": "F Major",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 171,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "desafinado",
+   "file": "desafinado.mid",
+   "title": "Desafinado",
+   "composer": "Antonio Carlos Jobim",
+   "key": "F Major",
+   "tempo": 150,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 89,
+   "lengthSec": 142,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 89마디"
+  },
+  {
+   "slug": "donna-lee",
+   "file": "donna-lee.mid",
+   "title": "Donna Lee",
+   "composer": "Charlie Parker",
+   "key": "Ab Major",
+   "tempo": 240,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 36,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 36마디"
+  },
+  {
+   "slug": "doxy",
+   "file": "doxy.mid",
+   "title": "Doxy",
+   "composer": "Sonny Rollins",
+   "key": "Bb Major",
+   "tempo": 137,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 114,
+   "lengthSec": 200,
+   "tracks": 10,
+   "note": "원곡 MIDI · 10트랙 · 114마디"
+  },
+  {
+   "slug": "equinox",
+   "file": "equinox.mid",
+   "title": "Equinox",
+   "composer": "John Coltrane",
+   "key": "C# Minor",
+   "tempo": 195,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 40,
+   "lengthSec": 49,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 40마디"
+  },
+  {
+   "slug": "fly-me-to-the-moon",
+   "file": "fly-me-to-the-moon.mid",
+   "title": "Fly Me to the Moon",
+   "composer": "Bart Howard",
+   "key": "C Major",
+   "tempo": 200,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 74,
+   "lengthSec": 89,
+   "tracks": 1,
+   "note": "원곡 MIDI · 1트랙 · 74마디"
+  },
+  {
+   "slug": "footprints",
+   "file": "footprints.mid",
+   "title": "Footprints",
+   "composer": "Wayne Shorter",
+   "key": "C Minor",
+   "tempo": 170,
+   "meter": [
+    3,
+    4
+   ],
+   "bars": 76,
+   "lengthSec": 80,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 76마디"
+  },
+  {
+   "slug": "four",
+   "file": "four.mid",
+   "title": "Four",
+   "composer": "Miles Davis",
+   "key": "Eb Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 72,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 36마디"
+  },
+  {
+   "slug": "giant-steps",
+   "file": "giant-steps.mid",
+   "title": "Giant Steps",
+   "composer": "John Coltrane",
+   "key": "B Major",
+   "tempo": 250,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 20,
+   "lengthSec": 19,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 20마디"
+  },
+  {
+   "slug": "have-you-met-miss-jones",
+   "file": "have-you-met-miss-jones.mid",
+   "title": "Have You Met Miss Jones?",
+   "composer": "Richard Rodgers",
+   "key": "F Major",
+   "tempo": 160,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 102,
+   "lengthSec": 153,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 102마디"
+  },
+  {
+   "slug": "how-high-the-moon",
+   "file": "how-high-the-moon.mid",
+   "title": "How High the Moon",
+   "composer": "Morgan Lewis",
+   "key": "G Major",
+   "tempo": 176,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 115,
+   "lengthSec": 157,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 115마디"
+  },
+  {
+   "slug": "impressions",
+   "file": "impressions.mid",
+   "title": "Impressions",
+   "composer": "John Coltrane",
+   "key": "D Minor",
+   "tempo": 240,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 102,
+   "lengthSec": 102,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 102마디"
+  },
+  {
+   "slug": "in-a-sentimental-mood",
+   "file": "in-a-sentimental-mood.mid",
+   "title": "In a Sentimental Mood",
+   "composer": "Duke Ellington",
+   "key": "D Minor",
+   "tempo": 75,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 115,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 36마디"
+  },
+  {
+   "slug": "joy-spring",
+   "file": "joy-spring.mid",
+   "title": "Joy Spring",
+   "composer": "Clifford Brown",
+   "key": "F Major",
+   "tempo": 160,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 150,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "just-friends",
+   "file": "just-friends.mid",
+   "title": "Just Friends",
+   "composer": "John Klenner",
+   "key": "G Major",
+   "tempo": 180,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 196,
+   "lengthSec": 261,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 196마디"
+  },
+  {
+   "slug": "maiden-voyage",
+   "file": "maiden-voyage.mid",
+   "title": "Maiden Voyage",
+   "composer": "Herbie Hancock",
+   "key": "D Major",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 171,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "misty",
+   "file": "misty.mid",
+   "title": "Misty",
+   "composer": "Erroll Garner",
+   "key": "Eb Major",
+   "tempo": 80,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 108,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 36마디"
+  },
+  {
+   "slug": "mr-pc",
+   "file": "mr-pc.mid",
+   "title": "Mr. P.C.",
+   "composer": "John Coltrane",
+   "key": "C Minor",
+   "tempo": 270,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 42,
+   "lengthSec": 38,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 42마디"
+  },
+  {
+   "slug": "my-funny-valentine",
+   "file": "my-funny-valentine.mid",
+   "title": "My Funny Valentine",
+   "composer": "Richard Rodgers",
+   "key": "C Minor",
+   "tempo": 100,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 112,
+   "lengthSec": 269,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 112마디"
+  },
+  {
+   "slug": "nardis",
+   "file": "nardis.mid",
+   "title": "Nardis",
+   "composer": "Miles Davis",
+   "key": "E Minor",
+   "tempo": 160,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 150,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "nicas-dream",
+   "file": "nicas-dream.mid",
+   "title": "Nica's Dream",
+   "composer": "Horace Silver",
+   "key": "Bb Minor",
+   "tempo": 190,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 68,
+   "lengthSec": 86,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 68마디"
+  },
+  {
+   "slug": "nows-the-time",
+   "file": "nows-the-time.mid",
+   "title": "Now's the Time",
+   "composer": "Charlie Parker",
+   "key": "F Major",
+   "tempo": 136,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 148,
+   "lengthSec": 261,
+   "tracks": 31,
+   "note": "원곡 MIDI · 31트랙 · 148마디"
+  },
+  {
+   "slug": "oleo",
+   "file": "oleo.mid",
+   "title": "Oleo",
+   "composer": "Sonny Rollins",
+   "key": "Bb Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 28,
+   "lengthSec": 56,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 28마디"
+  },
+  {
+   "slug": "on-green-dolphin-street",
+   "file": "on-green-dolphin-street.mid",
+   "title": "On Green Dolphin Street",
+   "composer": "Bronisław Kaper",
+   "key": "Eb Major",
+   "tempo": 145,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 165,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "one-note-samba",
+   "file": "one-note-samba.mid",
+   "title": "One Note Samba",
+   "composer": "Antonio Carlos Jobim",
+   "key": "Bb Major",
+   "tempo": 160,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 44,
+   "lengthSec": 66,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 44마디"
+  },
+  {
+   "slug": "ornithology",
+   "file": "ornithology.mid",
+   "title": "Ornithology",
+   "composer": "Charlie Parker",
+   "key": "G Major",
+   "tempo": 210,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 109,
+   "lengthSec": 124,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 109마디"
+  },
+  {
+   "slug": "recorda-me",
+   "file": "recorda-me.mid",
+   "title": "Recorda Me",
+   "composer": "Joe Henderson",
+   "key": "A Minor",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 52,
+   "lengthSec": 89,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 52마디"
+  },
+  {
+   "slug": "round-midnight",
+   "file": "round-midnight.mid",
+   "title": "'Round Midnight",
+   "composer": "Thelonious Monk",
+   "key": "Eb Minor",
+   "tempo": 100,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 116,
+   "lengthSec": 279,
+   "tracks": 3,
+   "note": "원곡 MIDI · 3트랙 · 116마디"
+  },
+  {
+   "slug": "satin-doll",
+   "file": "satin-doll.mid",
+   "title": "Satin Doll",
+   "composer": "Duke Ellington",
+   "key": "C Major",
+   "tempo": 130,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 34,
+   "lengthSec": 63,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 34마디"
+  },
+  {
+   "slug": "so-what",
+   "file": "so-what.mid",
+   "title": "So What",
+   "composer": "Miles Davis",
+   "key": "D Minor",
+   "tempo": 260,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 33,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 36마디"
+  },
+  {
+   "slug": "solar",
+   "file": "solar.mid",
+   "title": "Solar",
+   "composer": "Miles Davis",
+   "key": "C Minor",
+   "tempo": 230,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 47,
+   "lengthSec": 49,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 47마디"
+  },
+  {
+   "slug": "song-for-my-father",
+   "file": "song-for-my-father.mid",
+   "title": "Song for My Father",
+   "composer": "Horace Silver",
+   "key": "F Minor",
+   "tempo": 140,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 148,
+   "lengthSec": 253,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 148마디"
+  },
+  {
+   "slug": "stella-by-starlight",
+   "file": "stella-by-starlight.mid",
+   "title": "Stella by Starlight",
+   "composer": "Victor Young",
+   "key": "Bb Major",
+   "tempo": 165,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 100,
+   "lengthSec": 145,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 100마디"
+  },
+  {
+   "slug": "straight-no-chaser",
+   "file": "straight-no-chaser.mid",
+   "title": "Straight, No Chaser",
+   "composer": "Thelonious Monk",
+   "key": "Bb Major",
+   "tempo": 200,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 40,
+   "lengthSec": 48,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 40마디"
+  },
+  {
+   "slug": "summertime",
+   "file": "summertime.mid",
+   "title": "Summertime",
+   "composer": "George Gershwin",
+   "key": "A Minor",
+   "tempo": 72,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 48,
+   "lengthSec": 158,
+   "tracks": 10,
+   "note": "원곡 MIDI · 10트랙 · 48마디"
+  },
+  {
+   "slug": "take-the-a-train",
+   "file": "take-the-a-train.mid",
+   "title": "Take the \"A\" Train",
+   "composer": "Billy Strayhorn",
+   "key": "C Major",
+   "tempo": 170,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 98,
+   "lengthSec": 138,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 98마디"
+  },
+  {
+   "slug": "the-girl-from-ipanema",
+   "file": "the-girl-from-ipanema.mid",
+   "title": "The Girl from Ipanema",
+   "composer": "Antônio Carlos Jobim",
+   "key": "F Major",
+   "tempo": 135,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 132,
+   "lengthSec": 234,
+   "tracks": 13,
+   "note": "원곡 MIDI · 13트랙 · 132마디"
+  },
+  {
+   "slug": "there-will-never-be-another-you",
+   "file": "there-will-never-be-another-you.mid",
+   "title": "There Will Never Be Another You",
+   "composer": "Harry Warren",
+   "key": "Eb Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 72,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 36마디"
+  },
+  {
+   "slug": "triste",
+   "file": "triste.mid",
+   "title": "Triste",
+   "composer": "Antonio Carlos Jobim",
+   "key": "A Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 72,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 36마디"
+  },
+  {
+   "slug": "tune-up",
+   "file": "tune-up.mid",
+   "title": "Tune Up",
+   "composer": "Miles Davis",
+   "key": "D Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 36,
+   "lengthSec": 72,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 36마디"
+  },
+  {
+   "slug": "wave",
+   "file": "wave.mid",
+   "title": "Wave",
+   "composer": "Antônio Carlos Jobim",
+   "key": "D Major",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 48,
+   "lengthSec": 96,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 48마디"
+  },
+  {
+   "slug": "what-are-you-doing-the-rest-of-your-life",
+   "file": "what-are-you-doing-the-rest-of-your-life.mid",
+   "title": "What Are You Doing the Rest of Your Life?",
+   "composer": "Michel Legrand",
+   "key": "A Minor",
+   "tempo": 80,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 124,
+   "lengthSec": 372,
+   "tracks": 12,
+   "note": "원곡 MIDI · 12트랙 · 124마디"
+  },
+  {
+   "slug": "yesterdays",
+   "file": "yesterdays.mid",
+   "title": "Yesterdays",
+   "composer": "Jerome Kern",
+   "key": "D Minor",
+   "tempo": 120,
+   "meter": [
+    4,
+    4
+   ],
+   "bars": 106,
+   "lengthSec": 212,
+   "tracks": 8,
+   "note": "원곡 MIDI · 8트랙 · 106마디"
+  }
+ ]
+}

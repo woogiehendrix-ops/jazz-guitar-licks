@@ -18,6 +18,17 @@
 
 ---
 
+## v21 — 가짜 멜로디 제거 · 원곡 MIDI 59곡 내장 (2026-12-04)
+
+사용자 피드백: “모든 곡이 멜로디 엉망”, “인터넷에 이미 mid파일은 널려있는데 왜 이모양”.
+
+- **자동 생성 테마 멜로디(가짜 선율) 완전 제거** — `melody.js`·`melody-data.js`(65곡 자동 생성 선율)를 삭제하고, 백킹 이벤트에 `melody` 가 섞이지 않게 했습니다. 백킹은 **드럼 · 워킹 베이스 · 피아노 컴핑**만 연주합니다.
+- **원곡 MIDI 59곡 내장** — `data/midi/*.mid` + `manifest.json`. The Real Book MIDI 아카이브(50곡) · midiworld · bitmidi 에서 받아 전곡 `MThd`·트랙·마디(16마디 이상)·템포를 검증했습니다.
+- **곡 화면에 [🎼 원곡 MIDI] / [🎹 코드 반주] 선택** — 원곡 MIDI 가 있는 곡은 기본이 원곡 MIDI 재생이고, 필요하면 iReal Pro식 코드 반주로 바꿀 수 있습니다. 원곡 MIDI 모드에서는 락 앱과 같은 **트랜스포트·타임라인·멀티트랙 믹서**가 붙고, 믹서에서 멜로디 트랙만 끄고 반주만 들을 수 있습니다.
+- **차트 학습은 그대로** — 원곡 MIDI 를 틀어도 화성 분석·보이싱·가이드톤·지판은 기존 스탠다드 데이터 그대로이고, 재생 위치가 차트 마디를 따라 하이라이트됩니다(원곡 길이와 차트 길이가 달라 비율로 표시).
+- **원곡 MIDI 를 못 구한 6곡**(Polka Dots and Moonbeams · I Will Wait For You · Billie’s Bounce · Along Came Betty · Birk’s Works · Softly, as in a Morning Sunrise)은 **가짜 멜로디 없이 코드 반주만** 연주합니다.
+- 테스트: `backing_test` 34 · `melody_test` 4(가짜 멜로디 가드) · `pitch_audit` 37 · `transpose` 11 · `tuner` 9 · `standards_test.py` 65곡 전부 통과.
+
 ## 0. v20 — 원곡 .mid 가져오기 · 리얼 음원 (2026-12-04)
 
 - **`.mid` 가져오기 (재즈 앱에도 추가)** — 곡 선택 줄의 `＋ .mid 가져오기`로 Standard MIDI File 을 올리면, 마디마다 화성을 분석해 **코드 차트(Dm7 | G7 | Cmaj7 …)** 를 자동으로 만들고, 원곡 MIDI 트랙을 그대로 재생합니다. 차트·스케일·가이드톤·보이싱 학습은 기존과 똑같이 동작합니다.

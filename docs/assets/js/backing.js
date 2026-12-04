@@ -27,7 +27,7 @@
   var TICK_MS = 25;
   var A = (typeof window !== "undefined" && window.JGA) ? window.JGA.Audio : null;
   var M = null;
-  try { M = (JGA && JGA.Melody) || (typeof require === "function" ? require("./melody.js") : null); } catch (e) { M = null; }
+  var M = null; /* v21: 자동 멜로디 엔진 제거 */
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -735,8 +735,9 @@
       });
       offset += Number(bar.beats) || 4;
     });
-    /* 멜로디 — 반주 이벤트를 먼저 만든 뒤, 반음 충돌을 피해 얹는다 */
-    if (opts.melody !== false && M && bars && bars.length) {
+    /* v21: 자동 생성 테마 멜로디(가짜 선율)는 넣지 않는다.
+       실제 멜로디는 내장 원곡 .mid 의 트랙으로만 들린다. */
+    if (opts.melody === true && M && bars && bars.length) {
       var mel = buildMelody(bars, groove, opts);
       mel = M.avoidClashes(mel, out, bars, opts.transpose || 0);
       mel.forEach(function (n) {
@@ -746,12 +747,8 @@
     return out.sort(function (a, b) { return a.beat - b.beat; });
   }
 
-  /** 코드 차트 → 테마 멜로디 (순수) */
-  function buildMelody(bars, groove, opts) {
-    if (!M) return [];
-    opts = opts || {};
-    return M.build(bars, { groove: groove, seed: opts.seed || "jazz", tempo: opts.tempo, transpose: opts.transpose || 0 });
-  }
+  /** v21: 자동 생성 멜로디는 쓰지 않는다 (실제 멜로디는 원곡 .mid 트랙) */
+  function buildMelody() { return []; }
 
   function totalBeatsOf(bars) {
     return (bars || []).reduce(function (a, b) { return a + (Number(b.beats) || 4); }, 0);
@@ -787,7 +784,7 @@
     seed: "jazz",
     songTempo: 120,
     transpose: 0,
-    mix: { drums: true, bass: true, comp: true, melody: true, volumes: { drums: 0.85, bass: 0.9, comp: 0.7, melody: 0.78 } },
+    mix: { drums: true, bass: true, comp: true, melody: false, volumes: { drums: 0.85, bass: 0.9, comp: 0.7, melody: 0.78 } },
     playing: false,
     loop: false,
     countIn: false,

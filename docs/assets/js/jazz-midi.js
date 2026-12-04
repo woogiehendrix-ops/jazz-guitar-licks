@@ -125,7 +125,7 @@
     var tracks = parsed.tracks.map(function (t, i) {
       return {
         id: "t" + i,
-        name: (t.name || "").trim() || (t.isDrum ? "Drums" : (root.RGMMIDI ? root.RGMMIDI.gmKo(t.program) : "Track " + (i + 1))),
+        name: String(t.name || "").replace(/[\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim() || (t.isDrum ? "Drums" : (root.RGMMIDI ? root.RGMMIDI.gmKo(t.program) : "Track " + (i + 1))),
         role: t.isDrum ? "drums" : (t.program >= 32 && t.program <= 39 ? "bass" : (t.program >= 24 && t.program <= 31 ? "guitar" : "keys")),
         family: t.family,
         channel: t.channel,

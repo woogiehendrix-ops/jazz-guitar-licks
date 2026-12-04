@@ -8,7 +8,6 @@
   var TAB = window.RGMTAB;
   var SONGS = window.RGMSONGS;
   var MIDI = window.RGMMIDI;
-  var MELODY = window.RGMMELODY;
   var STUDIO = window.RGM.Studio;
   var Engine = window.RGM.Engine;
   var Instr = window.RGM.Instruments;
@@ -240,8 +239,12 @@
         var res = await fetch(apiUrl("songs.php"), { headers: { Accept: "application/json" } });
         var json = await res.json();
         if (json && json.ok && Array.isArray(json.songs) && json.songs.length) {
-          /* DB 곡 중 원곡 MIDI 가 있는 곡은 MIDI 판으로 대체 (중복 방지) */
-          var kept = json.songs.filter(function (s) { return !midiTitles[titleKey(s.title)]; });
+          /* v21: 내장(시드) 편곡은 가짜 리프라 목록에서 뺀다. 사용자가 올린 곡만 남긴다.
+             (원곡 MIDI 가 있는 제목은 MIDI 판으로 대체) */
+          var kept = json.songs.filter(function (s) {
+            if (s.builtin === true || s.is_seed === 1 || s.is_seed === true || s.is_seed === '1') return false;
+            return !midiTitles[titleKey(s.title)];
+          });
           return midiSongs.concat(kept);
         }
       } catch (e) {
@@ -321,7 +324,7 @@
     opts = opts || {};
     var tracks = parsed.tracks.map(function (t, i) {
       var role = opts.autoMap ? guessRole(t, i) : "other";
-      var rawName = (t.name || "").replace(/\s+/g, " ").trim();
+      var rawName = String(t.name || "").replace(/[\x00-\x1f]+/g, " ").replace(/\s+/g, " ").trim();
       /* 파일에 이름이 없거나 따옴표·공백뿐이면 악기명으로 대신 표시 */
       if (!rawName || !/[0-9A-Za-z가-힣]/.test(rawName)) {
         rawName = (t.isDrum ? "Drums" : MIDI.gmKo(t.program)) + " " + (i + 1);
@@ -498,9 +501,7 @@
       var idx = songIndex(id);
       if (idx >= 0) state.songs[idx] = song;
     }
-    if (MELODY && !song.midiFile && !song.fromMidi) {
-      try { MELODY.attach(song); } catch (e) { /* noop */ }
-    }
+    /* v21: 자동 생성 멜로디(가짜 리드)는 붙이지 않는다. 파일에 있는 트랙만 재생한다. */
     state.song = song;
     state.currentBar = -1;
     state.transpose = 0;

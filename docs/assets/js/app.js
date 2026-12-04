@@ -30,17 +30,18 @@
     state.midi = null;
   }
 
-  function ensureMidiPlayer(song) {
-    if (!song || !song.from_midi) {
+  /* midiSong: .mid 파일을 파싱해 만든 재생용 곡 객체 (bars·tracks·tempoMap 포함) */
+  function ensureMidiPlayer(midiSong) {
+    if (!midiSong) {
       destroyMidiPlayer();
       return null;
     }
-    if (state.midi && state.midi.songId === song.id) return state.midi;
+    if (state.midi && state.midi.songId === midiSong.id) return state.midi;
     destroyMidiPlayer();
     var p = new window.RGM.Engine.Player();
-    p.setSong(song, { prepare: false });
+    p.setSong(midiSong, { prepare: false });
     p.setMasterVolume(0.85);
-    state.midi = { player: p, songId: song.id, transport: null, mixer: null, timeline: null, raf: null, lastBar: 0 };
+    state.midi = { player: p, songId: midiSong.id, song: midiSong, transport: null, mixer: null, timeline: null, raf: null, lastBar: 0 };
     p.on("state", function (s) {
       if (s === "ended" || s === "stopped") clearPlayingMeasure();
     });
@@ -56,7 +57,7 @@
   }
 
   function midiMeasureAt(beat) {
-    var song = state.song;
+    var song = (state.midi && state.midi.song) || null;
     if (!song || !song.bars) return 0;
     var acc = 0;
     for (var i = 0; i < song.bars.length; i++) {
@@ -66,8 +67,17 @@
     return song.bars.length;
   }
 
+  /* 원곡 MIDI 마디 → 코드 차트 마디 (원곡 길이와 차트 길이가 달라 비율로 위치를 보여준다) */
+  function chartMeasureFor(midiBar) {
+    var total = (state.midi && state.midi.song && state.midi.song.bars && state.midi.song.bars.length) || 0;
+    var n = (state.measures || []).length;
+    if (!total || !n) return midiBar;
+    var idx = Math.floor((midiBar - 1) / total * n);
+    return Math.max(1, Math.min(n, idx + 1));
+  }
+
   function midiMeasureStart(barNumber) {
-    var bars = (state.song && state.song.bars) || [4];
+    var bars = ((state.midi && state.midi.song && state.midi.song.bars) || [4]);
     var idx = Math.max(0, Math.min(bars.length - 1, barNumber - 1));
     var acc = 0;
     for (var i = 0; i < idx; i++) acc += bars[i];
@@ -80,7 +90,7 @@
       if (!state.midi) return;
       var p = state.midi.player;
       if (p.playing) {
-        var bar = midiMeasureAt(p.currentBeat());
+        var bar = chartMeasureFor(midiMeasureAt(p.currentBeat()));
         if (bar !== state.midi.lastBar) {
           var host = $('#chart');
           if (host) {
@@ -104,16 +114,19 @@
     state.midi.raf = requestAnimationFrame(frame);
   }
 
-  function renderMidiPanel() {
+  function renderMidiPanel(midiSong) {
     var host = $('#backing-bar');
     if (!host) return;
     var song = state.song;
-    var mid = ensureMidiPlayer(song);
+    var m = midiSong || (song && song.from_midi ? song : null);
+    var mid = ensureMidiPlayer(m);
     if (!mid || !STUDIO) { host.innerHTML = ''; return; }
+    var panelSong = m;
     host.innerHTML =
+      modeRowHtml() +
       '<div class="jz-midi-head">' +
         '<b>🎼 원곡 MIDI 재생</b>' +
-        '<span class="hint">파일의 모든 트랙을 그대로 재생합니다 · 아래 차트의 코드는 이 MIDI 에서 자동 분석한 것입니다</span>' +
+        '<span class="hint">.mid 파일의 모든 트랙을 그대로 재생합니다 · 믹서에서 멜로디·반주를 따로 끌 수 있습니다</span>' +
       '</div>' +
       '<div id="jz-transport"></div>' +
       '<div id="jz-timeline" class="tl"></div>' +
@@ -122,7 +135,7 @@
     mid.transport = STUDIO.transport($('#jz-transport'), p, {
       speed: 1,
       onSpeed: function (pct) {
-        var bpm = Math.round((song.tempo_bpm || 120) * pct / 100);
+        var bpm = Math.round((panelSong.tempo_bpm || 120) * pct / 100);
         var t = $('#global-tempo');
         if (t) t.value = String(bpm);
         var l = $('#tempo-label');
@@ -143,6 +156,38 @@
     });
     p.on("soundfont", function (s) { if (mid.transport) mid.transport.setSoundfont(s); });
     if (mid.transport) mid.transport.setSoundfont({ state: "idle" });
+    bindModeRow(host);
+  }
+
+  /* 원곡 MIDI 가 있는 곡은 [원곡 MIDI] ↔ [코드 반주] 를 고를 수 있다 */
+  function modeRowHtml() {
+    var s = state.song;
+    if (!s || !s.midiSong) return '';
+    var backing = state.midiMode === 'backing';
+    return '<div class="bb-row bb-row-mode">'
+      + '<span class="bb-label">재생</span>'
+      + '<div class="bb-seg">'
+      + '<button type="button" data-midi-mode="midi"' + (backing ? '' : ' class="active"') + '>🎼 원곡 MIDI</button>'
+      + '<button type="button" data-midi-mode="backing"' + (backing ? ' class="active"' : '') + '>🎹 코드 반주</button>'
+      + '</div>'
+      + '<span class="bb-status">'
+      + (backing
+        ? 'iReal Pro식 자동 반주 — 코드만 있으면 드럼·베이스·컴핑이 나옵니다'
+        : '원곡 .mid 를 그대로 재생합니다 — 아래 차트는 이 곡의 분석이고, 재생 위치를 따라갑니다')
+      + '</span>'
+      + '</div>';
+  }
+
+  function bindModeRow(host) {
+    $$('[data-midi-mode]', host).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.dataset.midiMode;
+        if (state.midiMode === mode) return;
+        state.midiMode = mode;
+        if (mode === 'backing') destroyMidiPlayer();
+        renderBackingBar();
+      });
+    });
   }
 
   function el(tag, cls, html) {
@@ -420,6 +465,75 @@
     };
   }
 
+  /* ================================================================
+   * 0-3. 내장 원곡 MIDI (v21)
+   *   data/midi/manifest.json + data/midi/*.mid 를 곡 목록에 붙이고,
+   *   곡을 고를 때 .mid 를 받아 파싱해 재생용 트랙을 만든다.
+   *   스탠다드 차트(분석·보이싱·지판)는 그대로 두고, 소리만 원곡으로 바꾼다.
+   * ============================================================== */
+  function midiBase() {
+    return CONFIG.midiBase || 'data/midi/';
+  }
+
+  var MIDI_MANIFEST = null;
+  function loadMidiManifest() {
+    if (MIDI_MANIFEST) return Promise.resolve(MIDI_MANIFEST);
+    if (typeof fetch !== 'function') {
+      MIDI_MANIFEST = {};
+      return Promise.resolve(MIDI_MANIFEST);
+    }
+    return Promise.resolve()
+      .then(function () {
+        return fetch(midiBase() + 'manifest.json', { cache: 'no-cache' });
+      })
+      .then(function (r) { return r && r.ok ? r.json() : { songs: [] }; })
+      .then(function (j) {
+        MIDI_MANIFEST = {};
+        (j.songs || []).forEach(function (m) { MIDI_MANIFEST[m.slug] = m; });
+        return MIDI_MANIFEST;
+      })
+      .catch(function () { MIDI_MANIFEST = {}; return MIDI_MANIFEST; });
+  }
+
+  /* 곡에 원곡 MIDI 를 붙인다 (한 번 파싱한 결과는 재사용) */
+  function attachMidi(song) {
+    if (!song || !song.slug) return Promise.resolve(song);
+    return loadMidiManifest().then(function (man) {
+      var m = man[song.slug];
+      if (!m) return song;
+      if (song.midiSong) return song;
+      var url = midiBase() + m.file;
+      if (typeof fetch !== 'function') { song.hasMidi = false; return song; }
+      return Promise.resolve()
+        .then(function () { return fetch(url); })
+        .then(function (r) {
+          if (!r.ok) throw new Error('MIDI 파일을 받지 못했습니다 (' + r.status + ')');
+          return r.arrayBuffer();
+        })
+        .then(function (buf) {
+          var dec = (window.JGA && window.JGA.MIDI && window.JGA.MIDI.decode) || (window.RGMMIDI && window.RGMMIDI.decode);
+          if (!dec || !JMIDI) throw new Error('MIDI 디코더가 없습니다');
+          var parsed = dec(buf, { trim: true });
+          var built = JMIDI.buildSong(parsed, { title: song.title, artist: song.composer });
+          var ms = built.song;
+          ms.id = 'midi-' + song.slug;
+          ms.slug = 'midi-' + song.slug;
+          ms.title = song.title;
+          ms.composer = song.composer || '';
+          ms.tempo_bpm = Math.round(parsed.tempo || ms.tempo_bpm || 120);
+          song.midiSong = ms;
+          song.midiInfo = m;
+          song.hasMidi = true;
+          return song;
+        })
+        .catch(function (e) {
+          song.hasMidi = false;
+          song.midiError = e.message || String(e);
+          return song;
+        });
+    });
+  }
+
   var Store = {
     mode: CONFIG.mode,
     isStatic: CONFIG.mode === 'static',
@@ -549,7 +663,7 @@
       return Promise.resolve(rows);
     },
 
-    getSong: function (id) {
+    _getSongRaw: function (id) {
       if (JMIDI) {
         var midEntry = JMIDI.find(id);
         if (midEntry) {
@@ -588,6 +702,13 @@
         }
       }
       return Promise.reject(new Error('곡을 찾을 수 없습니다.'));
+    },
+
+    /* 곡 데이터 + 내장 원곡 MIDI 부착 */
+    getSong: function (id) {
+      return this._getSongRaw(id).then(function (data) {
+        return attachMidi(data.song).then(function () { return data; });
+      });
     },
 
     saveSong: function (data, id) {
@@ -782,6 +903,7 @@
     metronomeOn: false,
     transpose: 0,
     view: 'chart',
+    midiMode: 'midi',
     backing: {
       groove: 'swing',
       countIn: true,
@@ -791,7 +913,7 @@
       section: '',
       playing: false,
       lastBar: null,
-      mix: { drums: true, bass: true, comp: true, melody: true, volumes: { drums: 85, bass: 90, comp: 70, melody: 78 } }
+      mix: { drums: true, bass: true, comp: true, melody: false, volumes: { drums: 85, bass: 90, comp: 70, melody: 78 } }
     },
     caged: { pos: 'all', label: 'name' },
     midi: null,
@@ -1152,8 +1274,9 @@
       state.sections = data.sections || [];
       state.measures = (data.measures || []).map(normalizeMeasure);
       state.tempo = state.song.tempo_bpm || 120;
-      /* 곡을 바꾸면 항상 원키(0)로 시작한다 */
+      /* 곡을 바꾸면 항상 원키(0)로, 원곡 MIDI 가 있으면 원곡 재생으로 시작한다 */
       state.transpose = 0;
+      state.midiMode = 'midi';
       /* 백킹 트랙: 곡을 바꾸면 전체 구간으로, 그루브는 곡에 맞는 기본값 */
       stopBacking();
       if (!state.song.from_midi) destroyMidiPlayer();
@@ -1839,8 +1962,14 @@
   function renderBackingBar() {
     var host = $('#backing-bar');
     if (!host) return;
+    /* 가져온 .mid 곡은 예전처럼 MIDI 패널만 */
     if (state.song && state.song.from_midi) {
       renderMidiPanel();
+      return;
+    }
+    /* 내장 원곡 MIDI 가 있는 스탠다드: 기본은 원곡 MIDI 재생 */
+    if (state.song && state.song.midiSong && state.midiMode !== 'backing') {
+      renderMidiPanel(state.song.midiSong);
       return;
     }
     var b = state.backing;
@@ -1858,16 +1987,9 @@
     var mixSlider = function (key) {
       return '<input class="bb-vol" type="range" min="0" max="100" step="5" value="' + b.mix.volumes[key] + '" data-vol="' + key + '" aria-label="' + key + ' 볼륨">';
     };
-    /* 멜로디는 토글 대신 콤보상자(켜기/끄기) — 필요할 때만 선율을 듣는다 */
-    var melodySelect = function () {
-      return '<label class="bb-melody"><span class="bb-label">멜로디</span>'
-        + '<select data-melody aria-label="멜로디 켜기/끄기">'
-        + '<option value="on"' + (b.mix.melody ? ' selected' : '') + '>켜기</option>'
-        + '<option value="off"' + (!b.mix.melody ? ' selected' : '') + '>끄기</option>'
-        + '</select></label>';
-    };
     var range = backingRange();
     host.innerHTML =
+      modeRowHtml() +
       '<div class="bb-row bb-row-main">'
       + '<button class="bb-play' + (b.playing ? ' playing' : '') + '" id="bb-play" type="button">' + (b.playing ? '■ 정지' : '▶ 백킹 재생') + '</button>'
       + '<span class="bb-beats" data-bb-beats aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></span>'
@@ -1887,7 +2009,6 @@
       + mixToggle('drums', '드럼') + mixSlider('drums')
       + mixToggle('bass', '워킹 베이스') + mixSlider('bass')
       + mixToggle('comp', '컴핑') + mixSlider('comp')
-      + '<span class="bb-mel-group">' + melodySelect() + mixSlider('melody') + '</span>'
       + '</div>'
       + '<div class="bb-row bb-row-loop">'
       + '<label class="check bb-check"><input type="checkbox" data-bb="loop"' + (b.loop ? ' checked' : '') + '> 구간 반복</label>'
@@ -1912,11 +2033,6 @@
         input.parentNode.classList.toggle('on', input.checked);
         applyBackingMix();
       });
-    });
-    var mel = host.querySelector('[data-melody]');
-    if (mel) mel.addEventListener('change', function () {
-      state.backing.mix.melody = mel.value === 'on';
-      applyBackingMix();
     });
     $$('[data-vol]', host).forEach(function (input) {
       input.addEventListener('input', function () {
@@ -1954,6 +2070,7 @@
       });
     });
     updateBackingUi();
+    bindModeRow(host);
   }
 
   function applyBackingMix() {
