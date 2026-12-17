@@ -868,6 +868,37 @@ input[type="range"]::-moz-range-thumb {
 .lf-stringname { font-size: 11px; fill: #9a938a; font-family: var(--mono); }
 .live-card .tab-legend { margin-top: 6px; }
 
+/* 실시간 지판 헤더: 음 개수(0~4음+외)·트랙명 길이와 상관없이 높이 고정
+   1) 첫 줄 = 제목(왼쪽) + 트랙 선택(오른쪽, flex-shrink 0)
+   2) 둘째 줄 = 지금 울리는 음(#live-note) — 항상 정확히 한 줄(1.4em), 넘치면 말줄임 */
+.live-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 2px;
+  flex-wrap: nowrap;
+}
+.live-head .tab-title { display: block; min-width: 0; }
+.live-head .tab-title h3 {
+  display: block; margin: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.live-head .tab-tools { flex: 0 0 auto; flex-shrink: 0; flex-wrap: nowrap; min-width: 0; }
+.live-head .tab-tools .mini-select { min-width: 0; }
+.live-head #live-note {
+  grid-column: 1 / -1;
+  display: block;
+  min-width: 0; max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+  height: 1.4em;
+  min-height: 1.4em;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1040px) {
   .live-card { order: 2; }
   .tracks { order: 3; }
