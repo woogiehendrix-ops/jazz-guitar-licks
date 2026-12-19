@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11100D">
+<title>기타 곡 연주 도우미</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="appbar" id="appbar">
+    <button class="icon-btn ghost hidden" id="barBack" type="button" aria-label="연습 목록으로">←</button>
+    <div class="bar-title" id="barTitle">기타 곡 연주 도우미</div>
+    <button class="icon-btn tuner-btn" id="barTuner" type="button" aria-label="기준음 튜너">♪ 튜너</button>
+  </header>
+
+  <!-- ================= 연습 목록 ================= -->
+  <main id="view-list" class="list-wrap">
+    <div class="brand">
+      <h1>🎸 기타 곡 연주 도우미</h1>
+      <p id="brandSub">원곡 MIDI 118곡 · 재즈 65 · 락 53</p>
+    </div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-act="tab" data-tab="jazz" id="tabJazz">🎷 재즈 <span class="cnt" id="cntJazz"></span></button>
+      <button type="button" data-act="tab" data-tab="rock" id="tabRock">🤘 락 MIDI <span class="cnt" id="cntRock"></span></button>
+    </div>
+    <div class="search-box">
+      <span class="ico">🔍</span>
+      <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="곡명·아티스트·키로 검색">
+    </div>
+    <div class="recent-row hidden" id="recentRow"></div>
+    <div class="list-meta"><span id="listCount"></span><span id="listProgress"></span></div>
+    <div class="import-row">
+      <button type="button" class="import-btn" id="importBtn" data-act="import">＋ .mid 파일 가져오기</button>
+    </div>
+    <div id="importedBlock" class="hidden">
+      <div class="imported-head"><h3>내가 가져온 MIDI</h3><span class="chip dim" id="importedCount"></span></div>
+      <div class="song-list" id="importedList"></div>
+      <div style="height:14px"></div>
+    </div>
+    <div class="song-list" id="songList"></div>
+    <div class="empty-list hidden" id="emptyList">검색 결과가 없어요. 다른 단어로 찾아보세요.</div>
+  </main>
+
+  <!-- ================= 곡 상세 ================= -->
+  <main id="view-detail" class="detail-wrap hidden"></main>
+
+  <!-- ================= 하단 미니 플레이어 ================= -->
+  <div class="mini-player" id="mini">
+    <div class="mini-inner">
+      <button class="mini-play" id="miniPlay" type="button" data-act="play-toggle" aria-label="재생/정지">▶</button>
+      <div class="mini-info"><strong id="miniSec">인트로</strong><span id="miniBpm">120 BPM</span></div>
+      <button class="mini-btn" type="button" data-act="bpm-minus">−5</button>
+      <button class="mini-btn" type="button" data-act="bpm-plus">+5</button>
+      <button class="mini-btn tog on" id="miniBack" type="button" data-act="toggle" data-toggle="backing"><i class="dot"></i>반주</button>
+    </div>
+  </div>
+
+  <div id="sheetHost"></div>
+  <div class="toast" id="toast"></div>
+  <input type="file" id="fileMidi" accept=".mid,.midi,audio/midi" hidden>
+</div>
+
+<script src="js/instruments.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/engine.js"></script>
+<script src="data/index.js"></script>
+<script src="data/chunk_map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
